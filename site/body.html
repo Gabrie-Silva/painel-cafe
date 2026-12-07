@@ -16,28 +16,23 @@
 <p class="note" id="upd"></p>
 </div></header>
 
-<div class="grp" id="g-visao" data-grp="visao"><div class="subnav"><b>Visão geral:</b><a href="#painel">Resumo</a><a href="#relatorios">Relatórios e calendário</a></div>
+<div class="grp" id="g-visao" data-grp="visao"><div class="subnav"><b>Visão geral:</b><a href="#painel">Resumo</a><a href="#relatorios">Relatórios</a></div>
+<style>.biasrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}.bias{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel)}.bias .h{font-size:13px;color:var(--mute)}.bias .v{font-size:30px;font-weight:800;margin:4px 0 6px}.bias .up{color:var(--s3)}.bias .dn{color:var(--cherry)}.bias .fl{color:var(--mute)}.sg{font-weight:700;white-space:nowrap}.sg.up{color:var(--s3)}.sg.dn{color:var(--cherry)}.sg.fl{color:var(--mute)}.kpis{grid-template-columns:repeat(auto-fit,minmax(14em,1fr))!important;column-gap:22px}.kpi b{font-size:clamp(24px,2.6vw,34px)!important;white-space:nowrap}</style>
 <section class="band" id="painel"><div class="wrap">
-<h2>Resumo: o que está acontecendo agora</h2>
-<p class="lede">Os indicadores mais usados para acompanhar o café arábica, no último dado disponível de cada fonte. Os detalhes e o histórico de cada um estão nas seções abaixo.</p>
+<h2>Resumo: para onde o preço do arábica tende a ir</h2>
+<p class="lede">O viés de preço da bolsa de Nova York (arábica) para os próximos meses, e os fatores que puxam para cima ou para baixo. Cada fator é lido a partir dos dados do painel com uma regra simples, explicada na tabela. É uma leitura de mercado para orientar o acompanhamento, não uma recomendação de compra ou venda.</p>
+<div class="biasrow" id="bias"></div>
+<h3 style="margin-top:22px">Os fatores, um a um</h3>
+<div class="scroll"><table id="drv"></table></div>
+<p class="note">▲ puxa o preço para cima · ▼ puxa para baixo · ■ neutro. Curto prazo = até março de 2027 (entressafra, florada já definida). Médio prazo = até a colheita de 2027 (junho e julho), quando o tamanho da safra brasileira passa a ser conhecido. O viés de cada prazo é a soma dos sinais: +2 ou mais = alta, −2 ou menos = baixa, entre os dois = lateral.</p>
+<h3 style="margin-top:26px">Números-chave</h3>
 <div class="kpis" id="kpis"></div>
 </div></section>
 <section class="band" id="relatorios" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Destaques dos relatórios mais recentes</h2>
 <p class="lede">Resumo dos pontos principais dos relatórios públicos sobre o café. Cada item traz a data e o link para o original.</p>
 <div id="rep"></div>
-<h3 style="margin-top:22px">Quando cada dado atualiza</h3>
-<div class="scroll"><table><thead><tr><th>Dado</th><th>Frequência</th><th>Próxima atualização</th></tr></thead><tbody>
-<tr><td>Preço Cepea, bolsa NY (KC), basis, estoques ICE, chuva e previsão</td><td>Diária (dias úteis)</td><td>07/dez/2026</td></tr>
-<tr><td>Posição dos fundos (CFTC)</td><td>Semanal (sexta, dados de terça)</td><td>11/dez/2026</td></tr>
-<tr><td>Destaques de relatórios</td><td>Semanal</td><td>11/dez/2026</td></tr>
-<tr><td>Exportações Cecafé · comercialização Safras</td><td>Mensal</td><td>por volta de 10/dez/2026*</td></tr>
-<tr><td>Balanço mundial e do Brasil (USDA)</td><td>Semestral (jun e dez)</td><td>18/dez/2026</td></tr>
-<tr><td>Exportações Comex Stat · preços FMI</td><td>Mensal</td><td>por volta de 05/jan/2027*</td></tr>
-<tr><td>Safra, área e produtividade (Conab)</td><td>4 por ano</td><td>07/jan/2027</td></tr>
-<tr><td>Custos de produção (Conab)</td><td>Anual</td><td>2º semestre de 2027*</td></tr>
-<tr><td>Produção e área por cidade (IBGE PAM)</td><td>Anual</td><td>set/out de 2027*</td></tr>
-</tbody></table></div><p class="note">* Estimado pelo padrão dos anos anteriores. Conab conforme calendário oficial 2026; USDA conforme anúncio do FAS.</p>
+
 </div></section>
 </div>
 <div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e basis</a><a href="#decomp">O que moveu o preço</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Curva e spreads</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Fundos (COT)</a></div>
@@ -332,7 +327,7 @@
 <p class="note"><b>Como foi montado:</b> preços finais de pesquisas públicas (VR para o pacote de 500 g, Procon-SP para a xícara, BLS dos EUA para a libra de café moído). Matéria-prima pelo Cepea do mês; 1,19 kg de café verde para cada kg torrado (perda de cerca de 16% na torra); produtor recebe cerca de 95% do Cepea (o resto é frete, corretagem, cooperativa e rebenefício); insumos (adubo, defensivos, energia e combustível) são cerca de 20% do preço recebido pelo produtor em 2026 (adubo = 10,6% da receita, planilhas da Conab); lucro do produtor pela margem sobre custo total da Conab em 2026 (36%). Margem do varejo, da torrefação, da cafeteria e dos fornecedores de insumos são faixas típicas de balanços e entidades setoriais, <b>não medidas diretas</b>. A divisão muda com o preço do café: com café caro (2025–2026) o produtor fica com mais; em 2018–2019, com café barato, a parte dele no supermercado era perto de 25%.</p>
 </div></section>
 </div>
-<div class="grp" id="g-fontes" data-grp="fontes" hidden><div class="subnav"><b>Fontes:</b><a href="#metodo">Fontes e atualização</a></div>
+<div class="grp" id="g-fontes" data-grp="fontes" hidden><div class="subnav"><b>Fontes:</b><a href="#metodo">Fontes e quando cada dado atualiza</a></div>
 <section class="band" id="metodo"><div class="wrap">
 <h2>Fontes, plataformas de referência e atualização</h2>
 <div class="two">
@@ -359,6 +354,18 @@
 </div>
 <h3>Como este painel é atualizado</h3>
 <p class="lede" id="updtxt">As séries são baixadas direto das fontes oficiais e recalculadas. Datas do último dado de cada fonte estão no topo da página.</p>
+<h3 style="margin-top:26px">Quando cada dado atualiza</h3>
+<div class="scroll"><table><thead><tr><th>Dado</th><th>Frequência</th><th>Próxima atualização</th></tr></thead><tbody>
+<tr><td>Preço Cepea, bolsa NY (KC), basis, estoques ICE, chuva e previsão</td><td>Diária (dias úteis)</td><td>07/dez/2026</td></tr>
+<tr><td>Posição dos fundos (CFTC)</td><td>Semanal (sexta, dados de terça)</td><td>11/dez/2026</td></tr>
+<tr><td>Destaques de relatórios</td><td>Semanal</td><td>11/dez/2026</td></tr>
+<tr><td>Exportações Cecafé · comercialização Safras</td><td>Mensal</td><td>por volta de 10/dez/2026*</td></tr>
+<tr><td>Balanço mundial e do Brasil (USDA)</td><td>Semestral (jun e dez)</td><td>18/dez/2026</td></tr>
+<tr><td>Exportações Comex Stat · preços FMI</td><td>Mensal</td><td>por volta de 05/jan/2027*</td></tr>
+<tr><td>Safra, área e produtividade (Conab)</td><td>4 por ano</td><td>07/jan/2027</td></tr>
+<tr><td>Custos de produção (Conab)</td><td>Anual</td><td>2º semestre de 2027*</td></tr>
+<tr><td>Produção e área por cidade (IBGE PAM)</td><td>Anual</td><td>set/out de 2027*</td></tr>
+</tbody></table></div><p class="note">* Estimado pelo padrão dos anos anteriores. Conab conforme calendário oficial 2026; USDA conforme anúncio do FAS.</p>
 </div></section>
 </div>
 

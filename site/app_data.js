@@ -40,14 +40,14 @@ $('#upd').textContent=`Último dado: Cepea ${ymLab(cepL[0])} · FMI ${ymLab(imfL
 const stu=i=>U.World.es[i]/U.World.cons[i]*100,ni=U.World.prod.length-1;
 const crop12=(()=>{let s=0;for(const r of S.comex.slice(-12))s+=r[1];return s})();
 $('#kpis').innerHTML=[
- [brl(cepL[1]),`arábica Cepea, média de ${ymLab(cepL[0])} (R$/saca)`],
- [nf(imfL[1],0)+'¢',`arábica "outros suaves", ${ymLab(imfL[0])} (US¢/lb)`],
- [brl(cepL[1]-cepL[2]),`diferencial arábica − conilon no Brasil, ${ymLab(cepL[0])}`],
- [nf(stu(ni),1)+'%',`estoque/consumo mundial, safra ${uy(ni)}/${String(uy(ni+1)).slice(2)} (USDA); ${nf(stu(ni-2),1)}% dois anos antes`],
- [(cotL[2]-cotL[3]>0?'+':'−')+nf(Math.abs(cotL[2]-cotL[3]),1)+' mil',`contratos líquidos dos fundos em NY, ${ymLab(cotL[0])}`],
- [nf(last(S.ice)[1]/1000,0)+' mil',`sacas em estoque certificado na ICE (04/dez/2026); eram ${nf(S.ice[0][1]/1000,0)} mil em nov/2024`],
- [nf(crop12/1000,1)+' mi',`sacas de café verde exportadas nos últimos 12 meses (Comex Stat)`],
- [nf(41)+'%',`da safra 2026/27 vendida em 10/set (Safras); média de 5 anos: 53%`]
+ [brl(cepL[1])+'/sc',`arábica no Brasil (indicador Cepea, saca de 60 kg), média de ${ymLab(cepL[0])}${cepL===last(S.cep)?' até agora':''}`],
+ [nf(last(S.kc)[1],0)+' ¢/lb',`arábica na bolsa de NY (1º vencimento, US¢ por libra-peso), média de ${ymLab(last(S.kc)[0])}`],
+ [brl(cepL[1]-cepL[2])+'/sc',`diferencial arábica − conilon no Brasil (Cepea, R$ por saca), ${ymLab(cepL[0])}`],
+ [nf(stu(ni),1)+'%',`estoque final ÷ consumo mundial, safra ${uy(ni)}/${String(uy(ni+1)).slice(2)} (USDA); ${nf(stu(ni-1),1)}% na safra anterior`],
+ [(cotL[2]-cotL[3]>0?'+':'−')+nf(Math.abs(cotL[2]-cotL[3]),1)+' mil',`contratos líquidos comprados dos fundos em NY (1 contrato = 37.500 lb), ${ymLab(cotL[0])}`],
+ [nf(last(S.ice)[1]/1000,0)+' mil sc',`sacas em estoque certificado na ICE (04/dez/2026); eram ${nf(S.ice[0][1]/1000,0)} mil em nov/2024`],
+ [nf(crop12/1000,1)+' mi sc',`sacas de café verde exportadas pelo Brasil nos últimos 12 meses (Comex Stat)`],
+ [nf(41)+'%',`da safra 2026/27 vendida pelos produtores até 10/set (Safras); média de 5 anos: 53%`]
 ].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
 /* relatórios */
 const REP=[
@@ -507,6 +507,33 @@ drawBX();group('bn',()=>drawBX());
  $('#dck').innerHTML=[[sg(y12.tot),`variação do Cepea em 12 meses (${ymLab(R[iz-12].ym)} → ${ymLab(z.ym)})`],[sg(y12.ny),'veio da bolsa de NY'],[sg(y12.fx),'veio do dólar'],[sg(y12.b),'veio do diferencial']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
  const big=['ny','fx','b'].sort((p,q)=>Math.abs(y12[q])-Math.abs(y12[p]))[0],NM={ny:'a bolsa de Nova York',fx:'o dólar',b:'o diferencial'};
  $('#dct').innerHTML=`<p>Em 12 meses até ${ymLab(z.ym)}, o arábica no Cepea foi de R$ ${nf(y12.a0.p)} para R$ ${nf(z.p)} por saca. Quem mais pesou foi <b>${NM[big]}</b> (${sh(y12,big)} do movimento). NY passou de US$ ${nf(y12.a0.ny)} para US$ ${nf(z.ny)} por saca; o dólar, de R$ ${nf(y12.a0.fx,2)} para R$ ${nf(z.fx,2)}; o diferencial, de US$ ${nf(y12.a0.b)} para US$ ${nf(z.b)} por saca (${z.b<0?'o físico brasileiro está com desconto sobre a bolsa':'o físico brasileiro está com prêmio sobre a bolsa'}).</p><p>No último mês fechado (${ymLab(R[iz-1].ym)} → ${ymLab(z.ym)}): Cepea ${sg(m1.tot)}, sendo NY ${sg(m1.ny)}, dólar ${sg(m1.fx)} e diferencial ${sg(m1.b)}.</p><p><b>Como ler:</b> diferencial subindo (barra verde para cima) quer dizer que o físico ficou mais firme que a bolsa, em geral por oferta curta no Brasil ou produtor segurando a venda; diferencial caindo quer dizer físico sobrando ou pressão de colheita. Dólar subindo aumenta o preço em reais mesmo com a bolsa parada.</p>`;
+})();
+/* viés de preço */
+(()=>{const kcA=S.kc,kL=last(kcA),k3=kcA[kcA.length-4],k12=kcA[kcA.length-13];
+ const cx=S.comex,e12=cx.slice(-12).reduce((s,r)=>s+r[1],0),e12p=cx.slice(-24,-12).reduce((s,r)=>s+r[1],0),eg=(e12/e12p-1)*100;
+ const IH=S.iceh,iL=IH[IH.length-1],i1=IH[IH.length-2],i12=IH[IH.length-13],imin=Math.min(...IH.map(r=>r[1]));
+ const st=i=>U.World.es[i]/U.World.cons[i]*100,n=U.World.prod.length-1,s10=[...Array(10)].map((_,k)=>st(n-1-k)).reduce((a,b)=>a+b,0)/10;
+ const net=S.cot.map(r=>r[2]-r[3]),nL=last(net),n3=net[net.length-4],pctl=net.filter(v=>v<nL).length/net.length*100;
+ const B=S.insumos?S.insumos['BRL=X'].filter(v=>v!=null):[];const fx=last(B),fx30=B[Math.max(0,B.length-23)],fxc=(fx/fx30-1)*100;
+ const cv=S.spr.curve,sp=cv[0][2]-cv[1][2];
+ const A=S.analog&&S.analog.c['Três Pontas'];
+ const sgn=v=>v>0?['▲ alta','up']:v<0?['▼ baixa','dn']:['■ neutro','fl'];const tag=v=>{const [t,c]=sgn(v);return `<span class="sg ${c}">${t}</span>`};
+ const f=[
+  ['Safra do Brasil em 2027 (arábica)','StoneX: 44,7 mi sacas (−13,7% sobre 51,8 mi); Conab 2026: 48,2 mi',1,1,'Ano de bienalidade negativa e florada irregular por excesso de chuva no Sul de Minas e nas Matas. Safra menor tira oferta justamente do maior produtor de arábica. É o fator que mais pesa a partir de março, quando as estimativas ficam firmes.'],
+  ['Oferta imediata: exportação do Brasil',`${nf(e12/1000,1)} mi sacas em 12 meses (${eg>=0?'+':''}${nf(eg,1)}% sobre os 12 anteriores)`,eg>5?-1:eg<-5?1:0,0,eg>5?'A safra 2026 recorde está sendo embarcada em ritmo forte (outubro foi recorde mensal). Muito café chegando aos compradores agora segura o preço no curto prazo.':'Exportação estável: não pressiona nem sustenta o preço agora.'],
+  ['Estoque certificado na ICE',`${nf(iL[1]/1000,0)} mil sacas em ${ymLab(iL[0])}; ${nf(i12[1]/1000,0)} mil um ano antes; mínimo desde 2016: ${nf(imin/1000,0)} mil`,iL[1]>i1[1]?-1:1,iL[1]<i12[1]?1:0,`Estoque baixo deixa a bolsa sensível a qualquer problema de oferta (sustenta o preço no médio prazo). Mas ${iL[1]>i1[1]?'voltou a subir com a chegada do café brasileiro para certificação, o que alivia o curto prazo':'segue caindo, o que aperta o curto prazo'}.`],
+  ['Estoque/consumo mundial (USDA)',`${nf(st(n),1)}% em ${uy(n)}/${String(uy(n+1)).slice(2)}; ${nf(st(n-1),1)}% na safra anterior; média de 10 anos: ${nf(s10,1)}%`,0,st(n)>st(n-1)?-1:1,st(n)>st(n-1)?'A folga mundial está aumentando (estoque cresce mais que o consumo), mas ainda está abaixo da média de 10 anos. Pesa a favor da baixa no médio prazo, até o USDA de 18/dez atualizar os números.':'A folga mundial está diminuindo, o que sustenta o preço.'],
+  ['Fundos (posição líquida em NY)',`${nL>=0?'+':'−'}${nf(Math.abs(nL),1)} mil contratos em ${ymLab(last(S.cot)[0])}; eram ${n3>=0?'+':'−'}${nf(Math.abs(n3),1)} mil 3 meses antes; maior que ${nf(pctl,0)}% do histórico`,nL<n3?-1:1,pctl<25?1:0,`Os fundos ${nL<n3?'estão reduzindo a aposta na alta, o que tira força do preço no curto prazo':'estão aumentando a aposta na alta'}. ${pctl<25?'Como a posição já é pequena para o histórico, há espaço para eles voltarem a comprar se a safra de 2027 decepcionar.':''}`],
+  ['Dólar (R$ por US$)',`R$ ${nf(fx,2)}; ${fxc>=0?'+':''}${nf(fxc,1)}% em cerca de 30 dias`,fxc>2?-1:fxc<-2?1:0,0,fxc>2?'Dólar em alta faz o café render mais reais ao produtor brasileiro, que vende mais e pressiona NY para baixo. Para o preço em reais (Cepea), o efeito é o contrário: amortece a queda.':'Dólar estável: efeito pequeno sobre o preço.'],
+  ['Curva de NY (vencimento atual x seguinte)',`${cv[0][0]} ${nf(cv[0][2],1)} ¢/lb x ${cv[1][0]} ${nf(cv[1][2],1)} ¢/lb (${sp>=0?'+':''}${nf(sp,1)} ¢)`,sp>0?1:-1,0,sp>0?'O contrato mais próximo vale mais que o seguinte (curva invertida): o mercado paga mais pelo café disponível agora, sinal de oferta apertada no curtíssimo prazo.':'Contrato próximo mais barato que o seguinte: café disponível sobrando agora.'],
+  ['Tendência do preço em NY',`${nf(kL[1],0)} ¢/lb em ${ymLab(kL[0])}; ${nf(k3[1],0)} ¢ 3 meses antes; ${nf(k12[1],0)} ¢ um ano antes`,kL[1]<k3[1]*0.97?-1:kL[1]>k3[1]*1.03?1:0,0,kL[1]<k3[1]?'O preço vem caindo: o mercado está trocando a escassez de 2024–25 pela safra grande de 2026. Tendência de queda costuma continuar até aparecer um fato novo.':'O preço vem subindo.'],
+  ['Clima e El Niño',A?`Chuva desde 1º/set em Três Pontas: ${nf(A.cur)} mm (média ${nf(A.norm[0])} mm); El Niño forte (ONI ${nf(S.analog.oni_now,1)})`:'—',0,1,'A chuva está acima da média, então não falta água agora. O risco é o El Niño forte trazer calor e veranicos em janeiro e fevereiro, na fase de enchimento dos grãos. É um risco de alta para o médio prazo, não um fato.']];
+ const tc=f.reduce((s,r)=>s+r[2],0),tm=f.reduce((s,r)=>s+r[3],0);
+ const lab=v=>v>=2?['ALTA','up']:v<=-2?['BAIXA','dn']:['LATERAL','fl'];
+ const why=(k,sign)=>f.filter(r=>Math.sign(r[k])===sign).map(r=>r[0].replace(/ \(.*\)/,'').replace(/:.*$/,'')).join(', ');
+ const card=(h,v,k)=>{const [l,c]=lab(v);const s=v>=0?1:-1;return `<div class="bias"><div class="h">${h}</div><div class="v ${c}">Viés de ${l}</div><div>Soma dos sinais: ${v>0?'+':''}${v}. Puxam para ${s>0?'cima':'baixo'}: <b>${why(k,s)||'—'}</b>.${why(k,-s)?` Contra: ${why(k,-s)}.`:''}</div></div>`};
+ $('#bias').innerHTML=card('Curto prazo · até março de 2027',tc,2)+card('Médio prazo · até a colheita de 2027 (jun–jul)',tm,3);
+ $('#drv').innerHTML='<tr><th>Fator</th><th>Dado atual</th><th>Curto</th><th>Médio</th><th>Por quê</th></tr>'+f.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${tag(r[2])}</td><td>${tag(r[3])}</td><td>${r[4]}</td></tr>`).join('');
 })();
 (()=>{const tabs=[...document.querySelectorAll('.tab')],grps=[...document.querySelectorAll('.grp')];
  const show=g=>{grps.forEach(x=>x.hidden=x.dataset.grp!==g);tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.g===g));window.dispatchEvent(new Event('resize'))};
