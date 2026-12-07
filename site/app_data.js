@@ -30,6 +30,34 @@ function chart(svg,o){let {xs,series,yfmt,ymin,ymax,xlab,tipf,xevery,zero=true,b
  hit.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect();const fx=(ev.clientX-r.left-m.l)/(W-m.l-m.r);const i=Math.max(0,Math.min(n-1,bars?Math.floor(fx*n):Math.round(fx*(n-1))));xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.style.display='';showTip(ev,boldTip(tipf(i))+(mean!=null?`<br><span style="opacity:.8">Média do período: ${yfmt(mean)}</span>`:''))});
  hit.addEventListener('pointerleave',()=>{xh.style.display='none';hideTip()});
 }
+/* período editável em todos os gráficos de série no tempo */
+const RANGE={},LASTC={};
+const xDate=x=>{const s=String(x);let m;
+ if(typeof x==='number'||/^\d{4}$/.test(s))return new Date(+s,6,1);
+ if((m=s.match(/^(19|20)(\d{2})(0[1-9]|1[0-2])$/)))return new Date(+(m[1]+m[2]),+m[3]-1,15);
+ if((m=s.match(/^(\d{4})(\d{2})(\d{2})$/)))return new Date(+m[1],+m[2]-1,+m[3]);
+ if((m=s.match(/^(\d{2})(\d{2})(\d{2})$/)))return new Date(2000+ +m[1],+m[2]-1,+m[3]);
+ if((m=s.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/)))return new Date(+m[1],+m[2]-1,+(m[3]||15));
+ return null};
+function rangeWrap(fn,kind){return function(svg,o){const fig=svg.closest('.fig');const id=fig&&fig.id;if(!id)return fn(svg,o);
+  LASTC[id]=()=>rangeWrap(fn,kind)(svg,o);
+  const ds=o.xs.map(xDate);if(ds.some(d=>!d)||ds.length<3)return fn(svg,o);
+  const span=(ds[ds.length-1]-ds[0])/3.156e10;
+  if(span*12>=2.5&&!fig.previousElementSibling?.classList?.contains('rng')){const opts=[1,3,6,12,24,36,60,120,240].filter(mo=>mo<span*12*0.95);
+   const lb=mo=>mo<12?`Últimos ${mo} ${mo>1?'meses':'mês'}`:`Últimos ${mo/12} ano${mo>12?'s':''}`;
+   const w=document.createElement('div');w.className='rng';w.innerHTML=`<label>Período: <select>${opts.map(mo=>`<option value="${mo}">${lb(mo)}</option>`).join('')}<option value="0" selected>Tudo (desde ${ds[0].toLocaleDateString('pt-BR',{month:'short',year:'numeric'})})</option></select></label>`;
+   fig.parentNode.insertBefore(w,fig);w.querySelector('select').onchange=e=>{RANGE[id]=+e.target.value;LASTC[id]&&LASTC[id]()}}
+  const N=RANGE[id];if(!N)return fn(svg,o);
+  const cut=new Date(ds[ds.length-1]);cut.setMonth(cut.getMonth()-N);
+  const idx=ds.map((d,i)=>d>=cut?i:-1).filter(i=>i>=0);if(idx.length<2)return fn(svg,o);
+  const sl=a=>Array.isArray(a)?idx.map(i=>a[i]):a,q={...o,xs:sl(o.xs)};
+  if(o.series)q.series=o.series.map(s=>({...s,v:sl(s.v)}));
+  if(o.bars&&Array.isArray(o.bars))q.bars=o.bars.map(b=>({...b,v:sl(b.v)}));
+  if(kind==='bars'){q.v=sl(o.v);if(o.line)q.line=sl(o.line);if(typeof o.col==='function')q.col=(x,k)=>o.col(x,idx[k])}
+  if(o.tipf)q.tipf=i=>o.tipf(idx[i]);if(o.xlab)q.xlab=(x,i)=>o.xlab(x,idx[i]);
+  if(o.xevery&&o.xevery>1)q.xevery=Math.max(1,Math.round(o.xevery*idx.length/ds.length));
+  return fn(svg,q)}}
+chart=rangeWrap(chart,'chart');bars=rangeWrap(bars,'bars');
 const watch=(sel,fn)=>{new ResizeObserver(fn).observe($(sel+' svg'))};
 const yrLab=(ym,i,arr)=>ym.slice(4)==='01'&&+ym.slice(0,4)%2===0?ym.slice(0,4):'';
 /* datas */
@@ -559,6 +587,13 @@ drawBX();group('bn',()=>drawBX());
 })();
 /* esconde os textos "O que é" atrás de um botão */
 document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChild;if(!b||b.tagName!=='B'||!/^O que é/.test(b.textContent))return;const d=document.createElement('details');d.className='wq';d.innerHTML='<summary>O que são os dados</summary>';p.parentNode.insertBefore(d,p);d.appendChild(p);b.remove();p.innerHTML=p.innerHTML.replace(/^\s+/,'');p.style.marginTop='0'});
+/* muitos botões viram lista */
+(()=>{const sync=ctl=>{const bs=[...ctl.querySelectorAll('button.seg')];let sel=ctl.querySelector('select.segsel');
+  if(bs.length<4){if(sel)sel.remove();bs.forEach(b=>b.style.display='');return}
+  if(!sel){sel=document.createElement('select');sel.className='segsel';sel.setAttribute('aria-label',ctl.getAttribute('aria-label')||'Opção');sel.onchange=()=>{const b=[...ctl.querySelectorAll('button.seg')][+sel.value];b&&b.click()};ctl.appendChild(sel)}
+  const txt=bs.map(b=>b.textContent).join('|');if(sel.dataset.t!==txt){sel.innerHTML=bs.map((b,i)=>`<option value="${i}">${esc(b.textContent)}</option>`).join('');sel.dataset.t=txt}
+  bs.forEach(b=>b.style.display='none');const k=bs.findIndex(b=>b.getAttribute('aria-pressed')==='true');if(k>=0&&+sel.value!==k)sel.value=String(k)};
+ document.querySelectorAll('.ctl').forEach(ctl=>{sync(ctl);new MutationObserver(()=>sync(ctl)).observe(ctl,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']})});})();
 (()=>{const tabs=[...document.querySelectorAll('.tab')],grps=[...document.querySelectorAll('.grp')];
  const show=g=>{grps.forEach(x=>x.hidden=x.dataset.grp!==g);tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.g===g));window.dispatchEvent(new Event('resize'))};
  tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.g);history.replaceState(null,'','#g-'+t.dataset.g);$('#g-'+t.dataset.g).scrollIntoView({block:'start'})}));
