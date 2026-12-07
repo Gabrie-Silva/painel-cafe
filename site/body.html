@@ -40,7 +40,7 @@
 </tbody></table></div><p class="note">* Estimado pelo padrão dos anos anteriores. Conab conforme calendário oficial 2026; USDA conforme anúncio do FAS.</p>
 </div></section>
 </div>
-<div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e basis</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Curva e spreads</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Fundos (COT)</a></div>
+<div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e basis</a><a href="#decomp">O que moveu o preço</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Curva e spreads</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Fundos (COT)</a></div>
 <section class="band" id="precos" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Preços: físico no Brasil e bolsa internacional</h2>
 <p class="lede"><b>O que é:</b> o <b>indicador Cepea/Esalq do arábica</b> é o preço médio pago pela saca de 60 kg do arábica tipo 6, bebida dura, posto na cidade de São Paulo. É a principal referência do mercado físico brasileiro. O <b>indicador do robusta/conilon</b> é o tipo 6, peneira 13 acima, posto no Espírito Santo. Os preços internacionais são as médias mensais do FMI: "outros suaves" (arábica lavado da América Central e Colômbia, que acompanha a bolsa de Nova York, ICE contrato C) e robusta (que acompanha a bolsa de Londres). O câmbio é a média mensal do real por dólar. O <b>basis</b> é a diferença entre o preço do físico no Brasil (Cepea, convertido para US¢ por libra-peso) e o contrato futuro de Nova York (ICE, primeiro vencimento). Basis negativo significa que o café brasileiro vale menos que a bolsa (normal, porque o contrato C é de arábica lavado entregue nos EUA); basis menos negativo ou positivo indica físico forte no Brasil, produtor segurando café ou demanda firme. Para comparar épocas, use o <b>basis em % de NY</b>: em centavos o desconto cresce quando a bolsa sobe, mesmo sem mudança real; em % a média desde 2000 é de cerca de −20%.</p>
@@ -48,6 +48,16 @@
 <div class="legend" id="lgp"></div>
 <div class="fig chart" id="p1" style="height:340px"><svg></svg></div>
 <p class="note">Fontes: Cepea/Esalq (média mensal dos indicadores diários, jan/2000 em diante); ICE contrato C, primeiro vencimento (média mensal dos fechamentos diários, via Yahoo Finance); FMI via FRED (PCOFFOTMUSDM e PCOFFROBUSDM); Fed via FRED (DEXBZUS). 1 saca = 132,28 libras-peso.</p>
+</div></section>
+<section class="band" id="decomp"><div class="wrap">
+<h2>O que moveu o preço ao produtor: bolsa, dólar ou diferencial</h2>
+<p class="lede"><b>O que é:</b> o preço do arábica no Brasil em reais (Cepea) é o preço de Nova York, mais o <b>diferencial</b> (o desconto ou prêmio do café físico brasileiro sobre a bolsa), convertido pelo <b>dólar</b>: <b>R$/saca = (NY + diferencial) × dólar</b>. Este gráfico separa a variação do preço em reais nessas três partes. Assim dá para ver se uma alta no Cepea veio da bolsa, do câmbio ou de o mercado físico ter ficado mais firme ou mais fraco do que a bolsa.</p>
+<div class="ctl" role="group" aria-label="Período da variação" id="dcbtn"><button class="seg" data-dc="0" aria-pressed="true">Variação em 12 meses</button><button class="seg" data-dc="1" aria-pressed="false">Variação mês a mês (3 anos)</button></div>
+<div class="legend"><i style="background:var(--s1)"></i>Bolsa de NY <i style="background:var(--s2);margin-left:10px"></i>Dólar <i style="background:var(--s3);margin-left:10px"></i>Diferencial <i style="background:var(--ink);margin-left:10px;height:3px"></i>Variação total do Cepea</div>
+<div class="fig chart" id="dc1" style="height:380px"><svg></svg></div>
+<div class="kpis" id="dck" style="margin-top:14px"></div>
+<div class="lede" id="dct" style="max-width:none"></div>
+<p class="note">Como é feita a conta: NY em US$/saca = média mensal do primeiro vencimento do contrato C (US¢/lb) × 1,3228; dólar = Cepea em R$ ÷ Cepea em US$ (o câmbio que o próprio Cepea usa); diferencial = Cepea em US$ − NY em US$/saca. A variação em reais entre dois meses é dividida exatamente em três partes: variação de NY × dólar médio dos dois meses, variação do diferencial × dólar médio, e variação do dólar × preço médio em US$. As três somam a variação total, sem resíduo. O mês corrente é parcial. Fontes: Cepea/Esalq e ICE (via Yahoo Finance).</p>
 </div></section>
 <section class="band" id="diferencial"><div class="wrap">
 <h2>Diferencial arábica x robusta</h2>

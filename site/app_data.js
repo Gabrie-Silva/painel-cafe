@@ -476,6 +476,38 @@ drawBX();group('bn',()=>drawBX());
   `<tr><td>Ureia</td><td>Banco Mundial, mensal</td><td>${nf(fl[1],1)} US$/t</td><td>${ymLab(fl[0])}</td><td>${pct((fl[1]/fp[1]-1)*100)} no mês</td><td>${pct((fl[1]/f0[1]-1)*100)} em 12 meses</td><td>Série longa, para comparar com os futuros</td></tr>`+
   `<tr><td>Enxofre</td><td>—</td><td colspan="4">Sem preço diário ou mensal aberto (Argus, CRU, Green Markets)</td><td>Entra no sulfato de amônio e no superfosfato</td></tr>`;
 })();
+/* decomposição do preço ao produtor */
+(()=>{const kc=Object.fromEntries(S.kc.map(r=>[r[0],r[1]]));
+ const R=S.cep.filter(r=>r[1]&&r[3]&&kc[r[0]]).map(r=>{const ny=kc[r[0]]*1.3228,fx=r[1]/r[3];return {ym:r[0],p:r[1],usd:r[3],fx,ny,b:r[3]-ny}});
+ const parcial=R[R.length-1].ym===last(S.cep)[0]&&+last(S.cep)[0]>=+String(new Date().getFullYear())+String(new Date().getMonth()+1).padStart(2,'0');
+ const dec=(a,b)=>{const fm=(a.fx+b.fx)/2,um=(a.usd+b.usd)/2;return {ny:(b.ny-a.ny)*fm,b:(b.b-a.b)*fm,fx:(b.fx-a.fx)*um,tot:b.p-a.p,a0:a,a1:b}};
+ let mode=0;
+ function draw(){const svg=$('#dc1 svg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const L=mode===0?R.slice(12).map((r,i)=>dec(R[i],r)).filter(d=>+d.a1.ym>=200601):R.slice(-37).slice(1).map((r,i)=>dec(R.slice(-37)[i],r));
+  const m={l:58,r:18,t:12,b:30},n=L.length,bw=(W-m.l-m.r)/n;
+  let lo=0,hi=0;L.forEach(d=>{const pos=[d.ny,d.b,d.fx].filter(v=>v>0).reduce((s,v)=>s+v,0),neg=[d.ny,d.b,d.fx].filter(v=>v<0).reduce((s,v)=>s+v,0);hi=Math.max(hi,pos,d.tot);lo=Math.min(lo,neg,d.tot)});
+  const st=niceStep(hi-lo);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;const Y=v=>m.t+(H-m.t-m.b)*(1-(v-lo)/(hi-lo)),X=i=>m.l+bw*(i+.5);
+  let s='';for(let v=lo;v<=hi+1e-9;v+=st)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${Math.abs(v)<1e-9?'stroke-width="2" style="stroke:var(--mute)"':''}/><text class="ax" x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${nf(v)}</text>`;
+  const w=Math.max(1.5,Math.min(22,bw-(bw>6?2:0.5))),C=[['ny',C1],['fx',C2],['b',C3]];
+  L.forEach((d,i)=>{let up=0,dn=0;C.forEach(([k,c])=>{const v=d[k];if(!v)return;let y0,y1;if(v>0){y0=Y(up);y1=Y(up+v);up+=v}else{y0=Y(dn+v);y1=Y(dn);dn+=v}s+=`<rect x="${X(i)-w/2}" y="${Math.min(y0,y1)}" width="${w}" height="${Math.max(.5,Math.abs(y0-y1)-(bw>6?1:0))}" fill="${c}"/>`})});
+  let dpath='';L.forEach((d,i)=>{dpath+=(i?'L':'M')+X(i).toFixed(1)+','+Y(d.tot).toFixed(1)});s+=`<path d="${dpath}" fill="none" stroke="var(--ink)" stroke-width="${mode?1.6:2}"/>`;
+  if(mode)L.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d.tot)}" r="3" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/>`});
+  const yrs=W<560?4:2;L.forEach((d,i)=>{const ym=d.a1.ym;if(mode?(ym.slice(4)==='01'||i===0):(ym.slice(4)==='01'&&(+ym.slice(0,4))%yrs===0))s+=`<text class="ax" x="${X(i)}" y="${H-8}" text-anchor="middle">${mode?ymLab(ym):ym.slice(0,4)}</text>`});
+  s+=`<line class="xh" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" style="display:none"/><rect x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent" class="hit"/>`;
+  svg.innerHTML=s;const hit=svg.querySelector('.hit'),xh=svg.querySelector('.xh');
+  const sg=v=>(v>=0?'+':'−')+'R$ '+nf(Math.abs(v));
+  hit.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((ev.clientX-r.left-m.l)/bw))),d=L[i];xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.style.display='';
+   showTip(ev,`<b>${ymLab(d.a0.ym)} → ${ymLab(d.a1.ym)}</b>${d.a1.ym===R[R.length-1].ym?' (mês parcial)':''}<br>Cepea: R$ ${nf(d.a0.p)} → R$ ${nf(d.a1.p)} (<b>${sg(d.tot)}</b>)<br>Bolsa de NY: ${sg(d.ny)} (US$ ${nf(d.a0.ny)} → ${nf(d.a1.ny)}/sc)<br>Dólar: ${sg(d.fx)} (R$ ${nf(d.a0.fx,2)} → ${nf(d.a1.fx,2)})<br>Diferencial: ${sg(d.b)} (US$ ${nf(d.a0.b)} → ${nf(d.a1.b)}/sc)`)});
+  hit.addEventListener('pointerleave',()=>{xh.style.display='none';hideTip()});}
+ $('#dcbtn').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=+b.dataset.dc;$('#dcbtn').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+ watch('#dc1',draw);
+ // leitura: últimos 12 meses fechados e último mês fechado
+ const iz=R.length-2,z=R[iz],y12=dec(R[iz-12],z),m1=dec(R[iz-1],z),sh=(d,k)=>nf(Math.abs(d[k])/(Math.abs(d.ny)+Math.abs(d.fx)+Math.abs(d.b))*100,0)+'%';
+ const sg=v=>(v>=0?'+':'−')+'R$ '+nf(Math.abs(v));
+ $('#dck').innerHTML=[[sg(y12.tot),`variação do Cepea em 12 meses (${ymLab(R[iz-12].ym)} → ${ymLab(z.ym)})`],[sg(y12.ny),'veio da bolsa de NY'],[sg(y12.fx),'veio do dólar'],[sg(y12.b),'veio do diferencial']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ const big=['ny','fx','b'].sort((p,q)=>Math.abs(y12[q])-Math.abs(y12[p]))[0],NM={ny:'a bolsa de Nova York',fx:'o dólar',b:'o diferencial'};
+ $('#dct').innerHTML=`<p>Em 12 meses até ${ymLab(z.ym)}, o arábica no Cepea foi de R$ ${nf(y12.a0.p)} para R$ ${nf(z.p)} por saca. Quem mais pesou foi <b>${NM[big]}</b> (${sh(y12,big)} do movimento). NY passou de US$ ${nf(y12.a0.ny)} para US$ ${nf(z.ny)} por saca; o dólar, de R$ ${nf(y12.a0.fx,2)} para R$ ${nf(z.fx,2)}; o diferencial, de US$ ${nf(y12.a0.b)} para US$ ${nf(z.b)} por saca (${z.b<0?'o físico brasileiro está com desconto sobre a bolsa':'o físico brasileiro está com prêmio sobre a bolsa'}).</p><p>No último mês fechado (${ymLab(R[iz-1].ym)} → ${ymLab(z.ym)}): Cepea ${sg(m1.tot)}, sendo NY ${sg(m1.ny)}, dólar ${sg(m1.fx)} e diferencial ${sg(m1.b)}.</p><p><b>Como ler:</b> diferencial subindo (barra verde para cima) quer dizer que o físico ficou mais firme que a bolsa, em geral por oferta curta no Brasil ou produtor segurando a venda; diferencial caindo quer dizer físico sobrando ou pressão de colheita. Dólar subindo aumenta o preço em reais mesmo com a bolsa parada.</p>`;
+})();
 (()=>{const tabs=[...document.querySelectorAll('.tab')],grps=[...document.querySelectorAll('.grp')];
  const show=g=>{grps.forEach(x=>x.hidden=x.dataset.grp!==g);tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.g===g));window.dispatchEvent(new Event('resize'))};
  tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.g);history.replaceState(null,'','#g-'+t.dataset.g);$('#g-'+t.dataset.g).scrollIntoView({block:'start'})}));
