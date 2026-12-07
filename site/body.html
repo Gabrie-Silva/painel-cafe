@@ -1,17 +1,27 @@
+<style>
+.ensocards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0}.ecard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel)}.ecard h4{margin:0 0 6px;font-size:16px}.ecard .ph{font-size:13px;color:var(--mute);margin-bottom:6px}.ecard .row{font-size:14px;margin:4px 0}.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;margin-right:4px}.tag.seco{background:#f3dfb7;color:#6b4a0f}.tag.umido{background:#cfe9e1;color:#14513f}.tag.calor{background:#f6d1c8;color:#7a2416}.tag.frio{background:#d6e3f5;color:#1d3f6e}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.tab{font:inherit;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grp[hidden]{display:none}
+.subnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px);display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.subnav a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--r2);padding-bottom:1px}
+.subnav b{color:var(--mute);font-weight:700;margin-right:4px}
+</style>
 <body>
 <header class="band top"><div class="wrap">
 <h1>Painel do café arábica: cadeia, preços, oferta, fundos e margem do produtor</h1>
 <p class="lede">Tudo o que move o preço do café num lugar só, com histórico longo e foco no arábica e no Sul de Minas. Cada seção explica o que é o dado, de onde vem e como ler. Passe o mouse (ou toque) nos gráficos para ver os valores.</p>
-<nav class="nav"><a href="#painel">Resumo</a><a href="#relatorios">Relatórios</a><a href="#mapa">Cadeia</a><a href="#xicara">Do pé à xícara</a><a href="#precos">Preços</a><a href="#diferencial">Arábica x robusta</a><a href="#mundo">Oferta e demanda</a><a href="#stu">Estoque/consumo x preço</a><a href="#balanco">Balanço Brasil</a><a href="#bienal">Bienalidade</a><a href="#area">Área e produtividade</a><a href="#clima">Clima</a><a href="#enso">El Niño</a><a href="#export">Exportações</a><a href="#comerc">Colheita e vendas</a><a href="#estoques">Estoques ICE</a><a href="#curva">Curva e spreads</a><a href="#fundos">Fundos</a><a href="#margem">Margem do produtor</a><a href="#tipo">Empresarial x familiar</a><a href="#troca">Relação de troca</a><a href="#metodo">Fontes e atualização</a></nav>
+<nav class="tabs" role="tablist"><button class="tab" role="tab" data-g="visao" aria-selected="true">Visão geral</button><button class="tab" role="tab" data-g="bolsa" aria-selected="false">Preços e bolsa</button><button class="tab" role="tab" data-g="sd" aria-selected="false">Oferta e demanda</button><button class="tab" role="tab" data-g="prod" aria-selected="false">Produção no Brasil</button><button class="tab" role="tab" data-g="clima" aria-selected="false">Clima</button><button class="tab" role="tab" data-g="produtor" aria-selected="false">Produtor e cadeia</button><button class="tab" role="tab" data-g="fontes" aria-selected="false">Fontes</button></nav>
 <p class="note" id="upd"></p>
 </div></header>
 
+<div class="grp" id="g-visao" data-grp="visao"><div class="subnav"><b>Visão geral:</b><a href="#painel">Resumo</a><a href="#relatorios">Relatórios e calendário</a></div>
 <section class="band" id="painel"><div class="wrap">
 <h2>Resumo: o que está acontecendo agora</h2>
 <p class="lede">Os indicadores mais usados para acompanhar o café arábica, no último dado disponível de cada fonte. Os detalhes e o histórico de cada um estão nas seções abaixo.</p>
 <div class="kpis" id="kpis"></div>
 </div></section>
-
 <section class="band" id="relatorios" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Destaques dos relatórios mais recentes</h2>
 <p class="lede">Resumo dos pontos principais dos relatórios públicos sobre o café. Cada item traz a data e o link para o original.</p>
@@ -29,35 +39,8 @@
 <tr><td>Produção e área por cidade (IBGE PAM)</td><td>Anual</td><td>set/out de 2027*</td></tr>
 </tbody></table></div><p class="note">* Estimado pelo padrão dos anos anteriores. Conab conforme calendário oficial 2026; USDA conforme anúncio do FAS.</p>
 </div></section>
-
-<section class="band" id="mapa"><div class="wrap">
-<h2>Mapa da cadeia: da terra à xícara</h2>
-<p class="lede">Os 13 elos da cadeia do café no Brasil, na ordem em que o café passa por eles. Clique em um elo para ver tamanho de mercado, principais empresas, concentração, margem bruta, barreira de entrada e capital necessário. O botão "Colorir por" pinta os elos pelo critério escolhido.</p>
-<div class="ctl" role="group" aria-label="Colorir elos por"><span>Colorir por</span>
-<button class="seg" data-m="mg" aria-pressed="true">Margem bruta</button>
-<button class="seg" data-m="conc" aria-pressed="false">Concentração</button>
-<button class="seg" data-m="bar" aria-pressed="false">Barreira de entrada</button>
-<button class="seg" data-m="pod" aria-pressed="false">Poder de barganha</button>
 </div>
-<div class="legend" id="leg"></div>
-<div class="mapgrid">
-<div class="fig" id="map"><svg id="mapsvg" role="img" aria-label="Mapa da cadeia do café em 13 elos, da terra ao consumidor"></svg></div>
-<aside class="card" id="ficha" aria-live="polite"></aside>
-</div>
-<p class="note">Valores de mercado em reais por ano no Brasil. "Est." marca estimativas montadas a partir de fontes indiretas.</p>
-</div></section>
-
-<section class="band" id="xicara" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
-<h2>Do pé à xícara: quanto do preço final fica em cada elo</h2>
-<p class="lede"><b>O que é:</b> o preço que o consumidor paga por um quilo de café torrado, dividido entre quem participa da cadeia. Cada faixa é o dinheiro que fica com o elo para pagar os custos dele e o lucro. A tabela mostra também a margem típica de cada elo sobre a própria receita. São três caminhos diferentes, porque a divisão muda muito: no café de supermercado o produtor fica com cerca de 40% do preço, no expresso de padaria fica com 2%.</p>
-<div class="ctl" role="group" aria-label="Canal"><button class="seg" data-xc="0" aria-pressed="true">Café tradicional no supermercado (Brasil)</button><button class="seg" data-xc="1" aria-pressed="false">Expresso na padaria ou cafeteria (SP)</button><button class="seg" data-xc="2" aria-pressed="false">Arábica brasileiro no supermercado dos EUA</button></div>
-<div class="kpis" id="xk"></div>
-<div id="xbar" style="display:flex;height:56px;border-radius:8px;overflow:hidden;margin:14px 0 8px;gap:2px"></div>
-<div class="legend" id="xlg"></div>
-<div class="scroll"><table id="xt"></table></div>
-<p class="note" id="xn"></p>
-<p class="note"><b>Como foi montado:</b> preços finais de pesquisas públicas (VR para o pacote de 500 g, Procon-SP para a xícara, BLS dos EUA para a libra de café moído). Matéria-prima pelo Cepea do mês; 1,19 kg de café verde para cada kg torrado (perda de cerca de 16% na torra); produtor recebe cerca de 95% do Cepea (o resto é frete, corretagem, cooperativa e rebenefício); insumos (adubo, defensivos, energia e combustível) são cerca de 20% do preço recebido pelo produtor em 2026 (adubo = 10,6% da receita, planilhas da Conab); lucro do produtor pela margem sobre custo total da Conab em 2026 (36%). Margem do varejo, da torrefação, da cafeteria e dos fornecedores de insumos são faixas típicas de balanços e entidades setoriais, <b>não medidas diretas</b>. A divisão muda com o preço do café: com café caro (2025–2026) o produtor fica com mais; em 2018–2019, com café barato, a parte dele no supermercado era perto de 25%.</p>
-</div></section>
+<div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e basis</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Curva e spreads</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Fundos (COT)</a></div>
 <section class="band" id="precos" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Preços: físico no Brasil e bolsa internacional</h2>
 <p class="lede"><b>O que é:</b> o <b>indicador Cepea/Esalq do arábica</b> é o preço médio pago pela saca de 60 kg do arábica tipo 6, bebida dura, posto na cidade de São Paulo. É a principal referência do mercado físico brasileiro. O <b>indicador do robusta/conilon</b> é o tipo 6, peneira 13 acima, posto no Espírito Santo. Os preços internacionais são as médias mensais do FMI: "outros suaves" (arábica lavado da América Central e Colômbia, que acompanha a bolsa de Nova York, ICE contrato C) e robusta (que acompanha a bolsa de Londres). O câmbio é a média mensal do real por dólar. O <b>basis</b> é a diferença entre o preço do físico no Brasil (Cepea, convertido para US¢ por libra-peso) e o contrato futuro de Nova York (ICE, primeiro vencimento). Basis negativo significa que o café brasileiro vale menos que a bolsa (normal, porque o contrato C é de arábica lavado entregue nos EUA); basis menos negativo ou positivo indica físico forte no Brasil, produtor segurando café ou demanda firme. Para comparar épocas, use o <b>basis em % de NY</b>: em centavos o desconto cresce quando a bolsa sobe, mesmo sem mudança real; em % a média desde 2000 é de cerca de −20%.</p>
@@ -66,7 +49,6 @@
 <div class="fig chart" id="p1" style="height:340px"><svg></svg></div>
 <p class="note">Fontes: Cepea/Esalq (média mensal dos indicadores diários, jan/2000 em diante); ICE contrato C, primeiro vencimento (média mensal dos fechamentos diários, via Yahoo Finance); FMI via FRED (PCOFFOTMUSDM e PCOFFROBUSDM); Fed via FRED (DEXBZUS). 1 saca = 132,28 libras-peso.</p>
 </div></section>
-
 <section class="band" id="diferencial"><div class="wrap">
 <h2>Diferencial arábica x robusta</h2>
 <p class="lede"><b>O que é:</b> a diferença de preço entre o arábica e o robusta/conilon. Quando o diferencial abre, o arábica fica caro em relação ao robusta e as torrefadoras colocam mais robusta nos blends, o que segura o preço do arábica. Quando fecha, acontece o contrário. No Brasil, é o indicador Cepea do arábica menos o do conilon, em R$ por saca. No mercado internacional, é o preço dos "outros suaves" menos o do robusta, em centavos de dólar por libra-peso. A <b>razão</b> (arábica ÷ robusta) mostra o mesmo movimento sem o efeito do nível de preço.</p>
@@ -75,7 +57,46 @@
 <div class="fig chart" id="p2" style="height:320px"><svg></svg></div>
 <p class="note">Fontes: Cepea/Esalq; FMI via FRED. O diferencial de NY contra Londres no mercado futuro (contrato C menos robusta de Londres convertido) segue a mesma tendência da série do FMI.</p>
 </div></section>
-
+<section class="band" id="oic"><div class="wrap">
+<h2>Diferencial entre os grupos de café da OIC</h2>
+<p class="lede"><b>O que é:</b> a Organização Internacional do Café (OIC) publica todo dia o preço de quatro grupos: Suaves Colombianos, Outros Suaves (América Central, Peru, Etiópia), Naturais Brasileiros (o seu café) e Robustas. O diferencial entre eles mostra o valor relativo do arábica brasileiro. <b>Por que importa:</b> quando o robusta encarece, as torrefações têm menos espaço para trocar o arábica brasileiro por ele no blend, e o seu preço fica sustentado. Quando os suaves sobem em relação ao Brasil, o café brasileiro fica barato na comparação e ganha espaço na mistura. O diferencial também ajuda a prever o basis (Cepea contra NY).</p>
+<div class="ctl" role="group" aria-label="Vista"><button class="seg" data-oc="0" aria-pressed="true">Preço de cada grupo</button><button class="seg" data-oc="1" aria-pressed="false">Diferenciais</button></div>
+<div class="legend" id="lgo"></div>
+<div class="fig chart" id="oc1" style="height:340px"><svg></svg></div>
+<p class="lede" id="oct"></p>
+<p class="note">Fonte: OIC, ICO Indicator Prices (I-CIP), média mensal dos preços diários em US¢/lb, conferida em cada boletim mensal desde <span id="oc0"></span>. <a href="https://ico.org/resources/public-market-information/">Boletins da OIC</a></p>
+</div></section>
+<section class="band" id="curva"><div class="wrap">
+<h2>Curva de NY e spread entre vencimentos</h2>
+<p class="lede"><b>O que é:</b> o contrato C de Nova York tem vencimentos em março, maio, julho, setembro e dezembro. A <b>curva</b> mostra o preço de cada vencimento hoje. O <b>spread</b> é o vencimento mais próximo menos o seguinte. Spread positivo (curva descendo, "invertida" ou backwardation) significa que o mercado paga mais pelo café agora do que daqui a alguns meses: falta café disponível, estoque certificado baixo, ninguém quer carregar estoque. Spread negativo (curva subindo, contango) é o normal com oferta folgada: o vencimento longo paga o custo de armazenar e financiar o café. É o melhor termômetro do aperto de curto prazo e conversa diretamente com o estoque certificado da ICE.</p>
+<div class="two">
+<div><h3>Curva de hoje, US¢/lb</h3><div class="fig chart" id="cv1"><svg></svg></div></div>
+<div><h3>Spreads entre vencimentos, US¢/lb</h3><div class="legend"><i style="background:var(--s1)"></i>1º − 2º vencimento (hoje Dez/26 − Mar/27) <i style="background:var(--s2);margin-left:10px"></i>2º − 3º vencimento (hoje Mar/27 − Mai/27)</div><div class="fig chart" id="cv2"><svg></svg></div></div>
+</div>
+<p class="lede" id="cvt"></p>
+<p class="note">Fonte: ICE Futures U.S. via Yahoo Finance (fechamento diário de cada vencimento; série semanal desde dez/2024, que é o histórico disponível dos contratos ainda abertos). Com a atualização automática, o spread do 1º contra o 2º vencimento passa a ser gravado todo dia e a série fica mais longa.</p>
+</div></section>
+<section class="band" id="estoques" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Estoques certificados de arábica na bolsa de Nova York (ICE)</h2>
+<p class="lede"><b>O que é:</b> o café que já passou pela classificação da ICE e está guardado em armazéns credenciados nos EUA e na Europa, pronto para ser entregue contra o contrato C. É o café "disponível" para a bolsa. Estoque baixo deixa o contrato mais perto do vencimento caro (backwardation) e sustenta o preço. Estoque subindo sinaliza oferta chegando. A fila "aguardando classificação" mostra o café que deve entrar nos estoques nas próximas semanas.</p>
+<div class="kpis" id="icek"></div>
+<div class="ctl" role="group" aria-label="Estoques"><button class="seg" data-ic="0" aria-pressed="true">Total certificado</button><button class="seg" data-ic="1" aria-pressed="false">Por mês do ano (sazonalidade)</button></div>
+<div class="legend" id="lgi"></div>
+<div class="fig chart" id="i1" style="height:330px"><svg></svg></div>
+<h3>Origem do estoque atual</h3>
+<div class="scroll"><table id="icet"></table></div>
+<p class="note">Fonte: ICE Futures U.S., relatório diário de estoques certificados (último pregão de cada mês, desde jan/2016). Mil sacas de 60 kg.</p>
+</div></section>
+<section class="band" id="fundos"><div class="wrap">
+<h2>Posição dos fundos no café arábica (NY)</h2>
+<p class="lede"><b>O que é:</b> o relatório semanal da CFTC (Commitments of Traders) mostra quantos contratos de café C os <b>fundos e gestores</b> ("managed money") têm comprados e vendidos. A <b>posição líquida</b> é comprados menos vendidos. Fundos muito comprados ajudam a explicar altas, mas também deixam o mercado vulnerável a quedas quando eles realizam lucro; fundos muito vendidos podem gerar alta rápida quando recompram. Os <b>produtores e comerciantes</b> ("commercials") ficam quase sempre vendidos, porque usam a bolsa para travar preço.</p>
+<div class="ctl" role="group" aria-label="Fundos"><button class="seg" data-cf="0" aria-pressed="true">Posição líquida</button><button class="seg" data-cf="1" aria-pressed="false">Comprados e vendidos</button><button class="seg" data-cf="2" aria-pressed="false">Líquida em % dos contratos em aberto</button></div>
+<div class="legend" id="lgf"></div>
+<div class="fig chart" id="f1" style="height:330px"><svg></svg></div>
+<p class="note">Fonte: CFTC, Disaggregated Futures Only, Coffee C (código 083731), último relatório de cada mês, mil contratos (1 contrato = 37.500 libras-peso ≈ 283 sacas).</p>
+</div></section>
+</div>
+<div class="grp" id="g-sd" data-grp="sd" hidden><div class="subnav"><b>Oferta e demanda:</b><a href="#mundo">Mundo e Brasil</a><a href="#stu">Estoque/uso x preço</a><a href="#balanco">Balanço Brasil</a><a href="#export">Exportações</a><a href="#comerc">Colheita e vendas</a></div>
 <section class="band" id="mundo" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Oferta e demanda mundial (USDA)</h2>
 <p class="lede"><b>O que é:</b> o balanço mundial do Departamento de Agricultura dos EUA (USDA), revisado em junho e dezembro. Mostra a produção por país e por espécie, o consumo, as exportações e o estoque final de cada ano-safra. O <b>estoque/consumo (stock-to-use)</b> é o estoque final dividido pelo consumo do ano: quanto menor, mais apertado está o mercado e mais o preço reage a qualquer quebra de safra. É um dos melhores indicadores de longo prazo para o nível de preço.</p>
@@ -91,18 +112,22 @@
 </div>
 <h3>Expectativa para a próxima safra (2027/28)</h3>
 <div class="scroll"><table><thead><tr><th>Fonte</th><th>O que projeta</th><th>Quando</th></tr></thead><tbody>
-<tr><td>StoneX</td><td>Brasil arábica 2027: 44,7 milhões de sacas (−14% sobre 2026), ano de baixa da bienalidade e florada prejudicada pela chuva</td><td>dez/2026</td></tr>
-<tr><td>Conab</td><td>1º levantamento da safra 2027 (primeira estimativa oficial do Brasil)</td><td>jan/2027</td></tr>
+<tr><td>StoneX (04/dez/2026)</td><td>Brasil 2027/28: 71,3 milhões de sacas (−7,6%). Arábica 44,7 mi (−13,7% sobre 51,8 mi), por bienalidade negativa e muitas lavouras podadas, em renovação ou novas. Conilon 26,6 mi (+4,7%), recorde.</td><td>dez/2026</td></tr>
+<tr><td><b>Conab (usada no painel até sair o USDA)</b></td><td>1º levantamento da safra 2027, a primeira estimativa oficial do Brasil. Como a Conab costuma ficar abaixo do USDA, o painel mostra o número dela e também o número ajustado pela diferença média (<span id="cbf"></span>).</td><td>07/jan/2027</td></tr>
 <tr><td>USDA, adido em Brasília (GAIN)</td><td>Relatório anual do café do Brasil com a primeira previsão para 2027/28</td><td>mai/2027</td></tr>
 <tr><td>USDA, Coffee: World Markets and Trade</td><td>Primeira projeção mundial para 2027/28</td><td>jun/2027</td></tr>
 <tr><td>OIC (ICO)</td><td>Balanço do ano-cafeeiro em curso, revisado no relatório mensal</td><td>mensal</td></tr>
 </tbody></table></div>
 <p class="note">Outras casas que publicam estimativas próprias citadas pela imprensa: Rabobank, Hedgepoint, Safras &amp; Mercado, Cooxupé (para a área dela), Volcafe e Marex. Quando saírem, entram aqui com data.</p>
+<h3>Conab ou USDA: qual acerta mais o tamanho da safra brasileira?</h3>
+<p class="lede">Não existe uma medição "oficial final" da safra para comparar. O teste mais honesto é a conta fechar: tudo o que o Brasil produz precisa ser exportado, consumido aqui ou virar estoque. Se a produção estimada for menor que exportação + consumo por vários anos seguidos, a estimativa está baixa, porque estoque não cai para sempre.</p>
+<div class="scroll"><table id="cvu"></table></div>
+<p class="lede" id="cvut"></p>
+<p class="note">Produção: Conab (série histórica, ano da colheita) e USDA PSD (ano-safra julho a junho). Exportação: Comex Stat, julho a junho, todas as formas em grão verde (solúvel ×2,6, torrado ×1,19). Consumo: ABIC (novembro a outubro), conferido na página de indicadores da ABIC; 2026 repete 2025 até a ABIC publicar.</p>
 <h3>Produção por país, milhões de sacas</h3>
 <div class="scroll"><table id="wt"></table></div>
 <p class="note">Fonte: USDA FAS, PSD Online (Coffee, Green). Ano-safra de cada país (o Brasil é julho a junho; 2026 = safra 2026/27). <b>Realizado x esperado:</b> até 2024/25 os números são realizados (fechados); 2025/26 é estimativa e 2026/27 é projeção do USDA de junho de 2026, que será revista em 18/dez/2026. A projeção para 2027/28 só sai em junho de 2027; até lá, as referências são consultorias e a Conab (ver "Expectativa para a próxima safra" abaixo). Consumo mundial antes de 2002 tem lacunas no banco do USDA e foi omitido.</p>
 </div></section>
-
 <section class="band" id="stu"><div class="wrap">
 <h2>Estoque/consumo x preço: a relação é inversa e forte no mundo, mais fraca no Brasil</h2>
 <p class="lede"><b>O que é:</b> cada ponto é um ano-safra. No eixo horizontal, o estoque final dividido pelo uso (stock-to-use); no vertical, o preço médio do arábica no mesmo ano-safra. Se a relação histórica vale, os pontos descem da esquerda para a direita: estoque apertado, preço alto. O <b>r</b> é a correlação (−1 = inversa perfeita, 0 = nenhuma relação). No mundo, o preço é o contrato C de Nova York (média de outubro a setembro, o ano-safra do USDA). No Brasil, o uso é consumo interno + exportação e o preço é o Cepea em dólar (média de julho a junho).</p>
@@ -116,7 +141,6 @@
 <p class="note">Este gráfico usa dois eixos a pedido: estoque/uso à esquerda (barras) e preço à direita (linha). A escala de cada eixo é escolhida separadamente, então não compare a altura da barra com a da linha; compare o sentido: barra caindo com linha subindo é a relação inversa. 2025/26 = estimativa; 2026/27 = projeção (barras mais claras).</p>
 <p class="note">Fontes: USDA PSD (estoques, consumo, exportação); ICE via Yahoo Finance; Cepea/Esalq. Inflação: CPI dos EUA (FRED, CPIAUCSL), média de outubro a setembro. Estoque/consumo separado em arábica e robusta não existe em fonte pública: o USDA e a OIC publicam estoques só do café total.</p>
 </div></section>
-
 <section class="band" id="balanco"><div class="wrap">
 <h2>Balanço interno do café no Brasil</h2>
 <p class="lede"><b>O que é:</b> quanto café o Brasil tem e para onde ele vai em cada ano-safra (julho a junho). Oferta = estoque inicial + produção + importação. Demanda = consumo interno + exportação. O que sobra é o estoque final, que vira o estoque inicial do ano seguinte. Estoque final baixo significa que o Brasil chega à próxima colheita com pouco café e fica mais exposto a problemas de clima. Os números são do USDA; a MB Agro e outras consultorias refazem a conta com o consumo da ABIC e as exportações do Cecafé e chegam a estoques maiores.</p>
@@ -128,7 +152,28 @@
 </div>
 <p class="note" id="bnote">Fonte: USDA FAS, PSD Online, Brasil, milhões de sacas de 60 kg. Arábica e robusta juntos (o USDA não separa o balanço por espécie).</p>
 </div></section>
-
+<section class="band" id="export" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Exportações brasileiras de café</h2>
+<p class="lede"><b>O que é:</b> o volume que o Brasil embarca a cada mês, da base oficial do governo (Comex Stat, Ministério do Desenvolvimento). Café verde é o grão cru (NCM 0901.11), que inclui arábica e conilon; solúvel é o café instantâneo (NCM 2101.11), em peso do produto. O preço médio é o valor FOB dividido pelo volume. O Cecafé publica os mesmos números com a divisão entre arábica e conilon por volta do dia 10 de cada mês. Exportação acima do normal costuma pressionar o preço no curto prazo, porque é café chegando aos compradores e aos estoques certificados.</p>
+<div class="ctl" role="group" aria-label="Exportação"><button class="seg" data-ex="0" aria-pressed="true">Acumulado no ano-safra (jul a jun)</button><button class="seg" data-ex="1" aria-pressed="false">Mensal, café verde</button><button class="seg" data-ex="2" aria-pressed="false">Preço médio, US$/saca</button></div>
+<div class="legend" id="lge"></div>
+<div class="fig chart" id="e1" style="height:330px"><svg></svg></div>
+<p class="note">Fonte: Comex Stat/MDIC, mil sacas de 60 kg. Ano-safra 2026/27 = julho de 2026 a junho de 2027.</p>
+</div></section>
+<section class="band" id="comerc"><div class="wrap">
+<h2>Andamento da colheita e da comercialização</h2>
+<p class="lede"><b>O que é:</b> a Safras &amp; Mercado pesquisa todo mês quanto da safra brasileira já foi colhido e quanto já foi vendido pelos produtores, e compara com o ano anterior e com a média de cinco anos. Produtor vendendo devagar significa que ele está segurando café à espera de preço melhor, o que tende a sustentar o físico no curto prazo. Venda antecipada (antes da colheita) baixa indica que o produtor não gostou do preço da safra futura.</p>
+<p class="lede"><b>Por que nunca chega a 100%:</b> o percentual é sobre a produção estimada e mede só o que o produtor já negociou. A colheita termina em agosto ou setembro, mas o café é vendido aos poucos ao longo de um ano e meio: antes da colheita (venda antecipada), durante e depois. Em junho do ano seguinte, quando começa a próxima colheita, o normal é estar em 85% a 95%; o resto fica estocado na fazenda ou na cooperativa como reserva, para vender quando o preço subir ou para fazer caixa no ano de baixa da bienalidade. Por isso cada safra aparece em dois anos no gráfico. <b>Como ler:</b> a linha azul abaixo da cinza (média de 5 anos) significa produtor vendendo mais devagar que o normal e mais café na mão dele; isso segura o físico agora, mas é oferta que vai aparecer mais tarde.</p>
+<div class="two">
+<div><h3>% da safra vendida, do começo das vendas até a colheita seguinte</h3>
+<div class="legend"><i style="background:var(--s1)"></i>Safra 2026/27 <i style="background:var(--s3);margin-left:10px"></i>Safra 2025/26 <i style="background:var(--s2);margin-left:10px"></i>Mesma data, ano anterior <i style="background:var(--mute);margin-left:10px"></i>Média de 5 anos</div>
+<div class="fig chart" id="v1"><svg></svg></div></div>
+<div><h3>Tabela dos levantamentos</h3><div class="scroll"><table id="vt"></table></div></div>
+</div>
+<p class="note">Fonte: Safras &amp; Mercado, divulgado na imprensa (Reuters, Canal Rural, Forbes Agro, Notícias Agrícolas). A série completa é paga (Plataforma Safras); aqui ficam os levantamentos públicos desde janeiro de 2026.</p>
+</div></section>
+</div>
+<div class="grp" id="g-prod" data-grp="prod" hidden><div class="subnav"><b>Produção no Brasil:</b><a href="#bienal">Bienalidade</a><a href="#area">Área e produtividade</a></div>
 <section class="band" id="bienal" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Bienalidade: a produção de arábica alterna ano alto e ano baixo</h2>
 <p class="lede"><b>O que é:</b> o cafeeiro arábica que carrega muito num ano gasta reserva e produz menos no ano seguinte (bienalidade). As barras mostram a variação da produção sobre o ano anterior: verde = ano de alta, vermelho = ano de baixa. O padrão é mais forte numa cidade ou região do que no Brasil inteiro, porque regiões diferentes nem sempre estão na mesma fase. A poda (esqueletamento) e a irrigação suavizam o ciclo, e geada e seca podem quebrá-lo (2021). Saber a fase ajuda a prever a próxima safra: 2026 foi ano de alta, então 2027 tende a ser de baixa no arábica.</p>
@@ -136,7 +181,7 @@
 <div class="two"><div><h3>Variação da produção, % sobre o ano anterior</h3><div class="fig chart" id="bn1"><svg></svg></div></div>
 <div><h3>Produção, mil sacas</h3><div class="fig chart" id="bn2"><svg></svg></div></div></div>
 <h3>Anos que não respeitaram a bienalidade e o motivo provável</h3><div class="scroll"><table id="bnx"></table></div>
-<p class="note">Fontes: Brasil arábica = USDA PSD (ano-safra; 2026 = safra 2026/27). Minas Gerais, Sul/Sudoeste de Minas, Cerrado (Triângulo/Alto Paranaíba), Zona da Mata e cidades = IBGE, Produção Agrícola Municipal (tabela 1613, café em grão, 2002 a 2025; inclui o pouco conilon dessas regiões). O IBGE e a Conab medem de formas diferentes; use para ver o ciclo, não o nível exato.</p>
+<p class="note">Fontes: Brasil arábica = USDA PSD (ano-safra; 2026 = safra 2026/27) e Conab (série histórica oficial, 2001 a 2026, conferida no arquivo da Conab em 07/dez/2026). Minas, Sul de Minas, Cerrado Mineiro e Matas de Minas "(Conab)" = regiões da Conab, só arábica (Sul e Centro-Oeste; Triângulo, Alto Paranaíba e Noroeste; Zona da Mata, Rio Doce e Central); 2004 sem dado regional. Minas Gerais, Sul/Sudoeste de Minas, Cerrado (Triângulo/Alto Paranaíba), Zona da Mata e cidades = IBGE, Produção Agrícola Municipal (tabela 1613, café em grão, 2002 a 2025; inclui o pouco conilon dessas regiões). O IBGE e a Conab medem de formas diferentes; use para ver o ciclo, não o nível exato.</p>
 </div></section>
 <section class="band" id="area"><div class="wrap">
 <h2>Área em produção, área em formação e produtividade</h2>
@@ -146,20 +191,27 @@
 <div class="fig chart" id="a1" style="height:330px"><svg></svg></div>
 <p class="note">Fontes: Conab, levantamentos de safra (2007 a 2020 conforme compilação da MB Agro; 2021 a 2026 dos 4º levantamentos e do 3º levantamento de 2026; 2025 do 4º levantamento de dez/2025). Arábica separado só desde 2021; a formação de arábica em 2026 é estimada pela proporção de 2025 (89% do total), porque o 3º levantamento de 2026 só publicou o total de 402 mil ha. IBGE PAM: área destinada à colheita, mil hectares. Produtividade Brasil = produção Conab ÷ área em produção Conab (2002 a 2006 conforme compilação da MB Agro); regiões e cidades = produção ÷ área do IBGE.</p>
 </div></section>
-
+</div>
+<div class="grp" id="g-clima" data-grp="clima" hidden><div class="subnav"><b>Clima:</b><a href="#clima">Chuva e previsões</a><a href="#enso">El Niño e La Niña</a></div>
 <section class="band" id="clima" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Clima: chuva nas regiões de arábica x média histórica e previsão</h2>
 <p class="lede"><b>O que é:</b> a chuva é o principal fator de safra no curto prazo. De setembro a novembro ela decide a florada e o pegamento; de dezembro a março, o enchimento dos grãos. Chuva abaixo da média nessas fases reduz a safra seguinte (seca de 2014 e 2020/21); chuva demais e sem sol também atrapalha a florada (como relatado em Minas em novembro e dezembro de 2026). Os gráficos comparam a chuva acumulada desde 1º de setembro com a média de 1991 a 2020 e mostram a previsão dos próximos 16 dias.</p>
 <div class="ctl" role="group" aria-label="Cidade" id="clbtn"></div>
 <div class="kpis" id="clk"></div>
+<h3>Chuva acumulada no ano-safra (1º de setembro a 31 de agosto), mm</h3>
+<p class="note" style="margin-top:0"><b>O que é:</b> soma da chuva dia a dia desde 1º de setembro, início do ano-safra do café (florada em set–nov, enchimento em dez–mar, colheita em mai–ago). Compara o ano atual com os dois anteriores, com a média de 1991–2020 e com o ano do histórico (desde 1990) cuja curva mais se parece com a de agora. Depois de hoje, a linha azul tracejada mostra onde o ano atual chegaria <b>se repetisse a chuva que o ano análogo teve dali em diante</b>: é uma referência, não uma previsão.</p>
+<div class="ctl" role="group" aria-label="Ano análogo" id="anbtn"></div>
+<div class="legend" id="lgan"></div>
+<div class="fig chart" id="cl1" style="height:400px"><svg></svg></div>
+<div style="margin-top:14px">
+<div><h4>Anos mais parecidos com 2026/27 até hoje</h4><div class="scroll"><table id="ant"></table></div><p class="note">Distância = diferença média, em mm, entre a curva acumulada do ano e a de 2026/27, medida a cada 3 dias de 1º/set até hoje (quanto menor, mais parecida). ONI = índice do El Niño em out–dez (acima de +1,5 = El Niño forte). Depois de hoje = chuva do último dia com dado até 31/mar daquele ano, em % da média.</p></div>
+<div class="lede" id="antx" style="max-width:none"></div>
+</div>
 <div class="two">
-<div><h3>Chuva acumulada desde 1º de setembro, mm</h3><div class="legend"><i style="background:var(--s1)"></i>2026 <i style="background:var(--mute);margin-left:10px"></i>Média 1991–2020</div><div class="fig chart" id="cl1"><svg></svg></div></div>
 <div><h3>Previsão dos próximos 16 dias, mm por dia</h3><div class="legend"><i style="background:var(--s1)"></i>Previsão <i style="background:var(--mute);margin-left:10px"></i>Média do dia</div><div class="fig chart" id="cl2"><svg></svg></div></div>
-</div>
-<div class="two">
 <div><h3>Próximas semanas: modelo europeu x americano, mm por semana</h3><div class="legend"><i style="background:var(--s1)"></i>Europeu (ECMWF, 51 cenários) <i style="background:var(--s2);margin-left:10px"></i>Americano (GEFS, 31 cenários) <i style="background:var(--mute);margin-left:10px"></i>Média da semana</div><div class="fig chart" id="cl5"><svg></svg></div></div>
-<div class="lede" id="cl5t" style="align-self:center"></div>
 </div>
+<div class="lede" id="cl5t"></div>
 <div class="two">
 <div><h3>Chuva mensal, mm: últimos 24 meses x média</h3><div class="legend"><i style="background:var(--s1)"></i>Mês <i style="background:var(--mute);margin-left:10px"></i>Média 1991–2020</div><div class="fig chart" id="cl3"><svg></svg></div></div>
 <div><h3>Chuva do ano-safra (set a ago), mm</h3><div class="fig chart" id="cl4"><svg></svg></div></div>
@@ -177,79 +229,30 @@
 <p class="note">Mapas oficiais, atualizados todo dia (abrem fora do painel; a página não consegue exibir imagens de outros sites): <a href="https://www.cpc.ncep.noaa.gov/products/Global_Monsoons/American_Monsoons/SAMS_precip_monitoring.shtml">chuva observada e anomalia de 7, 30 e 90 dias (NOAA/CPC)</a> · <a href="https://www.cpc.ncep.noaa.gov/products/Global_Monsoons/American_Monsoons/gfs_model.shtml">previsão GFS ensemble de 1–7 e 8–14 dias e anomalia (NOAA)</a> · <a href="https://www.cpc.ncep.noaa.gov/products/international/nmme/nmme.shtml">previsão dos próximos meses, NMME/CFS (NOAA)</a> · <a href="https://charts.ecmwf.int/products/seasonal_system5_standard_rain?area=SAME">previsão sazonal do ECMWF para a América do Sul</a> · <a href="https://www.chc.ucsb.edu/data/chirps">anomalia mensal CHIRPS</a>. O modelo sazonal americano (CFS) não está disponível em série aberta por cidade; por isso a comparação mês a mês aqui é só do europeu, e a comparação europeu x americano vai até 5 semanas (GEFS estendido). Varginha e Três Pontas caem na mesma célula do GEFS (grade de 0,5°).</p>
 <p class="note">Fonte: Open-Meteo (reanálise ERA5 para o histórico, até 04/dez/2026; modelos de previsão combinados para os próximos 16 dias; previsão sazonal por conjunto de 50 cenários para as 8 semanas, rodada de 06/dez/2026). A previsão de 3 a 8 semanas tem pouca precisão dia a dia: use a mediana e a faixa entre cenários como tendência, não como número exato. Dados em grade de cerca de 10 km sobre o centro de cada cidade; podem diferir de estações locais. A reanálise tende a mostrar menos chuva que os pluviômetros nos anos recentes; compare sempre com a média da mesma fonte, como aqui.</p>
 </div></section>
-
 <section class="band" id="enso"><div class="wrap">
 <h2>El Niño e La Niña: o que são e como mexem com o café</h2>
 <p class="lede"><b>O que é:</b> o El Niño é o aquecimento anormal do Oceano Pacífico equatorial; a La Niña, o resfriamento. O índice usado no mundo todo é o <b>ONI</b> (Oceanic Niño Index), a anomalia de temperatura do mar na região Niño 3.4, em média móvel de 3 meses. Acima de +0,5 °C é El Niño; abaixo de −0,5 °C, La Niña; acima de +1,5 °C, El Niño forte. Eles mudam o padrão de chuva e temperatura em boa parte do mundo, inclusive nas regiões de café.</p>
 <div class="kpis" id="enk"></div>
 <div class="fig chart" id="en1" style="height:300px"><svg></svg></div>
-<div class="two">
-<div><h3>Como cada fase costuma afetar o café</h3><div class="scroll"><table class="stack"><thead><tr><th>Região</th><th>El Niño</th><th>La Niña</th></tr></thead><tbody>
-<tr><td>Sul de Minas, Cerrado e Matas (arábica)</td><td>Sinal fraco e irregular na chuva; tende a deixar o verão mais quente, o que aumenta o risco de veranico e de calor na florada e no enchimento</td><td>Tende a atrasar e deixar irregular o início das chuvas na primavera (setembro a novembro), prejudicando a florada; também ligada a frio mais intenso no inverno</td></tr>
-<tr><td>Sul do Brasil e Paraná</td><td>Mais chuva</td><td>Mais seca; risco maior de geada no Paraná e no sul de Minas</td></tr>
-<tr><td>Espírito Santo e Bahia (conilon)</td><td>Mais seco e quente no norte do ES e na Bahia</td><td>Mais chuva no norte e nordeste</td></tr>
-<tr><td>Vietnã e Indonésia (robusta)</td><td>Seca na estação seca: quebra de robusta, como em 2015/16 e 2023/24</td><td>Chuva acima da média, às vezes excessiva na colheita</td></tr>
-<tr><td>Colômbia e América Central</td><td>Mais seco na Colômbia: menos café lavado, diferencial dos suaves sobe</td><td>Chuva em excesso na Colômbia: doenças e colheita difícil (2010 a 2012)</td></tr>
-</tbody></table></div></div>
+<h3>Probabilidade oficial de El Niño, neutro e La Niña nos próximos meses</h3>
+<p class="lede"><b>Como ler:</b> cada grupo de barras é um trimestre (OND = outubro, novembro e dezembro). A barra vermelha é a chance de El Niño, a cinza de neutro e a azul de La Niña. É a previsão oficial da NOAA, feita por uma equipe que junta vários modelos.</p>
+<div class="legend"><i style="background:#c2453a"></i>El Niño <i style="background:#9a9a9a;margin-left:10px"></i>Neutro <i style="background:#2f6db5;margin-left:10px"></i>La Niña</div>
+<div class="fig chart" id="en2" style="height:300px"><svg></svg></div>
+<p class="note" id="en2n"></p>
+<h3>O que dizem os modelos: europeu, americano e australiano</h3>
+<p class="lede">Cada modelo roda dezenas de vezes com pequenas diferenças no ponto de partida; cada linha fina é uma rodada e a linha grossa é a média. Linhas juntas = modelo confiante; linhas abertas = incerteza alta. Acima de +0,5 °C é El Niño; abaixo de −0,5 °C, La Niña.</p>
+<div class="maps" id="enm"></div>
+<h3>Impacto provável em cada região de café</h3>
+<p class="lede">O efeito depende de <b>quando</b> a anomalia de chuva ou calor cai no calendário da lavoura (florada, enchimento ou colheita). Os cartões mostram o efeito típico; a seta de preço é o efeito provável sobre o café daquela origem se o impacto se confirmar.</p>
+<div id="enc" class="ensocards"></div>
+<h3>O que aconteceu nos últimos El Niños e La Niñas fortes</h3>
+<p class="lede">Variação da produção na safra seguinte ao pico do evento (USDA) e do preço médio nos 12 meses seguintes contra os 12 anteriores (FMI). Lembre que bienalidade, preço e outros fatores também mexem nesses números; a tabela mostra o que aconteceu, não prova que foi só o clima.</p>
+<div class="scroll"><table id="enh"></table></div>
 <div><h3>Leitura de agora</h3><div class="lede" id="ent"></div></div>
-</div>
 <p class="note">Fontes: NOAA/CPC, ONI (ERSST v5) até set–nov/2026; discussão do CPC de 12/nov/2026 (próxima em dezembro). Os efeitos na tabela são tendências médias da literatura (INMET, CPTEC/INPE, NOAA); nenhum El Niño ou La Niña repete exatamente o anterior. <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml">Discussão do CPC</a> · <a href="https://iri.columbia.edu/our-expertise/climate/forecasts/enso/current/">previsão por modelos (IRI)</a></p>
 </div></section>
-
-<section class="band" id="export" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
-<h2>Exportações brasileiras de café</h2>
-<p class="lede"><b>O que é:</b> o volume que o Brasil embarca a cada mês, da base oficial do governo (Comex Stat, Ministério do Desenvolvimento). Café verde é o grão cru (NCM 0901.11), que inclui arábica e conilon; solúvel é o café instantâneo (NCM 2101.11), em peso do produto. O preço médio é o valor FOB dividido pelo volume. O Cecafé publica os mesmos números com a divisão entre arábica e conilon por volta do dia 10 de cada mês. Exportação acima do normal costuma pressionar o preço no curto prazo, porque é café chegando aos compradores e aos estoques certificados.</p>
-<div class="ctl" role="group" aria-label="Exportação"><button class="seg" data-ex="0" aria-pressed="true">Acumulado no ano-safra (jul a jun)</button><button class="seg" data-ex="1" aria-pressed="false">Mensal, café verde</button><button class="seg" data-ex="2" aria-pressed="false">Preço médio, US$/saca</button></div>
-<div class="legend" id="lge"></div>
-<div class="fig chart" id="e1" style="height:330px"><svg></svg></div>
-<p class="note">Fonte: Comex Stat/MDIC, mil sacas de 60 kg. Ano-safra 2026/27 = julho de 2026 a junho de 2027.</p>
-</div></section>
-
-<section class="band" id="comerc"><div class="wrap">
-<h2>Andamento da colheita e da comercialização</h2>
-<p class="lede"><b>O que é:</b> a Safras &amp; Mercado pesquisa todo mês quanto da safra brasileira já foi colhido e quanto já foi vendido pelos produtores, e compara com o ano anterior e com a média de cinco anos. Produtor vendendo devagar significa que ele está segurando café à espera de preço melhor, o que tende a sustentar o físico no curto prazo. Venda antecipada (antes da colheita) baixa indica que o produtor não gostou do preço da safra futura.</p>
-<p class="lede"><b>Por que nunca chega a 100%:</b> o percentual é sobre a produção estimada e mede só o que o produtor já negociou. A colheita termina em agosto ou setembro, mas o café é vendido aos poucos ao longo de um ano e meio: antes da colheita (venda antecipada), durante e depois. Em junho do ano seguinte, quando começa a próxima colheita, o normal é estar em 85% a 95%; o resto fica estocado na fazenda ou na cooperativa como reserva, para vender quando o preço subir ou para fazer caixa no ano de baixa da bienalidade. Por isso cada safra aparece em dois anos no gráfico. <b>Como ler:</b> a linha azul abaixo da cinza (média de 5 anos) significa produtor vendendo mais devagar que o normal e mais café na mão dele; isso segura o físico agora, mas é oferta que vai aparecer mais tarde.</p>
-<div class="two">
-<div><h3>% da safra vendida, do começo das vendas até a colheita seguinte</h3>
-<div class="legend"><i style="background:var(--s1)"></i>Safra 2026/27 <i style="background:var(--s3);margin-left:10px"></i>Safra 2025/26 <i style="background:var(--s2);margin-left:10px"></i>Mesma data, ano anterior <i style="background:var(--mute);margin-left:10px"></i>Média de 5 anos</div>
-<div class="fig chart" id="v1"><svg></svg></div></div>
-<div><h3>Tabela dos levantamentos</h3><div class="scroll"><table id="vt"></table></div></div>
 </div>
-<p class="note">Fonte: Safras &amp; Mercado, divulgado na imprensa (Reuters, Canal Rural, Forbes Agro, Notícias Agrícolas). A série completa é paga (Plataforma Safras); aqui ficam os levantamentos públicos desde janeiro de 2026.</p>
-</div></section>
-
-<section class="band" id="estoques" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
-<h2>Estoques certificados de arábica na bolsa de Nova York (ICE)</h2>
-<p class="lede"><b>O que é:</b> o café que já passou pela classificação da ICE e está guardado em armazéns credenciados nos EUA e na Europa, pronto para ser entregue contra o contrato C. É o café "disponível" para a bolsa. Estoque baixo deixa o contrato mais perto do vencimento caro (backwardation) e sustenta o preço. Estoque subindo sinaliza oferta chegando. A fila "aguardando classificação" mostra o café que deve entrar nos estoques nas próximas semanas.</p>
-<div class="kpis" id="icek"></div>
-<div class="ctl" role="group" aria-label="Estoques"><button class="seg" data-ic="0" aria-pressed="true">Total certificado</button><button class="seg" data-ic="1" aria-pressed="false">Por mês do ano (sazonalidade)</button></div>
-<div class="legend" id="lgi"></div>
-<div class="fig chart" id="i1" style="height:330px"><svg></svg></div>
-<h3>Origem do estoque atual</h3>
-<div class="scroll"><table id="icet"></table></div>
-<p class="note">Fonte: ICE Futures U.S., relatório diário de estoques certificados (último pregão de cada mês, desde jan/2016). Mil sacas de 60 kg.</p>
-</div></section>
-
-<section class="band" id="curva"><div class="wrap">
-<h2>Curva de NY e spread entre vencimentos</h2>
-<p class="lede"><b>O que é:</b> o contrato C de Nova York tem vencimentos em março, maio, julho, setembro e dezembro. A <b>curva</b> mostra o preço de cada vencimento hoje. O <b>spread</b> é o vencimento mais próximo menos o seguinte. Spread positivo (curva descendo, "invertida" ou backwardation) significa que o mercado paga mais pelo café agora do que daqui a alguns meses: falta café disponível, estoque certificado baixo, ninguém quer carregar estoque. Spread negativo (curva subindo, contango) é o normal com oferta folgada: o vencimento longo paga o custo de armazenar e financiar o café. É o melhor termômetro do aperto de curto prazo e conversa diretamente com o estoque certificado da ICE.</p>
-<div class="two">
-<div><h3>Curva de hoje, US¢/lb</h3><div class="fig chart" id="cv1"><svg></svg></div></div>
-<div><h3>Spreads entre vencimentos, US¢/lb</h3><div class="legend"><i style="background:var(--s1)"></i>1º − 2º vencimento (hoje Dez/26 − Mar/27) <i style="background:var(--s2);margin-left:10px"></i>2º − 3º vencimento (hoje Mar/27 − Mai/27)</div><div class="fig chart" id="cv2"><svg></svg></div></div>
-</div>
-<p class="lede" id="cvt"></p>
-<p class="note">Fonte: ICE Futures U.S. via Yahoo Finance (fechamento diário de cada vencimento; série semanal desde dez/2024, que é o histórico disponível dos contratos ainda abertos). Com a atualização automática, o spread do 1º contra o 2º vencimento passa a ser gravado todo dia e a série fica mais longa.</p>
-</div></section>
-
-<section class="band" id="fundos"><div class="wrap">
-<h2>Posição dos fundos no café arábica (NY)</h2>
-<p class="lede"><b>O que é:</b> o relatório semanal da CFTC (Commitments of Traders) mostra quantos contratos de café C os <b>fundos e gestores</b> ("managed money") têm comprados e vendidos. A <b>posição líquida</b> é comprados menos vendidos. Fundos muito comprados ajudam a explicar altas, mas também deixam o mercado vulnerável a quedas quando eles realizam lucro; fundos muito vendidos podem gerar alta rápida quando recompram. Os <b>produtores e comerciantes</b> ("commercials") ficam quase sempre vendidos, porque usam a bolsa para travar preço.</p>
-<div class="ctl" role="group" aria-label="Fundos"><button class="seg" data-cf="0" aria-pressed="true">Posição líquida</button><button class="seg" data-cf="1" aria-pressed="false">Comprados e vendidos</button><button class="seg" data-cf="2" aria-pressed="false">Líquida em % dos contratos em aberto</button></div>
-<div class="legend" id="lgf"></div>
-<div class="fig chart" id="f1" style="height:330px"><svg></svg></div>
-<p class="note">Fonte: CFTC, Disaggregated Futures Only, Coffee C (código 083731), último relatório de cada mês, mil contratos (1 contrato = 37.500 libras-peso ≈ 283 sacas).</p>
-</div></section>
-
+<div class="grp" id="g-produtor" data-grp="produtor" hidden><div class="subnav"><b>Produtor e cadeia:</b><a href="#margem">Margem do produtor</a><a href="#tipo">Empresarial x familiar</a><a href="#insumos">Preço dos insumos</a><a href="#troca">Relação de troca</a><a href="#mapa">Mapa da cadeia</a><a href="#xicara">Do pé à xícara</a></div>
 <section class="band" id="margem" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Margem do produtor de arábica, 2003 a 2026</h2>
 <p class="lede"><b>O que é:</b> quanto sobra do preço da saca depois de pagar os custos. <b>Margem bruta</b> = (preço − custo variável) ÷ preço; o custo variável inclui adubo, defensivos, mão de obra, operações com máquinas, colheita, beneficiamento, frete e juros do custeio. <b>Margem sobre custo total</b> também desconta depreciação, encargos e o custo de oportunidade da terra e do capital. Os custos são das planilhas da Conab para o município típico de cada região; o preço é o indicador Cepea do arábica, média de julho a junho do ano em que a safra é vendida.</p>
@@ -260,7 +263,6 @@
 <div class="scroll"><table class="heat" id="heat"></table></div>
 <p class="note">Safra 2026 é estimativa (preço de jul a dez/2026). Brasil = mediana das cidades de arábica da Conab no ano. Sul de Minas = média de Guaxupé, Três Pontas (desde 2023) e São Sebastião do Paraíso (até 2017). Cerrado Mineiro = Patrocínio. Matas de Minas = Manhuaçu. "—" = ano sem planilha da Conab. Os preços regionais variam alguns por cento em relação ao indicador de São Paulo.</p>
 </div></section>
-
 <section class="band" id="tipo"><div class="wrap two">
 <div><h2>Arábica empresarial x familiar</h2>
 <p class="lede"><b>O que é:</b> a Conab calcula o custo para dois tipos de propriedade. No <b>empresarial</b> (Patrocínio, Franca, Cristalina, Luís Eduardo Magalhães), toda a mão de obra é contratada com encargos e a lavoura costuma ser mecanizada. No <b>familiar</b> (Guaxupé, Três Pontas, Manhuaçu, Venda Nova, Barra do Choça, Londrina), o trabalho da família entra pelo valor da diária regional, sem encargos, e a colheita é mais manual. A comparação mostra quem aguenta melhor quando o preço cai.</p>
@@ -268,7 +270,23 @@
 <div class="legend"><i style="background:var(--s1)"></i>Empresarial (mediana) <i style="background:var(--s2);margin-left:10px"></i>Familiar (mediana)</div></div>
 <div class="fig chart" id="t1"><svg></svg></div>
 </div></section>
-
+<section class="band" id="insumos"><div class="wrap">
+<h2>Preço diário dos insumos: global e no Brasil</h2>
+<p class="lede"><b>O que é:</b> o preço, dia a dia, dos insumos que mais pesam no custo do café. O adubo é um dos maiores itens do custo da lavoura, ao lado da mão de obra (planilhas de custo da Conab), e o nitrogênio (ureia) é a maior parte dele. A ureia é feita de gás natural, por isso o gás (TTF na Europa, Henry Hub nos EUA) costuma andar antes dela. O diesel move trator, colheita e frete. O Brasil importa mais de 80% do adubo que usa, então o preço em reais depende também do dólar.</p>
+<div class="kpis" id="insk"></div>
+<h3>Global: contratos futuros diários (últimos 6 meses)</h3>
+<p class="note" style="margin-top:0">Escolha o insumo para ver o preço na unidade original, com a média do período tracejada. "Todos em índice" coloca todos na mesma base (primeiro pregão = 100) para comparar o movimento.</p>
+<div class="ctl" role="group" aria-label="Insumo" id="insbtn"></div>
+<div class="legend" id="lgins"></div>
+<div class="fig chart" id="in1"><svg></svg></div>
+<div class="two" style="margin-top:18px">
+<div><h3>Brasil: ureia CFR Brasil em reais por tonelada</h3><div class="legend"><i style="background:var(--s1)"></i>R$/t (US$/t × dólar do dia)</div><div class="fig chart" id="in2"><svg></svg></div></div>
+<div><h3>Brasil: sacas de arábica para comprar 1 t de ureia</h3><div class="legend"><i style="background:var(--s2)"></i>Sacas por tonelada (ureia em R$ ÷ Cepea do mês)</div><div class="fig chart" id="in3"><svg></svg></div></div>
+</div>
+<h4 style="margin-top:20px">Resumo por insumo</h4>
+<div class="scroll"><table id="inst"></table></div>
+<p class="note">Fonte: contratos futuros da CME/CBOT e ICE (cotação de fechamento via Yahoo Finance): Ureia granular CFR Brasil (UFB, avaliação Argus/CRU), Ureia FOB Golfo dos EUA (UFV), DAP FOB Nova Orleans (DFN), MAP CFR Brasil (MFC), gás TTF Holanda (TTF), gás Henry Hub (NG), petróleo Brent (BZ) e diesel ULSD Nova York (HO); dólar BRL=X. Os futuros de adubo têm pouco negócio: dias sem negócio aparecem como falha na linha, e o MAP Brasil está sem cotação desde 24/set/2026. Cloreto de potássio (KCl) e enxofre não têm preço diário aberto: são avaliados por Argus, CRU, Green Markets e Bloomberg (pagos). Por isso o potássio aparece aqui pelo preço mensal do Banco Mundial. "CFR Brasil" é o preço do adubo posto no porto brasileiro, sem impostos, frete interno e margem da revenda: o produtor em Minas paga mais.</p>
+</div></section>
 <section class="band" id="troca" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Relação de troca: sacas de café por tonelada de adubo e por hectare adubado</h2>
 <p class="lede"><b>O que é:</b> quantas sacas de arábica o produtor precisa vender para comprar adubo. A medida principal é <b>sacas por tonelada de 20-00-20</b>, o adubo mais usado na cobertura do café: ela isola a relação de preço, sem misturar com a dose. Não há série pública longa do preço do 20-00-20 no Brasil, então ela é estimada todo mês a partir do preço internacional da ureia e do cloreto de potássio (Banco Mundial), que formam a fórmula, convertido em reais e calibrado para dar a média de 2,6 sacas por tonelada que o Cepea registra desde 2011. A estimativa acerta o piso de jan/2025 (1,2 saca por tonelada, contra 1,16 do Cepea em out/2025). A segunda medida é o adubo por hectare: o gasto com fertilizantes por hectare das planilhas da Conab dividido pelo preço Cepea na época em que o adubo é comprado (o mês do levantamento e os dois seguintes). Quanto menor, maior o poder de compra do produtor. A terceira opção mostra o adubo como % da receita da saca colhida. Para comparar: a Conab levantou 1,8 a 2,0 sacas por tonelada de 20-00-20 em Minas em 2026.</p>
@@ -276,7 +294,35 @@
 <div class="fig chart" id="c4" style="height:320px"><svg></svg></div>
 <p class="note">Tonelada de 20-00-20: estimativa mensal = 1,70 × (0,435 × ureia + 0,333 × cloreto de potássio), em US$/t do Banco Mundial (Pink Sheet), × câmbio ÷ Cepea arábica do mês. Picos de 2008, 2022 e mar–mai/2026 vêm do adubo caro; o vale de 2024–2025, do café caro. Por hectare: mediana das cidades de arábica da Conab. Anos com menos de 3 cidades (2004, 2010 e 2014) ficam em branco. Cada cidade usa a sua dose e a sua produtividade; passe o mouse para ver os valores por cidade.</p>
 </div></section>
-
+<section class="band" id="mapa"><div class="wrap">
+<h2>Mapa da cadeia: da terra à xícara</h2>
+<p class="lede">Os 13 elos da cadeia do café no Brasil, na ordem em que o café passa por eles. Clique em um elo para ver tamanho de mercado, principais empresas, concentração, margem bruta, barreira de entrada e capital necessário. O botão "Colorir por" pinta os elos pelo critério escolhido.</p>
+<div class="ctl" role="group" aria-label="Colorir elos por"><span>Colorir por</span>
+<button class="seg" data-m="mg" aria-pressed="true">Margem bruta</button>
+<button class="seg" data-m="conc" aria-pressed="false">Concentração</button>
+<button class="seg" data-m="bar" aria-pressed="false">Barreira de entrada</button>
+<button class="seg" data-m="pod" aria-pressed="false">Poder de barganha</button>
+</div>
+<div class="legend" id="leg"></div>
+<div class="mapgrid">
+<div class="fig" id="map"><svg id="mapsvg" role="img" aria-label="Mapa da cadeia do café em 13 elos, da terra ao consumidor"></svg></div>
+<aside class="card" id="ficha" aria-live="polite"></aside>
+</div>
+<p class="note">Valores de mercado em reais por ano no Brasil. "Est." marca estimativas montadas a partir de fontes indiretas.</p>
+</div></section>
+<section class="band" id="xicara" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Do pé à xícara: quanto do preço final fica em cada elo</h2>
+<p class="lede"><b>O que é:</b> o preço que o consumidor paga por um quilo de café torrado, dividido entre quem participa da cadeia. Cada faixa é o dinheiro que fica com o elo para pagar os custos dele e o lucro. A tabela mostra também a margem típica de cada elo sobre a própria receita. São três caminhos diferentes, porque a divisão muda muito: no café de supermercado o produtor fica com cerca de 40% do preço, no expresso de padaria fica com 2%.</p>
+<div class="ctl" role="group" aria-label="Canal"><button class="seg" data-xc="0" aria-pressed="true">Café tradicional no supermercado (Brasil)</button><button class="seg" data-xc="1" aria-pressed="false">Expresso na padaria ou cafeteria (SP)</button><button class="seg" data-xc="2" aria-pressed="false">Arábica brasileiro no supermercado dos EUA</button></div>
+<div class="kpis" id="xk"></div>
+<div id="xbar" style="display:flex;height:56px;border-radius:8px;overflow:hidden;margin:14px 0 8px;gap:2px"></div>
+<div class="legend" id="xlg"></div>
+<div class="scroll"><table id="xt"></table></div>
+<p class="note" id="xn"></p>
+<p class="note"><b>Como foi montado:</b> preços finais de pesquisas públicas (VR para o pacote de 500 g, Procon-SP para a xícara, BLS dos EUA para a libra de café moído). Matéria-prima pelo Cepea do mês; 1,19 kg de café verde para cada kg torrado (perda de cerca de 16% na torra); produtor recebe cerca de 95% do Cepea (o resto é frete, corretagem, cooperativa e rebenefício); insumos (adubo, defensivos, energia e combustível) são cerca de 20% do preço recebido pelo produtor em 2026 (adubo = 10,6% da receita, planilhas da Conab); lucro do produtor pela margem sobre custo total da Conab em 2026 (36%). Margem do varejo, da torrefação, da cafeteria e dos fornecedores de insumos são faixas típicas de balanços e entidades setoriais, <b>não medidas diretas</b>. A divisão muda com o preço do café: com café caro (2025–2026) o produtor fica com mais; em 2018–2019, com café barato, a parte dele no supermercado era perto de 25%.</p>
+</div></section>
+</div>
+<div class="grp" id="g-fontes" data-grp="fontes" hidden><div class="subnav"><b>Fontes:</b><a href="#metodo">Fontes e atualização</a></div>
 <section class="band" id="metodo"><div class="wrap">
 <h2>Fontes, plataformas de referência e atualização</h2>
 <div class="two">
@@ -304,4 +350,6 @@
 <h3>Como este painel é atualizado</h3>
 <p class="lede" id="updtxt">As séries são baixadas direto das fontes oficiais e recalculadas. Datas do último dado de cada fonte estão no topo da página.</p>
 </div></section>
+</div>
+
 <div class="tip" id="tip"></div>

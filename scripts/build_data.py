@@ -1,5 +1,6 @@
-import json,statistics as st,collections,os,datetime
+import os
 os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..')
+import json,statistics as st,collections
 D={}
 # Cepea
 raw=open('data/cepea_raw.txt').read().split('#')[1:]
@@ -54,12 +55,11 @@ for l in open('data/sidra.txt'):
     n,v=l.strip().split('=');vals=[[float(x) for x in t.split(',')] for t in v.split()]
     sid[n]={'y0':2002,'prod':[r[0] for r in vals[7:]],'area':[r[2] for r in vals[7:]]}
 D['ibge']=sid
-D['conabprod']={'y0':2002,'prod':[None,None,None,None,None,36.07,45.99,39.47,48.09,43.48,50.83,49.15,45.64,43.24,51.37,44.97,61.66,49.31,63.08,47.72,50.92,55.07,54.21,56.5,67.6],'yld':[21.0,13.1,17.7,14.9,19.8]+[None]*20,'ara':[None]*19+[31.42,33.4,38.92,39.59,35.8,48.2]}
-D['area']={'yrs':list(range(2007,2027)),
- 'prod':[2177,2170,2093,2077,2056,2050,2016,1946,1922,1951,1866,1864,1813,1885,1808.5,1841.5,1873.8,1881.2,1858.7,1952.6],
- 'form':[193,193,223,213,222,280,295,306,327,273,345,294,319,277,419.6,400.6,361.6,353.6,396.4,402],
- 'aprod':[None]*14+[1433.2,1452.6,1486.0,1508.7,1486.8,1566.0],
- 'aform':[None]*14+[384.3,363.8,317.0,314.5,353.1,358.1]}
+_cb=json.load(open('data/conab.json'))
+_k=lambda a:[None if v is None else round(v/1000,2) for v in a]
+D['conabprod']={'y0':_cb['y0'],'prod':_k(_cb['tp']),'yld':_cb['ty'],'ara':_k(_cb['ap']),'reg':{'Minas Gerais (arábica)':_k(_cb['amg']),'Sul de Minas (arábica)':_k(_cb['asul']),'Cerrado Mineiro (arábica)':_k(_cb['acer']),'Matas de Minas (arábica)':_k(_cb['amat'])}}
+_n=_cb['ay0']-_cb['y0']
+D['area']={'yrs':list(range(_cb['y0'],_cb['y0']+len(_cb['tap']))),'prod':_cb['tap'],'form':_cb['taf'],'aprod':[None]*_n+_cb['aap'],'aform':[None]*_n+_cb['aaf']}
 import os
 if os.path.exists('data/ice.txt'):
     D['iceh']=[[t.split(':')[0]]+[None if x in('','null','None') else float(x) for x in t.split(':')[1:]] for t in open('data/ice.txt').read().split()]
@@ -72,6 +72,8 @@ for t in open('data/fert.txt').read().split():
         brl=1.7015*(0.435*float(u)+0.333*float(p))*_imf[k]
         _f.append([k,round(brl),round(brl/_cep[k],2),float(u),float(p)])
 D['f20']=_f
+D['fertm']=[[t.split(':')[0],float(t.split(':')[1]),float(t.split(':')[2])] for t in open('data/fert.txt').read().split()][-13:]
+D['insumos']=json.load(open('data/insumos.json'))
 D['cpi']={t.split(':')[0]:float(t.split(':')[1]) for t in open('data/cpi.txt').read().split()}
 ABIC={2000:13.2,2001:13.6,2002:14.0,2003:13.7,2004:14.9,2005:15.5,2006:16.3,2007:17.1,2008:17.7,2009:18.4,2010:19.1,2011:19.7,2012:20.3,2013:20.1,2014:20.3,2015:20.5,2016:21.2,2017:22.0,2018:21.0,2019:20.9,2020:21.2,2021:21.5,2022:21.3,2023:21.7,2024:21.9,2025:21.4}
 _cx={r[0]:r for r in D['comex']}
@@ -81,14 +83,16 @@ for y in range(2009,2026):
     ms=[f"{y}{m:02d}" for m in range(7,13)]+[f"{y+1}{m:02d}" for m in range(1,7)]
     if not all(k in _cx for k in ms): ex=None
     else: ex=round(sum(_cx[k][1]+_cx[k][3]*2.6+_cx[k][4]*1.19 for k in ms)/1000,2)
-    pr=_cp['prod'][y-2002] if 0<=y-2002<len(_cp['prod']) else None
+    pr=_cp['prod'][y-_cp['y0']] if 0<=y-_cp['y0']<len(_cp['prod']) else None
     co=ABIC.get(y+1)
     _bal.append([y,pr,ex,co])
 D['abicbal']=_bal
 D['oni']=[[t.split(':')[0],float(t.split(':')[1])] for t in open('data/oni.txt').read().split()]
 D['spr']=json.load(open('data/spreads.json'))
+D['ico']=json.load(open('data/ico.json'))
+D['ensoprob']=json.load(open('data/ensoprob.json'))
 D['clima']=json.load(open('data/clima.json'))
-D['gen']=datetime.date.today().isoformat()
-json.dump(D,open('build/data.json','w'),ensure_ascii=False,separators=(',',':'))
+D['analog']=json.load(open('data/analog.json'))
+os.makedirs('build',exist_ok=True);json.dump(D,open('build/data.json','w'),ensure_ascii=False,separators=(',',':'))
 for k,v in R.items(): print(k,[x[0] if x else None for x in v])
 print(len(json.dumps(D)))

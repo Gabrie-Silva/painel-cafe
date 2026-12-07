@@ -8,11 +8,16 @@ UA = {'User-Agent': 'Mozilla/5.0 (painel-cafe; atualizacao automatica)'}
 TODAY = dt.date.today()
 LOG = []
 
-def get(url, data=None, headers=None, timeout=90):
+def get(url, data=None, headers=None, timeout=90, tries=3):
     h = dict(UA); h.update(headers or {})
-    req = urllib.request.Request(url, data=data, headers=h)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    for k in range(tries):
+        try:
+            req = urllib.request.Request(url, data=data, headers=h)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception:
+            if k == tries - 1: raise
+            time.sleep(5 * (k + 1))
 
 def rd(p): return open('data/' + p, encoding='utf-8').read()
 def wr(p, s): open('data/' + p, 'w', encoding='utf-8').write(s)
@@ -156,13 +161,13 @@ def fetch_ice():
     for _ in range(10):
         if d.weekday() < 5:
             try:
-                b = get(f'https://www.ice.com/publicdocs/futures_us_reports/coffee/coffee_cert_stock_{d:%Y%m%d}.xls')
+                b = get(f'https://www.ice.com/publicdocs/futures_us_reports/coffee/coffee_cert_stock_{d:%Y%m%d}.xls', tries=1)
                 if b[:4] == b'\xd0\xcf\x11\xe0': break
             except Exception: pass
         d -= dt.timedelta(days=1)
     else:
         raise RuntimeError('nenhum arquivo da ICE nos últimos 10 dias')
-    sh = xlrd.open_workbook(file_contents=b).sheet_by_index(0)
+    sh = xlrd.open_workbook(file_contents=b, ignore_workbook_corruption=True).sheet_by_index(0)
     cells = [[sh.cell_value(r, c) for c in range(sh.ncols)] for r in range(sh.nrows)]
     def rownum(pred):
         for row in cells:
@@ -171,10 +176,12 @@ def fetch_ice():
                 nums = [x for x in row if isinstance(x, (int, float)) and x > 0]
                 if nums: return nums
         return None
-    tot = rownum(lambda t: 'TOTAL' in t and 'BAG' not in t)
+    tot = rownum(lambda t: 'TOTAL' in t and 'BAG' not in t) or rownum(lambda t: 'TOTAL' in t)
     br = rownum(lambda t: t.strip().startswith('BRAZIL'))
     pend = rownum(lambda t: 'PENDING' in t or 'AWAIT' in t)
-    if not tot: raise RuntimeError('layout da ICE mudou: total não encontrado')
+    if not tot:
+        for row in cells[:60]: LOG.append('ICE linha: ' + ' | '.join(str(x) for x in row if x not in ('', None)))
+        raise RuntimeError('layout da ICE mudou: total não encontrado (linhas no log)')
     # no relatório diário a coluna de total certificado é a última com número na linha de total
     k = f'{d:%Y%m}'
     old[k] = f'{k}:{int(tot[-1])}:{int(br[-1]) if br else ""}:{int(pend[-1]) if pend else ""}'
@@ -190,7 +197,7 @@ def fetch_cepea():
         k, body = blk.split('\n', 1); P[k.strip()] = {t.split(':')[0]: t for t in body.split()}
     for sid in ('23', '24'):
         b = get(f'https://www.cepea.org.br/br/indicador/series/cafe.aspx?id={sid}', headers={'Referer': 'https://www.cepea.org.br/br/indicador/cafe.aspx'})
-        sh = xlrd.open_workbook(file_contents=b).sheet_by_index(0)
+        sh = xlrd.open_workbook(file_contents=b, ignore_workbook_corruption=True).sheet_by_index(0)
         m = {}
         for r in range(sh.nrows):
             d, brl, usd = (sh.cell_value(r, c) if c < sh.ncols else None for c in (0, 1, 2))
@@ -294,9 +301,65 @@ def fetch_curve():
         S[k] = [r for r in S[k] if r[0] != d] + [[d, round(curve[a][2] - curve[b][2], 2)]]
     wr('spreads.json', json.dumps(S))
 
+# ---------- insumos: futuros diários de adubo, gás, petróleo, diesel e dólar (Yahoo) ----------
+INS = ['UFB=F', 'UFV=F', 'DFN=F', 'MFC=F', 'TTF=F', 'NG=F', 'BZ=F', 'HO=F', 'BRL=X']
+def fetch_insumos():
+    ser = {}
+    for t in INS:
+        j = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=6mo&interval=1d'))
+        r = j['chart']['result'][0]; cl = r['indicators']['quote'][0]['close']
+        ser[t] = {dt.datetime.utcfromtimestamp(ts).strftime('%y%m%d'): (None if v is None else (round(v, 3) if abs(v) < 20 else round(v, 1)))
+                  for ts, v in zip(r['timestamp'], cl)}
+        time.sleep(0.5)
+    days = sorted({d for s in ser.values() for d, v in s.items() if v is not None})
+    out = {'d': days}
+    for t in INS: out[t] = [ser[t].get(d) for d in days]
+    if sum(v is not None for v in out['UFB=F']) < 20: raise RuntimeError('ureia sem dados')
+    wr('insumos.json', json.dumps(out, separators=(',', ':')))
+
+# ---------- chuva: ano análogo (curva acumulada desde 1º/set mais parecida com a atual) ----------
+def fetch_analog():
+    oni = {}
+    for t in rd('oni.txt').split():
+        k, v = t.split(':'); oni[k] = float(v)
+    C = json.loads(rd('clima.json'))
+    sy = TODAY.year if TODAY.month >= 9 else TODAY.year - 1
+    end = TODAY - dt.timedelta(days=2)
+    out = {'d0': end.isoformat(), 'oni_now': None, 'c': {}}
+    for s in ('JAS', 'ASO', 'SON', 'OND', 'NDJ'):
+        if f'{s}{sy}' in oni: out['oni_now'] = oni[f'{s}{sy}']
+    STRONG = [y for y in range(1990, sy) if oni.get(f'OND{y}', 0) >= 1.5]
+    for name, (la, lo) in CITIES.items():
+        j = json.loads(get(f'https://archive-api.open-meteo.com/v1/archive?latitude={la}&longitude={lo}&start_date=1990-09-01&end_date={end}&daily=precipitation_sum&timezone=America%2FSao_Paulo'))['daily']
+        P = dict(zip(j['time'], j['precipitation_sum']))
+        def curve(y):
+            d = dt.date(y, 9, 1); c = 0; a = []
+            for i in range(365):
+                c += P.get(d.isoformat()) or 0; a.append(c); d += dt.timedelta(days=1)
+            return a
+        T = (end - dt.date(sy, 9, 1)).days
+        cur = curve(sy); seas = {y: curve(y) for y in range(1990, sy) if (dt.date(y + 1, 8, 31)).isoformat() in P}
+        rows = []
+        for y, a in seas.items():
+            dd = [(a[i] - cur[i]) ** 2 for i in range(0, T + 1, 3)]
+            rows.append([y, round((sum(dd) / len(dd)) ** .5), round(a[T]), round(a[min(211, 364)] - a[T]), round(a[364])])
+        rows.sort(key=lambda r: r[1])
+        for r in rows: r.append(oni.get(f'OND{r[0]}'))
+        nr = [r for r in rows if 1991 <= r[0] <= 2020]
+        norm = [round(sum(r[k] for r in nr) / len(nr)) for k in (2, 3, 4)]
+        pos = {r[0]: i + 1 for i, r in enumerate(rows)}
+        ens = [[r[0], r[1], r[2], r[3], r[4], pos[r[0]], r[5]] for r in rows if r[0] in STRONG]
+        eny = min(ens, key=lambda r: r[5])[0] if ens else rows[0][0]
+        cv = lambda a: [round(v) for i, v in enumerate(a) if i % 3 == 0]
+        out['c'][name] = {'y24': cv(seas[sy - 2]), 'y25': cv(seas[sy - 1]), 'an': cv(seas[rows[0][0]]), 'en': cv(seas[eny]),
+                          'any': rows[0][0], 'eny': eny, 'rank': rows[:5], 'ens': ens, 'norm': norm, 'cur': round(cur[T])}
+        time.sleep(1)
+    out['t'] = T; out['n'] = len(rows); out['strong'] = STRONG
+    wr('analog.json', json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+
 SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
-           'oni': fetch_oni, 'curva': fetch_curve}
+           'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog}
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(SOURCES)

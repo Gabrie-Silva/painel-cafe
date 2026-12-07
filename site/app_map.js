@@ -31,7 +31,7 @@ const LAY=[[0,.3],[0,.7],[1,.5],[2,.5],[3,.3],[3,.7],[4,.5],[5,.28],[5,.72],[6,.
 const BANDS=[[0,2,0],[3,4,1],[5,5,2],[6,6,3],[7,8,4]];
 const EDG=[[0,2],[1,2],[2,3],[3,4],[3,5],[4,6],[5,6],[6,7],[7,9],[9,10],[9,11],[10,12],[11,12]];
 function drawMap(){
- const W=map.clientWidth,H=map.clientHeight,narrow=W<560,fs=narrow?13:15,ph=fs+18;
+ const W=map.clientWidth,H=map.clientHeight;if(W<50||H<50)return;const narrow=W<560,fs=narrow?13:15,ph=fs+18;
  const lab=narrow?0:132, x0=lab+12, x1=W-12, top=narrow?22:10, rh=(H-top-10)/9;
  const P=E.map((e,i)=>{const [r,f]=LAY[i];const w=((i+1)+' '+e.n).length*fs*0.56+26;return {x:x0+(x1-x0)*f,y:top+rh*(r+.5),w}});
  let s='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--r3)"/></marker></defs>';
