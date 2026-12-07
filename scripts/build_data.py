@@ -1,0 +1,94 @@
+import json,statistics as st,collections,os,datetime
+os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..')
+D={}
+# Cepea
+raw=open('data/cepea_raw.txt').read().split('#')[1:]
+P={}
+for blk in raw:
+    k,body=blk.split('\n',1);P[k.strip()]={t.split(':')[0]:(float(t.split(':')[1]),float(t.split(':')[2])) for t in body.split()}
+yms=sorted(P['23']);D['cep']=[[ym,round(P['23'][ym][0]),round(P['24'][ym][0]) if ym in P['24'] else None,round(P['23'][ym][1]),round(P['24'][ym][1]) if ym in P['24'] else None] for ym in yms if ym>='200001']
+def price(y): v=[P['23'][f"{yy}{m:02d}"][0] for yy,ms in ((y,range(7,13)),(y+1,range(1,7))) for m in ms if f"{yy}{m:02d}" in P['23']]; return sum(v)/len(v)
+D['imf']=[[t.split(':')[0]]+[float(x) for x in t.split(':')[1:]] for t in open('data/imf.txt').read().split()]
+D['usda']=json.load(open('data/usda.json'))
+cx={}
+for t in open('data/comex.txt').read().split():
+    a=t.split(':');cx[a[0]]=[int(x) for x in a[1:]]
+D['comex']=[[k]+cx[k] for k in sorted(cx)]
+D['cot']=[[t.split(',')[0]]+[float(x) for x in t.split(',')[1:]] for t in open('data/cot.txt').read().split()]
+# margin regions from hist.csv arabica
+rows=[]
+for l in open('data/hist.csv'):
+    a=l.strip().split(';')
+    if a[0]!='A':continue
+    mun=a[1].rsplit('-',1)[0].rsplit('-',1)[0]; y=int(a[2]); cv=float(a[7]); ct=float(a[9]) if a[9] else None
+    p=price(y); rows.append(dict(mun=mun,y=y,t=a[10],cv=cv,ct=ct,p=p,fha=float(a[5]),fsc=float(a[6])))
+YR=list(range(2003,2027))
+def series(sel,mn=1):
+    out=[]
+    for y in YR:
+        rs=[r for r in rows if r['y']==y and sel(r)]
+        if len(rs)<mn: out.append(None);continue
+        p=rs[0]['p'];cv=st.median(r['cv'] for r in rs);cts=[r['ct'] for r in rs if r['ct']];ct=st.median(cts) if cts else None
+        mb=st.median(100*(p-r['cv'])/p for r in rs); ml=st.median(100*(p-r['ct'])/p for r in rs if r['ct']) if cts else None
+        out.append([round(mb,1),None if ml is None else round(ml,1),round(cv),None if ct is None else round(ct),round(p),len(rs)])
+    return out
+SUL=('Guaxupé','Três Pontas','S.S. Paraíso')
+R={'Brasil (arábica, mediana das cidades Conab)':series(lambda r:True,3),
+   'Sul de Minas (média das cidades)':series(lambda r:r['mun'] in SUL),
+   'Cerrado Mineiro (Patrocínio)':series(lambda r:r['mun']=='Patrocínio'),
+   'Matas de Minas (Manhuaçu)':series(lambda r:r['mun']=='Manhuaçu'),
+   'Sul de Minas · Guaxupé':series(lambda r:r['mun']=='Guaxupé'),
+   'Sul de Minas · Três Pontas':series(lambda r:r['mun']=='Três Pontas'),
+   'Sul de Minas · S. S. do Paraíso':series(lambda r:r['mun']=='S.S. Paraíso')}
+D['reg']={'yrs':YR,'r':R}
+D['typ']={'yrs':YR,'E':series(lambda r:r['t']=='E',2),'F':series(lambda r:r['t']=='F',2)}
+D['troca']=json.load(open('data/hembed.json'));D['troca'].pop('C',None)
+D['com']={'atual':'2026/27','pts':[['27/jan',8,9,17,None,None,None],['17/mar',12,13,20,None,None,None],['13/mai',16,16,25,None,None,None],['11/jun',19,22,29,21,24,31],['10/set',41,46,53,38,43,49]],
+ 'velha':'2025/26','vpts':[['10/dez/25',69,79,74,67,77,72],['20/jan',76,85,79],['17/mar',77,93,87],['13/mai',86,None,None],['11/jun',91,None,None]],
+ 'col':[['13/mai',9,None,None,None,None,None],['29/jul',78,90,85,69,85,78],['12/ago',90,97,94,86,None,None]]}
+D['ice']=[['202411',900548,502300],['202612',335712,237996]]
+
+D['kc']=[[t.split(':')[0],float(t.split(':')[1])] for t in open('data/kc.txt').read().split()]
+sid={}
+for l in open('data/sidra.txt'):
+    n,v=l.strip().split('=');vals=[[float(x) for x in t.split(',')] for t in v.split()]
+    sid[n]={'y0':2002,'prod':[r[0] for r in vals[7:]],'area':[r[2] for r in vals[7:]]}
+D['ibge']=sid
+D['conabprod']={'y0':2002,'prod':[None,None,None,None,None,36.07,45.99,39.47,48.09,43.48,50.83,49.15,45.64,43.24,51.37,44.97,61.66,49.31,63.08,47.72,50.92,55.07,54.21,56.5,67.6],'yld':[21.0,13.1,17.7,14.9,19.8]+[None]*20,'ara':[None]*19+[31.42,33.4,38.92,39.59,35.8,48.2]}
+D['area']={'yrs':list(range(2007,2027)),
+ 'prod':[2177,2170,2093,2077,2056,2050,2016,1946,1922,1951,1866,1864,1813,1885,1808.5,1841.5,1873.8,1881.2,1858.7,1952.6],
+ 'form':[193,193,223,213,222,280,295,306,327,273,345,294,319,277,419.6,400.6,361.6,353.6,396.4,402],
+ 'aprod':[None]*14+[1433.2,1452.6,1486.0,1508.7,1486.8,1566.0],
+ 'aform':[None]*14+[384.3,363.8,317.0,314.5,353.1,358.1]}
+import os
+if os.path.exists('data/ice.txt'):
+    D['iceh']=[[t.split(':')[0]]+[None if x in('','null','None') else float(x) for x in t.split(':')[1:]] for t in open('data/ice.txt').read().split()]
+_imf={t.split(':')[0]:float(t.split(':')[3]) for t in open('data/imf.txt').read().split()}
+_cep={r[0]:r[1] for r in D['cep']}
+_f=[]
+for t in open('data/fert.txt').read().split():
+    k,u,p=t.split(':')
+    if k in _imf and k in _cep and _cep[k]:
+        brl=1.7015*(0.435*float(u)+0.333*float(p))*_imf[k]
+        _f.append([k,round(brl),round(brl/_cep[k],2),float(u),float(p)])
+D['f20']=_f
+D['cpi']={t.split(':')[0]:float(t.split(':')[1]) for t in open('data/cpi.txt').read().split()}
+ABIC={2000:13.2,2001:13.6,2002:14.0,2003:13.7,2004:14.9,2005:15.5,2006:16.3,2007:17.1,2008:17.7,2009:18.4,2010:19.1,2011:19.7,2012:20.3,2013:20.1,2014:20.3,2015:20.5,2016:21.2,2017:22.0,2018:21.0,2019:20.9,2020:21.2,2021:21.5,2022:21.3,2023:21.7,2024:21.9,2025:21.4}
+_cx={r[0]:r for r in D['comex']}
+_bal=[]
+_cp=D['conabprod']
+for y in range(2009,2026):
+    ms=[f"{y}{m:02d}" for m in range(7,13)]+[f"{y+1}{m:02d}" for m in range(1,7)]
+    if not all(k in _cx for k in ms): ex=None
+    else: ex=round(sum(_cx[k][1]+_cx[k][3]*2.6+_cx[k][4]*1.19 for k in ms)/1000,2)
+    pr=_cp['prod'][y-2002] if 0<=y-2002<len(_cp['prod']) else None
+    co=ABIC.get(y+1)
+    _bal.append([y,pr,ex,co])
+D['abicbal']=_bal
+D['oni']=[[t.split(':')[0],float(t.split(':')[1])] for t in open('data/oni.txt').read().split()]
+D['spr']=json.load(open('data/spreads.json'))
+D['clima']=json.load(open('data/clima.json'))
+D['gen']=datetime.date.today().isoformat()
+json.dump(D,open('build/data.json','w'),ensure_ascii=False,separators=(',',':'))
+for k,v in R.items(): print(k,[x[0] if x else None for x in v])
+print(len(json.dumps(D)))

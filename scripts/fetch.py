@@ -1,0 +1,314 @@
+"""Baixa as séries do painel e atualiza os arquivos em data/.
+Cada fonte roda separada: se uma falhar, as outras seguem e o arquivo antigo fica.
+Uso: python scripts/fetch.py [fonte ...]   (sem argumento = todas)"""
+import os, sys, io, json, csv, zipfile, datetime as dt, statistics as st, time, traceback
+import urllib.request
+os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
+UA = {'User-Agent': 'Mozilla/5.0 (painel-cafe; atualizacao automatica)'}
+TODAY = dt.date.today()
+LOG = []
+
+def get(url, data=None, headers=None, timeout=90):
+    h = dict(UA); h.update(headers or {})
+    req = urllib.request.Request(url, data=data, headers=h)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+def rd(p): return open('data/' + p, encoding='utf-8').read()
+def wr(p, s): open('data/' + p, 'w', encoding='utf-8').write(s)
+def ym(d): return d.strftime('%Y%m')
+
+def tokens(p, sep=':'):
+    out = {}
+    for t in rd(p).split():
+        out[t.split(sep)[0]] = t
+    return out
+
+# ---------- FRED: preços FMI, câmbio, CPI ----------
+def fred_series(code):
+    txt = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}').decode()
+    out = {}
+    for l in txt.strip().split('\n')[1:]:
+        d, v = l.split(',')
+        if v not in ('', '.'):
+            out[d[:4] + d[5:7]] = float(v)
+    return out
+
+def fetch_fred():
+    oth, rob, fx = fred_series('PCOFFOTMUSDM'), fred_series('PCOFFROBUSDM'), fred_series('DEXBZUS')
+    old = tokens('imf.txt')
+    for k in sorted(set(oth) & set(rob)):
+        if k < '200001': continue
+        f = fx.get(k)
+        if f is None:
+            prev = old.get(k)
+            f = float(prev.split(':')[3]) if prev else None
+        if f is None: continue
+        old[k] = f'{k}:{oth[k]:g}:{rob[k]:g}:{round(f,4):g}'
+    wr('imf.txt', ' '.join(old[k] for k in sorted(old)))
+    cpi = fred_series('CPIAUCSL'); out = []
+    for y in range(1999, TODAY.year + 1):
+        v = [cpi.get(f'{y if m >= 10 else y+1}{m:02d}') for m in (10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 9)]
+        v = [x for x in v if x]
+        if v: out.append(f'{y}:{sum(v)/len(v):.2f}')
+    wr('cpi.txt', ' '.join(out))
+
+# ---------- Yahoo: NY contrato C (KC=F), média mensal ----------
+def fetch_kc():
+    j = json.loads(get('https://query1.finance.yahoo.com/v8/finance/chart/KC=F?range=2y&interval=1d'))
+    r = j['chart']['result'][0]; ts = r['timestamp']; cl = r['indicators']['quote'][0]['close']
+    m = {}
+    for t, c in zip(ts, cl):
+        if c is None: continue
+        m.setdefault(dt.datetime.utcfromtimestamp(t).strftime('%Y%m'), []).append(c)
+    old = tokens('kc.txt')
+    for k, v in m.items(): old[k] = f'{k}:{round(sum(v)/len(v),1)}'
+    wr('kc.txt', ' '.join(old[k] for k in sorted(old)))
+
+# ---------- USDA PSD café ----------
+def fetch_usda():
+    z = zipfile.ZipFile(io.BytesIO(get('https://apps.fas.usda.gov/psdonline/downloads/psd_coffee_csv.zip', timeout=180)))
+    rows = list(csv.DictReader(io.TextIOWrapper(z.open(z.namelist()[0]), encoding='utf-8-sig')))
+    A = {'Production': 'prod', 'Arabica Production': 'ara', 'Robusta Production': 'rob', 'Beginning Stocks': 'bs',
+         'Imports': 'imp', 'Domestic Consumption': 'cons', 'Exports': 'exp', 'Ending Stocks': 'es'}
+    yrs = sorted({int(r['Market_Year']) for r in rows}); y0 = 2000; y1 = max(yrs)
+    by = {}
+    for r in rows:
+        a = A.get(r['Attribute_Description'].strip())
+        if not a: continue
+        y = int(r['Market_Year'])
+        if y < y0: continue
+        by.setdefault(r['Country_Name'].strip(), {}).setdefault(a, {})[y] = float(r['Value']) / 1000
+    def arr(c, a): return [round(by.get(c, {}).get(a, {}).get(y), 2) if by.get(c, {}).get(a, {}).get(y) is not None else None for y in range(y0, y1 + 1)]
+    def world(a): return [round(sum(v.get(a, {}).get(y, 0) for v in by.values()), 2) for y in range(y0, y1 + 1)]
+    U = json.loads(rd('usda.json'))
+    U['y0'] = y0
+    U['World'] = {k: world(k) for k in ('prod', 'ara', 'rob', 'cons', 'es', 'exp')}
+    U['Brazil'] = {k: arr('Brazil', k) for k in ('prod', 'ara', 'rob', 'bs', 'imp', 'cons', 'exp', 'es')}
+    for c in ('Vietnam', 'Colombia', 'Indonesia', 'Ethiopia', 'Honduras', 'India', 'Uganda', 'Peru', 'Mexico', 'Guatemala'):
+        U[c] = {'prod': arr(c, 'prod')}
+    for c in ('European Union', 'United States'):
+        U[c] = {'cons': arr(c, 'cons')}
+    wr('usda.json', json.dumps(U))
+
+# ---------- CFTC: posição dos fundos no café C ----------
+def fetch_cftc():
+    old = tokens('cot.txt', ',')
+    for y in (TODAY.year - 1, TODAY.year):
+        z = zipfile.ZipFile(io.BytesIO(get(f'https://www.cftc.gov/files/dea/history/fut_disagg_txt_{y}.zip', timeout=180)))
+        rows = [r for r in csv.DictReader(io.TextIOWrapper(z.open(z.namelist()[0]), encoding='latin-1'))
+                if r.get('CFTC_Contract_Market_Code', '').strip() == '083731']
+        m = {}
+        for r in rows:
+            d = r['Report_Date_as_YYYY-MM-DD'][:10]
+            m.setdefault(d[:4] + d[5:7], []).append(r)
+        for k, rs in m.items():
+            f = lambda c: st.mean(float(r[c]) for r in rs) / 1000
+            oi, ml, ms = f('Open_Interest_All'), f('M_Money_Positions_Long_All'), f('M_Money_Positions_Short_All')
+            pn = f('Prod_Merc_Positions_Long_All') - f('Prod_Merc_Positions_Short_All')
+            old[k] = f'{k},{round(oi,1)},{round(ml,1)},{round(ms,1)},{round(pn,1)}'
+    wr('cot.txt', ' '.join(old[k] for k in sorted(old)))
+
+# ---------- Comex Stat: exportações de café ----------
+def fetch_comex():
+    def q(ncms, y):
+        body = {'flow': 'export', 'monthDetail': True, 'period': {'from': f'{y}-01', 'to': f'{y}-12'},
+                'filters': [{'filter': 'ncm', 'values': ncms}], 'details': ['ncm'], 'metrics': ['metricFOB', 'metricKG']}
+        j = json.loads(get('https://api-comexstat.mdic.gov.br/general', json.dumps(body).encode(), {'Content-Type': 'application/json'}))
+        lst = j.get('data', {}).get('list', j.get('data', []))
+        out = {}
+        for r in lst:
+            k = f"{r['year']}{int(r['monthNumber']):02d}"
+            a = out.setdefault(k, [0, 0]); a[0] += float(r['metricKG']); a[1] += float(r['metricFOB'])
+        return out
+    old = tokens('comex.txt')
+    for y in (TODAY.year - 1, TODAY.year):
+        v, s, t = q(['09011110', '09011190'], y), q(['21011110', '21011190'], y), q(['09012100', '09012200'], y)
+        for k in v:
+            kg, fob = v[k]; sc = kg / 60
+            old[k] = f'{k}:{round(sc/1000)}:{round(fob/sc) if sc else 0}:{round(s.get(k,[0])[0]/60/1000)}:{round(t.get(k,[0])[0]/60/1000)}'
+    wr('comex.txt', ' '.join(old[k] for k in sorted(old)))
+
+# ---------- Banco Mundial: ureia e cloreto de potássio ----------
+def fetch_fert():
+    import openpyxl
+    page = get('https://www.worldbank.org/en/research/commodity-markets').decode('utf-8', 'ignore')
+    import re
+    m = re.search(r'https://thedocs\.worldbank\.org/[^"\']+CMO-Historical-Data-Monthly\.xlsx', page)
+    url = m.group(0) if m else 'https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx'
+    wb = openpyxl.load_workbook(io.BytesIO(get(url, timeout=180)), read_only=True, data_only=True)
+    ws = wb['Monthly Prices']; rows = list(ws.iter_rows(values_only=True))
+    hi = next(i for i, r in enumerate(rows) if any(isinstance(c, str) and c.strip().startswith('Urea') for c in r))
+    H = rows[hi]; cu = next(i for i, c in enumerate(H) if isinstance(c, str) and c.strip().startswith('Urea'))
+    ck = next(i for i, c in enumerate(H) if isinstance(c, str) and 'Potassium' in c)
+    old = tokens('fert.txt')
+    for r in rows[hi + 1:]:
+        k = str(r[0] or '')
+        if len(k) == 7 and k[4] == 'M' and k >= '2000M01' and isinstance(r[cu], (int, float)):
+            kk = k.replace('M', ''); old[kk] = f'{kk}:{r[cu]:.1f}:{r[ck]:.1f}'
+    wr('fert.txt', ' '.join(old[k] for k in sorted(old)))
+
+# ---------- ICE: estoque certificado de arábica (último pregão disponível) ----------
+def fetch_ice():
+    import xlrd
+    old = tokens('ice.txt')
+    d = TODAY
+    for _ in range(10):
+        if d.weekday() < 5:
+            try:
+                b = get(f'https://www.ice.com/publicdocs/futures_us_reports/coffee/coffee_cert_stock_{d:%Y%m%d}.xls')
+                if b[:4] == b'\xd0\xcf\x11\xe0': break
+            except Exception: pass
+        d -= dt.timedelta(days=1)
+    else:
+        raise RuntimeError('nenhum arquivo da ICE nos últimos 10 dias')
+    sh = xlrd.open_workbook(file_contents=b).sheet_by_index(0)
+    cells = [[sh.cell_value(r, c) for c in range(sh.ncols)] for r in range(sh.nrows)]
+    def rownum(pred):
+        for row in cells:
+            txt = ' '.join(str(x) for x in row if isinstance(x, str)).upper()
+            if pred(txt):
+                nums = [x for x in row if isinstance(x, (int, float)) and x > 0]
+                if nums: return nums
+        return None
+    tot = rownum(lambda t: 'TOTAL' in t and 'BAG' not in t)
+    br = rownum(lambda t: t.strip().startswith('BRAZIL'))
+    pend = rownum(lambda t: 'PENDING' in t or 'AWAIT' in t)
+    if not tot: raise RuntimeError('layout da ICE mudou: total não encontrado')
+    # no relatório diário a coluna de total certificado é a última com número na linha de total
+    k = f'{d:%Y%m}'
+    old[k] = f'{k}:{int(tot[-1])}:{int(br[-1]) if br else ""}:{int(pend[-1]) if pend else ""}'
+    wr('ice.txt', ' '.join(old[x] for x in sorted(old)))
+    LOG.append(f'ICE {d}: total {tot[-1]}')
+
+# ---------- Cepea: indicadores diários do arábica (23) e robusta (24) ----------
+def fetch_cepea():
+    import xlrd
+    blocks = rd('cepea_raw.txt').split('#')[1:]
+    P = {}
+    for blk in blocks:
+        k, body = blk.split('\n', 1); P[k.strip()] = {t.split(':')[0]: t for t in body.split()}
+    for sid in ('23', '24'):
+        b = get(f'https://www.cepea.org.br/br/indicador/series/cafe.aspx?id={sid}', headers={'Referer': 'https://www.cepea.org.br/br/indicador/cafe.aspx'})
+        sh = xlrd.open_workbook(file_contents=b).sheet_by_index(0)
+        m = {}
+        for r in range(sh.nrows):
+            d, brl, usd = (sh.cell_value(r, c) if c < sh.ncols else None for c in (0, 1, 2))
+            if not isinstance(d, str) or len(d) != 10 or d[2] != '/': continue
+            try: brl, usd = float(str(brl).replace('.', '').replace(',', '.')), float(str(usd).replace('.', '').replace(',', '.'))
+            except Exception: continue
+            m.setdefault(d[6:] + d[3:5], []).append((brl, usd))
+        for k, v in m.items():
+            P[sid][k] = f'{k}:{round(st.mean(x[0] for x in v),1)}:{round(st.mean(x[1] for x in v),1)}'
+    wr('cepea_raw.txt', ''.join(f'#{sid}\n' + ' '.join(P[sid][k] for k in sorted(P[sid])) + '\n' for sid in ('23', '24')))
+
+# ---------- Open-Meteo: chuva nas cidades ----------
+CITIES = {'Três Pontas': (-21.367, -45.512), 'Guaxupé': (-21.305, -46.712), 'Varginha': (-21.551, -45.430),
+          'Patrocínio': (-18.944, -46.993), 'Manhuaçu': (-20.258, -42.034)}
+def fetch_clima():
+    C = json.loads(rd('clima.json'))
+    q = lambda a, p: sorted(a)[int(p * (len(a) - 1))]
+    def mem(D): return [k for k in D if k.startswith('precipitation_sum')]
+    def weekly(D, start, nw):
+        t = D['time']; i0 = t.index(start) if start in t else None; out = []
+        if i0 is None: return out
+        for w in range(nw):
+            a = i0 + w * 7
+            if a + 7 > len(t): break
+            s = [sum(D[m][i] or 0 for i in range(a, a + 7)) for m in mem(D) if all(D[m][i] is not None for i in range(a, a + 7))]
+            if len(s) < 3: break
+            out.append([t[a], round(q(s, .5)), round(q(s, .25)), round(q(s, .75))])
+        return out
+    nxt = TODAY + dt.timedelta(days=(7 - TODAY.weekday()) % 7 or 7)  # próxima segunda
+    for name, (la, lo) in CITIES.items():
+        c = C[name]; norm = c['norm']
+        def nd(day): return norm[day.month - 1] / ((dt.date(day.year + (day.month == 12), day.month % 12 + 1, 1) - dt.timedelta(days=1)).day)
+        # observado: reanálise até ontem desde 1º/jan do ano anterior
+        y0 = TODAY.year - 2
+        j = json.loads(get(f'https://archive-api.open-meteo.com/v1/archive?latitude={la}&longitude={lo}&start_date={y0}-01-01&end_date={TODAY - dt.timedelta(days=2)}&daily=precipitation_sum&timezone=America%2FSao_Paulo'))
+        f = json.loads(get(f'https://api.open-meteo.com/v1/forecast?latitude={la}&longitude={lo}&daily=precipitation_sum&past_days=30&forecast_days=16&timezone=America%2FSao_Paulo'))['daily']
+        daily = dict(zip(j['daily']['time'], j['daily']['precipitation_sum']))
+        for t, v in zip(f['time'], f['precipitation_sum']):
+            if t < TODAY.isoformat() and v is not None: daily.setdefault(t, v)
+        mon = {}
+        for t, v in daily.items():
+            if v is not None: mon[t[:7]] = mon.get(t[:7], 0) + v
+        c['recent'] = [round(mon.get(f'{y}-{m:02d}', 0)) for y in range(y0, y0 + 3) for m in range(1, 13)]
+        sy = TODAY.year if TODAY.month >= 9 else TODAY.year - 1
+        d = dt.date(sy, 9, 1); cum = 0; ncum = 0; pts = []; i = 0
+        while d < TODAY:
+            cum += daily.get(d.isoformat()) or 0; ncum += nd(d)
+            if i % 3 == 0: pts.append([d.strftime('%m-%d'), round(cum), round(ncum)])
+            d += dt.timedelta(days=1); i += 1
+        c['cum'] = pts
+        last = TODAY - dt.timedelta(days=1)
+        s7 = sum(daily.get((last - dt.timedelta(days=k)).isoformat()) or 0 for k in range(7))
+        s30 = sum(daily.get((last - dt.timedelta(days=k)).isoformat()) or 0 for k in range(30))
+        c['obs'] = [(last - dt.timedelta(days=29)).isoformat(), last.isoformat(), round(s7), round(s30)]
+        fi = [k for k, t in enumerate(f['time']) if t >= TODAY.isoformat()]
+        c['fc'] = [[f['time'][k][5:], round(f['precipitation_sum'][k] or 0, 1)] for k in fi]
+        c['fn'] = [round(nd(dt.date.fromisoformat(f['time'][k])), 1) for k in fi]
+        m2 = json.loads(get(f'https://api.open-meteo.com/v1/forecast?latitude={la}&longitude={lo}&daily=precipitation_sum&models=gfs_seamless,ecmwf_ifs025&forecast_days=15&timezone=America%2FSao_Paulo'))['daily']
+        c['det'] = {'t0': m2['time'][0], 'gfs': [round(x or 0) for x in m2['precipitation_sum_gfs_seamless'][:14]], 'ec': [round(x or 0) for x in m2['precipitation_sum_ecmwf_ifs025'][:14]]}
+        g = json.loads(get(f'https://ensemble-api.open-meteo.com/v1/ensemble?latitude={la}&longitude={lo}&daily=precipitation_sum&forecast_days=35&models=gfs05&timezone=America%2FSao_Paulo'))['daily']
+        e = json.loads(get(f'https://seasonal-api.open-meteo.com/v1/seasonal?latitude={la}&longitude={lo}&daily=precipitation_sum&forecast_days=46&models=ecmwf_ec46'))['daily']
+        s = json.loads(get(f'https://seasonal-api.open-meteo.com/v1/seasonal?latitude={la}&longitude={lo}&daily=precipitation_sum&forecast_days=150&models=ecmwf_seas5'))['daily']
+        c['gefs'] = weekly(g, nxt.isoformat(), 5); c['ec46'] = weekly(e, nxt.isoformat(), 6); c['wk'] = c['ec46']
+        months = sorted({t[:7] for t in s['time']}); out = []
+        for mo in months:
+            idx = [k for k, t in enumerate(s['time']) if t.startswith(mo)]
+            if len(idx) < 28: continue
+            sums = [sum(s[m][k] or 0 for k in idx) for m in mem(s)]
+            out.append([mo, round(q(sums, .5)), round(q(sums, .25)), round(q(sums, .75))])
+        c['seas5'] = out[:4]
+        time.sleep(1)
+    wr('clima.json', json.dumps(C, ensure_ascii=False))
+
+# ---------- ENSO (ONI, NOAA/CPC) ----------
+def fetch_oni():
+    txt = get('https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt').decode()
+    out = []
+    for ln in txt.splitlines()[1:]:
+        p = ln.split()
+        if len(p) >= 4: out.append(f'{p[0]}{p[1]}:{float(p[3])}')
+    wr('oni.txt', ' '.join(out))
+
+# ---------- curva de NY e spreads (Yahoo, contratos em aberto) ----------
+def fetch_curve():
+    MC = {3: 'H', 5: 'K', 7: 'N', 9: 'U', 12: 'Z'}
+    codes, y, m = [], TODAY.year, TODAY.month
+    while len(codes) < 8:
+        if m in MC: codes.append((MC[m], y))
+        m += 1
+        if m > 12: m, y = 1, y + 1
+    curve = []
+    for c, yy in codes:
+        try:
+            j = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/KC{c}{str(yy)[2:]}.NYB?range=5d&interval=1d'))
+            r = j['chart']['result'][0]; cl = [v for v in r['indicators']['quote'][0]['close'] if v is not None]
+            if cl: curve.append([f'{c}{str(yy)[2:]}', dt.datetime.utcfromtimestamp(r['timestamp'][-1]).strftime('%Y-%m-%d'), round(cl[-1], 2)])
+        except Exception: pass
+    if len(curve) < 3: raise RuntimeError('curva incompleta')
+    S = json.loads(rd('spreads.json')); S['curve'] = curve; d = TODAY.strftime('%Y%m%d')
+    for k, a, b in (('s1', 0, 1), ('s2', 1, 2)):
+        S[k] = [r for r in S[k] if r[0] != d] + [[d, round(curve[a][2] - curve[b][2], 2)]]
+    wr('spreads.json', json.dumps(S))
+
+SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
+           'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
+           'oni': fetch_oni, 'curva': fetch_curve}
+
+if __name__ == '__main__':
+    pick = sys.argv[1:] or list(SOURCES)
+    status = {}
+    for n in pick:
+        try:
+            SOURCES[n](); status[n] = 'ok'
+        except Exception as ex:
+            status[n] = f'falhou: {type(ex).__name__}: {ex}'; traceback.print_exc()
+    st_path = 'data/status.json'
+    prev = json.load(open(st_path)) if os.path.exists(st_path) else {}
+    for n, v in status.items():
+        prev[n] = {'quando': TODAY.isoformat(), 'resultado': v, **({'ultimo_ok': TODAY.isoformat()} if v == 'ok' else {'ultimo_ok': prev.get(n, {}).get('ultimo_ok')})}
+    json.dump(prev, open(st_path, 'w'), ensure_ascii=False, indent=1)
+    print(json.dumps(status, ensure_ascii=False, indent=1)); print('\n'.join(LOG))
