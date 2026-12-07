@@ -16,11 +16,15 @@
 <p class="note" id="upd"></p>
 </div></header>
 
-<div class="grp" id="g-visao" data-grp="visao"><div class="subnav"><b>Visão geral:</b><a href="#painel">Resumo</a><a href="#relatorios">Relatórios</a></div>
-<style>.biasrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}.bias{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel)}.bias .h{font-size:13px;color:var(--mute)}.bias .v{font-size:30px;font-weight:800;margin:4px 0 6px}.bias .up{color:var(--s3)}.bias .dn{color:var(--cherry)}.bias .fl{color:var(--mute)}.sg{font-weight:700;white-space:nowrap}.sg.up{color:var(--s3)}.sg.dn{color:var(--cherry)}.sg.fl{color:var(--mute)}.kpis{grid-template-columns:repeat(auto-fit,minmax(14em,1fr))!important;column-gap:22px}.kpi b{font-size:clamp(24px,2.6vw,34px)!important;white-space:nowrap}</style>
+<div class="grp" id="g-visao" data-grp="visao"><div class="subnav"><b>Visão geral:</b><a href="#painel">Resumo</a><a href="#relatorios">Relatórios</a><a href="#noticias">Notícias da região</a></div>
+<style>.nw{border-top:1px solid var(--line);padding:12px 0}.nw .m{font-size:13px;color:var(--mute)}.nw a{font-weight:700}.biasrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}.bias{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel)}.bias .h{font-size:13px;color:var(--mute)}.bias .v{font-size:30px;font-weight:800;margin:4px 0 6px}.bias .up{color:var(--s3)}.bias .dn{color:var(--cherry)}.bias .fl{color:var(--mute)}.sg{font-weight:700;white-space:nowrap}.sg.up{color:var(--s3)}.sg.dn{color:var(--cherry)}.sg.fl{color:var(--mute)}.kpis{grid-template-columns:repeat(auto-fit,minmax(14em,1fr))!important;column-gap:22px}.kpi b{font-size:clamp(24px,2.6vw,34px)!important;white-space:nowrap}</style>
 <section class="band" id="painel"><div class="wrap">
 <h2>Resumo: para onde o preço do arábica tende a ir</h2>
 <p class="lede">O viés de preço da bolsa de Nova York (arábica) para os próximos meses, e os fatores que puxam para cima ou para baixo. Cada fator é lido a partir dos dados do painel com uma regra simples, explicada na tabela. É uma leitura de mercado para orientar o acompanhamento, não uma recomendação de compra ou venda.</p>
+<h3 style="margin-top:18px">Para o produtor de Três Pontas</h3>
+<div class="kpis" id="tpk"></div>
+<p class="note" id="tpn"></p>
+<h3 style="margin-top:22px">Viés de preço</h3>
 <div class="biasrow" id="bias"></div>
 <h3 style="margin-top:22px">Os fatores, um a um</h3>
 <div class="scroll"><table id="drv"></table></div>
@@ -33,6 +37,12 @@
 <p class="lede">Resumo dos pontos principais dos relatórios públicos sobre o café. Cada item traz a data e o link para o original.</p>
 <div id="rep"></div>
 
+</div></section>
+<section class="band" id="noticias"><div class="wrap">
+<h2>Notícias da região: últimas semanas</h2>
+<p class="lede">Notícias sobre café dos portais do Sul de Minas e de Minas Gerais (Itatiaia Sul de Minas, O Tempo, Sul de Minas Online, Conexão Três Pontas, Diário do Comércio e outros), com a data e o link para a matéria original. Mais recentes primeiro.</p>
+<div id="news"></div>
+<p class="note" id="newsn"></p>
 </div></section>
 </div>
 <div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e basis</a><a href="#decomp">O que moveu o preço</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Curva e spreads</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Fundos (COT)</a></div>

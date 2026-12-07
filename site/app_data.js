@@ -535,6 +535,22 @@ drawBX();group('bn',()=>drawBX());
  $('#bias').innerHTML=card('Curto prazo · até março de 2027',tc,2)+card('Médio prazo · até a colheita de 2027 (jun–jul)',tm,3);
  $('#drv').innerHTML='<tr><th>Fator</th><th>Dado atual</th><th>Curto</th><th>Médio</th><th>Por quê</th></tr>'+f.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${tag(r[2])}</td><td>${tag(r[3])}</td><td>${r[4]}</td></tr>`).join('');
 })();
+/* produtor de Três Pontas + notícias */
+(()=>{const C=S.cep,cz=C.length-1,cc=C[cz],c12=C[cz-12],ch=(cc[1]/c12[1]-1)*100;
+ const T=S.clima['Três Pontas'],Lc=last(T.cum),fs=T.fc.reduce((a,b)=>a+b[1],0),fn=T.fn.reduce((a,b)=>a+b,0);
+ const I=S.insumos;let us=null;if(I){const u=I['UFB=F'].filter(v=>v!=null),b=I['BRL=X'].filter(v=>v!=null);us=last(u)*last(b)/cc[1]}
+ const f20=last(S.f20);
+ const k=[[brl(cc[1])+'/sc',`arábica tipo 6 bebida dura (Cepea, posto em São Paulo), média de ${ymLab(cc[0])}; ${ch>=0?'+':''}${nf(ch,0)}% em 12 meses. Na região: Guaxupé fechou a R$ 1.732 em 04/dez (BBM).`],
+  [nf(Lc[1])+' mm',`chuva em Três Pontas desde 1º/set (média: ${nf(Lc[2])} mm, ${Lc[1]>=Lc[2]?'+':''}${nf((Lc[1]/Lc[2]-1)*100,0)}%); previsão de ${nf(fs)} mm nos próximos 16 dias (média ${nf(fn)} mm)`],
+  [us?nf(us,2)+' sc/t':'—','sacas de arábica para pagar 1 t de ureia no porto (preço de hoje, sem frete e impostos)'],
+  [nf(f20[2],1)+' sc/t',`sacas por tonelada de adubo 20-00-20 (estimativa, ${ymLab(f20[0])}); média desde 2011: 2,6`],
+  [nf(41)+'%','da safra 2026/27 já vendida no Brasil até 10/set (Safras); média de 5 anos: 53%. Venda atrasada = mais café para ofertar nos próximos meses']];
+ $('#tpk').innerHTML=k.map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('#tpn').innerHTML='Preço da Cocatrel (COC 01 a COC 12): a cooperativa publica uma cotação por dia para cada classificação no <a href="https://portal.cocatrel.com.br/DPmercadoCafe.aspx">portal do cooperado</a>, com a data da cotação e o histórico de 30 dias. É um preço diário, não em tempo real. Ainda não entra aqui de forma automática.';
+ const N=S.news;if(N){const it=[...N.items].sort((a,b)=>b[0].localeCompare(a[0]));const dd=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
+  $('#news').innerHTML=it.map(r=>`<div class="nw"><div class="m">${dd(r[0])} · ${esc(r[1])}</div><a href="${r[3]}" target="_blank" rel="noopener">${esc(r[2])}</a>${r[4]?`<div>${esc(r[4])}</div>`:''}</div>`).join('');
+  $('#newsn').textContent=`Lista atualizada em ${dd(N.upd)}. Os resumos são nossos; a matéria completa está no link.`;}
+})();
 (()=>{const tabs=[...document.querySelectorAll('.tab')],grps=[...document.querySelectorAll('.grp')];
  const show=g=>{grps.forEach(x=>x.hidden=x.dataset.grp!==g);tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.g===g));window.dispatchEvent(new Event('resize'))};
  tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.g);history.replaceState(null,'','#g-'+t.dataset.g);$('#g-'+t.dataset.g).scrollIntoView({block:'start'})}));
