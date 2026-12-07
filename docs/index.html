@@ -98,7 +98,7 @@ ul.src a{color:var(--ink)}
 </div></header>
 
 <div class="grp" id="g-visao" data-grp="visao"><div class="subnav"><b>Visão geral:</b><a href="#painel">Resumo</a><a href="#relatorios">Relatórios</a><a href="#noticias">Notícias da região</a></div>
-<style>.nw{border-top:1px solid var(--line);padding:12px 0}.nw .m{font-size:13px;color:var(--mute)}.nw a{font-weight:700}.biasrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}.bias{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel)}.bias .h{font-size:13px;color:var(--mute)}.bias .v{font-size:30px;font-weight:800;margin:4px 0 6px}.bias .up{color:var(--s3)}.bias .dn{color:var(--cherry)}.bias .fl{color:var(--mute)}.sg{font-weight:700;white-space:nowrap}.sg.up{color:var(--s3)}.sg.dn{color:var(--cherry)}.sg.fl{color:var(--mute)}.kpis{grid-template-columns:repeat(auto-fit,minmax(14em,1fr))!important;column-gap:22px}.kpi b{font-size:clamp(24px,2.6vw,34px)!important;white-space:nowrap}</style>
+<style>details.wq{margin:6px 0 10px}details.wq>summary{display:inline-block;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mute);background:var(--bg)}details.wq>summary::-webkit-details-marker{display:none}details.wq[open]>summary{margin-bottom:8px}.nw{border-top:1px solid var(--line);padding:12px 0}.nw .m{font-size:13px;color:var(--mute)}.nw a{font-weight:700}.biasrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}.bias{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel)}.bias .h{font-size:13px;color:var(--mute)}.bias .v{font-size:30px;font-weight:800;margin:4px 0 6px}.bias .up{color:var(--s3)}.bias .dn{color:var(--cherry)}.bias .fl{color:var(--mute)}.sg{font-weight:700;white-space:nowrap}.sg.up{color:var(--s3)}.sg.dn{color:var(--cherry)}.sg.fl{color:var(--mute)}.kpis{grid-template-columns:repeat(auto-fit,minmax(14em,1fr))!important;column-gap:22px}.kpi b{font-size:clamp(24px,2.6vw,34px)!important;white-space:nowrap}</style>
 <section class="band" id="painel"><div class="wrap">
 <h2>Resumo: para onde o preço do arábica tende a ir</h2>
 <p class="lede">O viés de preço da bolsa de Nova York (arábica) para os próximos meses, e os fatores que puxam para cima ou para baixo. Cada fator é lido a partir dos dados do painel com uma regra simples, explicada na tabela. É uma leitura de mercado para orientar o acompanhamento, não uma recomendação de compra ou venda.</p>
@@ -138,10 +138,13 @@ ul.src a{color:var(--ink)}
 <section class="band" id="decomp"><div class="wrap">
 <h2>O que moveu o preço ao produtor: bolsa, dólar ou diferencial</h2>
 <p class="lede"><b>O que é:</b> o preço do arábica no Brasil em reais (Cepea) é o preço de Nova York, mais o <b>diferencial</b> (o desconto ou prêmio do café físico brasileiro sobre a bolsa), convertido pelo <b>dólar</b>: <b>R$/saca = (NY + diferencial) × dólar</b>. Este gráfico separa a variação do preço em reais nessas três partes. Assim dá para ver se uma alta no Cepea veio da bolsa, do câmbio ou de o mercado físico ter ficado mais firme ou mais fraco do que a bolsa.</p>
-<div class="ctl" role="group" aria-label="Período da variação" id="dcbtn"><button class="seg" data-dc="0" aria-pressed="true">Variação em 12 meses</button><button class="seg" data-dc="1" aria-pressed="false">Variação mês a mês (3 anos)</button></div>
+<div class="ctl" role="group" aria-label="Prazo da variação" id="dch"><b style="margin-right:8px">Variação de:</b><button class="seg" data-v="1" aria-pressed="false">1 mês</button><button class="seg" data-v="3" aria-pressed="false">3 meses</button><button class="seg" data-v="6" aria-pressed="false">6 meses</button><button class="seg" data-v="12" aria-pressed="true">12 meses</button><button class="seg" data-v="24" aria-pressed="false">24 meses</button></div>
+<div class="ctl" role="group" aria-label="Período do gráfico" id="dcr"><b style="margin-right:8px">Mostrar:</b><button class="seg" data-v="3" aria-pressed="false">3 anos</button><button class="seg" data-v="10" aria-pressed="true">10 anos</button><button class="seg" data-v="99" aria-pressed="false">Desde 2006</button></div>
+<div class="ctl" role="group" aria-label="Unidade" id="dcu"><b style="margin-right:8px">Unidade:</b><button class="seg" data-v="0" aria-pressed="true">R$ por saca</button><button class="seg" data-v="1" aria-pressed="false">% do preço</button></div>
 <div class="legend"><i style="background:var(--s1)"></i>Bolsa de NY <i style="background:var(--s2);margin-left:10px"></i>Dólar <i style="background:var(--s3);margin-left:10px"></i>Diferencial <i style="background:var(--ink);margin-left:10px;height:3px"></i>Variação total do Cepea</div>
 <div class="fig chart" id="dc1" style="height:380px"><svg></svg></div>
-<div class="kpis" id="dck" style="margin-top:14px"></div>
+<div class="ctl" style="margin-top:14px;align-items:center"><b style="margin-right:8px">Comparar:</b>de <select id="dcfrom" style="margin:0 6px"></select> até <select id="dcto" style="margin:0 6px"></select></div>
+<div class="kpis" id="dck" style="margin-top:8px"></div>
 <div class="lede" id="dct" style="max-width:none"></div>
 <p class="note">Como é feita a conta: NY em US$/saca = média mensal do primeiro vencimento do contrato C (US¢/lb) × 1,3228; dólar = Cepea em R$ ÷ Cepea em US$ (o câmbio que o próprio Cepea usa); diferencial = Cepea em US$ − NY em US$/saca. A variação em reais entre dois meses é dividida exatamente em três partes: variação de NY × dólar médio dos dois meses, variação do diferencial × dólar médio, e variação do dólar × preço médio em US$. As três somam a variação total, sem resíduo. O mês corrente é parcial. Fontes: Cepea/Esalq e ICE (via Yahoo Finance).</p>
 </div></section>
@@ -1019,34 +1022,40 @@ drawBX();group('bn',()=>drawBX());
 /* decomposição do preço ao produtor */
 (()=>{const kc=Object.fromEntries(S.kc.map(r=>[r[0],r[1]]));
  const R=S.cep.filter(r=>r[1]&&r[3]&&kc[r[0]]).map(r=>{const ny=kc[r[0]]*1.3228,fx=r[1]/r[3];return {ym:r[0],p:r[1],usd:r[3],fx,ny,b:r[3]-ny}});
- const parcial=R[R.length-1].ym===last(S.cep)[0]&&+last(S.cep)[0]>=+String(new Date().getFullYear())+String(new Date().getMonth()+1).padStart(2,'0');
  const dec=(a,b)=>{const fm=(a.fx+b.fx)/2,um=(a.usd+b.usd)/2;return {ny:(b.ny-a.ny)*fm,b:(b.b-a.b)*fm,fx:(b.fx-a.fx)*um,tot:b.p-a.p,a0:a,a1:b}};
- let mode=0;
- function draw(){const svg=$('#dc1 svg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
-  const L=mode===0?R.slice(12).map((r,i)=>dec(R[i],r)).filter(d=>+d.a1.ym>=200601):R.slice(-37).slice(1).map((r,i)=>dec(R.slice(-37)[i],r));
+ let H=12,RG=10,UN=0;
+ const seg=(id,fn)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(+b.dataset.v);draw()});
+ seg('#dch',v=>H=v);seg('#dcr',v=>RG=v);seg('#dcu',v=>UN=v);
+ const val=(d,k)=>UN?d[k]/d.a0.p*100:d[k];
+ const fmt=v=>UN?(v>=0?'+':'−')+nf(Math.abs(v),1)+'%':(v>=0?'+':'−')+'R$ '+nf(Math.abs(v));
+ function draw(){const svg=$('#dc1 svg'),W=svg.clientWidth,Hh=svg.clientHeight;if(!W)return;
+  const y0=RG===99?2006:+last(R).ym.slice(0,4)-RG+1;
+  const L=[];for(let j=H;j<R.length;j++)if(+R[j].ym.slice(0,4)>=y0)L.push(dec(R[j-H],R[j]));
   const m={l:58,r:18,t:12,b:30},n=L.length,bw=(W-m.l-m.r)/n;
-  let lo=0,hi=0;L.forEach(d=>{const pos=[d.ny,d.b,d.fx].filter(v=>v>0).reduce((s,v)=>s+v,0),neg=[d.ny,d.b,d.fx].filter(v=>v<0).reduce((s,v)=>s+v,0);hi=Math.max(hi,pos,d.tot);lo=Math.min(lo,neg,d.tot)});
-  const st=niceStep(hi-lo);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;const Y=v=>m.t+(H-m.t-m.b)*(1-(v-lo)/(hi-lo)),X=i=>m.l+bw*(i+.5);
-  let s='';for(let v=lo;v<=hi+1e-9;v+=st)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${Math.abs(v)<1e-9?'stroke-width="2" style="stroke:var(--mute)"':''}/><text class="ax" x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${nf(v)}</text>`;
+  let lo=0,hi=0;L.forEach(d=>{const v=['ny','b','fx'].map(k=>val(d,k));hi=Math.max(hi,v.filter(x=>x>0).reduce((s,x)=>s+x,0),val(d,'tot'));lo=Math.min(lo,v.filter(x=>x<0).reduce((s,x)=>s+x,0),val(d,'tot'))});
+  const st=niceStep(hi-lo);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;const Y=v=>m.t+(Hh-m.t-m.b)*(1-(v-lo)/(hi-lo)),X=i=>m.l+bw*(i+.5);
+  let s='';for(let v=lo;v<=hi+1e-9;v+=st)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${Math.abs(v)<1e-9?'stroke-width="2" style="stroke:var(--mute)"':''}/><text class="ax" x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${nf(v)}${UN?'%':''}</text>`;
   const w=Math.max(1.5,Math.min(22,bw-(bw>6?2:0.5))),C=[['ny',C1],['fx',C2],['b',C3]];
-  L.forEach((d,i)=>{let up=0,dn=0;C.forEach(([k,c])=>{const v=d[k];if(!v)return;let y0,y1;if(v>0){y0=Y(up);y1=Y(up+v);up+=v}else{y0=Y(dn+v);y1=Y(dn);dn+=v}s+=`<rect x="${X(i)-w/2}" y="${Math.min(y0,y1)}" width="${w}" height="${Math.max(.5,Math.abs(y0-y1)-(bw>6?1:0))}" fill="${c}"/>`})});
-  let dpath='';L.forEach((d,i)=>{dpath+=(i?'L':'M')+X(i).toFixed(1)+','+Y(d.tot).toFixed(1)});s+=`<path d="${dpath}" fill="none" stroke="var(--ink)" stroke-width="${mode?1.6:2}"/>`;
-  if(mode)L.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(d.tot)}" r="3" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/>`});
-  const yrs=W<560?4:2;L.forEach((d,i)=>{const ym=d.a1.ym;if(mode?(ym.slice(4)==='01'||i===0):(ym.slice(4)==='01'&&(+ym.slice(0,4))%yrs===0))s+=`<text class="ax" x="${X(i)}" y="${H-8}" text-anchor="middle">${mode?ymLab(ym):ym.slice(0,4)}</text>`});
-  s+=`<line class="xh" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" style="display:none"/><rect x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent" class="hit"/>`;
+  L.forEach((d,i)=>{let up=0,dn=0;C.forEach(([k,c])=>{const v=val(d,k);if(!v)return;let a,b;if(v>0){a=Y(up);b=Y(up+v);up+=v}else{a=Y(dn+v);b=Y(dn);dn+=v}s+=`<rect x="${X(i)-w/2}" y="${Math.min(a,b)}" width="${w}" height="${Math.max(.5,Math.abs(a-b)-(bw>6?1:0))}" fill="${c}"/>`})});
+  let dp='';L.forEach((d,i)=>{dp+=(i?'L':'M')+X(i).toFixed(1)+','+Y(val(d,'tot')).toFixed(1)});s+=`<path d="${dp}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
+  if(n<=48)L.forEach((d,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(val(d,'tot'))}" r="3" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/>`});
+  const step=n>200?(W<560?4:2):n>60?1:0;L.forEach((d,i)=>{const ym=d.a1.ym;const ok=step?(ym.slice(4)==='01'&&(+ym.slice(0,4))%step===0):(ym.slice(4)==='01'||(i===0));if(ok)s+=`<text class="ax" x="${X(i)}" y="${Hh-8}" text-anchor="middle">${step?ym.slice(0,4):ymLab(ym)}</text>`});
+  s+=`<line class="xh" y1="${m.t}" y2="${Hh-m.b}" stroke="var(--mute)" style="display:none"/><rect x="${m.l}" y="0" width="${W-m.l-m.r}" height="${Hh}" fill="transparent" class="hit"/>`;
   svg.innerHTML=s;const hit=svg.querySelector('.hit'),xh=svg.querySelector('.xh');
-  const sg=v=>(v>=0?'+':'−')+'R$ '+nf(Math.abs(v));
   hit.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((ev.clientX-r.left-m.l)/bw))),d=L[i];xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.style.display='';
-   showTip(ev,`<b>${ymLab(d.a0.ym)} → ${ymLab(d.a1.ym)}</b>${d.a1.ym===R[R.length-1].ym?' (mês parcial)':''}<br>Cepea: R$ ${nf(d.a0.p)} → R$ ${nf(d.a1.p)} (<b>${sg(d.tot)}</b>)<br>Bolsa de NY: ${sg(d.ny)} (US$ ${nf(d.a0.ny)} → ${nf(d.a1.ny)}/sc)<br>Dólar: ${sg(d.fx)} (R$ ${nf(d.a0.fx,2)} → ${nf(d.a1.fx,2)})<br>Diferencial: ${sg(d.b)} (US$ ${nf(d.a0.b)} → ${nf(d.a1.b)}/sc)`)});
-  hit.addEventListener('pointerleave',()=>{xh.style.display='none';hideTip()});}
- $('#dcbtn').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=+b.dataset.dc;$('#dcbtn').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+   showTip(ev,`<b>${ymLab(d.a0.ym)} → ${ymLab(d.a1.ym)}</b>${d.a1.ym===last(R).ym?' (mês parcial)':''}<br>Cepea: R$ ${nf(d.a0.p)} → R$ ${nf(d.a1.p)} (<b>${fmt(val(d,'tot'))}</b>)<br>Bolsa de NY: ${fmt(val(d,'ny'))} (US$ ${nf(d.a0.ny)} → ${nf(d.a1.ny)}/sc)<br>Dólar: ${fmt(val(d,'fx'))} (R$ ${nf(d.a0.fx,2)} → ${nf(d.a1.fx,2)})<br>Diferencial: ${fmt(val(d,'b'))} (US$ ${nf(d.a0.b)} → ${nf(d.a1.b)}/sc)`)});
+  hit.addEventListener('pointerleave',()=>{xh.style.display='none';hideTip()});
+  // seleção de/até acompanha o prazo escolhido
+  const iz=R.length-2;$('#dcto').value=String(iz);$('#dcfrom').value=String(Math.max(0,iz-H));summ();}
+ const opts=R.map((r,i)=>`<option value="${i}">${ymLab(r.ym)}${i===R.length-1?' (parcial)':''}</option>`).reverse().join('');
+ $('#dcfrom').innerHTML=opts;$('#dcto').innerHTML=opts;
+ function summ(){let i0=+$('#dcfrom').value,i1=+$('#dcto').value;if(i0>i1)[i0,i1]=[i1,i0];const d=dec(R[i0],R[i1]),z=R[i1];
+  const sh=k=>nf(Math.abs(d[k])/(Math.abs(d.ny)+Math.abs(d.fx)+Math.abs(d.b)||1)*100,0)+'%';
+  $('#dck').innerHTML=[[fmt(val(d,'tot')),`variação do Cepea (${ymLab(R[i0].ym)} → ${ymLab(z.ym)})`],[fmt(val(d,'ny')),'veio da bolsa de NY'],[fmt(val(d,'fx')),'veio do dólar'],[fmt(val(d,'b')),'veio do diferencial']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  const big=['ny','fx','b'].sort((p,q)=>Math.abs(d[q])-Math.abs(d[p]))[0],NM={ny:'a bolsa de Nova York',fx:'o dólar',b:'o diferencial'};
+  $('#dct').innerHTML=`<p>De ${ymLab(R[i0].ym)} a ${ymLab(z.ym)}, o arábica no Cepea foi de R$ ${nf(R[i0].p)} para R$ ${nf(z.p)} por saca. Quem mais pesou foi <b>${NM[big]}</b> (${sh(big)} do movimento). NY passou de US$ ${nf(R[i0].ny)} para US$ ${nf(z.ny)} por saca; o dólar, de R$ ${nf(R[i0].fx,2)} para R$ ${nf(z.fx,2)}; o diferencial, de US$ ${nf(R[i0].b)} para US$ ${nf(z.b)} por saca (${z.b<0?'desconto do físico brasileiro sobre a bolsa':'prêmio do físico brasileiro sobre a bolsa'}).</p><p><b>Como ler:</b> diferencial subindo (verde para cima) quer dizer que o físico ficou mais firme que a bolsa, em geral por oferta curta no Brasil ou produtor segurando a venda; diferencial caindo quer dizer físico sobrando ou pressão de colheita. Dólar subindo aumenta o preço em reais mesmo com a bolsa parada.</p>`;}
+ $('#dcfrom').onchange=summ;$('#dcto').onchange=summ;
  watch('#dc1',draw);
- // leitura: últimos 12 meses fechados e último mês fechado
- const iz=R.length-2,z=R[iz],y12=dec(R[iz-12],z),m1=dec(R[iz-1],z),sh=(d,k)=>nf(Math.abs(d[k])/(Math.abs(d.ny)+Math.abs(d.fx)+Math.abs(d.b))*100,0)+'%';
- const sg=v=>(v>=0?'+':'−')+'R$ '+nf(Math.abs(v));
- $('#dck').innerHTML=[[sg(y12.tot),`variação do Cepea em 12 meses (${ymLab(R[iz-12].ym)} → ${ymLab(z.ym)})`],[sg(y12.ny),'veio da bolsa de NY'],[sg(y12.fx),'veio do dólar'],[sg(y12.b),'veio do diferencial']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
- const big=['ny','fx','b'].sort((p,q)=>Math.abs(y12[q])-Math.abs(y12[p]))[0],NM={ny:'a bolsa de Nova York',fx:'o dólar',b:'o diferencial'};
- $('#dct').innerHTML=`<p>Em 12 meses até ${ymLab(z.ym)}, o arábica no Cepea foi de R$ ${nf(y12.a0.p)} para R$ ${nf(z.p)} por saca. Quem mais pesou foi <b>${NM[big]}</b> (${sh(y12,big)} do movimento). NY passou de US$ ${nf(y12.a0.ny)} para US$ ${nf(z.ny)} por saca; o dólar, de R$ ${nf(y12.a0.fx,2)} para R$ ${nf(z.fx,2)}; o diferencial, de US$ ${nf(y12.a0.b)} para US$ ${nf(z.b)} por saca (${z.b<0?'o físico brasileiro está com desconto sobre a bolsa':'o físico brasileiro está com prêmio sobre a bolsa'}).</p><p>No último mês fechado (${ymLab(R[iz-1].ym)} → ${ymLab(z.ym)}): Cepea ${sg(m1.tot)}, sendo NY ${sg(m1.ny)}, dólar ${sg(m1.fx)} e diferencial ${sg(m1.b)}.</p><p><b>Como ler:</b> diferencial subindo (barra verde para cima) quer dizer que o físico ficou mais firme que a bolsa, em geral por oferta curta no Brasil ou produtor segurando a venda; diferencial caindo quer dizer físico sobrando ou pressão de colheita. Dólar subindo aumenta o preço em reais mesmo com a bolsa parada.</p>`;
 })();
 /* viés de preço */
 (()=>{const kcA=S.kc,kL=last(kcA),k3=kcA[kcA.length-4],k12=kcA[kcA.length-13];
@@ -1091,6 +1100,8 @@ drawBX();group('bn',()=>drawBX());
   $('#news').innerHTML=it.map(r=>`<div class="nw"><div class="m">${dd(r[0])} · ${esc(r[1])}</div><a href="${r[3]}" target="_blank" rel="noopener">${esc(r[2])}</a>${r[4]?`<div>${esc(r[4])}</div>`:''}</div>`).join('');
   $('#newsn').textContent=`Lista atualizada em ${dd(N.upd)}. Os resumos são nossos; a matéria completa está no link.`;}
 })();
+/* esconde os textos "O que é" atrás de um botão */
+document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChild;if(!b||b.tagName!=='B'||!/^O que é/.test(b.textContent))return;const d=document.createElement('details');d.className='wq';d.innerHTML='<summary>O que são os dados</summary>';p.parentNode.insertBefore(d,p);d.appendChild(p);b.remove();p.innerHTML=p.innerHTML.replace(/^\s+/,'');p.style.marginTop='0'});
 (()=>{const tabs=[...document.querySelectorAll('.tab')],grps=[...document.querySelectorAll('.grp')];
  const show=g=>{grps.forEach(x=>x.hidden=x.dataset.grp!==g);tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.g===g));window.dispatchEvent(new Event('resize'))};
  tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.g);history.replaceState(null,'','#g-'+t.dataset.g);$('#g-'+t.dataset.g).scrollIntoView({block:'start'})}));
