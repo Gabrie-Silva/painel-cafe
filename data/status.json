@@ -1,0 +1,67 @@
+{
+ "fred": {
+  "quando": "2026-12-07",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-07"
+ },
+ "kc": {
+  "quando": "2026-12-07",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-07"
+ },
+ "usda": {
+  "quando": "2026-12-07",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-07"
+ },
+ "cftc": {
+  "quando": "2026-12-07",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-07"
+ },
+ "comex": {
+  "quando": "2026-12-07",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-07"
+ },
+ "fert": {
+  "quando": "2026-12-07",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-07"
+ },
+ "ice": {
+  "quando": "2026-12-07",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-07"
+ },
+ "cepea": {
+  "quando": "2026-12-07",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-07"
+ },
+ "clima": {
+  "quando": "2026-12-07",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-07"
+ },
+ "oni": {
+  "quando": "2026-12-07",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-07"
+ },
+ "curva": {
+  "quando": "2026-12-07",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-07"
+ },
+ "insumos": {
+  "quando": "2026-12-07",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-07"
+ },
+ "analogo": {
+  "quando": "2026-12-07",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-07"
+ }
+}
