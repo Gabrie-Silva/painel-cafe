@@ -202,8 +202,11 @@ def fetch_cepea():
         for r in range(sh.nrows):
             d, brl, usd = (sh.cell_value(r, c) if c < sh.ncols else None for c in (0, 1, 2))
             if not isinstance(d, str) or len(d) != 10 or d[2] != '/': continue
-            try: brl, usd = float(str(brl).replace('.', '').replace(',', '.')), float(str(usd).replace('.', '').replace(',', '.'))
+            # xlrd devolve número (1626.18) ou texto ("1.626,18"): só o texto passa pela troca de separador
+            num = lambda v: float(v) if isinstance(v, (int, float)) else float(str(v).replace('.', '').replace(',', '.'))
+            try: brl, usd = num(brl), num(usd)
             except Exception: continue
+            if not (10 < brl < 6000 and 1 < usd < 1500): continue  # trava contra erro de escala
             m.setdefault(d[6:] + d[3:5], []).append((brl, usd))
         for k, v in m.items():
             P[sid][k] = f'{k}:{round(st.mean(x[0] for x in v),1)}:{round(st.mean(x[1] for x in v),1)}'

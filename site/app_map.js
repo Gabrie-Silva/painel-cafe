@@ -16,7 +16,7 @@ const E=[
 {n:'Consumidor',f:'Consumidor',s:4,tam:'21,4 mi sacas em 2025, 2º maior consumidor do mundo; 4,82 kg de torrado por pessoa ao ano (ABIC).',pl:'Lares e consumo fora do lar.',conc:1,concT:'Pulverizado.',mg:null,mgV:'n/a',mgT:'Não se aplica. Paga R$ 22,93 por 500 g no mercado (jul/2026) e R$ 9,61 pelo cafezinho em São Paulo.',bar:null,barT:'Não se aplica.',cap:'—',pod:2,podT:'Baixo individualmente. O varejo repassa o grão com atraso: em cinco anos a matéria-prima subiu 212% e o preço ao consumidor 116% (ABIC).',sh:'n/a',reg:'Nacional.'}
 ];
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pct=v=>(v<0?'−':'')+Math.abs(v).toFixed(0)+'%', brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+const pct=v=>(v<0?'−':'')+Math.abs(v).toFixed(0)+'%', brl=v=>Math.round(v).toLocaleString('pt-BR')+' R$';
 const tip=$('#tip');
 const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'};
 const hideTip=()=>{tip.style.display='none'};
