@@ -85,7 +85,8 @@ ul.src a{color:var(--ink)}
 .tab{font:inherit;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grp[hidden]{display:none}
-.subnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px);display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.topnav{position:sticky;top:0;z-index:7;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(4vw,16px)}.topnav .tabs{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.topnav .tab{white-space:nowrap;flex:none}section.band{scroll-margin-top:calc(var(--navh,56px) + 48px)}
+.subnav{position:sticky;top:var(--navh,56px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px);display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
 .subnav a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--r2);padding-bottom:1px}
 .subnav b{color:var(--mute);font-weight:700;margin-right:4px}
 </style>
@@ -93,9 +94,10 @@ ul.src a{color:var(--ink)}
 <header class="band top"><div class="wrap">
 <h1>Painel do café arábica: cadeia, preços, oferta, fundos e margem do produtor</h1>
 <p class="lede">Tudo o que move o preço do café num lugar só, com histórico longo e foco no arábica e no Sul de Minas. Cada seção explica o que é o dado, de onde vem e como ler. Passe o mouse (ou toque) nos gráficos para ver os valores.</p>
-<nav class="tabs" role="tablist"><button class="tab" role="tab" data-g="sobre" aria-selected="false">Sobre nós</button><button class="tab" role="tab" data-g="visao" aria-selected="true">Visão geral</button><button class="tab" role="tab" data-g="bolsa" aria-selected="false">Preços e bolsa</button><button class="tab" role="tab" data-g="sd" aria-selected="false">Oferta e demanda</button><button class="tab" role="tab" data-g="prod" aria-selected="false">Produção no Brasil</button><button class="tab" role="tab" data-g="clima" aria-selected="false">Clima</button><button class="tab" role="tab" data-g="produtor" aria-selected="false">Produtor e cadeia</button><button class="tab" role="tab" data-g="fontes" aria-selected="false">Fontes</button></nav>
+
 <p class="note" id="upd"></p>
 </div></header>
+<div class="topnav"><nav class="tabs" role="tablist"><button class="tab" role="tab" data-g="sobre" aria-selected="false">Sobre nós</button><button class="tab" role="tab" data-g="visao" aria-selected="true">Visão geral</button><button class="tab" role="tab" data-g="bolsa" aria-selected="false">Preços e bolsa</button><button class="tab" role="tab" data-g="sd" aria-selected="false">Oferta e demanda</button><button class="tab" role="tab" data-g="prod" aria-selected="false">Produção no Brasil</button><button class="tab" role="tab" data-g="clima" aria-selected="false">Clima</button><button class="tab" role="tab" data-g="produtor" aria-selected="false">Produtor e cadeia</button><button class="tab" role="tab" data-g="fontes" aria-selected="false">Fontes</button></nav></div>
 
 <div class="grp" id="g-sobre" data-grp="sobre" hidden><div class="subnav"><b>Sobre nós:</b><a href="#quem">Quem somos</a><a href="#objetivo">Nosso objetivo</a><a href="#contato">Contato</a></div>
 <style>.about{max-width:46em;font-size:17px;line-height:1.6}.about p{margin:0 0 12px}.about ul{margin:0 0 12px;padding-left:20px}.about li{margin:6px 0}.about a{color:var(--ink)}.ctc{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:12px;margin:12px 0}.ctc a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);text-decoration:none;background:var(--panel)}.ctc a b{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-bottom:2px}.ctc a:hover{border-color:var(--ink)}</style>
@@ -109,8 +111,8 @@ ul.src a{color:var(--ink)}
 <h2>Nosso objetivo</h2>
 <p>Responder de forma direta as dúvidas que mais pesam no bolso do produtor, sem floreio. Sem achismo: só dados, cada um com a fonte e a data.</p>
 <ul>
-<li><a href="#bias"><b>Viés de Preço da Casa</b></a>: para onde tende o preço do arábica em dólar, no curto prazo (até março) e no médio prazo (até a colheita), com os motivos de cada lado.</li>
-<li><a href="#tpk"><b>Trava com insumo</b></a>: se é ou não momento de travar a compra de adubo com café, comparando quantas sacas pagam uma tonelada hoje com o histórico.</li>
+<li><a href="#vies"><b>Viés de Preço da Casa</b></a>: para onde tende o preço do arábica em dólar, no curto prazo (até março) e no médio prazo (até a colheita), com os motivos de cada lado.</li>
+<li><a href="#trava"><b>Trava com insumo</b></a>: se é ou não momento de travar a compra de adubo com café, comparando quantas sacas pagam uma tonelada hoje com o histórico.</li>
 </ul>
 </div></section>
 <section class="band" id="contato"><div class="wrap about">
@@ -125,19 +127,37 @@ ul.src a{color:var(--ink)}
 </div></section>
 </div>
 <div class="grp" id="g-visao" data-grp="visao"><div class="subnav"><b>Visão geral:</b><a href="#painel">Resumo</a><a href="#relatorios">Relatórios</a><a href="#noticias">Notícias da região</a></div>
-<style>a.kpi{display:block;color:inherit;text-decoration:none;border-radius:10px}a.kpi:hover b,a.kpi:focus b{text-decoration:underline}a.kpi .go{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--ink)}.kpi b .vt{display:block;white-space:normal;font-size:22px;line-height:1.15}.kpi .vd{display:inline-block;font-size:13px;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:4px}.vd.ok{background:#dff3e4;color:#14532d}.vd.nt{background:#eceff3;color:#374151}.vd.wt{background:#fde8d8;color:#7c2d12}.rng{margin:4px 0 6px;font-size:14px;color:var(--mute)}.rng select,select.segsel{font:inherit;font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}select.segsel{font-weight:700}details.wq{margin:6px 0 10px}details.wq>summary{display:inline-block;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mute);background:var(--bg)}details.wq>summary::-webkit-details-marker{display:none}details.wq[open]>summary{margin-bottom:8px}.nw{border-top:1px solid var(--line);padding:12px 0}.nw .m{font-size:13px;color:var(--mute)}.nw a{font-weight:700}.biasrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}.bias{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel)}.bias .h{font-size:13px;color:var(--mute)}.bias .v{font-size:30px;font-weight:800;margin:4px 0 6px}.bias .up{color:var(--s3)}.bias .dn{color:var(--cherry)}.bias .fl{color:var(--mute)}.sg{font-weight:700;white-space:nowrap}.sg.up{color:var(--s3)}.sg.dn{color:var(--cherry)}.sg.fl{color:var(--mute)}.kpis{grid-template-columns:repeat(auto-fit,minmax(14em,1fr))!important;column-gap:22px}.kpi b{font-size:clamp(24px,2.6vw,34px)!important;white-space:nowrap}</style>
+<style>.enp{border:2px solid var(--ink);border-radius:12px;padding:16px 18px;margin:14px 0 18px;background:var(--panel)}.enpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}.enpg b{display:block;font-size:16px}.enpg .sg{display:inline-block;margin:4px 0}.enpg p{margin:4px 0 0;font-size:15px}.obj{font-size:19px;line-height:1.45;max-width:44em;margin:4px 0 14px}.sumrow{grid-template-columns:repeat(auto-fit,minmax(16em,1fr))}a.bias.sumc{display:block;color:inherit;text-decoration:none}a.bias.sumc:hover{border-color:var(--ink)}a.bias.sumc .go{display:block;margin-top:6px;font-size:13px;font-weight:700}h4.vh{font-size:18px;margin:22px 0 4px}h2 .wqb,h3 .wqb{font:inherit;font-size:14px;font-weight:700;vertical-align:middle;margin-left:12px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;letter-spacing:0}.wqb[aria-expanded="true"]{background:var(--ink);color:var(--bg)}details.wq.nosum>summary{display:none}a.kpi{display:block;color:inherit;text-decoration:none;border-radius:10px}a.kpi:hover b,a.kpi:focus b{text-decoration:underline}a.kpi .go{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--ink)}.kpi b .vt{display:block;white-space:normal;font-size:22px;line-height:1.15}.kpi .vd{display:inline-block;font-size:13px;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:4px}.vd.ok{background:#dff3e4;color:#14532d}.vd.nt{background:#eceff3;color:#374151}.vd.wt{background:#fde8d8;color:#7c2d12}.rng{margin:4px 0 6px;font-size:14px;color:var(--mute)}.rng select,select.segsel{font:inherit;font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}select.segsel{font-weight:700}details.wq{margin:6px 0 10px}details.wq>summary{display:inline-block;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mute);background:var(--bg)}details.wq>summary::-webkit-details-marker{display:none}details.wq[open]>summary{margin-bottom:8px}.nw{border-top:1px solid var(--line);padding:12px 0}.nw .m{font-size:13px;color:var(--mute)}.nw a{font-weight:700}.biasrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}.bias{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel)}.bias .h{font-size:13px;color:var(--mute)}.bias .v{font-size:30px;font-weight:800;margin:4px 0 6px}.bias .up{color:var(--s3)}.bias .dn{color:var(--cherry)}.bias .fl{color:var(--mute)}.sg{font-weight:700;white-space:nowrap}.sg.up{color:var(--s3)}.sg.dn{color:var(--cherry)}.sg.fl{color:var(--mute)}.kpis{grid-template-columns:repeat(auto-fit,minmax(14em,1fr))!important;column-gap:22px}.kpi b{font-size:clamp(24px,2.6vw,34px)!important;white-space:nowrap}</style>
 <section class="band" id="painel"><div class="wrap">
-<h2>Resumo para o produtor da região</h2>
+<h2>Resumo</h2>
+<p class="obj">Em um minuto: para onde vai o preço do arábica do Brasil em dólar, no curto e no médio prazo, e se é hora de travar o adubo com café.</p>
+<div class="biasrow sumrow" id="sumc"></div>
+<h3 id="vies" style="margin-top:30px">Viés de Preço da Casa, ponto a ponto</h3>
+<p class="note" style="margin-top:0">Preço do arábica do Brasil em dólar = preço da bolsa de Nova York + diferencial (quanto o café brasileiro vale acima ou abaixo da bolsa). Olhamos as duas partes separadas e juntamos no fim. O dólar (câmbio) não entra no viés: ele muda o preço em reais, mas não o preço do café.</p>
+<h4 class="vh">1. Bolsa de Nova York</h4>
+<div class="biasrow" id="biasny"></div>
+<div class="scroll"><table id="drvny"></table></div>
+<h4 class="vh">2. Diferencial do café do Brasil sobre a bolsa</h4>
+<div class="biasrow" id="biasdf"></div>
+<div class="scroll"><table id="drvdf"></table></div>
+<p class="note">▲ puxa para cima · ▼ puxa para baixo · ■ neutro. Curto prazo = até março de 2027. Médio prazo = até a colheita de 2027 (junho e julho), quando o tamanho da safra brasileira fica conhecido. Em cada parte, o viés é a soma dos sinais: +2 ou mais = alta, −2 ou menos = baixa, entre os dois = lateral. No resultado final, bolsa e diferencial se somam: se um aponta alta e o outro baixa, o resultado é lateral. Leitura feita com dados públicos; a decisão é de cada produtor.</p>
+<h3 id="trava" style="margin-top:30px">Trava com insumo: é hora?</h3>
+<div id="trv"></div>
+<details class="wq" open><summary>Como decidimos a trava</summary>
+<p class="note" style="margin-top:6px">Travar é trocar café por adubo com o preço fixado hoje (troca, barter ou compra do adubo com venda do café no mesmo dia). Olhamos três pontos, e cada um soma +1 (travar), 0 ou −1 (esperar):</p>
+<ol class="note"><li><b>Relação de troca histórica:</b> quantas sacas pagam 1 tonelada de 20-00-20 hoje, comparado com todos os meses desde 2011. Entre os 35% meses mais baratos = +1; entre os 35% mais caros = −1.</li><li><b>Viés do preço do café</b> (curto prazo, em dólar): baixa = +1 (o café pode valer menos depois); alta = −1.</li><li><b>Viés do preço do adubo</b> (curto prazo, em dólar): alta = +1 (o adubo pode subir); baixa = −1.</li></ol>
+<p class="note">Soma +2 ou +3: travar agora. +1: travar uma parte (por exemplo, metade do adubo da safra). 0: comprar só o necessário. −1 ou menos: esperar. Café e adubo são cotados em dólar, então o câmbio mexe nos dois quase igual e não muda a decisão.</p></details>
+<h4 class="vh">Viés do preço do adubo</h4>
+<div class="biasrow" id="biasins"></div>
+<div class="scroll"><table id="drvins"></table></div>
+<details class="wq"><summary>O que pesa no preço do adubo</summary>
+<ul class="note"><li><b>Custo de produção:</b> gás natural (ureia e amônia), enxofre e rocha fosfática (MAP, DAP), minas de potássio.</li><li><b>Oferta dos grandes exportadores:</b> China (cotas de exportação de ureia e fosfato), Rússia, Oriente Médio, Canadá e Belarus; sanções e guerras.</li><li><b>Procura:</b> leilões de compra da Índia (ureia), plantio de soja e milho no Brasil (o país mais importa entre julho e outubro) e nos EUA (março a maio).</li><li><b>Frete marítimo e estoque nos portos brasileiros.</b></li><li><b>Preço futuro</b> da ureia na bolsa (CME).</li></ul>
+<p class="note">Entram no viés de forma automática: direção da ureia, gás natural, época do ano, nível x histórico e potássio. China, Índia e frete ainda são acompanhados pelas notícias, sem nota automática.</p></details>
+<h3 style="margin-top:30px">Para o produtor da região</h3>
 <div class="kpis" id="tpk"></div>
 <p class="note" id="tpn"></p>
 <h3 style="margin-top:26px">Números-chave do mercado</h3>
 <div class="kpis" id="kpis"></div>
-<h3 style="margin-top:26px">Viés de Preço da Casa</h3>
-<p class="note" style="margin-top:0">Para onde tende o preço do arábica em dólar (bolsa de Nova York), no curto e no médio prazo, e por quê.</p>
-<div class="biasrow" id="bias"></div>
-<h3 style="margin-top:22px">Os fatores, um a um</h3>
-<div class="scroll"><table id="drv"></table></div>
-<p class="note">▲ puxa o preço para cima · ▼ puxa para baixo · ■ neutro. Curto prazo = até março de 2027 (entressafra, florada já definida). Médio prazo = até a colheita de 2027 (junho e julho), quando o tamanho da safra brasileira passa a ser conhecido. O viés de cada prazo é a soma dos sinais: +2 ou mais = alta, −2 ou menos = baixa, entre os dois = lateral. Leitura de mercado feita com dados públicos; a decisão é de cada produtor.</p>
 </div></section>
 <section class="band" id="relatorios" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Destaques dos relatórios mais recentes</h2>
@@ -152,11 +172,11 @@ ul.src a{color:var(--ink)}
 <p class="note" id="newsn"></p>
 </div></section>
 </div>
-<div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e basis</a><a href="#decomp">O que moveu o preço</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Curva e spreads</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Fundos (COT)</a></div>
+<div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e diferencial</a><a href="#decomp">O que moveu o preço</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Preço por data de entrega</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Apostas dos fundos</a></div>
 <section class="band" id="precos" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Preços: físico no Brasil e bolsa internacional</h2>
-<p class="lede"><b>O que é:</b> o <b>indicador Cepea/Esalq do arábica</b> é o preço médio pago pela saca de 60 kg do arábica tipo 6, bebida dura, posto na cidade de São Paulo. É a principal referência do mercado físico brasileiro. O <b>indicador do robusta/conilon</b> é o tipo 6, peneira 13 acima, posto no Espírito Santo. Os preços internacionais são as médias mensais do FMI: "outros suaves" (arábica lavado da América Central e Colômbia, que acompanha a bolsa de Nova York, ICE contrato C) e robusta (que acompanha a bolsa de Londres). O câmbio é a média mensal do real por dólar. O <b>basis</b> é a diferença entre o preço do físico no Brasil (Cepea, convertido para US¢ por libra-peso) e o contrato futuro de Nova York (ICE, primeiro vencimento). Basis negativo significa que o café brasileiro vale menos que a bolsa (normal, porque o contrato C é de arábica lavado entregue nos EUA); basis menos negativo ou positivo indica físico forte no Brasil, produtor segurando café ou demanda firme. Para comparar épocas, use o <b>basis em % de NY</b>: em centavos o desconto cresce quando a bolsa sobe, mesmo sem mudança real; em % a média desde 2000 é de cerca de −20%.</p>
-<div class="ctl" role="group" aria-label="Série de preço"><button class="seg" data-pp="0" aria-pressed="true">Brasil, R$/saca</button><button class="seg" data-pp="1" aria-pressed="false">Brasil, US$/saca</button><button class="seg" data-pp="2" aria-pressed="false">Internacional, US¢/libra-peso</button><button class="seg" data-pp="3" aria-pressed="false">Câmbio R$/US$</button><button class="seg" data-pp="4" aria-pressed="false">Basis: físico Brasil − NY</button><button class="seg" data-pp="5" aria-pressed="false">Basis em % de NY</button></div>
+<p class="lede"><b>O que é:</b> o <b>indicador Cepea/Esalq do arábica</b> é o preço médio pago pela saca de 60 kg do arábica tipo 6, bebida dura, posto na cidade de São Paulo. É a principal referência do mercado físico brasileiro. O <b>indicador do robusta/conilon</b> é o tipo 6, peneira 13 acima, posto no Espírito Santo. Os preços internacionais são as médias mensais do FMI: "outros suaves" (arábica lavado da América Central e Colômbia, que acompanha a bolsa de Nova York, ICE contrato C) e robusta (que acompanha a bolsa de Londres). O câmbio é a média mensal do real por dólar. O <b>diferencial</b> é a diferença entre o preço do físico no Brasil (Cepea, convertido para US¢ por libra-peso) e o contrato futuro de Nova York (ICE, primeiro vencimento). Diferencial negativo significa que o café brasileiro vale menos que a bolsa (normal, porque o contrato C é de arábica lavado entregue nos EUA); diferencial menos negativo ou positivo indica físico forte no Brasil, produtor segurando café ou demanda firme. Para comparar épocas, use o <b>diferencial em % de NY</b>: em centavos o desconto cresce quando a bolsa sobe, mesmo sem mudança real; em % a média desde 2000 é de cerca de −20%.</p>
+<div class="ctl" role="group" aria-label="Série de preço"><button class="seg" data-pp="0" aria-pressed="true">Brasil, R$/saca</button><button class="seg" data-pp="1" aria-pressed="false">Brasil, US$/saca</button><button class="seg" data-pp="2" aria-pressed="false">Internacional, US¢/libra-peso</button><button class="seg" data-pp="3" aria-pressed="false">Câmbio R$/US$</button><button class="seg" data-pp="4" aria-pressed="false">Diferencial: físico Brasil − NY</button><button class="seg" data-pp="5" aria-pressed="false">Diferencial em % de NY</button></div>
 <div class="legend" id="lgp"></div>
 <div class="fig chart" id="p1" style="height:340px"><svg></svg></div>
 <p class="note">Fontes: Cepea/Esalq (média mensal dos indicadores diários, jan/2000 em diante); ICE contrato C, primeiro vencimento (média mensal dos fechamentos diários, via Yahoo Finance); FMI via FRED (PCOFFOTMUSDM e PCOFFROBUSDM); Fed via FRED (DEXBZUS). 1 saca = 132,28 libras-peso.</p>
@@ -184,7 +204,7 @@ ul.src a{color:var(--ink)}
 </div></section>
 <section class="band" id="oic"><div class="wrap">
 <h2>Diferencial entre os grupos de café da OIC</h2>
-<p class="lede"><b>O que é:</b> a Organização Internacional do Café (OIC) publica todo dia o preço de quatro grupos: Suaves Colombianos, Outros Suaves (América Central, Peru, Etiópia), Naturais Brasileiros (o seu café) e Robustas. O diferencial entre eles mostra o valor relativo do arábica brasileiro. <b>Por que importa:</b> quando o robusta encarece, as torrefações têm menos espaço para trocar o arábica brasileiro por ele no blend, e o seu preço fica sustentado. Quando os suaves sobem em relação ao Brasil, o café brasileiro fica barato na comparação e ganha espaço na mistura. O diferencial também ajuda a prever o basis (Cepea contra NY).</p>
+<p class="lede"><b>O que é:</b> a Organização Internacional do Café (OIC) publica todo dia o preço de quatro grupos: Suaves Colombianos, Outros Suaves (América Central, Peru, Etiópia), Naturais Brasileiros (o seu café) e Robustas. O diferencial entre eles mostra o valor relativo do arábica brasileiro. <b>Por que importa:</b> quando o robusta encarece, as torrefações têm menos espaço para trocar o arábica brasileiro por ele no blend, e o seu preço fica sustentado. Quando os suaves sobem em relação ao Brasil, o café brasileiro fica barato na comparação e ganha espaço na mistura. O diferencial também ajuda a prever o diferencial (Cepea contra NY).</p>
 <div class="ctl" role="group" aria-label="Vista"><button class="seg" data-oc="0" aria-pressed="true">Preço de cada grupo</button><button class="seg" data-oc="1" aria-pressed="false">Diferenciais</button></div>
 <div class="legend" id="lgo"></div>
 <div class="fig chart" id="oc1" style="height:340px"><svg></svg></div>
@@ -192,18 +212,18 @@ ul.src a{color:var(--ink)}
 <p class="note">Fonte: OIC, ICO Indicator Prices (I-CIP), média mensal dos preços diários em US¢/lb, conferida em cada boletim mensal desde <span id="oc0"></span>. <a href="https://ico.org/resources/public-market-information/">Boletins da OIC</a></p>
 </div></section>
 <section class="band" id="curva"><div class="wrap">
-<h2>Curva de NY e spread entre vencimentos</h2>
-<p class="lede"><b>O que é:</b> o contrato C de Nova York tem vencimentos em março, maio, julho, setembro e dezembro. A <b>curva</b> mostra o preço de cada vencimento hoje. O <b>spread</b> é o vencimento mais próximo menos o seguinte. Spread positivo (curva descendo, "invertida" ou backwardation) significa que o mercado paga mais pelo café agora do que daqui a alguns meses: falta café disponível, estoque certificado baixo, ninguém quer carregar estoque. Spread negativo (curva subindo, contango) é o normal com oferta folgada: o vencimento longo paga o custo de armazenar e financiar o café. É o melhor termômetro do aperto de curto prazo e conversa diretamente com o estoque certificado da ICE.</p>
+<h2>Bolsa de NY: preço para cada data de entrega</h2>
+<p class="lede"><b>O que é:</b> o contrato C de Nova York tem vencimentos em março, maio, julho, setembro e dezembro. A <b>curva</b> mostra o preço de cada vencimento hoje. A <b>diferença entre datas</b> é o vencimento mais próximo menos o seguinte. Diferença positiva (curva descendo, "invertida") significa que o mercado paga mais pelo café agora do que daqui a alguns meses: falta café disponível, estoque certificado baixo, ninguém quer carregar estoque. Diferença negativa (curva subindo) é o normal com oferta folgada: o vencimento longo paga o custo de armazenar e financiar o café. É o melhor termômetro do aperto de curto prazo e conversa diretamente com o estoque certificado da ICE.</p>
 <div class="two">
 <div><h3>Curva de hoje, US¢/lb</h3><div class="fig chart" id="cv1"><svg></svg></div></div>
 <div><h3>Spreads entre vencimentos, US¢/lb</h3><div class="legend"><i style="background:var(--s1)"></i>1º − 2º vencimento (hoje Dez/26 − Mar/27) <i style="background:var(--s2);margin-left:10px"></i>2º − 3º vencimento (hoje Mar/27 − Mai/27)</div><div class="fig chart" id="cv2"><svg></svg></div></div>
 </div>
 <p class="lede" id="cvt"></p>
-<p class="note">Fonte: ICE Futures U.S. via Yahoo Finance (fechamento diário de cada vencimento; série semanal desde dez/2024, que é o histórico disponível dos contratos ainda abertos). Com a atualização automática, o spread do 1º contra o 2º vencimento passa a ser gravado todo dia e a série fica mais longa.</p>
+<p class="note">Fonte: ICE Futures U.S. via Yahoo Finance (fechamento diário de cada vencimento; série semanal desde dez/2024, que é o histórico disponível dos contratos ainda abertos). Com a atualização automática, a diferença entre o 1º e o 2º vencimento passa a ser gravado todo dia e a série fica mais longa.</p>
 </div></section>
 <section class="band" id="estoques" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Estoques certificados de arábica na bolsa de Nova York (ICE)</h2>
-<p class="lede"><b>O que é:</b> o café que já passou pela classificação da ICE e está guardado em armazéns credenciados nos EUA e na Europa, pronto para ser entregue contra o contrato C. É o café "disponível" para a bolsa. Estoque baixo deixa o contrato mais perto do vencimento caro (backwardation) e sustenta o preço. Estoque subindo sinaliza oferta chegando. A fila "aguardando classificação" mostra o café que deve entrar nos estoques nas próximas semanas.</p>
+<p class="lede"><b>O que é:</b> o café que já passou pela classificação da ICE e está guardado em armazéns credenciados nos EUA e na Europa, pronto para ser entregue contra o contrato C. É o café "disponível" para a bolsa. Estoque baixo deixa o contrato mais perto do vencimento caro e sustenta o preço. Estoque subindo sinaliza oferta chegando. A fila "aguardando classificação" mostra o café que deve entrar nos estoques nas próximas semanas.</p>
 <div class="kpis" id="icek"></div>
 <div class="ctl" role="group" aria-label="Estoques"><button class="seg" data-ic="0" aria-pressed="true">Total certificado</button><button class="seg" data-ic="1" aria-pressed="false">Por mês do ano (sazonalidade)</button></div>
 <div class="legend" id="lgi"></div>
@@ -224,13 +244,13 @@ ul.src a{color:var(--ink)}
 <div class="grp" id="g-sd" data-grp="sd" hidden><div class="subnav"><b>Oferta e demanda:</b><a href="#mundo">Mundo e Brasil</a><a href="#stu">Estoque/uso x preço</a><a href="#balanco">Balanço Brasil</a><a href="#export">Exportações</a><a href="#comerc">Colheita e vendas</a></div>
 <section class="band" id="mundo" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Oferta e demanda mundial (USDA)</h2>
-<p class="lede"><b>O que é:</b> o balanço mundial do Departamento de Agricultura dos EUA (USDA), revisado em junho e dezembro. Mostra a produção por país e por espécie, o consumo, as exportações e o estoque final de cada ano-safra. O <b>estoque/consumo (stock-to-use)</b> é o estoque final dividido pelo consumo do ano: quanto menor, mais apertado está o mercado e mais o preço reage a qualquer quebra de safra. É um dos melhores indicadores de longo prazo para o nível de preço.</p>
+<p class="lede"><b>O que é:</b> o balanço mundial do Departamento de Agricultura dos EUA (USDA), revisado em junho e dezembro. Mostra a produção por país e por espécie, o consumo, as exportações e o estoque final de cada ano-safra. O <b>estoque/consumo</b> é o estoque final dividido pelo consumo do ano: quanto menor, mais apertado está o mercado e mais o preço reage a qualquer quebra de safra. É um dos melhores indicadores de longo prazo para o nível de preço.</p>
 <div class="two">
 <div><h3>Produção e consumo, milhões de sacas</h3>
 <div class="ctl" role="group" aria-label="Mundo"><button class="seg" data-wm="0" aria-pressed="true">Mundo: produção x consumo</button><button class="seg" data-wm="1" aria-pressed="false">Mundo: produção de arábica x robusta</button><button class="seg" data-wm="2" aria-pressed="false">Brasil: produção x consumo</button><button class="seg" data-wm="3" aria-pressed="false">Brasil: produção de arábica x robusta</button></div>
 <div class="legend" id="lgw"></div>
 <div class="fig chart" id="w1"><svg></svg></div></div>
-<div><h3>Estoque final ÷ consumo (stock-to-use)</h3>
+<div><h3>Estoque final ÷ consumo</h3>
 <div class="legend"><i style="background:var(--s1)"></i>Mundo (estoque ÷ consumo) <i style="background:var(--s2);margin-left:10px"></i>Brasil (estoque ÷ consumo + exportação)</div>
 <div class="fig chart" id="w2"><svg></svg></div>
 <p class="note">Comparar com o preço: o estoque/consumo caiu de 29% em 2013/14 para 13% em 2024/25, e o arábica em NY saiu de cerca de 140 para mais de 400 centavos por libra-peso.</p></div>
@@ -255,7 +275,7 @@ ul.src a{color:var(--ink)}
 </div></section>
 <section class="band" id="stu"><div class="wrap">
 <h2>Estoque/consumo x preço: a relação é inversa e forte no mundo, mais fraca no Brasil</h2>
-<p class="lede"><b>O que é:</b> cada ponto é um ano-safra. No eixo horizontal, o estoque final dividido pelo uso (stock-to-use); no vertical, o preço médio do arábica no mesmo ano-safra. Se a relação histórica vale, os pontos descem da esquerda para a direita: estoque apertado, preço alto. O <b>r</b> é a correlação (−1 = inversa perfeita, 0 = nenhuma relação). No mundo, o preço é o contrato C de Nova York (média de outubro a setembro, o ano-safra do USDA). No Brasil, o uso é consumo interno + exportação e o preço é o Cepea em dólar (média de julho a junho).</p>
+<p class="lede"><b>O que é:</b> cada ponto é um ano-safra. No eixo horizontal, o estoque final dividido pelo uso; no vertical, o preço médio do arábica no mesmo ano-safra. Se a relação histórica vale, os pontos descem da esquerda para a direita: estoque apertado, preço alto. O <b>r</b> é a correlação (−1 = inversa perfeita, 0 = nenhuma relação). No mundo, o preço é o contrato C de Nova York (média de outubro a setembro, o ano-safra do USDA). No Brasil, o uso é consumo interno + exportação e o preço é o Cepea em dólar (média de julho a junho).</p>
 <div class="ctl" role="group" aria-label="Recorte"><button class="seg" data-su="0" aria-pressed="true">Mundo x NY</button><button class="seg" data-su="1" aria-pressed="false">Brasil x Cepea (US$)</button><button class="seg" data-su="2" aria-pressed="false">Mundo x NY real (sem inflação)</button><button class="seg" data-su="3" aria-pressed="false">Mundo: variação x variação</button></div>
 <div class="two"><div class="fig chart" id="s1" style="height:380px"><svg></svg></div>
 <div id="stutxt" class="lede"></div></div>
@@ -357,6 +377,10 @@ ul.src a{color:var(--ink)}
 <section class="band" id="enso"><div class="wrap">
 <h2>El Niño e La Niña: o que são e como mexem com o café</h2>
 <p class="lede"><b>O que é:</b> o El Niño é o aquecimento anormal do Oceano Pacífico equatorial; a La Niña, o resfriamento. O índice usado no mundo todo é o <b>ONI</b> (Oceanic Niño Index), a anomalia de temperatura do mar na região Niño 3.4, em média móvel de 3 meses. Acima de +0,5 °C é El Niño; abaixo de −0,5 °C, La Niña; acima de +1,5 °C, El Niño forte. Eles mudam o padrão de chuva e temperatura em boa parte do mundo, inclusive nas regiões de café.</p>
+<div class="enp"><h3 style="margin-top:0">O que o El Niño de agora pode fazer com o preço</h3>
+<div class="enpg"><div><b>Bolsa de Nova York (arábica)</b><span class="sg up">▲ alta leve a moderada, médio prazo</span><p>El Niño forte costuma trazer calor e veranico ao Sul de Minas e às Matas em jan–mar, quando o grão enche, e seca na Colômbia, na América Central e no Vietnã. Menos café no mundo sustenta a bolsa. Ainda é risco, não fato: a chuva até agora está acima da média.</p></div>
+<div><b>Café do Brasil (Cepea) e diferencial</b><span class="sg up">▲ leve</span><p>Se o veranico pegar o Brasil, o arábica brasileiro fica mais disputado e o desconto sobre a bolsa diminui. Se a quebra for maior na Colômbia, o café colombiano encarece mais que o brasileiro e o efeito no diferencial fica pequeno.</p></div>
+<div><b>Sul de Minas e Três Pontas</b><span class="sg fl">■ preço sobe, volume pode cair</span><p>O risco é para o tamanho da peneira e o rendimento da safra 2027. Para o produtor, preço mais alto pode vir junto com menos sacas. Vale acompanhar a chuva de janeiro e fevereiro na aba Clima.</p></div></div></div>
 <div class="kpis" id="enk"></div>
 <div class="fig chart" id="en1" style="height:300px"><svg></svg></div>
 <h3>Probabilidade oficial de El Niño, neutro e La Niña nos próximos meses</h3>
@@ -369,7 +393,7 @@ ul.src a{color:var(--ink)}
 <div class="maps" id="enm"></div>
 <h3>Impacto provável em cada região de café</h3>
 <p class="lede">O efeito depende de <b>quando</b> a anomalia de chuva ou calor cai no calendário da lavoura (florada, enchimento ou colheita). Os cartões mostram o efeito típico; a seta de preço é o efeito provável sobre o café daquela origem se o impacto se confirmar.</p>
-<div id="enc" class="ensocards"></div>
+<div class="rng"><label>Região: <select id="encs"></select></label></div><div id="enc" class="ensocards"></div>
 <h3>O que aconteceu nos últimos El Niños e La Niñas fortes</h3>
 <p class="lede">Variação da produção na safra seguinte ao pico do evento (USDA) e do preço médio nos 12 meses seguintes contra os 12 anteriores (FMI). Lembre que bienalidade, preço e outros fatores também mexem nesses números; a tabela mostra o que aconteceu, não prova que foi só o clima.</p>
 <div class="scroll"><table id="enh"></table></div>
@@ -468,7 +492,7 @@ ul.src a{color:var(--ink)}
 <li><a href="https://ico.org/resources/coffee-market-report-statistics-section/">OIC (ICO)</a>: relatório mensal do mercado e preço composto (aberto).</li>
 <li><a href="https://www.noticiasagricolas.com.br/cotacoes/cafe">Notícias Agrícolas</a>: cotações diárias por praça e notícias (aberto).</li>
 <li><a href="https://www.barchart.com/futures/quotes/KC*0/futures-prices">Barchart</a> e <a href="https://www.investing.com/commodities/us-coffee-c">Investing.com</a>: curva de futuros de NY e Londres (aberto com limites).</li>
-<li><a href="https://www.macromicro.me/">MacroMicro</a>: gráficos prontos de estoques ICE e COT (parte aberta).</li>
+<li><a href="https://www.macromicro.me/">MacroMicro</a>: gráficos prontos de estoques da bolsa e apostas dos fundos (parte aberta).</li>
 <li>Pagas: Safras &amp; Mercado, StoneX, Hedgepoint, Bloomberg/Refinitiv, Platts e Barchart Premier têm séries completas de comercialização, curvas e diferenciais.</li>
 </ul></div>
 </div>
@@ -476,7 +500,7 @@ ul.src a{color:var(--ink)}
 <p class="lede" id="updtxt">As séries são baixadas direto das fontes oficiais e recalculadas. Datas do último dado de cada fonte estão no topo da página.</p>
 <h3 style="margin-top:26px">Quando cada dado atualiza</h3>
 <div class="scroll"><table><thead><tr><th>Dado</th><th>Frequência</th><th>Próxima atualização</th></tr></thead><tbody>
-<tr><td>Preço Cepea, bolsa NY (KC), basis, estoques ICE, chuva e previsão</td><td>Diária (dias úteis)</td><td>07/dez/2026</td></tr>
+<tr><td>Preço Cepea, bolsa NY (KC), diferencial, estoques ICE, chuva e previsão</td><td>Diária (dias úteis)</td><td>07/dez/2026</td></tr>
 <tr><td>Posição dos fundos (CFTC)</td><td>Semanal (sexta, dados de terça)</td><td>11/dez/2026</td></tr>
 <tr><td>Destaques de relatórios</td><td>Semanal</td><td>11/dez/2026</td></tr>
 <tr><td>Exportações Cecafé · comercialização Safras</td><td>Mensal</td><td>por volta de 10/dez/2026*</td></tr>
@@ -577,7 +601,7 @@ const leg=(id,items)=>{$(id).innerHTML=items.map(([c,t,dash])=>`<i style="backgr
 function niceStep(range){const raw=range/6,p=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
 function boldTip(h){const L=h.split('<br>');if(L.length<4)return h;const re=/:\s*(?:R\$|US\$)?\s*([−-]?[\d.]+(?:,\d+)?)/;const vals=L.map((l,k)=>{if(!k)return null;const m=l.replace(/<[^>]+>/g,'').match(re);return m?parseFloat(m[1].replace(/\./g,'').replace(',','.').replace('−','-')):null});const nv=vals.filter(v=>v!=null);if(nv.length<3)return h;const mx=Math.max(...nv);return L.map((l,k)=>k&&(vals[k]===mx||/Três Pontas/.test(l))&&!/^<b>/.test(l)?`<b>${l}</b>`:l).join('<br>')}
 function chart(svg,o){let {xs,series,yfmt,ymin,ymax,xlab,tipf,xevery,zero=true,bars,keep0,nomean}=o;
- const W=svg.clientWidth,H=svg.clientHeight,m={l:54,r:26,t:12,b:30};if(!W)return;
+ const W=svg.clientWidth,H=svg.clientHeight,UN=unitOf(svg,o),m={l:54,r:26,t:UN?26:12,b:30};if(!W)return;
  const n=xs.length;const stackTop=bars?xs.map((_,i)=>bars.reduce((s,b)=>s+(b.v[i]||0),0)):[];
  const vals=series.flatMap(s=>s.v).concat(stackTop).filter(v=>v!=null);
  const mean=series.length===1&&!nomean?(()=>{const v=series[0].v.filter(x=>x!=null);return v.reduce((a,b)=>a+b,0)/v.length})():null;
@@ -586,19 +610,29 @@ function chart(svg,o){let {xs,series,yfmt,ymin,ymax,xlab,tipf,xevery,zero=true,b
  if(ymin==null)ymin=lo>0&&!bars?lo-(hi-lo)*0.08:Math.min(0,lo);if(ymax==null)ymax=hi+(hi-ymin)*0.06;
  const st=niceStep(ymax-ymin);ymin=Math.floor(ymin/st)*st;ymax=Math.ceil(ymax/st)*st;
  const bw0=(W-m.l-m.r)/n,X=bars?(i=>m.l+bw0*(i+.5)):(i=>m.l+(W-m.l-m.r)*(n===1?.5:i/(n-1))),Y=v=>m.t+(H-m.t-m.b)*(1-(v-ymin)/(ymax-ymin));
- let s='';for(let v=ymin;v<=ymax+1e-9;v+=st)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${Math.abs(v)<1e-9&&zero?'stroke-width="2" style="stroke:var(--mute)"':''}/><text class="ax" x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${yfmt(v)}</text>`;
+ let s=UN?`<text class="ax" x="4" y="12" style="font-weight:700">${esc(UN)}</text>`:'';for(let v=ymin;v<=ymax+1e-9;v+=st)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${Math.abs(v)<1e-9&&zero?'stroke-width="2" style="stroke:var(--mute)"':''}/><text class="ax" x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${yfmt(v)}</text>`;
  const every=xevery||Math.ceil(n/(W<520?5:10));
  xs.forEach((x,i)=>{const l=xlab(x,i);if(l&&(xevery?true:(i%every===0||i===n-1)))s+=`<text class="ax" x="${X(i)}" y="${H-8}" text-anchor="middle">${l}</text>`});
  if(bars){const w=Math.max(2,Math.min(26,bw0-3));xs.forEach((_,i)=>{let acc=0;bars.forEach(b=>{const v=b.v[i];if(v==null||v<=0)return;const y1=Y(acc+v),y0=Y(acc);s+=`<rect x="${X(i)-w/2}" y="${y1}" width="${w}" height="${Math.max(1,y0-y1-1)}" fill="${b.c}" rx="1.5"/>`;acc+=v})})}
- if(mean!=null)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(mean)}" y2="${Y(mean)}" stroke="var(--mute)" stroke-width="1.4" stroke-dasharray="5 4"/><text class="ax" x="${W-m.r}" y="${Y(mean)-5}" text-anchor="end">média ${yfmt(mean)}</text>`;
+ if(mean!=null)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(mean)}" y2="${Y(mean)}" stroke="var(--mute)" stroke-width="1.4" stroke-dasharray="5 4"/><text class="ax" x="${W-m.r}" y="${Y(mean)-5}" text-anchor="end">média ${nf(mean,1)}</text>`;
  series.forEach(se=>{const pts=se.v.map((v,i)=>v==null?null:[X(i),Y(v)]);let d='',on=false;pts.forEach(p=>{if(!p){on=false;return}d+=(on?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1);on=true});
   s+=`<path d="${d}" fill="none" stroke="${se.c}" stroke-width="${se.w||2.2}" ${se.dash?'stroke-dasharray="5 4"':''}/>`;
   if(se.dots)pts.forEach(p=>{if(p)s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${se.dots}" fill="${se.c}" stroke="var(--bg)" stroke-width="2"/>`});});
  s+=`<line class="xh" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" stroke-width="1" style="display:none"/><rect x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent" class="hit"/>`;
  svg.innerHTML=s;const hit=svg.querySelector('.hit'),xh=svg.querySelector('.xh');
- hit.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect();const fx=(ev.clientX-r.left-m.l)/(W-m.l-m.r);const i=Math.max(0,Math.min(n-1,bars?Math.floor(fx*n):Math.round(fx*(n-1))));xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.style.display='';showTip(ev,boldTip(tipf(i))+(mean!=null?`<br><span style="opacity:.8">Média do período: ${yfmt(mean)}</span>`:''))});
+ hit.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect();const fx=(ev.clientX-r.left-m.l)/(W-m.l-m.r);const i=Math.max(0,Math.min(n-1,bars?Math.floor(fx*n):Math.round(fx*(n-1))));xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.style.display='';showTip(ev,boldTip(tipf(i))+(mean!=null?`<br><span style="opacity:.8">Média do período: ${nf(mean,1)}${UN?' '+UN:''}</span>`:''))});
  hit.addEventListener('pointerleave',()=>{xh.style.display='none';hideTip()});
 }
+/* unidade de cada gráfico (aparece no alto do eixo) */
+const UNIT={p1:()=>['R$ por saca de 60 kg','US$ por saca de 60 kg','US¢ por libra-peso','R$ por US$','US¢ por libra-peso','% sobre o preço de NY'][pp],
+ p2:()=>['R$ por saca de 60 kg','US¢ por libra-peso','vezes (arábica ÷ robusta)'][df],oc1:()=>'US¢ por libra-peso',cv1:()=>'US¢ por libra-peso',cv2:()=>'US¢ por libra-peso',
+ i1:()=>'mil sacas de 60 kg',f1:()=>cf===2?'% dos contratos em aberto':'mil contratos',w1:()=>'milhões de sacas de 60 kg',w2:()=>'% (estoque ÷ consumo)',
+ b1:()=>'milhões de sacas de 60 kg',e1:()=>['milhões de sacas (acumulado)','mil sacas por mês','US$ por saca de 60 kg'][ex],v1:()=>'% da safra',
+ bn1:()=>'% sobre o ano anterior',bn2:()=>'mil sacas de 60 kg',a1:()=>ar<2?'mil hectares':'sacas por hectare',cl1:()=>'mm de chuva acumulada',cl2:()=>'mm de chuva por dia',
+ cl5:()=>'mm de chuva por semana',cl3:()=>'mm de chuva por mês',cl4:()=>'mm de chuva (set a ago)',en1:()=>'°C acima ou abaixo do normal',
+ m1:()=>mm<2?'% (margem)':'R$ por saca de 60 kg',t1:()=>'% (margem)',in2:()=>'R$ por tonelada',in3:()=>'sacas de café por tonelada',
+ c4:()=>['sacas por hectare','% da receita','sacas por tonelada'][hm]};
+function unitOf(svg,o){if(o.unit!=null)return o.unit;const f=svg.closest('.fig');try{return f&&UNIT[f.id]?UNIT[f.id]():''}catch(e){return ''}}
 /* período editável em todos os gráficos de série no tempo */
 const RANGE={},LASTC={};
 const xDate=x=>{const s=String(x);let m;
@@ -612,7 +646,7 @@ function rangeWrap(fn,kind){return function(svg,o){const fig=svg.closest('.fig')
   LASTC[id]=()=>rangeWrap(fn,kind)(svg,o);
   const ds=o.xs.map(xDate);if(ds.some(d=>!d)||ds.length<3)return fn(svg,o);
   const span=(ds[ds.length-1]-ds[0])/3.156e10;
-  if(span*12>=2.5&&!fig.previousElementSibling?.classList?.contains('rng')){const opts=[1,3,6,12,24,36,60,120,240].filter(mo=>mo<span*12*0.95);
+  if(span*12>=2.5&&!fig.previousElementSibling?.classList?.contains('rng')){const stepMo=ds.length>1?(ds[ds.length-1]-ds[0])/2.63e9/(ds.length-1):1;const opts=(stepMo>=10?[36,60,120,240]:[1,3,6,12,24,36,60,120,240]).filter(mo=>mo<span*12*0.95&&mo>=stepMo*3);
    const lb=mo=>mo<12?`Últimos ${mo} ${mo>1?'meses':'mês'}`:`Últimos ${mo/12} ano${mo>12?'s':''}`;
    const w=document.createElement('div');w.className='rng';w.innerHTML=`<label>Período: <select>${opts.map(mo=>`<option value="${mo}">${lb(mo)}</option>`).join('')}<option value="0" selected>Tudo (desde ${ds[0].toLocaleDateString('pt-BR',{month:'short',year:'numeric'})})</option></select></label>`;
    fig.parentNode.insertBefore(w,fig);w.querySelector('select').onchange=e=>{RANGE[id]=+e.target.value;LASTC[id]&&LASTC[id]()}}
@@ -666,8 +700,8 @@ function drawP1(){let A,xs,series,yf=v=>nf(v),tf;
  else if(pp===1){A=S.cep;xs=A.map(r=>r[0]);series=[{v:A.map(r=>r[3]),c:C1},{v:A.map(r=>r[4]),c:C2}];leg('#lgp',[[C1,'Arábica (Cepea, US$)'],[C2,'Robusta/conilon (Cepea, US$)']]);tf=i=>`<b>${ymLab(xs[i])}</b><br>Arábica: US$ ${nf(A[i][3])}<br>Conilon: US$ ${nf(A[i][4])}`}
  else if(pp===2){A=S.imf;xs=S.kc.map(r=>r[0]);const im=Object.fromEntries(A.map(r=>[r[0],r]));series=[{v:xs.map(x=>KC[x]),c:C1},{v:xs.map(x=>im[x]?.[1]??null),c:C3,dash:1},{v:xs.map(x=>im[x]?.[2]??null),c:C2}];leg('#lgp',[[C1,'NY contrato C (ICE, 1º vencimento)'],[C3,'Arábica outros suaves (FMI)',1],[C2,'Robusta (FMI, ≈ Londres)']]);tf=i=>{const x=xs[i],r=im[x];return `<b>${ymLab(x)}</b><br>NY: ${nf(KC[x],1)}¢/lb (US$ ${nf(KC[x]*LB/100)}/saca)<br>Outros suaves: ${r?nf(r[1],1)+'¢':'—'}<br>Robusta: ${r?nf(r[2],1)+'¢/lb (US$ '+nf(r[2]*22.046)+'/t)':'—'}`}}
  else if(pp===3){A=S.imf;xs=A.map(r=>r[0]);series=[{v:A.map(r=>r[3]),c:CM}];yf=v=>nf(v,1);leg('#lgp',[[CM,'R$ por US$ (média mensal)']]);tf=i=>`<b>${ymLab(xs[i])}</b><br>R$ ${nf(A[i][3],2)} por dólar`}
- else if(pp===5){A=S.cep.filter(r=>KC[r[0]]);xs=A.map(r=>r[0]);const bp=A.map(r=>(r[3]/LB*100/KC[r[0]]-1)*100),av=bp.reduce((s,v)=>s+v,0)/bp.length;series=[{v:bp.map(()=>av),c:CM,dash:1,w:1.5},{v:bp,c:C1}];yf=v=>nf(v)+'%';leg('#lgp',[[C1,'Basis em % de NY'],[CM,`Média desde 2000 (${nf(av,1)}%)`,1]]);tf=i=>`<b>${ymLab(xs[i])}</b><br>Basis: ${nf(bp[i],1)}% de NY<br>Cepea: ${nf(A[i][3]/LB*100,1)}¢/lb · NY: ${nf(KC[xs[i]],1)}¢/lb<br>Média desde 2000: ${nf(av,1)}%`}
- else{A=S.cep.filter(r=>KC[r[0]]);xs=A.map(r=>r[0]);const bs=A.map(r=>r[3]/LB*100-KC[r[0]]);series=[{v:bs,c:C1}];leg('#lgp',[[C1,'Basis = Cepea arábica (US¢/lb) − NY contrato C']]);tf=i=>`<b>${ymLab(xs[i])}</b><br>Basis: ${nf(bs[i],1)}¢/lb (US$ ${nf(bs[i]*LB/100)}/saca)<br>Cepea: ${nf(A[i][3]/LB*100,1)}¢/lb · NY: ${nf(KC[xs[i]],1)}¢/lb`}
+ else if(pp===5){A=S.cep.filter(r=>KC[r[0]]);xs=A.map(r=>r[0]);const bp=A.map(r=>(r[3]/LB*100/KC[r[0]]-1)*100),av=bp.reduce((s,v)=>s+v,0)/bp.length;series=[{v:bp.map(()=>av),c:CM,dash:1,w:1.5},{v:bp,c:C1}];yf=v=>nf(v)+'%';leg('#lgp',[[C1,'Diferencial em % de NY'],[CM,`Média desde 2000 (${nf(av,1)}%)`,1]]);tf=i=>`<b>${ymLab(xs[i])}</b><br>Diferencial: ${nf(bp[i],1)}% de NY<br>Cepea: ${nf(A[i][3]/LB*100,1)}¢/lb · NY: ${nf(KC[xs[i]],1)}¢/lb<br>Média desde 2000: ${nf(av,1)}%`}
+ else{A=S.cep.filter(r=>KC[r[0]]);xs=A.map(r=>r[0]);const bs=A.map(r=>r[3]/LB*100-KC[r[0]]);series=[{v:bs,c:C1}];leg('#lgp',[[C1,'Diferencial = Cepea arábica (US¢/lb) − NY contrato C']]);tf=i=>`<b>${ymLab(xs[i])}</b><br>Diferencial: ${nf(bs[i],1)}¢/lb (US$ ${nf(bs[i]*LB/100)}/saca)<br>Cepea: ${nf(A[i][3]/LB*100,1)}¢/lb · NY: ${nf(KC[xs[i]],1)}¢/lb`}
  chart($('#p1 svg'),{xs,series,yfmt:yf,xlab:yrLab,xevery:1,tipf:tf});}
 watch('#p1',drawP1);group('pp',v=>{pp=+v;drawP1()});
 /* diferencial */
@@ -708,7 +742,7 @@ let su=0;function drawS1(){const svg=$('#s1 svg'),W=svg.clientWidth,H=svg.client
  svg.innerHTML=s;svg.querySelectorAll('.pt').forEach(c=>{c.addEventListener('pointermove',ev=>{const p=pts.find(q=>q[2]==c.dataset.y);showTip(ev,su===3?`<b>Safra ${sy(p[2])} contra ${sy(p[2]-1)}</b><br>Estoque/consumo: ${p[0]>0?'+':''}${nf(p[0],1)} p.p.<br>Preço real de NY: ${p[1]>0?'+':''}${nf(p[1],1)}%`:`<b>Safra ${sy(p[2])}</b><br>Estoque/uso: ${nf(p[0],1)}%<br>Preço: ${su===1?'US$ '+nf(p[1])+'/saca':nf(p[1],1)+'¢/lb'+(su===2?' em valores de 2026':'')}`)});c.addEventListener('pointerleave',hideTip)});
  const r=corr(pts.map(p=>[p[0],p[1]])),rl=corr(pts.map(p=>[p[0],Math.log(p[1])])),rec=pts.filter(p=>p[2]>=2010),rr=corr(rec.map(p=>[p[0],p[1]]));
  if(su>=2){$('#stutxt').innerHTML=su===2?`<p><b>Mundo, preço real: r = ${nf(r,2)}</b> (${n} safras); em logaritmo, r = ${nf(rl,2)}; desde 2010, r = ${nf(rr,2)}.</p><p>Aqui o preço de NY de cada safra está em centavos de 2026, corrigido pela inflação ao consumidor dos EUA (CPI). Isso tira o efeito de "tudo fica mais caro com o tempo" e deixa só o preço real. A relação continua inversa e forte: a inflação não explica a correlação.</p><p>Em valores de hoje, o café de 2001/02 (cerca de 49¢ na época) valeria uns 92¢, e o de 2010/11 (cerca de 247¢) valeria uns 374¢, acima até de 2024/25 (342¢ na época, 361¢ em valores de hoje). Ou seja: em termos reais, o pico recente empata com o de 2011, não é inédito.</p>`:`<p><b>Variações: r = ${nf(r,2)}</b> (${n} pares de safras); desde 2010, r = ${nf(rr,2)}.</p><p>Cada ponto compara uma safra com a anterior: no eixo horizontal, quanto o estoque/consumo mundial subiu ou caiu (em pontos percentuais); no vertical, quanto o preço real de NY subiu ou caiu. É a forma mais limpa de testar a relação, porque tira tendência e inflação dos dois lados.</p><p>${Math.abs(r)<0.3?'<b>Resultado: ano contra ano a relação quase some.</b> O sinal continua negativo, mas a variação do estoque/consumo explica pouco da variação do preço no mesmo ano-safra. ':''}Pontos no quadrante de cima à esquerda (estoque caiu, preço subiu) e de baixo à direita (estoque subiu, preço caiu) confirmam a relação inversa. A correlação em variação é mais fraca que em nível porque o preço antecipa: ele reage à expectativa de safra meses antes de o USDA fechar o estoque. Para previsão, o que importa é a variação esperada do estoque/consumo da próxima safra.</p>`;return}
- $('#stutxt').innerHTML=su?`<p><b>Brasil: r = ${nf(r,2)}</b> (${n} safras); desde 2010, r = ${nf(rr,2)}.</p><p>A relação existe, mas é mais fraca. O estoque brasileiro medido pelo USDA é pequeno (1% a 8% do uso desde 2015) e mal medido, porque boa parte fica na fazenda e nas cooperativas sem registro; a MB Agro chega a estoques bem maiores usando ABIC e Cecafé. Além disso, o preço no Brasil é formado em Nova York e convertido pelo câmbio: o que define o Cepea é o balanço mundial, o dólar e o basis, não o estoque local.</p><p><b>Conclusão:</b> para nível de preço, use o estoque/consumo mundial contra NY. O balanço brasileiro serve mais para o basis (físico forte quando o Brasil está sem café) e para o diferencial com o robusta.</p>`
+ $('#stutxt').innerHTML=su?`<p><b>Brasil: r = ${nf(r,2)}</b> (${n} safras); desde 2010, r = ${nf(rr,2)}.</p><p>A relação existe, mas é mais fraca. O estoque brasileiro medido pelo USDA é pequeno (1% a 8% do uso desde 2015) e mal medido, porque boa parte fica na fazenda e nas cooperativas sem registro; a MB Agro chega a estoques bem maiores usando ABIC e Cecafé. Além disso, o preço no Brasil é formado em Nova York e convertido pelo câmbio: o que define o Cepea é o balanço mundial, o dólar e o diferencial, não o estoque local.</p><p><b>Conclusão:</b> para nível de preço, use o estoque/consumo mundial contra NY. O balanço brasileiro serve mais para o diferencial (físico forte quando o Brasil está sem café) e para o diferencial com o robusta.</p>`
  :`<p><b>Mundo: r = ${nf(r,2)}</b> (${n} safras); em logaritmo do preço, r = ${nf(rl,2)}; desde 2010, r = ${nf(rr,2)}.</p><p>A relação histórica se mantém e é inversa: quando o estoque mundial cai abaixo de cerca de 20% do consumo, o preço sobe de patamar, e a curva fica mais inclinada quanto mais apertado o estoque (2024/25: 12,8% e NY acima de 340¢). Com estoque perto de 30% (2013/14), o preço ficou entre 110 e 160¢.</p><p>Nem todo ano cai na linha: 2010/11 e 2021/22 tiveram preço acima do que o estoque indicaria (choque de oferta na Colômbia e geada no Brasil, com fundos comprados). Por isso o estoque/consumo explica bem o patamar, mas o timing vem de clima, fundos e câmbio.</p>`;}
 watch('#s1',drawS1);group('su',v=>{su=+v;drawS1()});
 (()=>{const C=['Brazil','Vietnam','Colombia','Indonesia','Ethiopia','Uganda','Honduras','India','Peru','Mexico','Guatemala'],PT={Brazil:'Brasil',Vietnam:'Vietnã',Colombia:'Colômbia',Indonesia:'Indonésia',Ethiopia:'Etiópia',Uganda:'Uganda',Honduras:'Honduras',India:'Índia',Peru:'Peru',Mexico:'México',Guatemala:'Guatemala'};const idx=[ni-5,ni-4,ni-3,ni-2,ni-1,ni];
@@ -742,13 +776,13 @@ const CO=S.com;
 (()=>{const L=last(S.ice);$('#icek').innerHTML=[[nf(L[1]/1000,0)+' mil','sacas certificadas em 04/dez/2026'],[nf(L[2]/1000,0)+' mil','delas são café brasileiro (71%)'],['248 mil','sacas brasileiras aguardando classificação'],[nf(S.ice[0][1]/1000,0)+' mil','sacas certificadas em nov/2024']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
  $('#icet').innerHTML=`<thead><tr><th>Origem (04/dez/2026)</th><th class="n">Sacas</th></tr></thead><tbody>${[['Brasil',237996],['Honduras',28154],['Uganda',25191],['Peru',16889],['Venezuela',6500],['México',5333],['Tanzânia',3435],['Ruanda',3391],['Outras',8823],['Total',335712]].map(r=>`<tr${r[0]==='Total'?' style="font-weight:700"':''}><td>${r[0]}</td><td class="n">${nf(r[1])}</td></tr>`).join('')}</tbody>`;})();
 /* barras */
-function bars(svg,{xs,v,col,line,lineC,yfmt,xlab,tipf,ymin,ymax,xevery}){
- const W=svg.clientWidth,H=svg.clientHeight,m={l:54,r:26,t:12,b:30};if(!W)return;
+function bars(svg,o){const {xs,v,col,line,lineC,yfmt,xlab,tipf,xevery}=o;let {ymin,ymax}=o;
+ const W=svg.clientWidth,H=svg.clientHeight,UN=unitOf(svg,o),m={l:54,r:26,t:UN?26:12,b:30};if(!W)return;
  const vals=v.concat(line||[]).filter(x=>x!=null);
  if(ymin==null)ymin=Math.min(0,...vals);if(ymax==null)ymax=Math.max(0,...vals)*1.06;
  const st=niceStep(ymax-ymin);ymin=Math.floor(ymin/st)*st;ymax=Math.ceil(ymax/st)*st;
  const n=xs.length,bw=(W-m.l-m.r)/n,X=i=>m.l+bw*(i+.5),Y=x=>m.t+(H-m.t-m.b)*(1-(x-ymin)/(ymax-ymin));
- let s='';for(let y=ymin;y<=ymax+1e-9;y+=st)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)" ${Math.abs(y)<1e-9?'stroke-width="2" style="stroke:var(--mute)"':''}/><text class="ax" x="${m.l-6}" y="${Y(y)+4}" text-anchor="end">${yfmt(y)}</text>`;
+ let s=UN?`<text class="ax" x="4" y="12" style="font-weight:700">${esc(UN)}</text>`:'';for(let y=ymin;y<=ymax+1e-9;y+=st)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)" ${Math.abs(y)<1e-9?'stroke-width="2" style="stroke:var(--mute)"':''}/><text class="ax" x="${m.l-6}" y="${Y(y)+4}" text-anchor="end">${yfmt(y)}</text>`;
  const every=xevery||Math.ceil(n/(W<520?6:12));
  xs.forEach((x,i)=>{const l=xlab(x,i);if(l&&(i%every===0||i===n-1))s+=`<text class="ax" x="${X(i)}" y="${H-8}" text-anchor="middle">${l}</text>`});
  const w=Math.max(2,Math.min(28,bw-2));
@@ -964,22 +998,23 @@ function setBB(){if(bbm===0){$('#bt').innerHTML=BTH0;$('#lgb').innerHTML=LGB0;$(
  drawB1();}
 watch('#b1',drawB1);group('bb',v=>{bbm=+v;setBB()});
 /* ===== bienalidade: exceções ===== */
-const BXR={2005:'Matas de Minas tem ciclo próprio, com florada mais tardia e muita lavoura de montanha; o ciclo fica deslocado em relação ao Sul de Minas.',2007:'Seca no fim de 2006 e começo de 2007; variação pequena.',2009:'Lavouras renovadas entrando em produção e revisão da estimativa municipal do IBGE.',2011:'Matas de Minas com ciclo invertido em relação ao resto de Minas; chuva boa na florada de 2010.',2013:'Ano que deveria ser de baixa ficou estável: florada boa em 2012 e lavouras novas compensaram.',
+const BXM={2005:'Matas de Minas tem ciclo próprio, com florada mais tardia e muita lavoura de montanha; o ciclo fica deslocado em relação ao Sul de Minas.',2011:'Matas de Minas com ciclo invertido em relação ao resto de Minas; chuva boa na florada de 2010.'};
+const BXR={2007:'Seca no fim de 2006 e começo de 2007; variação pequena.',2009:'Lavouras renovadas entrando em produção e revisão da estimativa municipal do IBGE.',2013:'Ano que deveria ser de baixa ficou estável: florada boa em 2012 e lavouras novas compensaram.',
  2014:'Seca e calor recorde em janeiro e fevereiro de 2014, na fase de enchimento dos grãos: o ano de alta virou ano de queda.',2015:'Efeito da seca de 2014: plantas esgotadas e pouco ramo novo; a recuperação ficou para 2016.',2016:'Volta forte depois de dois anos ruins (2014 e 2015), com plantas descansadas e chuva boa na florada. O salto de Três Pontas parte de uma base muito baixa.',2017:'Lavouras renovadas após a seca de 2014 entrando em produção.',2018:'Safra recorde no Brasil todo; o ano anterior já tinha subido por renovação.',2019:'Calor e veranico entre dezembro de 2018 e janeiro de 2019.',
  2022:'Geadas de julho de 2021 e seca de 2021 no Sul de Minas e no Cerrado: o ano de alta veio com queda.',2023:'Recuperação depois da geada: o ciclo foi reiniciado pelas geadas e pelas podas de 2021, então 2023 subiu mesmo sendo ano de baixa no ciclo antigo.',2024:'Ciclo reiniciado pela geada de 2021: a alta de 2024 segue a de 2023. Calor e chuva irregular na florada de 2023 limitaram o ganho.'};
-const bxr=(y,v)=>y===2025?(v<0?'Seca e calor de 2024, com florada fraca em setembro e outubro de 2024: a safra de alta veio menor.':'Recuperação local depois de um 2024 fraco; o resultado varia muito de município para município.'):Math.abs(v)<3?'Variação pequena (menos de 3%): na prática a safra ficou estável, e o ciclo achatou mais do que quebrou. '+(BXR[y]||''):(BXR[y]||'Sem um evento climático marcante: provavelmente poda, renovação de lavouras ou revisão da estimativa do IBGE.');
+const bxr=(y,v)=>y===2025?(v<0?'Seca e calor de 2024, com florada fraca em setembro e outubro de 2024: a safra de alta veio menor.':'Recuperação local depois de um 2024 fraco; o resultado varia muito de município para município.'):Math.abs(v)<3?'Variação pequena (menos de 3%): na prática a safra ficou estável, e o ciclo achatou mais do que quebrou. '+((/Mata|Manhuaçu/.test(BNS[bn][0])&&BXM[y])||BXR[y]||''):((/Mata|Manhuaçu/.test(BNS[bn][0])&&BXM[y])||BXR[y]||'Sem um evento climático marcante conhecido: provavelmente poda, renovação de lavouras ou revisão da estimativa do IBGE (não conferido).');
 function drawBX(){const [nm,y0,p]=BNS[bn];const yo=p.map((v,i)=>i&&p[i-1]&&v!=null?(v/p[i-1]-1)*100:null);const rows=[];
  for(let i=2;i<p.length;i++){if(yo[i]==null||yo[i-1]==null||y0+i<2000)continue;if((yo[i]>0)===(yo[i-1]>0))rows.push([y0+i,yo[i-1],yo[i]])}
  $('#bnx').innerHTML=`<thead><tr><th>Ano</th><th class="n">Ano anterior</th><th class="n">Este ano</th><th>O que esperar pelo ciclo</th><th>Motivo provável</th></tr></thead><tbody>`+(rows.length?rows.map(r=>`<tr><td>${bn===0?sy(r[0]):r[0]}</td><td class="n">${r[1]>0?'+':''}${nf(r[1],0)}%</td><td class="n">${r[2]>0?'+':''}${nf(r[2],0)}%</td><td>${r[1]>0?'queda':'alta'}</td><td>${bxr(r[0],r[2])}</td></tr>`).join(''):'<tr><td colspan="5">Nenhum ano fora do padrão desde 2000.</td></tr>')+'</tbody>';}
 drawBX();group('bn',()=>drawBX());
-/* ===== curva e spreads ===== */
+/* ===== curva e diferenças ===== */
 (()=>{const cv=S.spr.curve,ML={F:'jan',G:'fev',H:'mar',J:'abr',K:'mai',M:'jun',N:'jul',Q:'ago',U:'set',V:'out',X:'nov',Z:'dez'},lab=c=>ML[c[0]]+'/'+c.slice(1);
  watch('#cv1',()=>chart($('#cv1 svg'),{xs:cv.map(c=>c[0]),series:[{v:cv.map(c=>c[2]),c:C1,dots:4,w:2.6}],nomean:1,yfmt:v=>nf(v),xlab:c=>lab(c),xevery:1,tipf:i=>`<b>Vencimento ${lab(cv[i][0])}</b><br>${nf(cv[i][2],2)} US¢/lb<br>Fechamento de ${cv[i][1].split('-').reverse().join('/')}${i?`<br>Diferença para o anterior: ${nf(cv[i][2]-cv[i-1][2],2)}`:''}`}));
  const m1=Object.fromEntries(S.spr.s1),m2=Object.fromEntries(S.spr.s2),ds=[...new Set([...S.spr.s1.map(r=>r[0]),...S.spr.s2.map(r=>r[0])])].sort();
  const dl=d=>d.slice(6)+'/'+d.slice(4,6)+'/'+d.slice(2,4);
  watch('#cv2',()=>chart($('#cv2 svg'),{xs:ds,series:[{v:ds.map(d=>m1[d]??null),c:C1},{v:ds.map(d=>m2[d]??null),c:C2}],keep0:1,yfmt:v=>nf(v),xlab:(d,i)=>d.slice(6)<='07'&&['01','04','07','10'].includes(d.slice(4,6))?MES[+d.slice(4,6)-1]+'/'+d.slice(2,4):'',xevery:1,tipf:i=>`<b>${dl(ds[i])}</b><br>Dez/26 − Mar/27: ${m1[ds[i]]==null?'—':nf(m1[ds[i]],2)}<br>Mar/27 − Mai/27: ${m2[ds[i]]==null?'—':nf(m2[ds[i]],2)}`}));
  const a=cv[1][2],z=last(cv)[2],l1=last(S.spr.s1),l2=last(S.spr.s2),mn1=Math.min(...S.spr.s1.map(r=>r[1])),mx1=Math.max(...S.spr.s1.map(r=>r[1]));
- $('#cvt').innerHTML=`<b>Leitura de hoje:</b> a curva está ${a>z?'<b>invertida</b>':'<b>normal (em contango)</b>'}: o Mar/27 vale ${nf(a,2)}¢, ${nf(Math.abs(a-z),1)}¢ (${nf(Math.abs(a/z-1)*100,1)}%) ${a>z?'acima':'abaixo'} do ${lab(last(cv)[0])} (${nf(z,2)}¢). O spread Dez/26 − Mar/27 fechou em ${nf(l1[1],2)}¢ em ${dl(l1[0])} (entre ${nf(mn1,1)} e ${nf(mx1,1)} desde dez/2024) e o Mar/27 − Mai/27 em ${nf(l2[1],2)}¢. Spread positivo e alto combina com o que mostram os estoques certificados (o menor nível desde 2002): o café disponível para entrega em NY está escasso, e o mercado paga prêmio para ter café agora. A inclinação para baixo até 2028 também mostra que o mercado espera mais oferta à frente. Quando o spread começa a cair para perto de zero ou negativo, é sinal de que o aperto está acabando.`;})();
+ $('#cvt').innerHTML=`<b>Leitura de hoje:</b> a curva está ${a>z?'<b>invertida</b>':'<b>normal</b>'}: o Mar/27 vale ${nf(a,2)}¢, ${nf(Math.abs(a-z),1)}¢ (${nf(Math.abs(a/z-1)*100,1)}%) ${a>z?'acima':'abaixo'} do ${lab(last(cv)[0])} (${nf(z,2)}¢). A diferença dez/26 − mar/27 fechou em ${nf(l1[1],2)}¢ em ${dl(l1[0])} (entre ${nf(mn1,1)} e ${nf(mx1,1)} desde dez/2024) e o Mar/27 − Mai/27 em ${nf(l2[1],2)}¢. Diferença positiva e alta combina com o que mostram os estoques certificados (o menor nível desde 2002): o café disponível para entrega em NY está escasso, e o mercado paga prêmio para ter café agora. A inclinação para baixo até 2028 também mostra que o mercado espera mais oferta à frente. Quando essa diferença começa a cair para perto de zero ou negativo, é sinal de que o aperto está acabando.`;})();
 /* ===== ENSO ===== */
 (()=>{const O=S.oni.filter(r=>+r[0].slice(3)>=1995),L=last(O),xs=O.map(r=>r[0]),v=O.map(r=>r[1]);
  const col=x=>x>=0.5?'#c2453a':x<=-0.5?'#2f6db5':'var(--line)';
@@ -1032,7 +1067,7 @@ drawBX();group('bn',()=>drawBX());
  ['América Central e México','outros suaves · colheita out–mar',['seco'],'O "corredor seco" fica mais seco no meio do ano (jun–ago).','Queda moderada.','↑ outros suaves',['umido'],'Chuva em excesso e mais furacões no Atlântico.','Perdas pontuais.','↑ leve'],
  ['Etiópia, Uganda e Quênia','arábica (Etiópia) e robusta (Uganda)',['umido'],'Mais chuva na estação curta (out–dez) na África Oriental; na Etiópia, a estação principal (jun–set) tende a ser mais fraca.','Misto: Uganda bem; Etiópia com risco.','≈',['seco'],'Seca na estação curta (out–dez) em Uganda e no Quênia.','Queda provável no robusta de Uganda.','↑ leve robusta'],
  ['Índia','robusta e arábica',['seco'],'Monção mais fraca (jun–set).','Queda leve.','≈',['umido'],'Monção mais forte.','Favorável.','≈']];
- $('#enc').innerHTML=C.map(c=>`<div class="ecard"><h4>${c[0]}</h4><div class="ph">${c[1]}</div><div class="row"><b style="color:#c2453a">El Niño</b> ${tg(c[2])}</div><div class="row">${c[3]}</div><div class="row"><b>Oferta:</b> ${c[4]} <b>Preço:</b> ${c[5]}</div><div class="row" style="margin-top:8px"><b style="color:#2f6db5">La Niña</b> ${tg(c[6])}</div><div class="row">${c[7]}</div><div class="row"><b>Oferta:</b> ${c[8]} <b>Preço:</b> ${c[9]}</div></div>`).join('');
+ const ecs=$('#encs');ecs.innerHTML=C.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');const drawEC=()=>{const c=C[+ecs.value];$('#enc').innerHTML=`<div class="ecard"><h4>${c[0]}</h4><div class="ph">${c[1]}</div><div class="row"><b style="color:#c2453a">El Niño</b> ${tg(c[2])}</div><div class="row">${c[3]}</div><div class="row"><b>Oferta:</b> ${c[4]} <b>Preço:</b> ${c[5]}</div><div class="row" style="margin-top:8px"><b style="color:#2f6db5">La Niña</b> ${tg(c[6])}</div><div class="row">${c[7]}</div><div class="row"><b>Oferta:</b> ${c[8]} <b>Preço:</b> ${c[9]}</div></div>`};ecs.onchange=drawEC;drawEC();
  const ON=Object.fromEntries(S.oni.map(r=>[r[0],r[1]])),IM=Object.fromEntries(S.imf.map(r=>[r[0],r]));
  const avgP=(y0,m0,k)=>{const v=[];for(let i=0;i<12;i++){const mm=(m0-1+i)%12+1,yy=y0+Math.floor((m0-1+i)/12);const r=IM[`${yy}${String(mm).padStart(2,'0')}`];if(r)v.push(r[k])}return v.length>=10?v.reduce((a,b)=>a+b)/v.length:null};
  const pc=(a,b)=>a!=null&&b?`${a>=b?'+':''}${nf((a/b-1)*100,0)}%`:'—';const prod=(c,k,y)=>{const a=U[c]?.[k];return a?a[y-U.y0]:null};
@@ -1060,9 +1095,9 @@ drawBX();group('bn',()=>drawBX());
  function draw(){
   if(sel===0){const ks=Object.keys(COLS);const idx=ks.map(k=>{const a=I[k];const f=a.find(v=>v!=null);return a.map(v=>v==null?null:Math.round(v/f*1000)/10)});
    $('#lgins').innerHTML=ks.map((k,j)=>`<i style="background:${COLS[k]};${j?'margin-left:10px':''}"></i>${IT.find(t=>t[0]===k)[1]}`).join(' ');
-   chart($('#in1 svg'),{xs:D,series:ks.map((k,j)=>({v:idx[j],c:COLS[k],w:k==='UFB=F'?3:1.8})),yfmt:v=>nf(v),xlab:xl,xevery:1,tipf:i=>`<b>${dl(D[i])}</b> · índice, 1º pregão = 100<br>`+ks.map((k,j)=>`${IT.find(t=>t[0]===k)[1]}: ${idx[j][i]==null?'sem negócio':nf(idx[j][i],1)}`).join('<br>')});}
+   chart($('#in1 svg'),{xs:D,series:ks.map((k,j)=>({v:idx[j],c:COLS[k],w:k==='UFB=F'?3:1.8})),unit:'índice (1º dia = 100)',yfmt:v=>nf(v),xlab:xl,xevery:1,tipf:i=>`<b>${dl(D[i])}</b> · índice, 1º pregão = 100<br>`+ks.map((k,j)=>`${IT.find(t=>t[0]===k)[1]}: ${idx[j][i]==null?'sem negócio':nf(idx[j][i],1)}`).join('<br>')});}
   else{const t=IT[sel-1],a=I[t[0]];$('#lgins').innerHTML=`<i style="background:${C1}"></i>${t[1]}, ${t[2]}`;
-   chart($('#in1 svg'),{xs:D,series:[{v:a,c:C1,w:2.6}],yfmt:v=>nf(v,t[3]),xlab:xl,xevery:1,tipf:i=>`<b>${dl(D[i])}</b><br>${t[1]}: ${a[i]==null?'sem negócio':nf(a[i],t[3])+' '+t[2]}`});}
+   chart($('#in1 svg'),{xs:D,unit:t[2],series:[{v:a,c:C1,w:2.6}],yfmt:v=>nf(v,t[3]),xlab:xl,xevery:1,tipf:i=>`<b>${dl(D[i])}</b><br>${t[1]}: ${a[i]==null?'sem negócio':nf(a[i],t[3])+' '+t[2]}`});}
   chart($('#in2 svg'),{xs:D,series:[{v:urR,c:C1,w:2.6}],yfmt:v=>nf(v),xlab:xl,xevery:1,tipf:i=>`<b>${dl(D[i])}</b><br>Ureia CFR Brasil: ${urR[i]==null?'sem negócio':'R$ '+nf(urR[i])+'/t'}<br>US$ ${nf(valAt(I['UFB=F'],i))}/t × R$ ${nf(valAt(brl,i),3)}`});
   chart($('#in3 svg'),{xs:D,series:[{v:urS,c:C2,w:2.6}],yfmt:v=>nf(v,1),xlab:xl,xevery:1,tipf:i=>`<b>${dl(D[i])}</b><br>${urS[i]==null?'sem negócio':nf(urS[i],2)+' sacas por tonelada'}<br>Cepea arábica do mês: R$ ${nf(cepM['20'+D[i].slice(0,4)])}/saca`});}
  ['#in1','#in2','#in3'].forEach(s=>watch(s,draw));
@@ -1100,7 +1135,7 @@ drawBX();group('bn',()=>drawBX());
    showTip(ev,`<b>${ymLab(d.a0.ym)} → ${ymLab(d.a1.ym)}</b>${d.a1.ym===last(R).ym?' (mês parcial)':''}<br>Cepea: R$ ${nf(d.a0.p)} → R$ ${nf(d.a1.p)} (<b>${fmt(val(d,'tot'))}</b>)<br>Bolsa de NY: ${fmt(val(d,'ny'))} (US$ ${nf(d.a0.ny)} → ${nf(d.a1.ny)}/sc)<br>Dólar: ${fmt(val(d,'fx'))} (R$ ${nf(d.a0.fx,2)} → ${nf(d.a1.fx,2)})<br>Diferencial: ${fmt(val(d,'b'))} (US$ ${nf(d.a0.b)} → ${nf(d.a1.b)}/sc)`)});
   hit.addEventListener('pointerleave',()=>{xh.style.display='none';hideTip()});
   // seleção de/até acompanha o prazo escolhido
-  const iz=R.length-2;$('#dcto').value=String(iz);$('#dcfrom').value=String(Math.max(0,iz-H));summ();}
+  const iz=R.length-2;$('#dcto').value=String(iz);$('#dcfrom').value=String(Math.max(0,iz-H));lockTo();summ();}
  const opts=R.map((r,i)=>`<option value="${i}">${ymLab(r.ym)}${i===R.length-1?' (parcial)':''}</option>`).reverse().join('');
  $('#dcfrom').innerHTML=opts;$('#dcto').innerHTML=opts;
  function summ(){let i0=+$('#dcfrom').value,i1=+$('#dcto').value;if(i0>i1)[i0,i1]=[i1,i0];const d=dec(R[i0],R[i1]),z=R[i1];
@@ -1108,35 +1143,83 @@ drawBX();group('bn',()=>drawBX());
   $('#dck').innerHTML=[[fmt(val(d,'tot')),`variação do Cepea (${ymLab(R[i0].ym)} → ${ymLab(z.ym)})`],[fmt(val(d,'ny')),'veio da bolsa de NY'],[fmt(val(d,'fx')),'veio do dólar'],[fmt(val(d,'b')),'veio do diferencial']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
   const big=['ny','fx','b'].sort((p,q)=>Math.abs(d[q])-Math.abs(d[p]))[0],NM={ny:'a bolsa de Nova York',fx:'o dólar',b:'o diferencial'};
   $('#dct').innerHTML=`<p>De ${ymLab(R[i0].ym)} a ${ymLab(z.ym)}, o arábica no Cepea foi de R$ ${nf(R[i0].p)} para R$ ${nf(z.p)} por saca. Quem mais pesou foi <b>${NM[big]}</b> (${sh(big)} do movimento). NY passou de US$ ${nf(R[i0].ny)} para US$ ${nf(z.ny)} por saca; o dólar, de R$ ${nf(R[i0].fx,2)} para R$ ${nf(z.fx,2)}; o diferencial, de US$ ${nf(R[i0].b)} para US$ ${nf(z.b)} por saca (${z.b<0?'desconto do físico brasileiro sobre a bolsa':'prêmio do físico brasileiro sobre a bolsa'}).</p><p><b>Como ler:</b> diferencial subindo (verde para cima) quer dizer que o físico ficou mais firme que a bolsa, em geral por oferta curta no Brasil ou produtor segurando a venda; diferencial caindo quer dizer físico sobrando ou pressão de colheita. Dólar subindo aumenta o preço em reais mesmo com a bolsa parada.</p>`;}
- $('#dcfrom').onchange=summ;$('#dcto').onchange=summ;
+ function lockTo(){const i0=+$('#dcfrom').value,to=$('#dcto'),mx=to.options.length-1;if(+to.value<=i0)to.value=String(Math.min(i0+1,mx));[...to.options].forEach(o=>o.disabled=+o.value<i0)}
+ $('#dcfrom').onchange=()=>{lockTo();summ()};$('#dcto').onchange=()=>{lockTo();summ()};
  watch('#dc1',draw);
 })();
-/* viés de preço */
-(()=>{const kcA=S.kc,kL=last(kcA),k3=kcA[kcA.length-4],k12=kcA[kcA.length-13];
- const cx=S.comex,e12=cx.slice(-12).reduce((s,r)=>s+r[1],0),e12p=cx.slice(-24,-12).reduce((s,r)=>s+r[1],0),eg=(e12/e12p-1)*100;
+/* viés de preço da casa: bolsa de NY + diferencial do Brasil (o câmbio não entra) */
+(()=>{const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,pct=(a,v)=>a.filter(x=>x<v).length/a.length*100,sg=v=>v>=0?'+':'−',ab=Math.abs;
+ const MES={F:'jan',G:'fev',H:'mar',J:'abr',K:'mai',M:'jun',N:'jul',Q:'ago',U:'set',V:'out',X:'nov',Z:'dez'};
+ const cod=c=>MES[c[0]]?MES[c[0]]+'/'+c.slice(1):c;window.codMes=cod;
+ const kcA=S.kc,kL=last(kcA),k3=kcA[kcA.length-4],k12=kcA[kcA.length-13];
  const IH=S.iceh,iL=IH[IH.length-1],i1=IH[IH.length-2],i12=IH[IH.length-13],imin=Math.min(...IH.map(r=>r[1]));
- const st=i=>U.World.es[i]/U.World.cons[i]*100,n=U.World.prod.length-1,s10=[...Array(10)].map((_,k)=>st(n-1-k)).reduce((a,b)=>a+b,0)/10;
- const net=S.cot.map(r=>r[2]-r[3]),nL=last(net),n3=net[net.length-4],pctl=net.filter(v=>v<nL).length/net.length*100;
- const B=S.insumos?S.insumos['BRL=X'].filter(v=>v!=null):[];const fx=last(B),fx30=B[Math.max(0,B.length-23)],fxc=(fx/fx30-1)*100;
+ const st=i=>U.World.es[i]/U.World.cons[i]*100,n=U.World.prod.length-1,s10=avg([...Array(10)].map((_,k)=>st(n-1-k)));
+ const net=S.cot.map(r=>r[2]-r[3]),nL=last(net),n3=net[net.length-4],pctl=pct(net,nL);
  const cv=S.spr.curve,sp=cv[0][2]-cv[1][2];
  const A=S.analog&&S.analog.c['Três Pontas'];
+ const KCm=Object.fromEntries(S.kc);
+ const DF=S.cep.filter(r=>KCm[r[0]]&&r[3]).map(r=>{const ny=KCm[r[0]]*1.32276;return [r[0],r[3]-ny,(r[3]/ny-1)*100]});
+ const dL=last(DF),d3=DF[DF.length-4],dAvg=avg(DF.map(r=>r[2])),d5=avg(DF.slice(-60).map(r=>r[2])),dch=dL[2]-d3[2];
+ const RT=S.cep.filter(r=>r[2]).map(r=>r[1]/r[2]),rL=last(RT),rP=pct(RT,rL);
+ const Tc=S.clima['Três Pontas'],Lc=last(Tc.cum);
  const sgn=v=>v>0?['▲ alta','up']:v<0?['▼ baixa','dn']:['■ neutro','fl'];const tag=v=>{const [t,c]=sgn(v);return `<span class="sg ${c}">${t}</span>`};
- const f=[
-  ['Safra do Brasil em 2027 (arábica)','StoneX: 44,7 mi sacas (−13,7% sobre 51,8 mi); Conab 2026: 48,2 mi',1,1,'Ano de bienalidade negativa e florada irregular por excesso de chuva no Sul de Minas e nas Matas. Safra menor tira oferta justamente do maior produtor de arábica. É o fator que mais pesa a partir de março, quando as estimativas ficam firmes.'],
-  ['Oferta imediata: exportação do Brasil',`${nf(e12/1000,1)} mi sacas em 12 meses (${eg>=0?'+':''}${nf(eg,1)}% sobre os 12 anteriores)`,eg>5?-1:eg<-5?1:0,0,eg>5?'A safra 2026 recorde está sendo embarcada em ritmo forte (outubro foi recorde mensal). Muito café chegando aos compradores agora segura o preço no curto prazo.':'Exportação estável: não pressiona nem sustenta o preço agora.'],
-  ['Estoque certificado na ICE',`${nf(iL[1]/1000,0)} mil sacas em ${ymLab(iL[0])}; ${nf(i12[1]/1000,0)} mil um ano antes; mínimo desde 2016: ${nf(imin/1000,0)} mil`,iL[1]>i1[1]?-1:1,iL[1]<i12[1]?1:0,`Estoque baixo deixa a bolsa sensível a qualquer problema de oferta (sustenta o preço no médio prazo). Mas ${iL[1]>i1[1]?'voltou a subir com a chegada do café brasileiro para certificação, o que alivia o curto prazo':'segue caindo, o que aperta o curto prazo'}.`],
-  ['Estoque/consumo mundial (USDA)',`${nf(st(n),1)}% em ${uy(n)}/${String(uy(n+1)).slice(2)}; ${nf(st(n-1),1)}% na safra anterior; média de 10 anos: ${nf(s10,1)}%`,0,st(n)>st(n-1)?-1:1,st(n)>st(n-1)?'A folga mundial está aumentando (estoque cresce mais que o consumo), mas ainda está abaixo da média de 10 anos. Pesa a favor da baixa no médio prazo, até o USDA de 18/dez atualizar os números.':'A folga mundial está diminuindo, o que sustenta o preço.'],
-  ['Fundos (posição líquida em NY)',`${nL>=0?'+':'−'}${nf(Math.abs(nL),1)} mil contratos em ${ymLab(last(S.cot)[0])}; eram ${n3>=0?'+':'−'}${nf(Math.abs(n3),1)} mil 3 meses antes; maior que ${nf(pctl,0)}% do histórico`,nL<n3?-1:1,pctl<25?1:0,`Os fundos ${nL<n3?'estão reduzindo a aposta na alta, o que tira força do preço no curto prazo':'estão aumentando a aposta na alta'}. ${pctl<25?'Como a posição já é pequena para o histórico, há espaço para eles voltarem a comprar se a safra de 2027 decepcionar.':''}`],
-  ['Dólar (R$ por US$)',`${nf(fx,2)} R$/US$; ${fxc>=0?'+':''}${nf(fxc,1)}% em cerca de 30 dias`,fxc>2?-1:fxc<-2?1:0,0,fxc>2?'Dólar em alta faz o café render mais reais ao produtor brasileiro, que vende mais e pressiona NY para baixo. Para o preço em reais (Cepea), o efeito é o contrário: amortece a queda.':'Dólar estável: efeito pequeno sobre o preço.'],
-  ['Curva de NY (vencimento atual x seguinte)',`${cv[0][0]} ${nf(cv[0][2],1)} ¢/lb x ${cv[1][0]} ${nf(cv[1][2],1)} ¢/lb (${sp>=0?'+':''}${nf(sp,1)} ¢)`,sp>0?1:-1,0,sp>0?'O contrato mais próximo vale mais que o seguinte (curva invertida): o mercado paga mais pelo café disponível agora, sinal de oferta apertada no curtíssimo prazo.':'Contrato próximo mais barato que o seguinte: café disponível sobrando agora.'],
-  ['Tendência do preço em NY',`${nf(kL[1],0)} ¢/lb em ${ymLab(kL[0])}; ${nf(k3[1],0)} ¢ 3 meses antes; ${nf(k12[1],0)} ¢ um ano antes`,kL[1]<k3[1]*0.97?-1:kL[1]>k3[1]*1.03?1:0,0,kL[1]<k3[1]?'O preço vem caindo: o mercado está trocando a escassez de 2024–25 pela safra grande de 2026. Tendência de queda costuma continuar até aparecer um fato novo.':'O preço vem subindo.'],
-  ['Clima e El Niño',A?`Chuva desde 1º/set em Três Pontas: ${nf(A.cur)} mm (média ${nf(A.norm[0])} mm); El Niño forte (ONI ${nf(S.analog.oni_now,1)})`:'—',0,1,'A chuva está acima da média, então não falta água agora. O risco é o El Niño forte trazer calor e veranicos em janeiro e fevereiro, na fase de enchimento dos grãos. É um risco de alta para o médio prazo, não um fato.']];
- const tc=f.reduce((s,r)=>s+r[2],0),tm=f.reduce((s,r)=>s+r[3],0);
- const lab=v=>v>=2?['ALTA','up']:v<=-2?['BAIXA','dn']:['LATERAL','fl'];
- const why=(k,sign)=>f.filter(r=>Math.sign(r[k])===sign).map(r=>r[0].replace(/ \(.*\)/,'').replace(/:.*$/,'')).join(', ');
- const card=(h,v,k)=>{const [l,c]=lab(v);const s=v>=0?1:-1;return `<div class="bias"><div class="h">${h}</div><div class="v ${c}">Viés de ${l}</div><div>Soma dos sinais: ${v>0?'+':''}${v}. Puxam para ${s>0?'cima':'baixo'}: <b>${why(k,s)||'—'}</b>.${why(k,-s)?` Contra: ${why(k,-s)}.`:''}</div></div>`};
- window.__bias={tc,tm};$('#bias').innerHTML=card('Curto prazo · até março de 2027',tc,2)+card('Médio prazo · até a colheita de 2027 (jun–jul)',tm,3);
- $('#drv').innerHTML='<tr><th>Fator</th><th>Dado atual</th><th>Curto</th><th>Médio</th><th>Por quê</th></tr>'+f.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${tag(r[2])}</td><td>${tag(r[3])}</td><td>${r[4]}</td></tr>`).join('');
+ const lab=v=>v>=2?['ALTA','up',1]:v<=-2?['BAIXA','dn',-1]:['LATERAL','fl',0];
+ const tbl=(id,f)=>{$(id).innerHTML='<tr><th>Fator</th><th>Dado de hoje</th><th>Curto prazo</th><th>Médio prazo</th><th>Por quê</th></tr>'+f.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${tag(r[2])}</td><td>${tag(r[3])}</td><td>${r[4]}</td></tr>`).join('')};
+ const why=(f,k,s)=>f.filter(r=>Math.sign(r[k])===s).map(r=>r[0]).join('; ');
+ const card=(h,v,f,k)=>{const [l,c]=lab(v);const s=v>=0?1:-1;return `<div class="bias"><div class="h">${h}</div><div class="v ${c}">Viés ${l==='LATERAL'?l:'de '+l}</div><div>Soma dos sinais: ${v>0?'+':''}${v}. Puxam para ${s>0?'cima':'baixo'}: <b>${why(f,k,s)||'nenhum'}</b>.${why(f,k,-s)?` Contra: ${why(f,k,-s)}.`:''}</div></div>`};
+ /* 1. bolsa de Nova York */
+ const fNY=[
+  ['Tamanho da safra de arábica do Brasil em 2027','StoneX: 44,7 milhões de sacas, −13,7% sobre a safra 2026 (51,8 milhões na conta da StoneX). Conab: safra 2026 de 48,2 milhões; a estimativa da Conab para 2027 só sai em 07/jan/2027. A StoneX para 2027 fica 7,3% abaixo da Conab 2026.',1,1,'Ano de safra baixa (bienalidade) e florada irregular por chuva demais no Sul de Minas e nas Matas. Menos café do maior produtor de arábica do mundo puxa o preço para cima. Pesa mais a partir de março, quando as estimativas ficam firmes.'],
+  ['Café do Brasil que ainda falta vender','41% da safra 2026/27 vendida até 10/set (Safras); média de 5 anos: 53%. Quase 60% ainda estava na mão do produtor.',-1,0,'Café guardado é oferta que ainda vai chegar ao mercado nos próximos meses, conforme o produtor precisar fazer caixa. Isso tende a segurar o preço no curto prazo. No médio prazo pesa menos, porque a conta passa a ser a safra 2027.'],
+  ['Estoque guardado nos armazéns da bolsa',`${nf(iL[1]/1000,0)} mil sacas em ${ymLab(iL[0])}; ${nf(i12[1]/1000,0)} mil um ano antes; menor nível desde 2016: ${nf(imin/1000,0)} mil`,iL[1]>i1[1]?-1:1,iL[1]<i12[1]?1:0,`Estoque baixo deixa o preço sensível a qualquer problema de oferta, o que sustenta o médio prazo. Mas ${iL[1]>i1[1]?'voltou a subir com a chegada de café brasileiro, o que alivia o curto prazo':'segue caindo, o que aperta o curto prazo'}.`],
+  ['Sobra de café no mundo (estoque ÷ consumo)',`${nf(st(n),1)}% na safra ${uy(n)}/${String(uy(n+1)).slice(2)}; ${nf(st(n-1),1)}% na anterior; média de 10 anos: ${nf(s10,1)}% (USDA)`,0,st(n)>st(n-1)?-1:1,st(n)>st(n-1)?'A sobra mundial está aumentando, mas ainda abaixo da média de 10 anos. Pesa para baixo no médio prazo, até o USDA atualizar os números em 18/dez.':'A sobra mundial está diminuindo, o que sustenta o preço.'],
+  ['Apostas dos fundos de investimento',`${sg(nL)}${nf(ab(nL),1)} mil contratos apostando na alta em ${ymLab(last(S.cot)[0])}; eram ${sg(n3)}${nf(ab(n3),1)} mil 3 meses antes. A aposta atual é maior que só ${nf(pctl,0)}% do histórico`,nL<n3?-1:1,pctl<25?1:0,`Os fundos ${nL<n3?'estão diminuindo a aposta na alta, o que tira força do preço no curto prazo':'estão aumentando a aposta na alta'}. ${pctl<25?'Como a aposta já é pequena, eles têm espaço para voltar a comprar se a safra 2027 decepcionar.':''}`],
+  [`Preço para entrega em ${cod(cv[0][0])} x em ${cod(cv[1][0])}`,`${cod(cv[0][0])}: ${nf(cv[0][2],1)} US¢/lb · ${cod(cv[1][0])}: ${nf(cv[1][2],1)} US¢/lb (diferença de ${sp>=0?'+':''}${nf(sp,1)} US¢/lb)`,sp>0?1:-1,0,sp>0?'O café para entrega mais cedo vale mais que o para entrega depois: o mercado paga para ter café agora, sinal de oferta apertada no curtíssimo prazo.':'O café para entrega mais cedo vale menos: sobra café disponível agora.'],
+  ['Direção do preço nos últimos meses',`${nf(kL[1],0)} US¢/lb em ${ymLab(kL[0])}; ${nf(k3[1],0)} US¢/lb 3 meses antes; ${nf(k12[1],0)} US¢/lb um ano antes`,kL[1]<k3[1]*0.97?-1:kL[1]>k3[1]*1.03?1:0,0,kL[1]<k3[1]?'O preço vem caindo: o mercado trocou a falta de café de 2024–25 pela safra grande de 2026. Queda costuma continuar até aparecer um fato novo.':'O preço vem subindo.'],
+  ['Clima no Brasil e El Niño',A?`Chuva em Três Pontas desde 1º/set: ${nf(A.cur)} mm (média ${nf(A.norm[0])} mm). El Niño forte (índice ${nf(S.analog.oni_now,1)} °C acima do normal)`:'—',0,1,'Não falta água agora. O risco é o El Niño forte trazer calor e veranico em janeiro e fevereiro, quando o grão enche. É um risco de alta para o médio prazo, não um fato.']];
+ /* 2. diferencial do Brasil sobre a bolsa */
+ const fDF=[
+  ['Diferencial hoje x o normal',`${sg(dL[1])}${nf(ab(dL[1]),0)} US$/sc (${nf(dL[2],1)}% sobre NY) em ${ymLab(dL[0])}; média desde 2000: ${nf(dAvg,1)}%; últimos 5 anos: ${nf(d5,1)}%`,0,dL[2]<dAvg-5?1:dL[2]>dAvg+5?-1:0,dL[2]<dAvg-5?'O café brasileiro está bem mais barato que a bolsa do que o normal. Os compradores passam a preferir o Brasil e esse desconto tende a diminuir com o tempo.':dL[2]>dAvg+5?'O café brasileiro está caro em relação à bolsa. Os compradores procuram outras origens e o diferencial tende a voltar para o normal.':'O diferencial está perto do normal.'],
+  ['Direção do diferencial nos últimos 3 meses',`${dch>=0?'+':'−'}${nf(ab(dch),1)} ponto percentual (de ${nf(d3[2],1)}% para ${nf(dL[2],1)}% sobre NY)`,dch>3?1:dch<-3?-1:0,0,dch>3?'O café brasileiro vem ganhando valor em relação à bolsa.':dch<-3?'O café brasileiro vem perdendo valor em relação à bolsa: muita oferta do Brasil chegando.':'Sem mudança relevante.'],
+  ['Clima no Sul de Minas e florada para 2027',`Chuva em Três Pontas desde 1º/set: ${nf(Lc[1])} mm (média ${nf(Lc[2])} mm, ${Lc[1]>=Lc[2]?'+':''}${nf((Lc[1]/Lc[2]-1)*100,0)}%). Florada em várias ondas por excesso de chuva.`,0,1,'Menos arábica do Sul de Minas em 2027 deixa o café brasileiro mais disputado, o que firma o diferencial. Se o El Niño trouxer veranico em jan–fev, o efeito aumenta. Risco contrário: a florada em ondas deixa a maturação desigual, e café de bebida pior vale menos.'],
+  ['Preço do conilon (substituto do arábica na mistura)',`Arábica vale ${nf(rL,2)} vezes o conilon no Brasil (Cepea); mais caro que em ${nf(rP,0)}% dos meses desde 2001`,rP>75?-1:rP<25?1:0,rP>75?-1:rP<25?1:0,rP>75?'Com o arábica muito caro em relação ao conilon, as torrefadoras colocam mais conilon na mistura. Isso tira demanda do arábica brasileiro e pesa no diferencial.':rP<25?'Arábica barato em relação ao conilon: as torrefadoras voltam a usar mais arábica.':'Relação perto do normal.'],
+  ['Três Pontas x Cepea (diferencial regional)','Ainda sem série diária pública. Ponto isolado: Guaxupé (BBM) a 1.732 R$/sc em 04/dez, 7% acima do Cepea (1.617 R$/sc).',0,0,'Mostra quanto o café da região vale acima ou abaixo do indicador. Entra no viés quando tivermos a cotação diária da cooperativa.']];
+ const ny=[fNY.reduce((s,r)=>s+r[2],0),fNY.reduce((s,r)=>s+r[3],0)],df=[fDF.reduce((s,r)=>s+r[2],0),fDF.reduce((s,r)=>s+r[3],0)];
+ const tot=k=>{const v=lab(ny[k])[2]+lab(df[k])[2];return v>=1?['ALTA','up']:v<=-1?['BAIXA','dn']:['LATERAL','fl']};
+ const H=['Curto prazo · até março de 2027','Médio prazo · até a colheita de 2027 (jun–jul)'];
+ $('#biasny').innerHTML=card(H[0],ny[0],fNY,2)+card(H[1],ny[1],fNY,3);tbl('#drvny',fNY);
+ $('#biasdf').innerHTML=card(H[0],df[0],fDF,2)+card(H[1],df[1],fDF,3);tbl('#drvdf',fDF);
+ /* 3. viés do preço do adubo */
+ const I=S.insumos,f20=S.f20.filter(r=>r[0]>='201101');
+ const ch3=(k,b=63)=>{const v=I[k].filter(x=>x!=null);return [last(v),(last(v)/v[Math.max(0,v.length-1-b)]-1)*100]};
+ const [uL,uc]=ch3('UFB=F'),[gL,gc]=ch3('TTF=F');
+ const yrs={};f20.forEach(r=>{(yrs[r[0].slice(0,4)]=yrs[r[0].slice(0,4)]||[]).push(r)});
+ const sea=Array(12).fill(0).map(()=>[]);Object.values(yrs).filter(a=>a.length===12).forEach(a=>{const m=avg(a.map(r=>r[3]));a.forEach(r=>sea[+r[0].slice(4)-1].push(r[3]/m*100))});
+ const SE=sea.map(a=>avg(a)),mo=new Date().getMonth(),nx=k=>avg([1,2,3].map(j=>SE[(mo+j)%12]))-SE[mo],nxm=avg([1,2,3,4,5,6,7].map(j=>SE[(mo+j)%12]))-SE[mo];
+ const sd=nx(),uP=pct(f20.map(r=>r[3]),uL),kz=f20.slice(-4),kc3=(last(kz)[4]/kz[0][4]-1)*100;
+ const MN=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+ const fIN=[
+  ['Ureia no porto do Brasil: direção nos últimos 3 meses',`${nf(uL,0)} US$/t; ${uc>=0?'+':'−'}${nf(ab(uc),0)}% em 3 meses (bolsa CME, ureia CFR Brasil)`,uc>5?1:uc<-5?-1:0,0,uc>5?'O preço vem subindo e ainda não mostrou sinal de virada.':uc<-5?'O preço vem caindo.':'Preço andando de lado.'],
+  ['Gás natural: principal custo da ureia',`${nf(gL,1)} €/MWh na Europa (TTF); ${gc>=0?'+':'−'}${nf(ab(gc),0)}% em 3 meses`,gc>10?1:gc<-10?-1:0,gc>10?1:gc<-10?-1:0,'A ureia é feita de gás natural. Gás mais caro encarece a produção e fecha fábricas na Europa, o que sustenta o preço; gás mais barato faz o contrário.'],
+  ['Época do ano',`Nos próximos 3 meses a ureia costuma ficar ${nf(ab(sd),1)}% ${sd>=0?'acima':'abaixo'} do preço de ${MN[mo]}; até julho, ${nf(ab(nxm),1)}% ${nxm>=0?'acima':'abaixo'} (média 2011–2025, Banco Mundial)`,sd>3?1:sd<-3?-1:0,nxm>3?1:nxm<-3?-1:0,'O Brasil importa a maior parte do adubo entre julho e outubro, para a soja e o café. A procura nessa época costuma firmar o preço; no começo do ano a procura é menor.'],
+  ['Preço da ureia x histórico',`${nf(uL,0)} US$/t: mais caro que em ${nf(uP,0)}% dos meses desde 2011 (Banco Mundial)`,0,uP>75?-1:uP<25?1:0,uP>75?'Preço alto atrai mais oferta (fábricas voltam a produzir, China exporta mais) e tende a cair com o tempo.':uP<25?'Preço baixo desestimula a produção e tende a subir com o tempo.':'Preço perto do normal.'],
+  ['Potássio (cloreto de potássio)',`${nf(last(kz)[4],0)} US$/t em ${ymLab(last(kz)[0])}; ${kc3>=0?'+':'−'}${nf(ab(kc3),0)}% em 3 meses (Banco Mundial)`,kc3>5?1:kc3<-5?-1:0,0,'O café usa muito potássio (o 20-00-20 tem 20% de K₂O). O preço vem de poucas minas (Canadá, Rússia, Belarus), então muda devagar e segue contratos anuais.']];
+ const ins=[fIN.reduce((s,r)=>s+r[2],0),fIN.reduce((s,r)=>s+r[3],0)];
+ $('#biasins').innerHTML=card(H[0],ins[0],fIN,2)+card(H[1],ins[1],fIN,3);tbl('#drvins',fIN);
+ /* 4. trava com insumo */
+ const C=S.cep,cM=Object.fromEntries(C.map(r=>[r[0],r])),fz=last(f20),h20=f20.map(r=>r[2]),p20=pct(h20,fz[2]),m20=avg(h20);
+ const cafe=tot(0),insL=lab(ins[0]);
+ const s1=p20<=35?1:p20>=65?-1:0,s2=cafe[0]==='BAIXA'?1:cafe[0]==='ALTA'?-1:0,s3=insL[2],sc=s1+s2+s3;
+ const vd=sc>=2?['ok','Favorável: travar agora']:sc===1?['ok','Favorável: travar uma parte']:sc===0?['nt','Neutro: comprar só o necessário']:['wt','Melhor esperar'];
+ const rows=[['Relação de troca histórica',`${nf(fz[2],1)} sacas por tonelada de 20-00-20 (${ymLab(fz[0])}); média desde 2011: ${nf(m20,1)}; mais barato que em ${nf(100-p20,0)}% dos meses`,s1,s1>0?'O adubo está barato em café: a mesma saca compra mais adubo que o normal.':s1<0?'O adubo está caro em café.':'Troca perto do normal.'],
+  ['Viés do preço do café (curto prazo)',`Arábica do Brasil em dólar: viés de ${cafe[0]}`,s2,s2>0?'Se o café tende a cair, travar agora garante a troca com o café ainda valendo mais.':s2<0?'Se o café tende a subir, esperar pode render mais adubo por saca.':'Sem direção clara para o café.'],
+  ['Viés do preço do adubo (curto prazo)',`Viés de ${insL[0]}`,s3,s3>0?'Se o adubo tende a subir, comprar antes evita pagar mais.':s3<0?'Se o adubo tende a cair, esperar pode sair mais barato.':'Sem direção clara para o adubo.']];
+ const tg=v=>v>0?'<span class="sg up">▲ travar</span>':v<0?'<span class="sg dn">▼ esperar</span>':'<span class="sg fl">■ neutro</span>';
+ $('#trv').innerHTML=`<div class="biasrow"><div class="bias"><div class="h">Trava com insumo</div><div class="v ${vd[0]==='ok'?'up':vd[0]==='wt'?'dn':'fl'}">${vd[1]}</div><div>Soma dos três pontos: ${sc>0?'+':''}${sc}.</div></div></div><div class="scroll"><table><tr><th>Ponto</th><th>Hoje</th><th>Aponta para</th><th>Por quê</th></tr>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${tg(r[2])}</td><td>${r[3]}</td></tr>`).join('')}</table></div>`;
+ /* 5. cartões do topo */
+ const sc1=(k,h)=>{const [l,c]=tot(k);return `<a class="bias sumc" href="#vies"><div class="h">${h}</div><div class="v ${c}">Viés ${l==='LATERAL'?l:'de '+l}</div><div>Arábica do Brasil em dólar. Bolsa de NY: <b>${lab(ny[k])[0].toLowerCase()}</b> · Diferencial do Brasil: <b>${lab(df[k])[0].toLowerCase()}</b>.</div><span class="go">Ver ponto a ponto →</span></a>`};
+ $('#sumc').innerHTML=sc1(0,'Curto prazo · até março de 2027')+sc1(1,'Médio prazo · até a colheita de 2027')+`<a class="bias sumc" href="#trava"><div class="h">Trava com insumo</div><div class="v ${vd[0]==='ok'?'up':vd[0]==='wt'?'dn':'fl'}">${vd[1]}</div><div>Adubo 20-00-20 a ${nf(fz[2],1)} sc/t (média ${nf(m20,1)}). Café: viés de ${cafe[0].toLowerCase()}. Adubo: viés de ${insL[0].toLowerCase()}.</div><span class="go">Ver por quê →</span></a>`;
+ window.__trava={vd,p20,m20,fz};
 })();
 /* produtor de Três Pontas + notícias */
 (()=>{const C=S.cep,cz=C.length-1,cc=C[cz],c12=C[cz-12],ch=(cc[1]/c12[1]-1)*100;
@@ -1146,12 +1229,7 @@ drawBX();group('bn',()=>drawBX());
  const pr=(arr,v)=>arr.filter(x=>x<v).length/arr.length*100,avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
  const f20=last(F),h20=F.map(r=>r[2]),p20=pr(h20,f20[2]),m20=avg(h20);
  const hu=F.filter(r=>cepM[r[0]]&&cepM[r[0]][3]).map(r=>{const c=cepM[r[0]];return r[3]*(c[1]/c[3])/c[1]}),pu=us?pr(hu,us):null,mu=avg(hu);
- const B=window.__bias||{tc:0,tm:0};
- const sT=(p20<=35?1:p20>=65?-1:0),sB=(B.tc<=-2?1:B.tc>=2?-1:0),sc=sT+sB;
- const vd=sc>=1?['ok','Momento favorável para travar']:sc<=-1?['wt','Melhor esperar']:['nt','Neutro: comprar só o necessário'];
- const why=`Adubo 20-00-20 a ${nf(f20[2],1)} sc/t: ${p20<=50?'mais barato':'mais caro'} que em ${nf(p20<=50?100-p20:p20,0)}% dos meses desde 2011 (média ${nf(m20,1)} sc/t). ${B.tc<=-2?'O Viés de Preço da Casa para o curto prazo é de baixa: travar agora fixa o café num preço que pode não se repetir.':B.tc>=2?'O Viés de Preço da Casa para o curto prazo é de alta: esperar pode render mais sacas por tonelada.':'O Viés de Preço da Casa para o curto prazo é lateral.'}`;
  const k=[['precos',brl(cc[1])+'/sc',`arábica tipo 6 bebida dura (Cepea, posto em São Paulo), média de ${ymLab(cc[0])}; ${ch>=0?'+':''}${nf(ch,0)}% em 12 meses. Na região: Guaxupé fechou a 1.732 R$/sc em 04/dez (BBM).`],
-  ['troca',`<span class="vd ${vd[0]}">Trava com insumo</span><span class="vt">${vd[1]}</span>`,why],
   ['troca',nf(f20[2],1)+' sc/t',`sacas de arábica para pagar 1 t de adubo 20-00-20 (estimativa, ${ymLab(f20[0])}). ${p20<=35?'Troca boa: o adubo está barato em café.':p20>=65?'Troca ruim: o adubo está caro em café.':'Troca perto do normal.'} Média desde 2011: ${nf(m20,1)} sc/t.`],
   ['insumos',us?nf(us,2)+' sc/t':'—',us?`sacas de arábica para pagar 1 t de ureia no porto hoje (sem frete e impostos). ${pu<=35?'Barata':pu>=65?'Cara':'Perto do normal'} em café: ${pu<=50?'menos sacas que em '+nf(100-pu,0):'mais sacas que em '+nf(pu,0)}% dos meses desde 2011 (média ${nf(mu,2)} sc/t, ureia do Banco Mundial).`:'ureia sem cotação hoje'],
   ['clima',nf(Lc[1])+' mm',`chuva em Três Pontas desde 1º/set (média: ${nf(Lc[2])} mm, ${Lc[1]>=Lc[2]?'+':''}${nf((Lc[1]/Lc[2]-1)*100,0)}%); previsão de ${nf(fs)} mm nos próximos 16 dias (média ${nf(fn)} mm)`],
@@ -1163,7 +1241,7 @@ drawBX();group('bn',()=>drawBX());
   $('#newsn').textContent=`Lista atualizada em ${dd(N.upd)}. Os resumos são nossos; a matéria completa está no link.`;}
 })();
 /* esconde os textos "O que é" atrás de um botão */
-document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChild;if(!b||b.tagName!=='B'||!/^O que é/.test(b.textContent))return;const d=document.createElement('details');d.className='wq';d.innerHTML='<summary>O que são os dados</summary>';p.parentNode.insertBefore(d,p);d.appendChild(p);b.remove();p.innerHTML=p.innerHTML.replace(/^\s+/,'');p.style.marginTop='0'});
+document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChild;if(!b||b.tagName!=='B'||!/^O que é/.test(b.textContent))return;const d=document.createElement('details');d.className='wq';d.innerHTML='<summary>O que são os dados</summary>';p.parentNode.insertBefore(d,p);d.appendChild(p);b.remove();p.innerHTML=p.innerHTML.replace(/^\s+/,'');p.style.marginTop='0';let h=d.previousElementSibling;while(h&&!/^H[23]$/.test(h.tagName))h=h.previousElementSibling;if(h&&!h.querySelector('.wqb')){const bt=document.createElement('button');bt.type='button';bt.className='wqb';bt.textContent='O que são os dados';bt.setAttribute('aria-expanded','false');bt.onclick=()=>{d.open=!d.open;bt.setAttribute('aria-expanded',d.open)};h.appendChild(bt);d.classList.add('nosum')}});
 /* muitos botões viram lista */
 (()=>{const sync=ctl=>{const bs=[...ctl.querySelectorAll('button.seg')];let sel=ctl.querySelector('select.segsel');
   if(bs.length<4){if(sel)sel.remove();bs.forEach(b=>b.style.display='');return}
@@ -1171,6 +1249,7 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
   const txt=bs.map(b=>b.textContent).join('|');if(sel.dataset.t!==txt){sel.innerHTML=bs.map((b,i)=>`<option value="${i}">${esc(b.textContent)}</option>`).join('');sel.dataset.t=txt}
   bs.forEach(b=>b.style.display='none');const k=bs.findIndex(b=>b.getAttribute('aria-pressed')==='true');if(k>=0&&+sel.value!==k)sel.value=String(k)};
  document.querySelectorAll('.ctl').forEach(ctl=>{sync(ctl);new MutationObserver(()=>sync(ctl)).observe(ctl,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']})});})();
+(()=>{const tn=document.querySelector('.topnav');if(tn){const setH=()=>document.documentElement.style.setProperty('--navh',tn.offsetHeight+'px');setH();new ResizeObserver(setH).observe(tn)}})();
 (()=>{const tabs=[...document.querySelectorAll('.tab')],grps=[...document.querySelectorAll('.grp')];
  const show=g=>{grps.forEach(x=>x.hidden=x.dataset.grp!==g);tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.g===g));window.dispatchEvent(new Event('resize'))};
  tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.g);history.replaceState(null,'','#g-'+t.dataset.g);$('#g-'+t.dataset.g).scrollIntoView({block:'start'})}));

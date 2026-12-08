@@ -7,7 +7,7 @@ raw=open('data/cepea_raw.txt').read().split('#')[1:]
 P={}
 for blk in raw:
     k,body=blk.split('\n',1);P[k.strip()]={t.split(':')[0]:(float(t.split(':')[1]),float(t.split(':')[2])) for t in body.split()}
-yms=sorted(P['23']);D['cep']=[[ym,round(P['23'][ym][0]),round(P['24'][ym][0]) if ym in P['24'] else None,round(P['23'][ym][1]),round(P['24'][ym][1]) if ym in P['24'] else None] for ym in yms if ym>='200001']
+yms=sorted(P['23']);D['cep']=[[ym,round(P['23'][ym][0]),round(P['24'][ym][0]) if ym in P['24'] and P['24'][ym][0]>0 else None,round(P['23'][ym][1]),round(P['24'][ym][1]) if ym in P['24'] and P['24'][ym][0]>0 else None] for ym in yms if ym>='200001']
 def price(y): v=[P['23'][f"{yy}{m:02d}"][0] for yy,ms in ((y,range(7,13)),(y+1,range(1,7))) for m in ms if f"{yy}{m:02d}" in P['23']]; return sum(v)/len(v)
 D['imf']=[[t.split(':')[0]]+[float(x) for x in t.split(':')[1:]] for t in open('data/imf.txt').read().split()]
 D['usda']=json.load(open('data/usda.json'))
