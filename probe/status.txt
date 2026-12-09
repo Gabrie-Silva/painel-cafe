@@ -1,0 +1,5 @@
+na_robots.txt 200 73
+na_cafe.html 403 5197
+ag_robots.txt 200 2508
+ag_varginha.html 200 245615
+ag_trespontas.html 200 198496
