@@ -1,7 +1,7 @@
 """Baixa as séries do painel e atualiza os arquivos em data/.
 Cada fonte roda separada: se uma falhar, as outras seguem e o arquivo antigo fica.
 Uso: python scripts/fetch.py [fonte ...]   (sem argumento = todas)"""
-import os, sys, io, json, csv, zipfile, datetime as dt, statistics as st, time, traceback
+import os, re, sys, io, json, csv, zipfile, datetime as dt, statistics as st, time, traceback
 import urllib.request
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 UA = {'User-Agent': 'Mozilla/5.0 (painel-cafe; atualizacao automatica)'}
@@ -69,6 +69,8 @@ def fetch_kc():
     old = tokens('kc.txt')
     for k, v in m.items(): old[k] = f'{k}:{round(sum(v)/len(v),1)}'
     wr('kc.txt', ' '.join(old[k] for k in sorted(old)))
+    dd = {dt.datetime.utcfromtimestamp(t).strftime('%Y-%m-%d'): round(c, 2) for t, c in zip(ts, cl) if c is not None}
+    wr('kc_d.json', json.dumps(dd, separators=(',', ':')))
 
 # ---------- USDA PSD café ----------
 def fetch_usda():
@@ -183,6 +185,16 @@ def fetch_ice():
         for row in cells[:60]: LOG.append('ICE linha: ' + ' | '.join(str(x) for x in row if x not in ('', None)))
         raise RuntimeError('layout da ICE mudou: total não encontrado (linhas no log)')
     # no relatório diário a coluna de total certificado é a última com número na linha de total
+    ORIG = {'BRAZIL': 'Brasil', 'COLOMBIA': 'Colômbia', 'HONDURAS': 'Honduras', 'PERU': 'Peru', 'MEXICO': 'México', 'GUATEMALA': 'Guatemala', 'NICARAGUA': 'Nicarágua', 'EL SALVADOR': 'El Salvador', 'COSTA RICA': 'Costa Rica', 'UGANDA': 'Uganda', 'TANZANIA': 'Tanzânia', 'RWANDA': 'Ruanda', 'KENYA': 'Quênia', 'BURUNDI': 'Burundi', 'ETHIOPIA': 'Etiópia', 'VENEZUELA': 'Venezuela', 'ECUADOR': 'Equador', 'PANAMA': 'Panamá', 'INDIA': 'Índia', 'PAPUA NEW GUINEA': 'Papua-Nova Guiné', 'DOMINICAN REPUBLIC': 'Rep. Dominicana'}
+    og = {}
+    for row in cells:
+        nm = next((x for x in row if isinstance(x, str) and x.strip()), '').strip().upper()
+        nums = [x for x in row if isinstance(x, (int, float)) and x >= 0]
+        if nm in ORIG and nums: og[ORIG[nm]] = int(nums[-1])
+    if og:
+        O = json.loads(rd('ice_orig.json')) if os.path.exists('data/ice_orig.json') else {}
+        O[d.strftime('%Y-%m-%d')] = og
+        wr('ice_orig.json', json.dumps(O, ensure_ascii=False, sort_keys=True))
     k = f'{d:%Y%m}'
     old[k] = f'{k}:{int(tot[-1])}:{int(br[-1]) if br else ""}:{int(pend[-1]) if pend else ""}'
     wr('ice.txt', ' '.join(old[x] for x in sorted(old)))
@@ -208,6 +220,16 @@ def fetch_cepea():
             except Exception: continue
             if not (10 < brl < 6000 and 1 < usd < 1500): continue  # trava contra erro de escala
             m.setdefault(d[6:] + d[3:5], []).append((brl, usd))
+        if sid == '23':
+            dd = {}
+            for r in range(sh.nrows):
+                d, brl, usd = (sh.cell_value(r, c) if c < sh.ncols else None for c in (0, 1, 2))
+                if not isinstance(d, str) or len(d) != 10 or d[2] != '/': continue
+                try: brl, usd = num(brl), num(usd)
+                except Exception: continue
+                if 10 < brl < 6000 and 1 < usd < 1500: dd[f'{d[6:]}-{d[3:5]}-{d[:2]}'] = [round(brl, 2), round(usd, 2)]
+            keep = sorted(dd)[-520:]
+            wr('cepea_d.json', json.dumps({k: dd[k] for k in keep}, separators=(',', ':')))
         for k, v in m.items():
             P[sid][k] = f'{k}:{round(st.mean(x[0] for x in v),1)}:{round(st.mean(x[1] for x in v),1)}'
     wr('cepea_raw.txt', ''.join(f'#{sid}\n' + ' '.join(P[sid][k] for k in sorted(P[sid])) + '\n' for sid in ('23', '24')))
@@ -294,9 +316,13 @@ def fetch_curve():
     curve = []
     for c, yy in codes:
         try:
-            j = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/KC{c}{str(yy)[2:]}.NYB?range=5d&interval=1d'))
-            r = j['chart']['result'][0]; cl = [v for v in r['indicators']['quote'][0]['close'] if v is not None]
-            if cl: curve.append([f'{c}{str(yy)[2:]}', dt.datetime.utcfromtimestamp(r['timestamp'][-1]).strftime('%Y-%m-%d'), round(cl[-1], 2)])
+            j = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/KC{c}{str(yy)[2:]}.NYB?range=1mo&interval=1d'))
+            r = j['chart']['result'][0]; pts = [(t, v) for t, v in zip(r['timestamp'], r['indicators']['quote'][0]['close']) if v is not None]
+            if pts:
+                day = lambda t: dt.datetime.utcfromtimestamp(t).strftime('%Y-%m-%d')
+                t0 = pts[-1][0]; ago = lambda n: next(((day(t), round(v, 2)) for t, v in reversed(pts) if t <= t0 - n * 86400), (None, None))
+                w, m1 = ago(7), ago(28)
+                curve.append([f'{c}{str(yy)[2:]}', day(t0), round(pts[-1][1], 2), w[1], m1[1], w[0], m1[0]])
         except Exception: pass
     if len(curve) < 3: raise RuntimeError('curva incompleta')
     S = json.loads(rd('spreads.json')); S['curve'] = curve; d = TODAY.strftime('%Y%m%d')
@@ -360,9 +386,30 @@ def fetch_analog():
     out['t'] = T; out['n'] = len(rows); out['strong'] = STRONG
     wr('analog.json', json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 
+# ---------- preço regional diário: Agrolink, praças do Sul de Minas (página pública /regional/, liberada no robots.txt) ----------
+REG_CITIES = {'Varginha': 'varginha', 'Três Pontas': 'tres-pontas'}
+def parse_regional(s):
+    s = s.replace('\\"', '"')
+    out = {}
+    for m in re.finditer(r'"cidade":"([^"]+)","uf":"MG","preco":([\d.]+),[^{}]*?"dia":(\d+),[^{}]*?"produto":"(Caf[^"]+)"', s):
+        d = (dt.date(1970, 1, 1) + dt.timedelta(days=int(m.group(3)))).isoformat()
+        out.setdefault(m.group(4).strip(), {})[d] = float(m.group(2))
+    return out
+def fetch_regional():
+    R = json.loads(rd('regional.json')) if os.path.exists('data/regional.json') else {}
+    n = 0
+    for city, slug in REG_CITIES.items():
+        s = get(f'https://www.agrolink.com.br/regional/mg/{slug}/cotacoes', headers={'User-Agent': 'Mozilla/5.0'}).decode('utf-8', 'replace')
+        for prod, ser in parse_regional(s).items():
+            for d, v in ser.items():
+                if 300 < v < 6000: R.setdefault(city, {}).setdefault(prod, {})[d] = v; n += 1
+        time.sleep(1)
+    if not n: raise RuntimeError('nenhuma cotação regional encontrada')
+    wr('regional.json', json.dumps(R, ensure_ascii=False, sort_keys=True))
+
 SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
-           'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog}
+           'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional}
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(SOURCES)

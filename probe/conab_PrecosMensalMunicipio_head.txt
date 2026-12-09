@@ -1,3 +1,0 @@
-produto;classificao_produto;id_produto;nom_municipio;cod_ibge;uf;regiao;ano;mes;dsc_nivel_comercializacao;valor_produto_kg
-ABACAXI                  ;PÉROLA              ;6320;PORTO ACRE-AC                                     ;1200807                       ;AC        ;NORTE          ;2025;12;PREÇO RECEBIDO P/ PRODUTOR                                  ;2,95
-ABACAXI                  ;PÉROLA              ;6320;RIO BRANCO-AC                                     ;1200401                       ;AC        ;NORTE          ;2025;12;PREÇO RECEBIDO P/ PRODUTOR                                  ;3,09
