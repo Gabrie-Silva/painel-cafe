@@ -78,5 +78,10 @@
   "quando": "2026-12-09",
   "resultado": "ok",
   "ultimo_ok": "2026-12-09"
+ },
+ "solo": {
+  "quando": "2026-12-09",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-09"
  }
 }
