@@ -475,7 +475,7 @@ def fetch_anp():
     ws = openpyxl.load_workbook(io.BytesIO(b), read_only=True, data_only=True).worksheets[0]
     rows = list(ws.iter_rows(values_only=True)); hi = None
     for i, r in enumerate(rows[:30]):
-        if r and any(isinstance(x, str) and 'PRODUTO' in x.upper() for x in r): hi = i; break
+        if r and any(isinstance(x, str) and x.strip().upper() == 'PRODUTO' for x in r): hi = i; break
     if hi is None: raise RuntimeError('layout da ANP mudou')
     H = [str(x or '').upper() for x in rows[hi]]
     LOG.append('ANP cabeçalho: ' + ' | '.join(H)); LOG.append('ANP linha 1: ' + ' | '.join(str(x) for x in rows[hi + 1]))

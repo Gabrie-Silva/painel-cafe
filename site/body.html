@@ -16,7 +16,7 @@
 
 <p class="note" id="upd"></p>
 </div></header>
-<div class="topnav"><nav class="tabs" role="tablist"><button class="tab" role="tab" data-g="sobre" aria-selected="false">Sobre nós</button><button class="tab" role="tab" data-g="visao" aria-selected="true">Visão geral</button><button class="tab" role="tab" data-g="vies" aria-selected="false">Viés e trava</button><button class="tab" role="tab" data-g="bolsa" aria-selected="false">Preços e bolsa</button><button class="tab" role="tab" data-g="sd" aria-selected="false">Oferta e demanda</button><button class="tab" role="tab" data-g="prod" aria-selected="false">Produção no Brasil</button><button class="tab" role="tab" data-g="clima" aria-selected="false">Clima</button><button class="tab" role="tab" data-g="produtor" aria-selected="false">Produtor e cadeia</button><button class="tab" role="tab" data-g="fontes" aria-selected="false">Fontes</button></nav></div>
+<div class="topnav"><nav class="tabs" role="tablist"><button class="tab" role="tab" data-g="sobre" aria-selected="false">Sobre nós</button><button class="tab" role="tab" data-g="visao" aria-selected="true">Visão geral</button><button class="tab" role="tab" data-g="vies" aria-selected="false">Viés e trava</button><button class="tab" role="tab" data-g="bolsa" aria-selected="false">Preços e bolsa</button><button class="tab" role="tab" data-g="prod" aria-selected="false">Produção no Brasil</button><button class="tab" role="tab" data-g="sd" aria-selected="false">Oferta e demanda</button><button class="tab" role="tab" data-g="comlog" aria-selected="false">Comércio e logística</button><button class="tab" role="tab" data-g="clima" aria-selected="false">Clima</button><button class="tab" role="tab" data-g="produtor" aria-selected="false">Produtor e cadeia</button><button class="tab" role="tab" data-g="fontes" aria-selected="false">Fontes</button></nav></div>
 
 <div class="grp" id="g-sobre" data-grp="sobre" hidden><div class="subnav"><b>Sobre nós:</b><a href="#quem">Quem somos</a><a href="#objetivo">Nosso objetivo</a><a href="#contato">Contato</a></div>
 <style>.about{max-width:46em;font-size:17px;line-height:1.6}.about p{margin:0 0 12px}.about ul{margin:0 0 12px;padding-left:20px}.about li{margin:6px 0}.about a{color:var(--ink)}.ctc{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:12px;margin:12px 0}.ctc a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);text-decoration:none;background:var(--panel)}.ctc a b{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-bottom:2px}.ctc a:hover{border-color:var(--ink)}</style>
@@ -86,7 +86,7 @@
 
 
 </div>
-<div class="grp" id="g-vies" data-grp="vies" hidden><div class="subnav"><b>Viés e trava:</b><a href="#vies">Viés de Preço da Casa</a><a href="#trava">Trava com insumo</a></div>
+<div class="grp" id="g-vies" data-grp="vies" hidden><div class="subnav"><b>Viés e trava:</b><a href="#vies">Viés de Preço da Casa</a><a href="#trava">Trava com insumo</a><a href="#casas">Casas x consenso</a></div>
 <section class="band" id="detalhe"><div class="wrap">
 <h2>Viés de Preço da Casa e trava com insumo, ponto a ponto</h2>
 <h3 id="vies" style="margin-top:10px">Viés de Preço da Casa</h3>
@@ -110,6 +110,15 @@
 <details class="wq"><summary>O que pesa no preço do adubo</summary>
 <ul class="note"><li><b>Custo de produção:</b> gás natural (ureia e amônia), enxofre e rocha fosfática (MAP, DAP), minas de potássio.</li><li><b>Oferta dos grandes exportadores:</b> China (cotas de exportação de ureia e fosfato), Rússia, Oriente Médio, Canadá e Belarus; sanções e guerras.</li><li><b>Procura:</b> leilões de compra da Índia (ureia), plantio de soja e milho no Brasil (o país mais importa entre julho e outubro) e nos EUA (março a maio).</li><li><b>Frete marítimo e estoque nos portos brasileiros.</b></li><li><b>Preço futuro</b> da ureia na bolsa (CME).</li></ul>
 <p class="note">Entram no viés de forma automática: direção da ureia, gás natural, época do ano, nível x histórico e potássio. China, Índia e frete ainda são acompanhados pelas notícias, sem nota automática.</p></details>
+</div></section>
+<section class="band" id="casas" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+<h2>O que dizem as casas e o consenso</h2>
+<p class="lede"><b>Como as casas apostam:</b> quase sempre em <b>nível de preço para o fim do ano</b> (ex.: "arábica a US$ 3,00 por libra em dezembro") ou numa <b>faixa</b> para o ano. Ninguém diz quando vai virar. O <b>consenso</b> é a pesquisa da Reuters com 10 a 11 analistas, que sai duas vezes por ano (fevereiro/março e agosto). Desde 2023 o consenso acertou a direção em 5 de 7 pesquisas, mas errou o tamanho nas viradas: em choque de oferta, o consenso anda atrás do preço.</p>
+<h3>Bolsa de NY x o que o consenso previa para o fim do ano</h3>
+<div class="legend" id="lgcs"></div><div class="fig chart" id="cs1" style="height:330px"><svg></svg></div>
+<div class="scroll"><table id="cst"></table></div>
+<p class="note">As estimativas de safra de cada casa e as revisões estão na aba <a href="#safra">Produção no Brasil</a>.</p>
+<p class="note">Fontes: matérias abertas que citam cada casa pelo nome (links nas tabelas); os relatórios completos de StoneX, Rabobank, Hedgepoint, Sucden e Volcafe são pagos. A Conab estima em ano civil (safra 2026 = colhida em 2026); as casas, em ano-safra (2026/27). Análise completa: <a href="https://claude.ai/artifact/4ucriMdgt3r7vSpreZzfKS">o que as casas usam para justificar o viés (2021–2026)</a>.</p>
 </div></section>
 </div>
 <div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e diferencial</a><a href="#regiao">Preço na região</a><a href="#decomp">O que moveu o preço</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Preço por data de entrega</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Apostas dos fundos</a></div>
@@ -195,6 +204,71 @@
 <p class="note">Fonte: CFTC, Disaggregated Futures Only, Coffee C (código 083731), último relatório de cada mês, mil contratos (1 contrato = 37.500 libras-peso ≈ 283 sacas).</p>
 </div></section>
 </div>
+<div class="grp" id="g-prod" data-grp="prod" hidden><div class="subnav"><b>Produção no Brasil:</b><a href="#safra">Safra: casas, consenso e viés</a><a href="#bienal">Bienalidade</a><a href="#area">Área e produtividade</a><a href="#resposta">Resposta do produtor</a></div>
+<section class="band" id="safra"><div class="wrap">
+<h2>Safra do Brasil: o que as casas esperam, o consenso e o viés da casa</h2>
+<div id="sfres" class="lede"></div>
+<h3>Viés da casa para a safra de arábica 2027/28 x consenso</h3>
+<div class="scroll"><table id="sfv"></table></div>
+<div id="sfvt"></div>
+<h3 style="margin-top:22px">Estimativas e revisões de cada casa (últimos 12 meses)</h3>
+<div class="ctl" role="group" aria-label="Safra"><button class="seg" data-sfs="0" aria-pressed="false">Safra 2026/27</button><button class="seg" data-sfs="1" aria-pressed="true">Safra 2027/28</button></div>
+<div class="legend" id="lgsf"></div><div class="fig chart" id="cs2" style="height:300px"><svg></svg></div>
+<div class="scroll"><table id="sft"></table></div>
+<p class="note">Fontes: matérias abertas que citam cada casa pelo nome (links na tabela); os relatórios completos de StoneX, Rabobank, Hedgepoint, Sucden, Sucafina, Marex e Volcafe são pagos. A Conab estima em ano civil (safra 2026 = colhida em 2026); as casas e o USDA, em ano-safra (2026/27). Datas com "~" são aproximadas (a matéria não dá o dia exato). Consenso = pesquisa da Reuters com analistas (fev/mar e ago).</p>
+<h3>Expectativa para a próxima safra (2027/28)</h3>
+<div class="scroll"><table><thead><tr><th>Fonte</th><th>O que projeta</th><th>Quando</th></tr></thead><tbody>
+<tr><td>StoneX (04/dez/2026)</td><td>Brasil 2027/28: 71,3 milhões de sacas (−7,6%). Arábica 44,7 mi (−13,7% sobre 51,8 mi), por bienalidade negativa e muitas lavouras podadas, em renovação ou novas. Conilon 26,6 mi (+4,7%), recorde.</td><td>dez/2026</td></tr>
+<tr><td><b>Conab</b></td><td>1º levantamento da safra 2027, a primeira estimativa oficial do Brasil. A casa aplica a variação da Conab sobre o número do USDA para fazer a estimativa da casa* (ver o gráfico abaixo).</td><td>07/jan/2027</td></tr>
+<tr><td>USDA, adido em Brasília (GAIN)</td><td>Relatório anual do café do Brasil com a primeira previsão para 2027/28</td><td>mai/2027</td></tr>
+<tr><td>USDA, Coffee: World Markets and Trade</td><td>Primeira projeção mundial para 2027/28</td><td>jun/2027</td></tr>
+<tr><td>OIC (ICO)</td><td>Balanço do ano-cafeeiro em curso, revisado no relatório mensal</td><td>mensal</td></tr>
+</tbody></table></div>
+<p class="note">Outras casas que publicam estimativas próprias citadas pela imprensa: Rabobank, Hedgepoint, Safras &amp; Mercado, Cooxupé (para a área dela), Volcafe e Marex. Quando saírem, entram aqui com data.</p>
+<h3 style="margin-top:26px">A variação da Conab conversa com a do USDA? (arábica do Brasil)</h3>
+<div class="legend"><i style="background:var(--s1)"></i>Conab, variação sobre o ano anterior <i style="background:var(--s2);margin-left:10px"></i>USDA, variação sobre o ano anterior</div>
+<div class="fig chart" id="cu1" style="height:300px"><svg></svg></div>
+<div id="cut"></div>
+</div></section>
+
+<section class="band" id="bienal" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Bienalidade: a produção de arábica alterna ano alto e ano baixo</h2>
+<p class="lede"><b>O que é:</b> o cafeeiro arábica que carrega muito num ano gasta reserva e produz menos no ano seguinte (bienalidade). As barras mostram a variação da produção sobre o ano anterior: verde = ano de alta, vermelho = ano de baixa. O padrão é mais forte numa cidade ou região do que no Brasil inteiro, porque regiões diferentes nem sempre estão na mesma fase. A poda (esqueletamento) e a irrigação suavizam o ciclo, e geada e seca podem quebrá-lo (2021). Saber a fase ajuda a prever a próxima safra: 2026 foi ano de alta, então 2027 tende a ser de baixa no arábica.</p>
+<div class="ctl" role="group" aria-label="Série de bienalidade" id="bnbtn"></div>
+<div class="two"><div><h3>Variação da produção, % sobre o ano anterior</h3><div class="fig chart" id="bn1"><svg></svg></div></div>
+<div><h3>Produção, mil sacas</h3><div class="fig chart" id="bn2"><svg></svg></div></div></div>
+<h3>Anos que não respeitaram a bienalidade e o motivo provável</h3><div class="scroll"><table id="bnx"></table></div>
+<p class="note">Fontes: Brasil arábica = USDA PSD (ano-safra; 2026 = safra 2026/27) e Conab (série histórica oficial, 2001 a 2026, conferida no arquivo da Conab em 07/dez/2026). Minas, Sul de Minas, Cerrado Mineiro e Matas de Minas "(Conab)" = regiões da Conab, só arábica (Sul e Centro-Oeste; Triângulo, Alto Paranaíba e Noroeste; Zona da Mata, Rio Doce e Central); 2004 sem dado regional. Minas Gerais, Sul/Sudoeste de Minas, Cerrado (Triângulo/Alto Paranaíba), Zona da Mata e cidades = IBGE, Produção Agrícola Municipal (tabela 1613, café em grão, 2002 a 2025; inclui o pouco conilon dessas regiões). O IBGE e a Conab medem de formas diferentes; use para ver o ciclo, não o nível exato.</p>
+</div></section>
+<section class="band" id="area"><div class="wrap">
+<h2>Área em produção, área em formação e produtividade</h2>
+<p class="lede"><b>O que é:</b> área em produção são as lavouras que já colhem; área em formação são as plantadas nos últimos 2 a 3 anos, que ainda não produzem. A formação é o melhor sinal antecipado de oferta: área em formação alta hoje vira produção daqui a 2 a 4 anos. Ela costuma subir depois de anos de preço bom (2012 a 2017, 2021 e de novo em 2025–2026, com 402 mil hectares). A <b>produtividade</b> (sacas por hectare em produção) mostra o ganho de tecnologia: no Brasil subiu de cerca de 17 sacas/ha no começo dos anos 2000 para 30 a 35 sacas/ha, com o sobe e desce da bienalidade em volta da tendência.</p>
+<div class="ctl" role="group" aria-label="Área"><button class="seg" data-ar="0" aria-pressed="true">Brasil (Conab)</button><button class="seg" data-ar="1" aria-pressed="false">Regiões e cidades (IBGE, área em produção)</button><button class="seg" data-ar="2" aria-pressed="false">Produtividade Brasil (Conab)</button><button class="seg" data-ar="3" aria-pressed="false">Produtividade regiões e cidades (IBGE)</button></div>
+<div class="legend" id="lga"></div>
+<div class="fig chart" id="a1" style="height:330px"><svg></svg></div>
+<p class="note">Fontes: Conab, levantamentos de safra (2007 a 2020 conforme compilação da MB Agro; 2021 a 2026 dos 4º levantamentos e do 3º levantamento de 2026; 2025 do 4º levantamento de dez/2025). Arábica separado só desde 2021; a formação de arábica em 2026 é estimada pela proporção de 2025 (89% do total), porque o 3º levantamento de 2026 só publicou o total de 402 mil ha. IBGE PAM: área destinada à colheita, mil hectares. Produtividade Brasil = produção Conab ÷ área em produção Conab (2002 a 2006 conforme compilação da MB Agro); regiões e cidades = produção ÷ área do IBGE.</p>
+</div></section>
+<section class="band" id="resposta" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Resposta do produtor: como o preço de hoje muda a safra de amanhã</h2>
+<p class="lede"><b>O que é:</b> é como o produtor reage ao preço. Preço alto deixa o produtor com dinheiro, e ele investe; preço baixo faz ele cortar gasto. Isso muda a oferta, mas com atraso. São dois caminhos:</p>
+<ul class="lede"><li><b>Na lavoura (oferta):</b> mais adubo e mais trato aumentam a safra seguinte (1 ano); poda e esqueletamento tiram produção por 1 a 2 anos e depois devolvem; renovação e plantio novo só produzem a partir do 3º ano. Por isso o preço alto de 2024–2025 aparece como mais café em 2027–2028.</li>
+<li><b>Na venda:</b> produtor capitalizado segura o café esperando preço melhor (retenção), o que deixa menos café à venda agora e firma o diferencial no curto prazo. Produtor apertado vende rápido para pagar conta.</li></ul>
+<h3>Área de arábica em formação (plantio novo) x preço de 2 anos antes</h3>
+<div class="legend"><i style="background:var(--s1)"></i>Área em formação, mil hectares (Conab). Passe o mouse para ver o preço de NY de 2 anos antes.</div>
+<div class="fig chart" id="rp1" style="height:300px"><svg></svg></div>
+<p class="lede" id="rpt"></p>
+<h3>Dados que medem a resposta do produtor</h3>
+<div class="scroll"><table><tr><th>Dado</th><th>O que mostra</th><th>Onde está</th></tr>
+<tr><td>Área em formação (Conab)</td><td>Plantio e renovação: oferta de daqui a 3 anos</td><td>Neste gráfico e em Área e produtividade</td></tr>
+<tr><td>Relação de troca café x adubo</td><td>Se o adubo está barato em café, o produtor aduba mais: safra seguinte maior</td><td>Aba Produtor e cadeia</td></tr>
+<tr><td>Margem do produtor (preço x custo Conab)</td><td>Quanto ele está capitalizado para investir ou segurar venda</td><td>Aba Produtor e cadeia</td></tr>
+<tr><td>% da safra já vendida (Safras &amp; Mercado)</td><td>Retenção: venda atrasada = café guardado para vender depois</td><td>Aba Oferta e demanda, Colheita e vendas</td></tr>
+<tr><td>Lavouras podadas ou em renovação</td><td>Quanto da área não vai produzir no ano que vem (a StoneX citou isso para cortar o arábica 2027/28)</td><td>Ainda não: só nas notícias e nas conversas com produtores</td></tr>
+<tr><td>Crédito rural para café (Banco Central, SICOR)</td><td>Quanto o produtor está tomando para custeio e investimento</td><td>Ainda não: a incluir</td></tr>
+<tr><td>Entregas de adubo (ANDA)</td><td>Se o Brasil está comprando mais ou menos adubo (sem separar por cultura)</td><td>Ainda não: a incluir</td></tr></table></div>
+<p class="note">As perguntas para medir isso direto com o produtor estão no roteiro de entrevista (bloco "Como reage ao preço").</p>
+</div></section>
+</div>
 <div class="grp" id="g-sd" data-grp="sd" hidden><div class="subnav"><b>Oferta e demanda:</b><a href="#mundo">Mundo e Brasil</a><a href="#stu">Estoque/uso x preço</a><a href="#balanco">Balanço Brasil</a><a href="#export">Exportações</a><a href="#comerc">Colheita e vendas</a></div>
 <section class="band" id="mundo" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Oferta e demanda mundial (USDA)</h2>
@@ -205,19 +279,11 @@
 <div class="legend" id="lgw"></div>
 <div class="fig chart" id="w1"><svg></svg></div></div>
 <div><h3>Estoque final ÷ consumo</h3>
-<div class="legend"><i style="background:var(--s1)"></i>Mundo (estoque ÷ consumo) <i style="background:var(--s2);margin-left:10px"></i>Brasil (estoque ÷ consumo + exportação)</div>
-<div class="fig chart" id="w2"><svg></svg></div>
+<div class="legend"><i style="background:var(--s1)"></i>Mundo (estoque ÷ consumo) <i style="background:var(--s2);margin-left:10px"></i>Brasil (estoque ÷ consumo + exportação) <i style="background:var(--cherry);margin-left:10px"></i>Mundo, estimativa da casa* para a próxima safra</div>
+<div class="fig chart" id="w2"><svg></svg></div><p class="note" id="stucasa"></p>
 <p class="note">Comparar com o preço: o estoque/consumo caiu de 29% em 2013/14 para 13% em 2024/25, e o arábica em NY saiu de cerca de 140 para mais de 400 centavos por libra-peso.</p></div>
 </div>
-<h3>Expectativa para a próxima safra (2027/28)</h3>
-<div class="scroll"><table><thead><tr><th>Fonte</th><th>O que projeta</th><th>Quando</th></tr></thead><tbody>
-<tr><td>StoneX (04/dez/2026)</td><td>Brasil 2027/28: 71,3 milhões de sacas (−7,6%). Arábica 44,7 mi (−13,7% sobre 51,8 mi), por bienalidade negativa e muitas lavouras podadas, em renovação ou novas. Conilon 26,6 mi (+4,7%), recorde.</td><td>dez/2026</td></tr>
-<tr><td><b>Conab (usada no painel até sair o USDA)</b></td><td>1º levantamento da safra 2027, a primeira estimativa oficial do Brasil. Como a Conab costuma ficar abaixo do USDA, o painel mostra o número dela e também o número ajustado pela diferença média (<span id="cbf"></span>).</td><td>07/jan/2027</td></tr>
-<tr><td>USDA, adido em Brasília (GAIN)</td><td>Relatório anual do café do Brasil com a primeira previsão para 2027/28</td><td>mai/2027</td></tr>
-<tr><td>USDA, Coffee: World Markets and Trade</td><td>Primeira projeção mundial para 2027/28</td><td>jun/2027</td></tr>
-<tr><td>OIC (ICO)</td><td>Balanço do ano-cafeeiro em curso, revisado no relatório mensal</td><td>mensal</td></tr>
-</tbody></table></div>
-<p class="note">Outras casas que publicam estimativas próprias citadas pela imprensa: Rabobank, Hedgepoint, Safras &amp; Mercado, Cooxupé (para a área dela), Volcafe e Marex. Quando saírem, entram aqui com data.</p>
+<p class="note">As estimativas das casas para a safra do Brasil, o consenso e o viés da casa estão na aba <a href="#safra">Produção no Brasil</a>.</p>
 <h3>Produção por país, milhões de sacas</h3>
 <div class="scroll"><table id="wt"></table></div>
 <p class="note">Fonte: USDA FAS, PSD Online (Coffee, Green). Ano-safra de cada país (o Brasil é julho a junho; 2026 = safra 2026/27). <b>Realizado x esperado:</b> até 2024/25 os números são realizados (fechados); 2025/26 é estimativa e 2026/27 é projeção do USDA de junho de 2026, que será revista em 18/dez/2026. A projeção para 2027/28 só sai em junho de 2027; até lá, as referências são consultorias e a Conab (ver "Expectativa para a próxima safra" abaixo). Consumo mundial antes de 2002 tem lacunas no banco do USDA e foi omitido.</p>
@@ -245,10 +311,7 @@
 <div class="scroll"><table id="bt"></table></div>
 </div>
 <p class="note" id="bnote">Fonte: USDA FAS, PSD Online, Brasil, milhões de sacas de 60 kg. Arábica e robusta juntos (o USDA não separa o balanço por espécie).</p>
-<h3 style="margin-top:26px">A variação da Conab conversa com a do USDA? (arábica do Brasil)</h3>
-<div class="legend"><i style="background:var(--s1)"></i>Conab, variação sobre o ano anterior <i style="background:var(--s2);margin-left:10px"></i>USDA, variação sobre o ano anterior</div>
-<div class="fig chart" id="cu1" style="height:300px"><svg></svg></div>
-<div id="cut"></div>
+
 </div></section>
 <section class="band" id="export" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Exportações brasileiras de café</h2>
@@ -271,23 +334,39 @@
 <p class="note">Fonte: Safras &amp; Mercado, divulgado na imprensa (Reuters, Canal Rural, Forbes Agro, Notícias Agrícolas). A série completa é paga (Plataforma Safras); aqui ficam os levantamentos públicos desde janeiro de 2026.</p>
 </div></section>
 </div>
-<div class="grp" id="g-prod" data-grp="prod" hidden><div class="subnav"><b>Produção no Brasil:</b><a href="#bienal">Bienalidade</a><a href="#area">Área e produtividade</a></div>
-<section class="band" id="bienal" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
-<h2>Bienalidade: a produção de arábica alterna ano alto e ano baixo</h2>
-<p class="lede"><b>O que é:</b> o cafeeiro arábica que carrega muito num ano gasta reserva e produz menos no ano seguinte (bienalidade). As barras mostram a variação da produção sobre o ano anterior: verde = ano de alta, vermelho = ano de baixa. O padrão é mais forte numa cidade ou região do que no Brasil inteiro, porque regiões diferentes nem sempre estão na mesma fase. A poda (esqueletamento) e a irrigação suavizam o ciclo, e geada e seca podem quebrá-lo (2021). Saber a fase ajuda a prever a próxima safra: 2026 foi ano de alta, então 2027 tende a ser de baixa no arábica.</p>
-<div class="ctl" role="group" aria-label="Série de bienalidade" id="bnbtn"></div>
-<div class="two"><div><h3>Variação da produção, % sobre o ano anterior</h3><div class="fig chart" id="bn1"><svg></svg></div></div>
-<div><h3>Produção, mil sacas</h3><div class="fig chart" id="bn2"><svg></svg></div></div></div>
-<h3>Anos que não respeitaram a bienalidade e o motivo provável</h3><div class="scroll"><table id="bnx"></table></div>
-<p class="note">Fontes: Brasil arábica = USDA PSD (ano-safra; 2026 = safra 2026/27) e Conab (série histórica oficial, 2001 a 2026, conferida no arquivo da Conab em 07/dez/2026). Minas, Sul de Minas, Cerrado Mineiro e Matas de Minas "(Conab)" = regiões da Conab, só arábica (Sul e Centro-Oeste; Triângulo, Alto Paranaíba e Noroeste; Zona da Mata, Rio Doce e Central); 2004 sem dado regional. Minas Gerais, Sul/Sudoeste de Minas, Cerrado (Triângulo/Alto Paranaíba), Zona da Mata e cidades = IBGE, Produção Agrícola Municipal (tabela 1613, café em grão, 2002 a 2025; inclui o pouco conilon dessas regiões). O IBGE e a Conab medem de formas diferentes; use para ver o ciclo, não o nível exato.</p>
+<div class="grp" id="g-comlog" data-grp="comlog" hidden><div class="subnav"><b>Comércio e logística:</b><a href="#politica">Política e comércio</a><a href="#logistica">Logística e frete</a></div>
+<section class="band" id="politica" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Política e comércio: o que mudou e o que acompanhar</h2>
+<p class="lede"><b>Como afeta:</b> tarifa, lei ambiental e acordo comercial não mudam quanto café o mundo produz. Mudam <b>para onde</b> o café vai e <b>quanto custa</b> fazer ele chegar lá. Por isso mexem primeiro no <b>diferencial</b> (o desconto ou prêmio do café do Brasil sobre a bolsa) e, quando pegam o maior comprador ou o maior vendedor, também na bolsa. Pelo levantamento das casas, política e comércio aparecem em 7 de 24 justificativas de preço desde 2021, quase todas em 2025.</p>
+<h3>Últimos movimentos</h3>
+<div class="scroll"><table id="polt"></table></div>
+<h3>Para onde vai o café verde do Brasil</h3>
+<div class="legend" id="lgcd"></div><div class="fig chart" id="cd1" style="height:320px"><svg></svg></div>
+<p class="note" id="cdn">Fonte: Comex Stat (MDIC), exportação de café verde (NCM 0901.11), mil sacas de 60 kg por mês, por país de destino.</p>
+<h3>No que ficar de olho</h3>
+<ul class="lede" style="margin-top:4px">
+<li><b>EUDR (lei antidesmatamento da Europa), 30/12/2026:</b> a partir daí, o café que entra na União Europeia precisa provar de qual talhão veio e que a área não foi desmatada depois de 2020. Café sem rastreio pode sobrar no Brasil e ser vendido com desconto. Para o produtor de Três Pontas: cadastro (CAR) em dia e georreferenciamento da lavoura viram condição para vender para a Europa.</li>
+<li><b>Tarifa dos EUA:</b> o café verde voltou a entrar sem a tarifa extra desde 20/11/2025, mas o solúvel ainda paga 50%. Qualquer nova rodada de tarifas contra o Brasil volta a desviar o comprador americano para Colômbia, América Central e Vietnã.</li>
+<li><b>Acordo Mercosul–União Europeia (em vigor desde 01/05/2026):</b> o café verde já entrava sem tarifa; o ganho é para o torrado e o solúvel, com tarifa caindo até zero em cerca de 4 anos.</li>
+<li><b>China:</b> comprador que mais cresce. Mais exportadores habilitados e mais demanda chinesa ajudam a firmar o diferencial do Brasil.</li>
+<li><b>Política do Brasil:</b> crédito rural (Plano Safra, Funcafé), juros e câmbio mudam o ritmo de venda do produtor.</li></ul>
 </div></section>
-<section class="band" id="area"><div class="wrap">
-<h2>Área em produção, área em formação e produtividade</h2>
-<p class="lede"><b>O que é:</b> área em produção são as lavouras que já colhem; área em formação são as plantadas nos últimos 2 a 3 anos, que ainda não produzem. A formação é o melhor sinal antecipado de oferta: área em formação alta hoje vira produção daqui a 2 a 4 anos. Ela costuma subir depois de anos de preço bom (2012 a 2017, 2021 e de novo em 2025–2026, com 402 mil hectares). A <b>produtividade</b> (sacas por hectare em produção) mostra o ganho de tecnologia: no Brasil subiu de cerca de 17 sacas/ha no começo dos anos 2000 para 30 a 35 sacas/ha, com o sobe e desce da bienalidade em volta da tendência.</p>
-<div class="ctl" role="group" aria-label="Área"><button class="seg" data-ar="0" aria-pressed="true">Brasil (Conab)</button><button class="seg" data-ar="1" aria-pressed="false">Regiões e cidades (IBGE, área em produção)</button><button class="seg" data-ar="2" aria-pressed="false">Produtividade Brasil (Conab)</button><button class="seg" data-ar="3" aria-pressed="false">Produtividade regiões e cidades (IBGE)</button></div>
-<div class="legend" id="lga"></div>
-<div class="fig chart" id="a1" style="height:330px"><svg></svg></div>
-<p class="note">Fontes: Conab, levantamentos de safra (2007 a 2020 conforme compilação da MB Agro; 2021 a 2026 dos 4º levantamentos e do 3º levantamento de 2026; 2025 do 4º levantamento de dez/2025). Arábica separado só desde 2021; a formação de arábica em 2026 é estimada pela proporção de 2025 (89% do total), porque o 3º levantamento de 2026 só publicou o total de 402 mil ha. IBGE PAM: área destinada à colheita, mil hectares. Produtividade Brasil = produção Conab ÷ área em produção Conab (2002 a 2006 conforme compilação da MB Agro); regiões e cidades = produção ÷ área do IBGE.</p>
+<section class="band" id="logistica"><div class="wrap">
+<h2>Logística e frete: o que encarece levar o café até o comprador</h2>
+<p class="lede"><b>Como afeta o diferencial:</b> o exportador paga ao produtor o preço do comprador lá fora <b>menos</b> o custo de levar o café até ele (frete do caminhão até o porto, taxas do porto, armazenagem, frete do navio e seguro). Quando esse custo sobe, ou quando o café fica parado no porto esperando navio, o exportador paga menos aqui dentro: o <b>diferencial do Brasil cai</b>, mesmo com a bolsa parada. No destino acontece o contrário: o café demora a chegar, o estoque no destino fica curto e isso pode <b>segurar a bolsa</b>. Logística atrasa o café, mas não muda o tamanho da safra; o efeito costuma durar meses, não anos.</p>
+<h3>Os fatores, um a um</h3>
+<div class="scroll"><table><tr><th>Fator</th><th>Como mexe no custo</th><th>Situação atual</th><th>Dado no painel</th></tr>
+<tr><td><b>Diesel</b></td><td>Frete do caminhão da fazenda e do armazém até Santos (cerca de 300 km de Três Pontas) e trator na colheita. Pesa mais no produtor e no armazém do que no exportador.</td><td id="dsl">—</td><td>ANP, semanal (abaixo)</td></tr>
+<tr><td><b>Petróleo (Brent)</b></td><td>Combustível do navio (bunker): sobe o frete marítimo com algumas semanas de atraso.</td><td id="brt">—</td><td>Bolsa ICE, diário (aba Produtor e cadeia, Preço dos insumos)</td></tr>
+<tr><td><b>Frete marítimo de contêiner</b></td><td>O café sai em contêiner. Falta de navio ou de contêiner e rotas mais longas encarecem e atrasam o embarque.</td><td>Desde o fechamento do Estreito de Ormuz (28/02/2026), navios evitam a região e dão a volta pela África (+25 a 30 dias). O frete à vista subiu cerca de 30% a 40% desde o fim de fevereiro (StoneX, 27/04/2026).</td><td>Sem índice aberto diário (Drewry e Freightos são pagos); acompanhamos pelas notícias</td></tr>
+<tr><td><b>Fila e atraso no porto</b></td><td>Café parado no porto paga armazenagem e multa de contêiner (demurrage). O exportador repassa no preço pago ao produtor.</td><td>Em 2025, 55% dos navios atrasaram em média (65% em Santos em dez/2025); cerca de 602 mil sacas por mês deixaram de embarcar no prazo e o prejuízo dos exportadores foi de R$ 66,1 milhões (Cecafé).</td><td>Cecafé, mensal (notícias)</td></tr>
+<tr><td><b>Guerra e seguro</b></td><td>Guerra perto de rota de navio cria taxa de risco de guerra no frete e no seguro.</td><td>Ormuz e Mar Vermelho seguem com taxa de risco em 2026.</td><td>Notícias</td></tr>
+<tr><td><b>Gasolina</b></td><td>Quase não pesa: caminhão e trator usam diesel. Serve só como sinal do preço dos combustíveis no Brasil.</td><td id="gsl">—</td><td>ANP, semanal (abaixo)</td></tr>
+</table></div>
+<h3>Diesel S10 e gasolina na bomba, média do Brasil</h3>
+<div class="legend"><i style="background:var(--s1)"></i>Diesel S10 <i style="background:var(--s2);margin-left:10px"></i>Gasolina comum</div>
+<div class="fig chart" id="lg1" style="height:300px"><svg></svg></div>
+<p class="note" id="lgn">Fonte: ANP, levantamento semanal de preços de revenda, média do Brasil, R$ por litro. Cecafé: relatórios mensais de exportação (atrasos nos portos). StoneX: "Shipping disruptions continue to reshape coffee logistics in 2026" (27/04/2026).</p>
 </div></section>
 </div>
 <div class="grp" id="g-clima" data-grp="clima" hidden><div class="subnav"><b>Clima:</b><a href="#clima">Chuva e previsões</a><a href="#enso">El Niño e La Niña</a></div>
