@@ -45,7 +45,7 @@
 </div>
 </div></section>
 </div>
-<div class="grp" id="g-visao" data-grp="visao"><div class="subnav"><b>Visão geral:</b><a href="#painel">Resumo</a><a href="#relatorios">Relatórios</a><a href="#noticias">Notícias da região</a><a href="#fala">O que fala o produtor</a></div>
+<div class="grp" id="g-visao" data-grp="visao"><div class="subnav"><b>Visão geral:</b><a href="#painel">Resumo</a><a href="#agenda">O que acompanhar</a><a href="#relatorios">Relatórios</a><a href="#noticias">Notícias da região</a><a href="#fala">O que fala o produtor</a></div>
 <style>.enp{border:2px solid var(--ink);border-radius:12px;padding:16px 18px;margin:14px 0 18px;background:var(--panel)}.enpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}.enpg b{display:block;font-size:16px}.enpg .sg{display:inline-block;margin:4px 0}.enpg p{margin:4px 0 0;font-size:15px}.obj{font-size:19px;line-height:1.45;max-width:44em;margin:4px 0 14px}.sumrow{grid-template-columns:repeat(auto-fit,minmax(16em,1fr))}a.bias.sumc{display:block;color:inherit;text-decoration:none}a.bias.sumc:hover{border-color:var(--ink)}a.bias.sumc .go{display:block;margin-top:6px;font-size:13px;font-weight:700}h4.vh{font-size:18px;margin:22px 0 4px}h2 .wqb,h3 .wqb{font:inherit;font-size:14px;font-weight:700;vertical-align:middle;margin-left:12px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;letter-spacing:0}.wqb[aria-expanded="true"]{background:var(--ink);color:var(--bg)}details.wq.nosum>summary{display:none}a.kpi{display:block;color:inherit;text-decoration:none;border-radius:10px}a.kpi:hover b,a.kpi:focus b{text-decoration:underline}a.kpi .go{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--ink)}.kpi b .vt{display:block;white-space:normal;font-size:22px;line-height:1.15}.kpi .vd{display:inline-block;font-size:13px;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:4px}.vd.ok{background:#dff3e4;color:#14532d}.vd.nt{background:#eceff3;color:#374151}.vd.wt{background:#fde8d8;color:#7c2d12}.rng{margin:4px 0 6px;font-size:14px;color:var(--mute)}.rng select,select.segsel{font:inherit;font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}select.segsel{font-weight:700}details.wq{margin:6px 0 10px}details.wq>summary{display:inline-block;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mute);background:var(--bg)}details.wq>summary::-webkit-details-marker{display:none}details.wq[open]>summary{margin-bottom:8px}.nw{border-top:1px solid var(--line);padding:12px 0}.nw .m{font-size:13px;color:var(--mute)}.nw a{font-weight:700}.biasrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}.bias{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel)}.bias .h{font-size:13px;color:var(--mute)}.bias .v{font-size:30px;font-weight:800;margin:4px 0 6px}.bias .up{color:var(--s3)}.bias .dn{color:var(--cherry)}.bias .fl{color:var(--mute)}.sg{font-weight:700;white-space:nowrap}.sg.up{color:var(--s3)}.sg.dn{color:var(--cherry)}.sg.fl{color:var(--mute)}.kpis{grid-template-columns:repeat(auto-fit,minmax(14em,1fr))!important;column-gap:22px}.kpi b{font-size:clamp(24px,2.6vw,34px)!important;white-space:nowrap}</style>
 <section class="band" id="painel"><div class="wrap">
 <h2>Resumo</h2>
@@ -56,6 +56,12 @@
 <p class="note" id="tpn"></p>
 <h3 style="margin-top:26px">Números-chave do mercado</h3>
 <div class="kpis" id="kpis"></div>
+</div></section>
+<section class="band" id="agenda"><div class="wrap">
+<h2>O que acompanhar nos próximos dias</h2>
+<p class="lede">Os dados que podem mexer no preço, em ordem de data, com o que o mercado já espera e o que faria o preço subir ou cair. Notícia que sai igual ao esperado mexe pouco: o que importa é a surpresa.</p>
+<div class="scroll"><table id="agt"></table></div>
+<p class="note">Datas fixas: USDA, Conab (calendário 2026, publicado pela Conab), NOAA (2ª quinta de cada mês) e CFTC (sextas). Datas "sem dia fixo" seguem o costume de cada fonte. Ponto de partida das expectativas: <a href="https://claude.ai/artifact/MWFrEXoRanTLGcQ6RVfMtc">Drivers de NY</a> (09/dez/2026).</p>
 </div></section>
 <section class="band" id="relatorios" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Destaques dos relatórios mais recentes</h2>
@@ -86,7 +92,7 @@
 
 
 </div>
-<div class="grp" id="g-vies" data-grp="vies" hidden><div class="subnav"><b>Viés e trava:</b><a href="#vies">Viés de Preço da Casa</a><a href="#trava">Trava com insumo</a><a href="#casas">Casas x consenso</a></div>
+<div class="grp" id="g-vies" data-grp="vies" hidden><div class="subnav"><b>Viés e trava:</b><a href="#vies">Viés de Preço da Casa</a><a href="#trava">Trava com insumo</a><a href="#casas">Casas x consenso</a><a href="#reacoes">Reações do mercado</a></div>
 <section class="band" id="detalhe"><div class="wrap">
 <h2>Viés de Preço da Casa e trava com insumo, ponto a ponto</h2>
 <h3 id="vies" style="margin-top:10px">Viés de Preço da Casa</h3>
@@ -119,6 +125,18 @@
 <div class="scroll"><table id="cst"></table></div>
 <p class="note">As estimativas de safra de cada casa e as revisões estão na aba <a href="#safra">Produção no Brasil</a>.</p>
 <p class="note">Fontes: matérias abertas que citam cada casa pelo nome (links nas tabelas); os relatórios completos de StoneX, Rabobank, Hedgepoint, Sucden e Volcafe são pagos. A Conab estima em ano civil (safra 2026 = colhida em 2026); as casas, em ano-safra (2026/27). Análise completa: <a href="https://claude.ai/artifact/4ucriMdgt3r7vSpreZzfKS">o que as casas usam para justificar o viés (2021–2026)</a>.</p>
+</div></section>
+<section class="band" id="reacoes"><div class="wrap">
+<h2>Reações do mercado: a notícia mexeu no preço?</h2>
+<p class="lede"><b>A ideia:</b> não adianta só prever o dado; vale comparar o que a notícia deveria fazer com o que o preço fez. Quando uma notícia de baixa (safra maior) não derruba NY, quem queria vender já vendeu. Quando uma notícia de alta (safra menor) não sobe NY, quem queria comprar já comprou. Isso é uma <b>distorção</b>, e várias distorções seguidas do mesmo lado apontam para onde o preço deve ir.</p>
+<div id="rqk"></div>
+<h3>Bolsa de NY e cada revisão de safra (Conab, USDA, StoneX)</h3>
+<div class="legend" id="lgrq"></div><div class="fig chart" id="rq1" style="height:330px"><svg></svg></div>
+<h3>O que aconteceu depois, por tipo de reação</h3>
+<div class="scroll"><table id="rqs"></table></div>
+<h3>Diário de eventos</h3>
+<div class="scroll"><table id="rqt"></table></div>
+<p class="note"><b>Como medimos:</b> notícia relevante = revisão de 2% ou mais da safra de arábica do Brasil sobre a estimativa anterior da mesma fonte (corte = notícia de alta; aumento = notícia de baixa). Reação = variação de NY (1º vencimento, fechamento) do pregão anterior até 3 pregões depois, dividida pela oscilação normal dos 60 pregões anteriores. Reagiu = andou pelo menos meia oscilação normal no sentido da notícia; contra = meia oscilação no sentido oposto; o resto é "não reagiu". "Depois" = do 3º pregão até 1 mês (21 pregões) e 3 meses (63 pregões). Limite: a surpresa deveria ser medida contra o que o mercado esperava antes do dado (consenso), não contra a estimativa anterior; quando houver consenso registrado, a conta passa a usá-lo. Amostra pequena: é pista, não regra.</p>
 </div></section>
 </div>
 <div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e diferencial</a><a href="#regiao">Preço na região</a><a href="#decomp">O que moveu o preço</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Preço por data de entrega</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Apostas dos fundos</a></div>
@@ -211,15 +229,31 @@
 <h3>Viés da casa para a safra de arábica 2027/28 x consenso</h3>
 <div class="scroll"><table id="sfv"></table></div>
 <div id="sfvt"></div>
+<h3 style="margin-top:22px">StoneX: principais pontos do último relatório de safra (04/dez/2026)</h3>
+<ul class="lede">
+<li><b>Brasil 2027/28: 71,3 milhões de sacas</b>, 7,6% abaixo do recorde de 2026/27. É a primeira estimativa da StoneX para esta safra.</li>
+<li><b>Arábica: 44,7 mi sc (−13,7%)</b>, contra 51,8 mi sc em 2026/27. Motivos: bienalidade negativa, muitas lavouras podadas e áreas em renovação ou novas, que ainda não produzem.</li>
+<li><b>Mesmo assim, número alto para um ano de bienalidade negativa</b>: o clima favorável na maior parte das regiões deve sustentar a produtividade.</li>
+<li><b>Risco citado: florada desigual</b> em algumas regiões de arábica, com frutos em fases diferentes e possível perda de peso na colheita.</li>
+<li><b>Conilon: 26,6 mi sc (+4,7%), recorde</b>, com recuperação no norte do Espírito Santo e na Bahia e lavouras novas entrando em produção.</li>
+<li><b>2026/27 revisada para cima</b>: 77,2 mi sc no total (era 75,3), arábica 51,8 (era 50,2) e conilon 25,4 (era 25,1).</li>
+<li>A StoneX diz que a safra precisa ser acompanhada até a colheita, que começa em abril.</li>
+</ul>
+<p class="note">Fonte: StoneX via <a href="https://forbes.com.br/forbes-agro/2026/12/com-queda-de-76-safra-de-cafe-do-brasil-pode-chegar-a-713-milhoes-de-sacas-em-2027-28/">Forbes Agro, 04/dez/2026</a>. O que a StoneX publica de graça em stonex.com/insights: safra do Brasil 3 vezes por ano (inicial em nov/dez, 1ª revisão em mar/abr, final em ago/set), relatório semanal de café, relatório semanal de clima e perspectiva trimestral de commodities. O relatório completo de safra (por região) é para clientes.</p>
 <h3 style="margin-top:22px">Estimativas e revisões de cada casa (últimos 12 meses)</h3>
 <div class="ctl" role="group" aria-label="Safra"><button class="seg" data-sfs="0" aria-pressed="false">Safra 2026/27</button><button class="seg" data-sfs="1" aria-pressed="true">Safra 2027/28</button></div>
 <div class="legend" id="lgsf"></div><div class="fig chart" id="cs2" style="height:300px"><svg></svg></div>
 <div class="scroll"><table id="sft"></table></div>
 <p class="note">Fontes: matérias abertas que citam cada casa pelo nome (links na tabela); os relatórios completos de StoneX, Rabobank, Hedgepoint, Sucden, Sucafina, Marex e Volcafe são pagos. A Conab estima em ano civil (safra 2026 = colhida em 2026); as casas e o USDA, em ano-safra (2026/27). Datas com "~" são aproximadas (a matéria não dá o dia exato). Consenso = pesquisa da Reuters com analistas (fev/mar e ago).</p>
+<h3 style="margin-top:22px">Conab, USDA e StoneX: cada revisão da safra de arábica do Brasil</h3>
+<p class="lede">Cada linha é uma fonte; cada ponto é uma revisão para a mesma safra. Assim dá para ver quem mudou primeiro e para que lado. A Conab publica 4 vezes por ano (jan, mai, set, dez), o USDA em junho e dezembro (e o adido em Brasília em maio e novembro) e a StoneX 2 a 3 vezes por ano.</p>
+<div class="ctl" role="group" aria-label="Safra" id="rvsel"></div>
+<div class="legend" id="lgrv"></div><div class="fig chart" id="rv1" style="height:300px"><svg></svg></div>
+<p class="note">Fontes: boletins da Conab (safra em ano civil: 2026 = colhida em 2026), USDA PSD e relatórios do adido (GAIN), StoneX via imprensa. Arábica, milhões de sacas de 60 kg. A reação do preço a cada revisão está na seção <a href="#reacoes">Reações do mercado</a>.</p>
 <h3>Expectativa para a próxima safra (2027/28)</h3>
 <div class="scroll"><table><thead><tr><th>Fonte</th><th>O que projeta</th><th>Quando</th></tr></thead><tbody>
 <tr><td>StoneX (04/dez/2026)</td><td>Brasil 2027/28: 71,3 milhões de sacas (−7,6%). Arábica 44,7 mi (−13,7% sobre 51,8 mi), por bienalidade negativa e muitas lavouras podadas, em renovação ou novas. Conilon 26,6 mi (+4,7%), recorde.</td><td>dez/2026</td></tr>
-<tr><td><b>Conab</b></td><td>1º levantamento da safra 2027, a primeira estimativa oficial do Brasil. A casa aplica a variação da Conab sobre o número do USDA para fazer a estimativa da casa* (ver o gráfico abaixo).</td><td>07/jan/2027</td></tr>
+<tr><td><b>Conab</b></td><td>1º levantamento da safra 2027, a primeira estimativa oficial do Brasil. A casa aplica a variação da Conab sobre o número do USDA para fazer a estimativa da casa* (ver o gráfico abaixo). Em 07/jan/2027 sai antes o 4º levantamento, que fecha a safra 2026.</td><td>começo de fev/2027 (data a confirmar no calendário 2027 da Conab)</td></tr>
 <tr><td>USDA, adido em Brasília (GAIN)</td><td>Relatório anual do café do Brasil com a primeira previsão para 2027/28</td><td>mai/2027</td></tr>
 <tr><td>USDA, Coffee: World Markets and Trade</td><td>Primeira projeção mundial para 2027/28</td><td>jun/2027</td></tr>
 <tr><td>OIC (ICO)</td><td>Balanço do ano-cafeeiro em curso, revisado no relatório mensal</td><td>mensal</td></tr>
@@ -369,7 +403,7 @@
 <p class="note" id="lgn">Fonte: ANP, levantamento semanal de preços de revenda, média do Brasil, R$ por litro. Cecafé: relatórios mensais de exportação (atrasos nos portos). StoneX: "Shipping disruptions continue to reshape coffee logistics in 2026" (27/04/2026).</p>
 </div></section>
 </div>
-<div class="grp" id="g-clima" data-grp="clima" hidden><div class="subnav"><b>Clima:</b><a href="#clima">Chuva e previsões</a><a href="#enso">El Niño e La Niña</a></div>
+<div class="grp" id="g-clima" data-grp="clima" hidden><div class="subnav"><b>Clima:</b><a href="#clima">Chuva e previsões</a><a href="#solo">Água no solo</a><a href="#enso">El Niño e La Niña</a></div>
 <section class="band" id="clima" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Clima: chuva nas regiões de arábica x média histórica e previsão</h2>
 <p class="lede"><b>O que é:</b> a chuva é o principal fator de safra no curto prazo. De setembro a novembro ela decide a florada e o pegamento; de dezembro a março, o enchimento dos grãos. Chuva abaixo da média nessas fases reduz a safra seguinte (seca de 2014 e 2020/21); chuva demais e sem sol também atrapalha a florada (como relatado em Minas em novembro e dezembro de 2026). Os gráficos comparam a chuva acumulada desde 1º de setembro com a média de 1991 a 2020 e mostram a previsão dos próximos 16 dias.</p>
@@ -405,6 +439,14 @@
 <div class="scroll"><table id="clt3"></table></div>
 <p class="note">Mapas oficiais, atualizados todo dia (abrem fora do painel; a página não consegue exibir imagens de outros sites): <a href="https://www.cpc.ncep.noaa.gov/products/Global_Monsoons/American_Monsoons/SAMS_precip_monitoring.shtml">chuva observada e anomalia de 7, 30 e 90 dias (NOAA/CPC)</a> · <a href="https://www.cpc.ncep.noaa.gov/products/Global_Monsoons/American_Monsoons/gfs_model.shtml">previsão GFS ensemble de 1–7 e 8–14 dias e anomalia (NOAA)</a> · <a href="https://www.cpc.ncep.noaa.gov/products/international/nmme/nmme.shtml">previsão dos próximos meses, NMME/CFS (NOAA)</a> · <a href="https://charts.ecmwf.int/products/seasonal_system5_standard_rain?area=SAME">previsão sazonal do ECMWF para a América do Sul</a> · <a href="https://www.chc.ucsb.edu/data/chirps">anomalia mensal CHIRPS</a>. O modelo sazonal americano (CFS) não está disponível em série aberta por cidade; por isso a comparação mês a mês aqui é só do europeu, e a comparação europeu x americano vai até 5 semanas (GEFS estendido). Varginha e Três Pontas caem na mesma célula do GEFS (grade de 0,5°).</p>
 <p class="note">Fonte: Open-Meteo (reanálise ERA5 para o histórico, até 04/dez/2026; modelos de previsão combinados para os próximos 16 dias; previsão sazonal por conjunto de 50 cenários para as 8 semanas, rodada de 06/dez/2026). A previsão de 3 a 8 semanas tem pouca precisão dia a dia: use a mediana e a faixa entre cenários como tendência, não como número exato. Dados em grade de cerca de 10 km sobre o centro de cada cidade; podem diferir de estações locais. A reanálise tende a mostrar menos chuva que os pluviômetros nos anos recentes; compare sempre com a média da mesma fonte, como aqui.</p>
+</div></section>
+<section class="band" id="solo" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Água no solo: quanto de reserva o cafezal tem</h2>
+<p class="lede"><b>O que é:</b> quanta água há na terra até 1 metro de profundidade, onde está quase toda a raiz do café. Chuva conta no dia; o solo mostra se a água ficou. Em janeiro e fevereiro, quando o grão enche, solo com reserva aguenta um veranico de 2 semanas; solo seco não aguenta. A faixa cinza é o normal para a mesma época (de 1991 a 2020): abaixo dela é seco para a época, acima é úmido.</p>
+<div class="ctl" role="group" aria-label="Cidade" id="slsel"></div>
+<div class="legend" id="lgsl"></div><div class="fig chart" id="sl1" style="height:320px"><svg></svg></div>
+<div class="scroll"><table id="slt"></table></div>
+<p class="note">Fonte: ERA5-Land (Copernicus/ECMWF) via Open-Meteo, umidade do solo de 0 a 100 cm (média das camadas 0–7, 7–28 e 28–100 cm, pesada pela espessura), às 12h, em m³ de água por m³ de solo, mostrada em %. O dado chega com cerca de 5 dias de atraso. É o mesmo tipo de dado (reanálise e satélite) que as casas usam: o USDA usa o Crop Explorer (NASA SMAP), e serviços de clima como os da StoneX e da Climatempo usam modelos parecidos. Para conferir: NASA POWER (GWETROOT) e USDA Crop Explorer.</p>
 </div></section>
 <section class="band" id="enso"><div class="wrap">
 <h2>El Niño e La Niña: o que são e como mexem com o café</h2>
