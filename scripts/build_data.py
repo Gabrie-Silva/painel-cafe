@@ -95,9 +95,11 @@ D['clima']=json.load(open('data/clima.json'))
 D['analog']=json.load(open('data/analog.json'))
 D['news']=json.load(open('data/news.json'))
 import os as _os
-for _k,_f in (('regp','regional.json'),('kcd','kc_d.json'),('cepd','cepea_d.json'),('iceo','ice_orig.json'),('fala','fala.json')):
+for _k,_f in (('regp','regional.json'),('kcd','kc_d.json'),('cepd','cepea_d.json'),('cepr','cepea_rd.json'),('iceo','ice_orig.json'),('fala','fala.json')):
     _p='data/'+_f
-    if _os.path.exists(_p): D[_k]=json.load(open(_p))
+    if _os.path.exists(_p):
+        D[_k]=json.load(open(_p))
+        if _k in('kcd','cepd','cepr'): D[_k]={d:v for d,v in D[_k].items() if d>='2010-01-01'}
 os.makedirs('build',exist_ok=True);json.dump(D,open('build/data.json','w'),ensure_ascii=False,separators=(',',':'))
 for k,v in R.items(): print(k,[x[0] if x else None for x in v])
 print(len(json.dumps(D)))
