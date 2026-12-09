@@ -478,8 +478,10 @@ def fetch_anp():
         if r and any(isinstance(x, str) and 'PRODUTO' in x.upper() for x in r): hi = i; break
     if hi is None: raise RuntimeError('layout da ANP mudou')
     H = [str(x or '').upper() for x in rows[hi]]
+    LOG.append('ANP cabeçalho: ' + ' | '.join(H)); LOG.append('ANP linha 1: ' + ' | '.join(str(x) for x in rows[hi + 1]))
+    if not any('DATA FINAL' in h for h in H) or not any('REVENDA' in h for h in H): raise RuntimeError('ANP cabeçalho inesperado: ' + ' | '.join(H)[:400])
     cD = next(i for i, h in enumerate(H) if 'DATA FINAL' in h); cP = H.index('PRODUTO')
-    cV = next(i for i, h in enumerate(H) if 'MÉDIO REVENDA' in h or 'MEDIO REVENDA' in h)
+    cV = next(i for i, h in enumerate(H) if 'REVENDA' in h and ('MÉDIO' in h or 'MEDIO' in h))
     O = {}
     for r in rows[hi + 1:]:
         p = str(r[cP] or '').upper(); d = r[cD]; v = r[cV]
