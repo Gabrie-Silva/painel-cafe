@@ -60,8 +60,14 @@ def fetch_fred():
 
 # ---------- Yahoo: NY contrato C (KC=F), média mensal ----------
 def fetch_kc():
-    j = json.loads(get('https://query1.finance.yahoo.com/v8/finance/chart/KC=F?range=max&interval=1d'))
-    r = j['chart']['result'][0]; ts = r['timestamp']; cl = r['indicators']['quote'][0]['close']
+    ts, cl = [], []
+    try: have = json.loads(rd('kc_d.json'))
+    except Exception: have = {}
+    y0 = 2000 if len(have) < 3000 else dt.date.today().year - 2
+    for y in range(y0, dt.date.today().year + 1, 3):
+        p1 = int(dt.datetime(y, 1, 1).timestamp()); p2 = int(dt.datetime(min(y + 3, dt.date.today().year + 1), 1, 1).timestamp())
+        j = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/KC=F?period1={p1}&period2={p2}&interval=1d'))
+        r = j['chart']['result'][0]; ts += r.get('timestamp') or []; cl += (r['indicators']['quote'][0].get('close') or [])
     m = {}
     for t, c in zip(ts, cl):
         if c is None: continue
@@ -72,8 +78,7 @@ def fetch_kc():
         if k >= cut: old[k] = f'{k}:{round(sum(v)/len(v),1)}'
     wr('kc.txt', ' '.join(old[k] for k in sorted(old)))
     dd = {dt.datetime.utcfromtimestamp(t).strftime('%Y-%m-%d'): round(c, 2) for t, c in zip(ts, cl) if c is not None}
-    try: old = json.loads(rd('kc_d.json'))
-    except Exception: old = {}
+    old = have if y0 != 2000 else {}
     old.update(dd)
     wr('kc_d.json', json.dumps({k: old[k] for k in sorted(old)}, separators=(',', ':')))
 
