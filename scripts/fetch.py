@@ -60,17 +60,22 @@ def fetch_fred():
 
 # ---------- Yahoo: NY contrato C (KC=F), média mensal ----------
 def fetch_kc():
-    j = json.loads(get('https://query1.finance.yahoo.com/v8/finance/chart/KC=F?range=2y&interval=1d'))
+    j = json.loads(get('https://query1.finance.yahoo.com/v8/finance/chart/KC=F?range=max&interval=1d'))
     r = j['chart']['result'][0]; ts = r['timestamp']; cl = r['indicators']['quote'][0]['close']
     m = {}
     for t, c in zip(ts, cl):
         if c is None: continue
         m.setdefault(dt.datetime.utcfromtimestamp(t).strftime('%Y%m'), []).append(c)
     old = tokens('kc.txt')
-    for k, v in m.items(): old[k] = f'{k}:{round(sum(v)/len(v),1)}'
+    cut = (dt.date.today() - dt.timedelta(days=730)).strftime('%Y%m')
+    for k, v in m.items():
+        if k >= cut: old[k] = f'{k}:{round(sum(v)/len(v),1)}'
     wr('kc.txt', ' '.join(old[k] for k in sorted(old)))
     dd = {dt.datetime.utcfromtimestamp(t).strftime('%Y-%m-%d'): round(c, 2) for t, c in zip(ts, cl) if c is not None}
-    wr('kc_d.json', json.dumps(dd, separators=(',', ':')))
+    try: old = json.loads(rd('kc_d.json'))
+    except Exception: old = {}
+    old.update(dd)
+    wr('kc_d.json', json.dumps({k: old[k] for k in sorted(old)}, separators=(',', ':')))
 
 # ---------- USDA PSD café ----------
 def fetch_usda():
@@ -220,7 +225,7 @@ def fetch_cepea():
             except Exception: continue
             if not (10 < brl < 6000 and 1 < usd < 1500): continue  # trava contra erro de escala
             m.setdefault(d[6:] + d[3:5], []).append((brl, usd))
-        if sid == '23':
+        if True:
             dd = {}
             for r in range(sh.nrows):
                 d, brl, usd = (sh.cell_value(r, c) if c < sh.ncols else None for c in (0, 1, 2))
@@ -228,8 +233,11 @@ def fetch_cepea():
                 try: brl, usd = num(brl), num(usd)
                 except Exception: continue
                 if 10 < brl < 6000 and 1 < usd < 1500: dd[f'{d[6:]}-{d[3:5]}-{d[:2]}'] = [round(brl, 2), round(usd, 2)]
-            keep = sorted(dd)[-520:]
-            wr('cepea_d.json', json.dumps({k: dd[k] for k in keep}, separators=(',', ':')))
+            fn = 'cepea_d.json' if sid == '23' else 'cepea_rd.json'
+            try: old = json.loads(rd(fn))
+            except Exception: old = {}
+            old.update(dd)
+            wr(fn, json.dumps({k: old[k] for k in sorted(old)}, separators=(',', ':')))
         for k, v in m.items():
             P[sid][k] = f'{k}:{round(st.mean(x[0] for x in v),1)}:{round(st.mean(x[1] for x in v),1)}'
     wr('cepea_raw.txt', ''.join(f'#{sid}\n' + ' '.join(P[sid][k] for k in sorted(P[sid])) + '\n' for sid in ('23', '24')))
