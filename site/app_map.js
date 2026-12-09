@@ -18,7 +18,7 @@ const E=[
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=v=>(v<0?'−':'')+Math.abs(v).toFixed(0)+'%', brl=v=>Math.round(v).toLocaleString('pt-BR')+' R$';
 const tip=$('#tip');
-const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'};
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';tip.style.maxWidth=Math.min(340,innerWidth-16)+'px';const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+14;if(x+w>innerWidth-8)x=e.clientX-w-14;x=Math.max(8,Math.min(x,innerWidth-w-8));let y=e.clientY+14;if(y+hh>innerHeight-8)y=e.clientY-hh-14;y=Math.max(8,Math.min(y,innerHeight-hh-8));tip.style.left=x+'px';tip.style.top=y+'px'};
 const hideTip=()=>{tip.style.display='none'};
 /* ---------- mapa ---------- */
 let metric='mg', sel=2;

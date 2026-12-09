@@ -45,13 +45,47 @@
 </div>
 </div></section>
 </div>
-<div class="grp" id="g-visao" data-grp="visao"><div class="subnav"><b>Visão geral:</b><a href="#painel">Resumo</a><a href="#relatorios">Relatórios</a><a href="#noticias">Notícias da região</a></div>
+<div class="grp" id="g-visao" data-grp="visao"><div class="subnav"><b>Visão geral:</b><a href="#painel">Resumo</a><a href="#relatorios">Relatórios</a><a href="#noticias">Notícias da região</a><a href="#fala">O que fala o produtor</a><a href="#detalhe">Viés e trava em detalhe</a></div>
 <style>.enp{border:2px solid var(--ink);border-radius:12px;padding:16px 18px;margin:14px 0 18px;background:var(--panel)}.enpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}.enpg b{display:block;font-size:16px}.enpg .sg{display:inline-block;margin:4px 0}.enpg p{margin:4px 0 0;font-size:15px}.obj{font-size:19px;line-height:1.45;max-width:44em;margin:4px 0 14px}.sumrow{grid-template-columns:repeat(auto-fit,minmax(16em,1fr))}a.bias.sumc{display:block;color:inherit;text-decoration:none}a.bias.sumc:hover{border-color:var(--ink)}a.bias.sumc .go{display:block;margin-top:6px;font-size:13px;font-weight:700}h4.vh{font-size:18px;margin:22px 0 4px}h2 .wqb,h3 .wqb{font:inherit;font-size:14px;font-weight:700;vertical-align:middle;margin-left:12px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;letter-spacing:0}.wqb[aria-expanded="true"]{background:var(--ink);color:var(--bg)}details.wq.nosum>summary{display:none}a.kpi{display:block;color:inherit;text-decoration:none;border-radius:10px}a.kpi:hover b,a.kpi:focus b{text-decoration:underline}a.kpi .go{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--ink)}.kpi b .vt{display:block;white-space:normal;font-size:22px;line-height:1.15}.kpi .vd{display:inline-block;font-size:13px;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:4px}.vd.ok{background:#dff3e4;color:#14532d}.vd.nt{background:#eceff3;color:#374151}.vd.wt{background:#fde8d8;color:#7c2d12}.rng{margin:4px 0 6px;font-size:14px;color:var(--mute)}.rng select,select.segsel{font:inherit;font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}select.segsel{font-weight:700}details.wq{margin:6px 0 10px}details.wq>summary{display:inline-block;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mute);background:var(--bg)}details.wq>summary::-webkit-details-marker{display:none}details.wq[open]>summary{margin-bottom:8px}.nw{border-top:1px solid var(--line);padding:12px 0}.nw .m{font-size:13px;color:var(--mute)}.nw a{font-weight:700}.biasrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}.bias{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel)}.bias .h{font-size:13px;color:var(--mute)}.bias .v{font-size:30px;font-weight:800;margin:4px 0 6px}.bias .up{color:var(--s3)}.bias .dn{color:var(--cherry)}.bias .fl{color:var(--mute)}.sg{font-weight:700;white-space:nowrap}.sg.up{color:var(--s3)}.sg.dn{color:var(--cherry)}.sg.fl{color:var(--mute)}.kpis{grid-template-columns:repeat(auto-fit,minmax(14em,1fr))!important;column-gap:22px}.kpi b{font-size:clamp(24px,2.6vw,34px)!important;white-space:nowrap}</style>
 <section class="band" id="painel"><div class="wrap">
 <h2>Resumo</h2>
 <p class="obj">Em um minuto: para onde vai o preço do arábica do Brasil em dólar, no curto e no médio prazo, e se é hora de travar o adubo com café.</p>
 <div class="biasrow sumrow" id="sumc"></div>
-<h3 id="vies" style="margin-top:30px">Viés de Preço da Casa, ponto a ponto</h3>
+<h3 style="margin-top:30px">Dados para o produtor</h3>
+<div class="kpis" id="tpk"></div>
+<p class="note" id="tpn"></p>
+<h3 style="margin-top:26px">Números-chave do mercado</h3>
+<div class="kpis" id="kpis"></div>
+</div></section>
+<section class="band" id="relatorios" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Destaques dos relatórios mais recentes</h2>
+<p class="lede">Resumo dos pontos principais dos relatórios públicos sobre o café. Cada item traz a data e o link para o original.</p>
+<div id="rep"></div>
+
+</div></section>
+<section class="band" id="noticias"><div class="wrap">
+<h2>Notícias da região: últimas semanas</h2>
+<p class="lede">Notícias sobre café dos portais do Sul de Minas e de Minas Gerais (Itatiaia Sul de Minas, O Tempo, Sul de Minas Online, Conexão Três Pontas, Diário do Comércio e outros), com a data e o link para a matéria original. Mais recentes primeiro.</p>
+<div id="news"></div>
+<p class="note" id="newsn"></p>
+</div></section>
+<section class="band" id="fala" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+<h2>O que fala o produtor da região</h2>
+<p class="lede" style="margin-top:4px">O que os produtores do Sul de Minas estão vendo na lavoura, comparado com o que os dados de mercado mostram. Quando o campo contradiz os números, dizemos o que isso mudaria no Viés de Preço da Casa.</p>
+<div id="falat"></div>
+<details class="wq"><summary>O que acompanhamos na conversa com o produtor</summary>
+<div class="scroll"><table><tr><th>O que o produtor fala</th><th>Com que dado comparamos</th><th>Se o campo estiver pior que os dados</th></tr>
+<tr><td><b>Florada</b>: se veio uniforme ou em várias ondas, quantas floradas, pegamento</td><td>Chuva desde set; estimativas de safra (StoneX, Conab)</td><td>Safra 2027 menor e mais desigual: viés de alta na bolsa no médio prazo; colheita mais demorada</td></tr>
+<tr><td><b>Chumbinho e tamanho do grão</b> (peneira)</td><td>Chuva e calor em jan–mar; previsões de 46 dias</td><td>Menos sacas por hectare: alta no médio prazo</td></tr>
+<tr><td><b>Uniformidade da maturação</b> e qualidade esperada</td><td>Diferencial de Varginha sobre a bolsa</td><td>Mais café de bebida inferior: diferencial do Brasil mais fraco</td></tr>
+<tr><td><b>Desfolha, pragas e doenças</b> (broca, bicho-mineiro, ferrugem)</td><td>Chuva e temperatura; relatos de outras regiões</td><td>Lavoura mais fraca para 2027 e 2028</td></tr>
+<tr><td><b>Venda e caixa</b>: quanto ainda tem para vender, se está segurando</td><td>Comercialização da safra (Safras)</td><td>Se está vendendo mais do que os dados mostram: mais oferta agora, baixa no curto prazo</td></tr>
+<tr><td><b>Adubação</b>: se travou, quanto e a que troca</td><td>Relação de troca 20-00-20; viés do adubo</td><td>Procura por adubo maior ou menor que o normal</td></tr>
+</table></div></details>
+</div></section>
+<section class="band" id="detalhe"><div class="wrap">
+<h2>Viés de Preço da Casa e trava com insumo, ponto a ponto</h2>
+<h3 id="vies" style="margin-top:10px">Viés de Preço da Casa</h3>
 <p class="note" style="margin-top:0">Preço do arábica do Brasil em dólar = preço da bolsa de Nova York + diferencial (quanto o café brasileiro vale acima ou abaixo da bolsa). Olhamos as duas partes separadas e juntamos no fim. O dólar (câmbio) não entra no viés: ele muda o preço em reais, mas não o preço do café.</p>
 <h4 class="vh">1. Bolsa de Nova York</h4>
 <div class="biasrow" id="biasny"></div>
@@ -72,26 +106,10 @@
 <details class="wq"><summary>O que pesa no preço do adubo</summary>
 <ul class="note"><li><b>Custo de produção:</b> gás natural (ureia e amônia), enxofre e rocha fosfática (MAP, DAP), minas de potássio.</li><li><b>Oferta dos grandes exportadores:</b> China (cotas de exportação de ureia e fosfato), Rússia, Oriente Médio, Canadá e Belarus; sanções e guerras.</li><li><b>Procura:</b> leilões de compra da Índia (ureia), plantio de soja e milho no Brasil (o país mais importa entre julho e outubro) e nos EUA (março a maio).</li><li><b>Frete marítimo e estoque nos portos brasileiros.</b></li><li><b>Preço futuro</b> da ureia na bolsa (CME).</li></ul>
 <p class="note">Entram no viés de forma automática: direção da ureia, gás natural, época do ano, nível x histórico e potássio. China, Índia e frete ainda são acompanhados pelas notícias, sem nota automática.</p></details>
-<h3 style="margin-top:30px">Para o produtor da região</h3>
-<div class="kpis" id="tpk"></div>
-<p class="note" id="tpn"></p>
-<h3 style="margin-top:26px">Números-chave do mercado</h3>
-<div class="kpis" id="kpis"></div>
 </div></section>
-<section class="band" id="relatorios" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
-<h2>Destaques dos relatórios mais recentes</h2>
-<p class="lede">Resumo dos pontos principais dos relatórios públicos sobre o café. Cada item traz a data e o link para o original.</p>
-<div id="rep"></div>
 
-</div></section>
-<section class="band" id="noticias"><div class="wrap">
-<h2>Notícias da região: últimas semanas</h2>
-<p class="lede">Notícias sobre café dos portais do Sul de Minas e de Minas Gerais (Itatiaia Sul de Minas, O Tempo, Sul de Minas Online, Conexão Três Pontas, Diário do Comércio e outros), com a data e o link para a matéria original. Mais recentes primeiro.</p>
-<div id="news"></div>
-<p class="note" id="newsn"></p>
-</div></section>
 </div>
-<div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e diferencial</a><a href="#decomp">O que moveu o preço</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Preço por data de entrega</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Apostas dos fundos</a></div>
+<div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e diferencial</a><a href="#regiao">Preço na região</a><a href="#decomp">O que moveu o preço</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Preço por data de entrega</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Apostas dos fundos</a></div>
 <section class="band" id="precos" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Preços: físico no Brasil e bolsa internacional</h2>
 <p class="lede"><b>O que é:</b> o <b>indicador Cepea/Esalq do arábica</b> é o preço médio pago pela saca de 60 kg do arábica tipo 6, bebida dura, posto na cidade de São Paulo. É a principal referência do mercado físico brasileiro. O <b>indicador do robusta/conilon</b> é o tipo 6, peneira 13 acima, posto no Espírito Santo. Os preços internacionais são as médias mensais do FMI: "outros suaves" (arábica lavado da América Central e Colômbia, que acompanha a bolsa de Nova York, ICE contrato C) e robusta (que acompanha a bolsa de Londres). O câmbio é a média mensal do real por dólar. O <b>diferencial</b> é a diferença entre o preço do físico no Brasil (Cepea, convertido para US¢ por libra-peso) e o contrato futuro de Nova York (ICE, primeiro vencimento). Diferencial negativo significa que o café brasileiro vale menos que a bolsa (normal, porque o contrato C é de arábica lavado entregue nos EUA); diferencial menos negativo ou positivo indica físico forte no Brasil, produtor segurando café ou demanda firme. Para comparar épocas, use o <b>diferencial em % de NY</b>: em centavos o desconto cresce quando a bolsa sobe, mesmo sem mudança real; em % a média desde 2000 é de cerca de −20%.</p>
@@ -100,9 +118,19 @@
 <div class="fig chart" id="p1" style="height:340px"><svg></svg></div>
 <p class="note">Fontes: Cepea/Esalq (média mensal dos indicadores diários, jan/2000 em diante); ICE contrato C, primeiro vencimento (média mensal dos fechamentos diários, via Yahoo Finance); FMI via FRED (PCOFFOTMUSDM e PCOFFROBUSDM); Fed via FRED (DEXBZUS). 1 saca = 132,28 libras-peso.</p>
 </div></section>
+<section class="band" id="regiao"><div class="wrap">
+<h2>Preço na região, dia a dia: Varginha x Cepea x bolsa</h2>
+<p class="lede"><b>O que é:</b> o preço do arábica tipo 6 duro na praça de Varginha (Agrolink), o indicador Cepea (São Paulo) e a bolsa de Nova York convertida em reais por saca no mesmo dia (US¢/lb × 1,32276 × dólar do dia). O diferencial é o preço físico menos a bolsa em reais: mostra quanto o café da região vale abaixo ou acima de NY.</p>
+<div class="ctl" role="group" aria-label="Série regional" id="rgb"><button class="seg" data-v="0" aria-pressed="true">Preço, R$/saca</button><button class="seg" data-v="1" aria-pressed="false">Diferencial sobre a bolsa, R$/saca</button><button class="seg" data-v="2" aria-pressed="false">Diferencial sobre a bolsa, %</button></div>
+<div class="legend" id="lgr"></div>
+<div class="fig chart" id="p3" style="height:320px"><svg></svg></div>
+<p class="note" id="p3n"></p>
+</div></section>
 <section class="band" id="decomp"><div class="wrap">
 <h2>O que moveu o preço ao produtor: bolsa, dólar ou diferencial</h2>
 <p class="lede"><b>O que é:</b> o preço do arábica no Brasil em reais (Cepea) é o preço de Nova York, mais o <b>diferencial</b> (o desconto ou prêmio do café físico brasileiro sobre a bolsa), convertido pelo <b>dólar</b>: <b>R$/saca = (NY + diferencial) × dólar</b>. Este gráfico separa a variação do preço em reais nessas três partes. Assim dá para ver se uma alta no Cepea veio da bolsa, do câmbio ou de o mercado físico ter ficado mais firme ou mais fraco do que a bolsa.</p>
+<div class="ctl" role="group" aria-label="Frequência" id="dcf"><b style="margin-right:8px">Dados:</b><button class="seg" data-v="0" aria-pressed="true">Mensal (desde 2000)</button><button class="seg" data-v="1" aria-pressed="false">Diário (últimos 2 anos)</button></div>
+<div class="ctl" role="group" aria-label="Preço" id="dcp" style="display:none"><b style="margin-right:8px">Preço:</b><button class="seg" data-v="cep" aria-pressed="true">Cepea</button><button class="seg" data-v="var" aria-pressed="false">Varginha</button></div>
 <div class="ctl" role="group" aria-label="Prazo da variação" id="dch"><b style="margin-right:8px">Variação de:</b><button class="seg" data-v="1" aria-pressed="false">1 mês</button><button class="seg" data-v="3" aria-pressed="false">3 meses</button><button class="seg" data-v="6" aria-pressed="false">6 meses</button><button class="seg" data-v="12" aria-pressed="true">12 meses</button><button class="seg" data-v="24" aria-pressed="false">24 meses</button></div>
 <div class="ctl" role="group" aria-label="Período do gráfico" id="dcr"><b style="margin-right:8px">Mostrar:</b><button class="seg" data-v="3" aria-pressed="false">3 anos</button><button class="seg" data-v="10" aria-pressed="true">10 anos</button><button class="seg" data-v="99" aria-pressed="false">Desde 2006</button></div>
 <div class="ctl" role="group" aria-label="Unidade" id="dcu"><b style="margin-right:8px">Unidade:</b><button class="seg" data-v="0" aria-pressed="true">R$ por saca</button><button class="seg" data-v="1" aria-pressed="false">% do preço</button></div>
@@ -124,6 +152,8 @@
 <section class="band" id="oic"><div class="wrap">
 <h2>Diferencial entre os grupos de café da OIC</h2>
 <p class="lede"><b>O que é:</b> a Organização Internacional do Café (OIC) publica todo dia o preço de quatro grupos: Suaves Colombianos, Outros Suaves (América Central, Peru, Etiópia), Naturais Brasileiros (o seu café) e Robustas. O diferencial entre eles mostra o valor relativo do arábica brasileiro. <b>Por que importa:</b> quando o robusta encarece, as torrefações têm menos espaço para trocar o arábica brasileiro por ele no blend, e o seu preço fica sustentado. Quando os suaves sobem em relação ao Brasil, o café brasileiro fica barato na comparação e ganha espaço na mistura. O diferencial também ajuda a prever o diferencial (Cepea contra NY).</p>
+<p class="lede" id="ocq" style="margin-top:6px"></p>
+<div class="ctl" role="group" aria-label="Unidade"><b style="margin-right:8px">Unidade:</b><button class="seg" data-ocu="1" aria-pressed="true">R$ por saca</button><button class="seg" data-ocu="0" aria-pressed="false">US¢ por libra-peso</button></div>
 <div class="ctl" role="group" aria-label="Vista"><button class="seg" data-oc="0" aria-pressed="true">Preço de cada grupo</button><button class="seg" data-oc="1" aria-pressed="false">Diferenciais</button></div>
 <div class="legend" id="lgo"></div>
 <div class="fig chart" id="oc1" style="height:340px"><svg></svg></div>
@@ -134,8 +164,8 @@
 <h2>Bolsa de NY: preço para cada data de entrega</h2>
 <p class="lede"><b>O que é:</b> o contrato C de Nova York tem vencimentos em março, maio, julho, setembro e dezembro. A <b>curva</b> mostra o preço de cada vencimento hoje. A <b>diferença entre datas</b> é o vencimento mais próximo menos o seguinte. Diferença positiva (curva descendo, "invertida") significa que o mercado paga mais pelo café agora do que daqui a alguns meses: falta café disponível, estoque certificado baixo, ninguém quer carregar estoque. Diferença negativa (curva subindo) é o normal com oferta folgada: o vencimento longo paga o custo de armazenar e financiar o café. É o melhor termômetro do aperto de curto prazo e conversa diretamente com o estoque certificado da ICE.</p>
 <div class="two">
-<div><h3>Curva de hoje, US¢/lb</h3><div class="fig chart" id="cv1"><svg></svg></div></div>
-<div><h3>Spreads entre vencimentos, US¢/lb</h3><div class="legend"><i style="background:var(--s1)"></i>1º − 2º vencimento (hoje Dez/26 − Mar/27) <i style="background:var(--s2);margin-left:10px"></i>2º − 3º vencimento (hoje Mar/27 − Mai/27)</div><div class="fig chart" id="cv2"><svg></svg></div></div>
+<div><h3>Preço para cada data de entrega: hoje, 1 semana e 1 mês antes</h3><div class="ctl" role="group" aria-label="Unidade"><button class="seg" data-cvu="1" aria-pressed="true">R$ por saca</button><button class="seg" data-cvu="0" aria-pressed="false">US¢ por libra-peso</button></div><div class="legend" id="lgcv"></div><div class="fig chart" id="cv1"><svg></svg></div></div>
+<div><h3>Diferença entre as duas primeiras datas de entrega, US¢/lb</h3><div class="legend"><i style="background:var(--s1)"></i>1º − 2º vencimento (hoje Dez/26 − Mar/27) <i style="background:var(--s2);margin-left:10px"></i>2º − 3º vencimento (hoje Mar/27 − Mai/27)</div><div class="fig chart" id="cv2"><svg></svg></div></div>
 </div>
 <p class="lede" id="cvt"></p>
 <p class="note">Fonte: ICE Futures U.S. via Yahoo Finance (fechamento diário de cada vencimento; série semanal desde dez/2024, que é o histórico disponível dos contratos ainda abertos). Com a atualização automática, a diferença entre o 1º e o 2º vencimento passa a ser gravado todo dia e a série fica mais longa.</p>
@@ -147,6 +177,8 @@
 <div class="ctl" role="group" aria-label="Estoques"><button class="seg" data-ic="0" aria-pressed="true">Total certificado</button><button class="seg" data-ic="1" aria-pressed="false">Por mês do ano (sazonalidade)</button></div>
 <div class="legend" id="lgi"></div>
 <div class="fig chart" id="i1" style="height:330px"><svg></svg></div>
+<h3>De onde veio o aumento do estoque</h3>
+<div id="icev"></div>
 <h3>Origem do estoque atual</h3>
 <div class="scroll"><table id="icet"></table></div>
 <p class="note">Fonte: ICE Futures U.S., relatório diário de estoques certificados (último pregão de cada mês, desde jan/2016). Mil sacas de 60 kg.</p>
@@ -215,10 +247,14 @@
 <div class="scroll"><table id="bt"></table></div>
 </div>
 <p class="note" id="bnote">Fonte: USDA FAS, PSD Online, Brasil, milhões de sacas de 60 kg. Arábica e robusta juntos (o USDA não separa o balanço por espécie).</p>
+<h3 style="margin-top:26px">A variação da Conab conversa com a do USDA? (arábica do Brasil)</h3>
+<div class="legend"><i style="background:var(--s1)"></i>Conab, variação sobre o ano anterior <i style="background:var(--s2);margin-left:10px"></i>USDA, variação sobre o ano anterior</div>
+<div class="fig chart" id="cu1" style="height:300px"><svg></svg></div>
+<div id="cut"></div>
 </div></section>
 <section class="band" id="export" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Exportações brasileiras de café</h2>
-<p class="lede"><b>O que é:</b> o volume que o Brasil embarca a cada mês, da base oficial do governo (Comex Stat, Ministério do Desenvolvimento). Café verde é o grão cru (NCM 0901.11), que inclui arábica e conilon; solúvel é o café instantâneo (NCM 2101.11), em peso do produto. O preço médio é o valor FOB dividido pelo volume. O Cecafé publica os mesmos números com a divisão entre arábica e conilon por volta do dia 10 de cada mês. Exportação acima do normal costuma pressionar o preço no curto prazo, porque é café chegando aos compradores e aos estoques certificados.</p>
+<p class="lede"><b>O que é:</b> o volume que o Brasil embarca a cada mês, da base oficial do governo (Comex Stat, Ministério do Desenvolvimento). Café verde é o grão cru (NCM 0901.11), que inclui arábica e conilon. O preço médio é o valor FOB dividido pelo volume. O Cecafé publica os mesmos números com a divisão entre arábica e conilon por volta do dia 10 de cada mês. Exportação acima do normal costuma pressionar o preço no curto prazo, porque é café chegando aos compradores e aos estoques certificados.</p>
 <div class="ctl" role="group" aria-label="Exportação"><button class="seg" data-ex="0" aria-pressed="true">Acumulado no ano-safra (jul a jun)</button><button class="seg" data-ex="1" aria-pressed="false">Mensal, café verde</button><button class="seg" data-ex="2" aria-pressed="false">Preço médio, US$/saca</button></div>
 <div class="legend" id="lge"></div>
 <div class="fig chart" id="e1" style="height:330px"><svg></svg></div>
@@ -278,14 +314,14 @@
 <div class="lede" id="cl5t"></div>
 <div class="two">
 <div><h3>Chuva mensal, mm: últimos 24 meses x média</h3><div class="legend"><i style="background:var(--s1)"></i>Mês <i style="background:var(--mute);margin-left:10px"></i>Média 1991–2020</div><div class="fig chart" id="cl3"><svg></svg></div></div>
-<div><h3>Chuva do ano-safra (set a ago), mm</h3><div class="fig chart" id="cl4"><svg></svg></div></div>
+<div><h3>Chuva do ano-safra (set a ago), mm</h3><div class="fig chart" id="cl4"><svg></svg></div><p class="note" id="cl4n"></p></div>
 </div>
 <h3 style="margin-top:26px">Mapas oficiais (atualizados todo dia)</h3>
 <div class="maps" id="maps"></div>
 <h3 style="margin-top:26px">Leitura por região: o que já choveu e o que os modelos preveem</h3>
 <div class="lede" id="clread"></div>
 <div class="two">
-<div><h4>Chuva observada x média</h4><div class="scroll"><table id="clt1"></table></div></div>
+<div><h4>Chuva observada x média, em mm</h4><p class="note">Chuva que caiu em cada cidade, em mm (1 mm = 1 litro de água por m²). Ao lado, quanto ficou acima (+) ou abaixo (−) da média 1991–2020 para o mesmo período, em %.</p><div class="scroll"><table id="clt1"></table></div></div>
 <div><h4>Próximos 14 dias: americano (GFS) x europeu (ECMWF)</h4><div class="scroll"><table id="clt2"></table></div></div>
 </div>
 <h4>Próximos meses: modelo sazonal europeu (ECMWF SEAS5), % da média</h4>
@@ -296,8 +332,9 @@
 <section class="band" id="enso"><div class="wrap">
 <h2>El Niño e La Niña: o que são e como mexem com o café</h2>
 <p class="lede"><b>O que é:</b> o El Niño é o aquecimento anormal do Oceano Pacífico equatorial; a La Niña, o resfriamento. O índice usado no mundo todo é o <b>ONI</b> (Oceanic Niño Index), a anomalia de temperatura do mar na região Niño 3.4, em média móvel de 3 meses. Acima de +0,5 °C é El Niño; abaixo de −0,5 °C, La Niña; acima de +1,5 °C, El Niño forte. Eles mudam o padrão de chuva e temperatura em boa parte do mundo, inclusive nas regiões de café.</p>
+<p class="note" style="border-left:3px solid var(--s1);padding-left:8px"><b>Palavras usadas aqui:</b> <b>veranico</b> é quando, no meio das águas (dezembro a março), passam duas semanas ou mais sem chuva boa. <b>Calor</b> é quando vários dias passam de uns 32 °C: a terra seca mais rápido e o café sofre. Se isso cai em janeiro e fevereiro, quando o grão está enchendo, sai mais grão miúdo e chocho e a peneira cai.</p>
 <div class="enp"><h3 style="margin-top:0">O que o El Niño de agora pode fazer com o preço</h3>
-<div class="enpg"><div><b>Bolsa de Nova York (arábica)</b><span class="sg up">▲ alta leve a moderada, médio prazo</span><p>El Niño forte costuma trazer calor e veranico ao Sul de Minas e às Matas em jan–mar, quando o grão enche, e seca na Colômbia, na América Central e no Vietnã. Menos café no mundo sustenta a bolsa. Ainda é risco, não fato: a chuva até agora está acima da média.</p></div>
+<div class="enpg"><div><b>Bolsa de Nova York (arábica)</b><span class="sg up">▲ alta leve a moderada, médio prazo</span><p>El Niño forte costuma trazer calor forte e veranico (semanas sem chuva no meio das águas) ao Sul de Minas e às Matas em jan–mar, quando o grão enche, e seca na Colômbia, na América Central e no Vietnã. Menos café no mundo sustenta a bolsa. Ainda é risco, não fato: a chuva até agora está acima da média.</p></div>
 <div><b>Café do Brasil (Cepea) e diferencial</b><span class="sg up">▲ leve</span><p>Se o veranico pegar o Brasil, o arábica brasileiro fica mais disputado e o desconto sobre a bolsa diminui. Se a quebra for maior na Colômbia, o café colombiano encarece mais que o brasileiro e o efeito no diferencial fica pequeno.</p></div>
 <div><b>Sul de Minas e Três Pontas</b><span class="sg fl">■ preço sobe, volume pode cair</span><p>O risco é para o tamanho da peneira e o rendimento da safra 2027. Para o produtor, preço mais alto pode vir junto com menos sacas. Vale acompanhar a chuva de janeiro e fevereiro na aba Clima.</p></div></div></div>
 <div class="kpis" id="enk"></div>
@@ -315,7 +352,7 @@
 <div class="rng"><label>Região: <select id="encs"></select></label></div><div id="enc" class="ensocards"></div>
 <h3>O que aconteceu nos últimos El Niños e La Niñas fortes</h3>
 <p class="lede">Variação da produção na safra seguinte ao pico do evento (USDA) e do preço médio nos 12 meses seguintes contra os 12 anteriores (FMI). Lembre que bienalidade, preço e outros fatores também mexem nesses números; a tabela mostra o que aconteceu, não prova que foi só o clima.</p>
-<div class="scroll"><table id="enh"></table></div>
+<p class="note">Três Pontas primeiro: a chuva de setembro do ano do evento a agosto do ano seguinte (em mm e % sobre a média 1991–2020), a produção do município no ano da colheita seguinte (IBGE, mil sacas, e a variação sobre o ano anterior) e o preço médio do Cepea em R$/sc no ano seguinte contra o ano do evento. O Cepea é o preço de referência mais longo que cobre o Sul de Minas; a série diária de Varginha só começou a ser guardada em dez/2026. Demais colunas: variação da produção (USDA) e do preço em US$ (FMI). Cuidado: a produção de Três Pontas sobe e desce muito por causa da bienalidade (ano de carga alta e baixa), então a variação de um ano não é só efeito do clima.</p><div class="scroll"><table id="enh"></table></div>
 <div><h3>Leitura de agora</h3><div class="lede" id="ent"></div></div>
 <p class="note">Fontes: NOAA/CPC, ONI (ERSST v5) até set–nov/2026; discussão do CPC de 12/nov/2026 (próxima em dezembro). Os efeitos na tabela são tendências médias da literatura (INMET, CPTEC/INPE, NOAA); nenhum El Niño ou La Niña repete exatamente o anterior. <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml">Discussão do CPC</a> · <a href="https://iri.columbia.edu/our-expertise/climate/forecasts/enso/current/">previsão por modelos (IRI)</a></p>
 </div></section>

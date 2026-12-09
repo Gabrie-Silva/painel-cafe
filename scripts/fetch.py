@@ -189,8 +189,8 @@ def fetch_ice():
     og = {}
     for row in cells:
         nm = next((x for x in row if isinstance(x, str) and x.strip()), '').strip().upper()
-        nums = [x for x in row if isinstance(x, (int, float)) and x >= 0]
-        if nm in ORIG and nums: og[ORIG[nm]] = int(nums[-1])
+        nums = [x for x in row if isinstance(x, (int, float)) and x > 0]
+        if nm in ORIG and nums and ORIG[nm] not in og: og[ORIG[nm]] = int(nums[-1])  # 1ª ocorrência = estoque certificado
     if og:
         O = json.loads(rd('ice_orig.json')) if os.path.exists('data/ice_orig.json') else {}
         O[d.strftime('%Y-%m-%d')] = og

@@ -94,6 +94,10 @@ D['ensoprob']=json.load(open('data/ensoprob.json'))
 D['clima']=json.load(open('data/clima.json'))
 D['analog']=json.load(open('data/analog.json'))
 D['news']=json.load(open('data/news.json'))
+import os as _os
+for _k,_f in (('regp','regional.json'),('kcd','kc_d.json'),('cepd','cepea_d.json'),('iceo','ice_orig.json'),('fala','fala.json')):
+    _p='data/'+_f
+    if _os.path.exists(_p): D[_k]=json.load(open(_p))
 os.makedirs('build',exist_ok=True);json.dump(D,open('build/data.json','w'),ensure_ascii=False,separators=(',',':'))
 for k,v in R.items(): print(k,[x[0] if x else None for x in v])
 print(len(json.dumps(D)))
