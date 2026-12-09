@@ -76,7 +76,7 @@
  },
  "anp": {
   "quando": "2026-12-09",
-  "resultado": "falhou: StopIteration: ",
+  "resultado": "falhou: RuntimeError: ANP cabeçalho inesperado: ATUALMENTE, O PRODUTO 'ÓLEO DIESEL' SE REFERE AO ÓLEO DIESEL B S500 COMUM. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ",
   "ultimo_ok": null
  }
 }
