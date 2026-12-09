@@ -1,0 +1,3 @@
+produto;classificao_produto;id_produto;nom_municipio;cod_ibge;uf;regiao;ano;mes;data_inicial_final_semana;semana;dsc_nivel_comercializacao;valor_produto_kg
+00-18-18                 ;NÃO INFORMADO       ;10224;SORRISO-MT                                        ;5107925                       ;MT        ;CENTRO-OESTE             ;2026;3;23-03-2026 - 27-03-2026  ;4;PREÇO PAGO PELO PROD;2,41
+00-18-18                 ;NÃO INFORMADO       ;10224;SORRISO-MT                                        ;5107925                       ;MT        ;CENTRO-OESTE             ;2026;3;16-03-2026 - 20-03-2026  ;3;PREÇO PAGO PELO PROD;2,41

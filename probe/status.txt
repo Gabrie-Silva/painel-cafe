@@ -3,3 +3,11 @@ na_cafe.html 403 5197
 ag_robots.txt 200 2508
 ag_varginha.html 200 245615
 ag_trespontas.html 200 198496
+PrecosSemanalMunicipio 200 21764343
+   93217 /tmp/PrecosSemanalMunicipio.txt
+       0 probe/conab_PrecosSemanalMunicipio_cafe_mg.txt
+   93217 total
+PrecosMensalMunicipio 200 3412114
+  14475 /tmp/PrecosMensalMunicipio.txt
+      0 probe/conab_PrecosMensalMunicipio_cafe_mg.txt
+  14475 total
