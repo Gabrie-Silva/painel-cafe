@@ -443,9 +443,59 @@ def fetch_regional():
     if not n: raise RuntimeError('nenhuma cotação regional encontrada')
     wr('regional.json', json.dumps(R, ensure_ascii=False, sort_keys=True))
 
+# ---------- Comex Stat: café verde por destino (mil sacas por mês) ----------
+def fetch_comex_dest():
+    try: O = json.loads(rd('comex_dest.json'))
+    except Exception: O = {}
+    y0 = 2019 if len(O) < 24 else TODAY.year - 1
+    for y in range(y0, TODAY.year + 1):
+        body = {'flow': 'export', 'monthDetail': True, 'period': {'from': f'{y}-01', 'to': f'{y}-12'},
+                'filters': [{'filter': 'ncm', 'values': ['09011110', '09011190']}], 'details': ['country'], 'metrics': ['metricKG']}
+        j = json.loads(get('https://api-comexstat.mdic.gov.br/general', json.dumps(body).encode(), {'Content-Type': 'application/json'}))
+        lst = j.get('data', {}).get('list', j.get('data', []))
+        for r in lst:
+            k = f"{r['year']}{int(r['monthNumber']):02d}"; c = r.get('country') or r.get('noPaispt') or '?'
+            O.setdefault(k, {})[c] = round(float(r['metricKG']) / 60 / 1000, 1)
+        time.sleep(2)
+    if not O: raise RuntimeError('Comex sem dados por país')
+    wr('comex_dest.json', json.dumps({k: O[k] for k in sorted(O)}, ensure_ascii=False))
+
+# ---------- ANP: preço médio de revenda do diesel S10 e da gasolina no Brasil (semanal) ----------
+def fetch_anp():
+    import openpyxl
+    urls = ['https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/semanal/semanal-brasil-desde-2013.xlsx']
+    b = None
+    for u in urls:
+        try:
+            b = get(u, timeout=120)
+            if b[:2] == b'PK': break
+        except Exception as ex: LOG.append(f'ANP {u}: {ex}')
+        b = None
+    if not b: raise RuntimeError('planilha da ANP não baixou')
+    ws = openpyxl.load_workbook(io.BytesIO(b), read_only=True, data_only=True).worksheets[0]
+    rows = list(ws.iter_rows(values_only=True)); hi = None
+    for i, r in enumerate(rows[:30]):
+        if r and any(isinstance(x, str) and 'PRODUTO' in x.upper() for x in r): hi = i; break
+    if hi is None: raise RuntimeError('layout da ANP mudou')
+    H = [str(x or '').upper() for x in rows[hi]]
+    cD = next(i for i, h in enumerate(H) if 'DATA FINAL' in h); cP = H.index('PRODUTO')
+    cV = next(i for i, h in enumerate(H) if 'MÉDIO REVENDA' in h or 'MEDIO REVENDA' in h)
+    O = {}
+    for r in rows[hi + 1:]:
+        p = str(r[cP] or '').upper(); d = r[cD]; v = r[cV]
+        if not d or v in (None, '', '-'): continue
+        k = 'diesel_s10' if 'S10' in p else 'gasolina' if p.strip() == 'GASOLINA COMUM' else None
+        if not k: continue
+        ds = d.strftime('%Y-%m-%d') if hasattr(d, 'strftime') else str(d)[:10]
+        try: O.setdefault(ds, {})[k] = round(float(v), 3)
+        except Exception: pass
+    if not O: raise RuntimeError('ANP sem diesel S10')
+    wr('anp.json', json.dumps({k: O[k] for k in sorted(O)}))
+
 SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
-           'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional}
+           'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
+           'comex_dest': fetch_comex_dest, 'anp': fetch_anp}
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(SOURCES)
