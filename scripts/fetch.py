@@ -166,19 +166,12 @@ def fetch_fert():
     wr('fert.txt', ' '.join(old[k] for k in sorted(old)))
 
 # ---------- ICE: estoque certificado de arábica (último pregão disponível) ----------
-def fetch_ice():
+ICE_ORIG = {'BRAZIL': 'Brasil', 'COLOMBIA': 'Colômbia', 'HONDURAS': 'Honduras', 'PERU': 'Peru', 'MEXICO': 'México', 'GUATEMALA': 'Guatemala', 'NICARAGUA': 'Nicarágua', 'EL SALVADOR': 'El Salvador', 'COSTA RICA': 'Costa Rica', 'UGANDA': 'Uganda', 'TANZANIA': 'Tanzânia', 'RWANDA': 'Ruanda', 'KENYA': 'Quênia', 'BURUNDI': 'Burundi', 'ETHIOPIA': 'Etiópia', 'VENEZUELA': 'Venezuela', 'ECUADOR': 'Equador', 'PANAMA': 'Panamá', 'INDIA': 'Índia', 'PAPUA NEW GUINEA': 'Papua-Nova Guiné', 'DOMINICAN REPUBLIC': 'Rep. Dominicana'}
+def ice_get(d):
+    b = get(f'https://www.ice.com/publicdocs/futures_us_reports/coffee/coffee_cert_stock_{d:%Y%m%d}.xls', tries=1)
+    return b if b[:4] == b'\xd0\xcf\x11\xe0' else None
+def ice_parse(b):
     import xlrd
-    old = tokens('ice.txt')
-    d = TODAY
-    for _ in range(10):
-        if d.weekday() < 5:
-            try:
-                b = get(f'https://www.ice.com/publicdocs/futures_us_reports/coffee/coffee_cert_stock_{d:%Y%m%d}.xls', tries=1)
-                if b[:4] == b'\xd0\xcf\x11\xe0': break
-            except Exception: pass
-        d -= dt.timedelta(days=1)
-    else:
-        raise RuntimeError('nenhum arquivo da ICE nos últimos 10 dias')
     sh = xlrd.open_workbook(file_contents=b, ignore_workbook_corruption=True).sheet_by_index(0)
     cells = [[sh.cell_value(r, c) for c in range(sh.ncols)] for r in range(sh.nrows)]
     def rownum(pred):
@@ -191,24 +184,54 @@ def fetch_ice():
     tot = rownum(lambda t: 'TOTAL' in t and 'BAG' not in t) or rownum(lambda t: 'TOTAL' in t)
     br = rownum(lambda t: t.strip().startswith('BRAZIL'))
     pend = rownum(lambda t: 'PENDING' in t or 'AWAIT' in t)
-    if not tot:
-        for row in cells[:60]: LOG.append('ICE linha: ' + ' | '.join(str(x) for x in row if x not in ('', None)))
-        raise RuntimeError('layout da ICE mudou: total não encontrado (linhas no log)')
-    # no relatório diário a coluna de total certificado é a última com número na linha de total
-    ORIG = {'BRAZIL': 'Brasil', 'COLOMBIA': 'Colômbia', 'HONDURAS': 'Honduras', 'PERU': 'Peru', 'MEXICO': 'México', 'GUATEMALA': 'Guatemala', 'NICARAGUA': 'Nicarágua', 'EL SALVADOR': 'El Salvador', 'COSTA RICA': 'Costa Rica', 'UGANDA': 'Uganda', 'TANZANIA': 'Tanzânia', 'RWANDA': 'Ruanda', 'KENYA': 'Quênia', 'BURUNDI': 'Burundi', 'ETHIOPIA': 'Etiópia', 'VENEZUELA': 'Venezuela', 'ECUADOR': 'Equador', 'PANAMA': 'Panamá', 'INDIA': 'Índia', 'PAPUA NEW GUINEA': 'Papua-Nova Guiné', 'DOMINICAN REPUBLIC': 'Rep. Dominicana'}
     og = {}
     for row in cells:
         nm = next((x for x in row if isinstance(x, str) and x.strip()), '').strip().upper()
         nums = [x for x in row if isinstance(x, (int, float)) and x > 0]
-        if nm in ORIG and nums and ORIG[nm] not in og: og[ORIG[nm]] = int(nums[-1])  # 1ª ocorrência = estoque certificado
-    if og:
-        O = json.loads(rd('ice_orig.json')) if os.path.exists('data/ice_orig.json') else {}
-        O[d.strftime('%Y-%m-%d')] = og
-        wr('ice_orig.json', json.dumps(O, ensure_ascii=False, sort_keys=True))
+        if nm in ICE_ORIG and nums and ICE_ORIG[nm] not in og: og[ICE_ORIG[nm]] = int(nums[-1])  # 1ª ocorrência = estoque certificado
+    return tot, br, pend, og, cells
+def fetch_ice():
+    old = tokens('ice.txt')
+    d = TODAY
+    for _ in range(10):
+        b = None
+        if d.weekday() < 5:
+            try: b = ice_get(d)
+            except Exception: pass
+        if b: break
+        d -= dt.timedelta(days=1)
+    else:
+        raise RuntimeError('nenhum arquivo da ICE nos últimos 10 dias')
+    tot, br, pend, og, cells = ice_parse(b)
+    if not tot:
+        for row in cells[:60]: LOG.append('ICE linha: ' + ' | '.join(str(x) for x in row if x not in ('', None)))
+        raise RuntimeError('layout da ICE mudou: total não encontrado (linhas no log)')
+    O = json.loads(rd('ice_orig.json')) if os.path.exists('data/ice_orig.json') else {}
+    if og: O[d.strftime('%Y-%m-%d')] = og
+    # histórico: último pregão de cada mês desde 2019, até 30 arquivos novos por rodada (a ICE bloqueia downloads em série)
+    have = {k[:7] for k in O}; novos = 0
+    m = dt.date(2019, 1, 1)
+    while m < TODAY.replace(day=1) and novos < 30:
+        nxt = (m.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
+        if m.strftime('%Y-%m') not in have:
+            e = nxt - dt.timedelta(days=1)
+            for _ in range(6):
+                if e.weekday() < 5:
+                    try:
+                        bb = ice_get(e); novos += 1; time.sleep(2)
+                        if bb:
+                            t2, b2, p2, o2, _c = ice_parse(bb)
+                            if o2: O[e.strftime('%Y-%m-%d')] = o2
+                            break
+                    except Exception as ex:
+                        LOG.append(f'ICE hist {e}: {ex}'); time.sleep(5)
+                e -= dt.timedelta(days=1)
+        m = nxt
+    wr('ice_orig.json', json.dumps(O, ensure_ascii=False, sort_keys=True))
     k = f'{d:%Y%m}'
     old[k] = f'{k}:{int(tot[-1])}:{int(br[-1]) if br else ""}:{int(pend[-1]) if pend else ""}'
     wr('ice.txt', ' '.join(old[x] for x in sorted(old)))
-    LOG.append(f'ICE {d}: total {tot[-1]}')
+    LOG.append(f'ICE {d}: total {tot[-1]}; histórico por origem: {len(O)} datas')
 
 # ---------- Cepea: indicadores diários do arábica (23) e robusta (24) ----------
 def fetch_cepea():
