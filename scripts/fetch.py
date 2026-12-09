@@ -494,10 +494,40 @@ def fetch_anp():
     if not O: raise RuntimeError('ANP sem diesel S10')
     wr('anp.json', json.dumps({k: O[k] for k in sorted(O)}))
 
+# ---------- Open-Meteo (ERA5-Land): água no solo até 1 m nas cidades ----------
+def fetch_solo():
+    """Umidade volumétrica do solo (m³/m³) de 0 a 100 cm, média ponderada das camadas 0-7, 7-28 e 28-100 cm,
+    às 12h de cada dia. Guarda os últimos 400 dias e, para cada dia do ano, os percentis 10/50/90 de 1991-2020."""
+    O = {}
+    for name, (la, lo) in CITIES.items():
+        D = {}
+        for y0, y1 in ((1991, 2005), (2006, 2020), (2021, TODAY.year)):
+            end = min(dt.date(y1, 12, 31), TODAY - dt.timedelta(days=6))
+            j = json.loads(get(f'https://archive-api.open-meteo.com/v1/archive?latitude={la}&longitude={lo}&start_date={y0}-01-01&end_date={end}'
+                               f'&hourly=soil_moisture_0_to_7cm,soil_moisture_7_to_28cm,soil_moisture_28_to_100cm&models=era5_land&timezone=America%2FSao_Paulo', timeout=180))['hourly']
+            for t, a, b, c in zip(j['time'], j['soil_moisture_0_to_7cm'], j['soil_moisture_7_to_28cm'], j['soil_moisture_28_to_100cm']):
+                if t.endswith('T12:00') and None not in (a, b, c):
+                    D[t[:10]] = round((7 * a + 21 * b + 72 * c) / 100, 4)
+            time.sleep(15)
+        if not D: raise RuntimeError('sem umidade do solo para ' + name)
+        clim = {}
+        byd = {}
+        for d, v in D.items():
+            if '1991' <= d[:4] <= '2020': byd.setdefault(dt.date.fromisoformat(d).timetuple().tm_yday, []).append(v)
+        for doy in range(1, 367):
+            vals = [v for k in range(doy - 7, doy + 8) for v in byd.get((k - 1) % 366 + 1, [])]
+            if vals:
+                vals.sort(); n = len(vals)
+                clim[doy] = [vals[int(n * .1)], vals[n // 2], vals[min(n - 1, int(n * .9))]]
+        rec = sorted(D)[-400:]
+        O[name] = {'d': {d: D[d] for d in rec}, 'clim': clim}
+        LOG.append(f'solo {name}: {len(D)} dias, último {rec[-1]}')
+    wr('solo.json', json.dumps(O, ensure_ascii=False))
+
 SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
            'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
-           'comex_dest': fetch_comex_dest, 'anp': fetch_anp}
+           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo}
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(SOURCES)
