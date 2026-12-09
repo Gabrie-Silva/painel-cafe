@@ -14,11 +14,13 @@ jobs:
           mkdir -p probe
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
           get(){ curl -sL -m 30 -A "$UA" -o "probe/$1" -w "$1 %{http_code} %{size_download}\n" "$2" >> probe/status.txt || echo "$1 falhou" >> probe/status.txt; }
-          get na_robots.txt https://www.noticiasagricolas.com.br/robots.txt
-          get na_cafe.html https://www.noticiasagricolas.com.br/cotacoes/cafe
-          get ag_robots.txt https://www.agrolink.com.br/robots.txt
-          get ag_varginha.html https://www.agrolink.com.br/regional/mg/varginha/cotacoes
-          get ag_trespontas.html https://www.agrolink.com.br/regional/mg/tres-pontas/cotacoes
+          for f in PrecosSemanalMunicipio PrecosMensalMunicipio; do
+            curl -sL -m 300 -A "$UA" -o /tmp/$f.txt -w "$f %{http_code} %{size_download}\n" https://portaldeinformacoes.conab.gov.br/downloads/arquivos/$f.txt >> probe/status.txt || echo "$f falhou" >> probe/status.txt
+            head -3 /tmp/$f.txt > probe/conab_${f}_head.txt
+            grep -i "caf" /tmp/$f.txt | grep -i "MG" > probe/conab_${f}_cafe_mg.txt || true
+            wc -l /tmp/$f.txt probe/conab_${f}_cafe_mg.txt >> probe/status.txt
+          done
+          rm -f probe/*.html
       - name: Salvar
         run: |
           git config user.name "painel-bot"
