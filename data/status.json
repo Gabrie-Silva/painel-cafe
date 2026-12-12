@@ -1,87 +1,87 @@
 {
  "fred": {
-  "quando": "2026-12-11",
-  "resultado": "ok",
+  "quando": "2026-12-12",
+  "resultado": "falhou: TimeoutError: The read operation timed out",
   "ultimo_ok": "2026-12-11"
  },
  "kc": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "usda": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "cftc": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "comex": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "fert": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "ice": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "cepea": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "clima": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "oni": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "curva": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "insumos": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "analogo": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "regional": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "comex_dest": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "anp": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  },
  "solo": {
-  "quando": "2026-12-11",
+  "quando": "2026-12-12",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-11"
+  "ultimo_ok": "2026-12-12"
  }
 }
