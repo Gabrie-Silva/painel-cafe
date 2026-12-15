@@ -1,87 +1,87 @@
 {
  "fred": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "falhou: TimeoutError: The read operation timed out",
   "ultimo_ok": "2026-12-11"
  },
  "kc": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  },
  "usda": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  },
  "cftc": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  },
  "comex": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  },
  "fert": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  },
  "ice": {
-  "quando": "2026-12-12",
-  "resultado": "ok",
+  "quando": "2026-12-15",
+  "resultado": "falhou: RuntimeError: nenhum arquivo da ICE nos últimos 10 dias",
   "ultimo_ok": "2026-12-12"
  },
  "cepea": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  },
  "clima": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  },
  "oni": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  },
  "curva": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  },
  "insumos": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  },
  "analogo": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  },
  "regional": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  },
  "comex_dest": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  },
  "anp": {
-  "quando": "2026-12-12",
-  "resultado": "ok",
+  "quando": "2026-12-15",
+  "resultado": "falhou: RuntimeError: planilha da ANP não baixou",
   "ultimo_ok": "2026-12-12"
  },
  "solo": {
-  "quando": "2026-12-12",
+  "quando": "2026-12-15",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-12"
+  "ultimo_ok": "2026-12-15"
  }
 }
