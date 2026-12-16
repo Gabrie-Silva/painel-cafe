@@ -16,7 +16,7 @@
 
 <p class="note" id="upd"></p>
 </div></header>
-<div class="topnav"><nav class="tabs" role="tablist"><button class="tab" role="tab" data-g="sobre" aria-selected="false">Sobre nós</button><button class="tab" role="tab" data-g="visao" aria-selected="true">Visão geral</button><button class="tab" role="tab" data-g="hoje" aria-selected="false">Café hoje</button><button class="tab" role="tab" data-g="vies" aria-selected="false">Viés e trava</button><button class="tab" role="tab" data-g="bolsa" aria-selected="false">Preços e bolsa</button><button class="tab" role="tab" data-g="prod" aria-selected="false">Produção no Brasil</button><button class="tab" role="tab" data-g="sd" aria-selected="false">Oferta e demanda</button><button class="tab" role="tab" data-g="comlog" aria-selected="false">Comércio e logística</button><button class="tab" role="tab" data-g="clima" aria-selected="false">Clima</button><button class="tab" role="tab" data-g="produtor" aria-selected="false">Produtor e cadeia</button><button class="tab" role="tab" data-g="fontes" aria-selected="false">Fontes</button></nav></div>
+<div class="topnav"><nav class="tabs" role="tablist"><button class="tab" role="tab" data-g="sobre" aria-selected="false">Sobre nós</button><button class="tab" role="tab" data-g="visao" aria-selected="true">Visão geral</button><button class="tab" role="tab" data-g="hoje" aria-selected="false">Café hoje</button><button class="tab" role="tab" data-g="vies" aria-selected="false">Viés e trava</button><button class="tab" role="tab" data-g="venda" aria-selected="false">Vender ou segurar</button><button class="tab" role="tab" data-g="bolsa" aria-selected="false">Preços e bolsa</button><button class="tab" role="tab" data-g="prod" aria-selected="false">Produção no Brasil</button><button class="tab" role="tab" data-g="sd" aria-selected="false">Oferta e demanda</button><button class="tab" role="tab" data-g="comlog" aria-selected="false">Comércio e logística</button><button class="tab" role="tab" data-g="clima" aria-selected="false">Clima</button><button class="tab" role="tab" data-g="produtor" aria-selected="false">Produtor e cadeia</button><button class="tab" role="tab" data-g="fontes" aria-selected="false">Fontes</button></nav></div>
 
 <div class="grp" id="g-sobre" data-grp="sobre" hidden><div class="subnav"><b>Sobre nós:</b><a href="#quem">Quem somos</a><a href="#objetivo">Nosso objetivo</a><a href="#contato">Contato</a></div>
 <style>.about{max-width:46em;font-size:17px;line-height:1.6}.about p{margin:0 0 12px}.about ul{margin:0 0 12px;padding-left:20px}.about li{margin:6px 0}.about a{color:var(--ink)}.ctc{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:12px;margin:12px 0}.ctc a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);text-decoration:none;background:var(--panel)}.ctc a b{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-bottom:2px}.ctc a:hover{border-color:var(--ink)}</style>
@@ -158,6 +158,44 @@
 <h3>Diário de eventos</h3>
 <div class="scroll"><table id="rqt"></table></div>
 <p class="note"><b>Como medimos:</b> notícia relevante = revisão de 2% ou mais da safra de arábica do Brasil sobre a estimativa anterior da mesma fonte (corte = notícia de alta; aumento = notícia de baixa). Reação = variação de NY (1º vencimento, fechamento) do pregão anterior até 3 pregões depois, dividida pela oscilação normal dos 60 pregões anteriores. Reagiu = andou pelo menos meia oscilação normal no sentido da notícia; contra = meia oscilação no sentido oposto; o resto é "não reagiu". "Depois" = do 3º pregão até 1 mês (21 pregões) e 3 meses (63 pregões). Limite: a surpresa deveria ser medida contra o que o mercado esperava antes do dado (consenso), não contra a estimativa anterior; quando houver consenso registrado, a conta passa a usá-lo. Amostra pequena: é pista, não regra.</p>
+</div></section>
+</div>
+<div class="grp" id="g-venda" data-grp="venda" hidden><div class="subnav"><b>Vender ou segurar:</b><a href="#segurar">Custo de segurar o café</a><a href="#simul">Simulador de venda</a></div>
+<style>.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px 18px;margin:14px 0 6px}.fm label{display:flex;flex-direction:column;font-size:14px;font-weight:600;gap:4px}.fm input,.fm select{font:inherit;font-weight:400;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.fm small{font-weight:400;color:var(--mute)}.res td.n b{font-size:1.05em}</style>
+<section class="band" id="segurar"><div class="wrap">
+<h2>Custo de segurar o café: vale esperar para vender?</h2>
+<p class="lede"><b>A pergunta:</b> você tem o café colhido no armazém. Quanto ele precisa subir até a data escolhida para valer mais do que vender hoje? A conta compara três preços na mesma data:</p>
+<ol class="lede" style="max-width:none">
+<li><b>Preço para empatar</b>: vender hoje e deixar o dinheiro rendendo (ou abatendo a dívida) dá um valor na data. Guardar o café custa armazém e quebra. O preço para empatar é o que o café precisa valer na data para os dois caminhos darem o mesmo.</li>
+<li><b>Preço que dá para travar hoje</b>: o preço de hoje mais a diferença entre o vencimento de NY dessa data e o vencimento atual, em reais. É o que você garante vendendo na bolsa (ou a termo) agora e entregando depois.</li>
+<li><b>O que costuma acontecer</b>: quanto o Cepea andou, nos anos desde 2000, saindo deste mês e indo até a data escolhida. Mostra a aposta de quem guarda sem travar.</li>
+</ol>
+<div class="fm" id="sgf">
+<label>Preço de hoje<select id="sgp"><option value="cep">Cepea</option><option value="var">Varginha</option></select></label>
+<label>Juros ao mês, %<input id="sgj" type="number" step="0.1" value="1.0"><small>O que o dinheiro renderia, ou o juro da dívida que ele pagaria</small></label>
+<label>Armazém, R$/saca por mês<input id="sga" type="number" step="0.5" value="3"><small>Cobrado pela cooperativa ou armazém</small></label>
+<label>Quebra, % do café<input id="sgq" type="number" step="0.1" value="0.5"><small>Perda de peso e qualidade no período</small></label>
+</div>
+<div class="kpis" id="sgk"></div>
+<div class="legend" id="lgsg"></div>
+<div class="fig chart" id="sg1" style="height:330px"><svg></svg></div>
+<div class="scroll"><table class="res" id="sgt"></table></div>
+<p class="lede" id="sgx" style="max-width:none"></p>
+<p class="note" id="sgn"></p>
+</div></section>
+<section class="band" id="simul" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Simulador de venda: quanto cada escolha arrisca</h2>
+<p class="lede"><b>O que faz:</b> compara três jeitos de vender o mesmo café, todos medidos em reais na data escolhida: vender hoje (e aplicar o dinheiro), travar hoje para entregar depois, ou guardar sem travar. Para quem guarda sem travar, mostra o resultado num ano ruim, num ano comum e num ano bom, pelo que o Cepea fez desde 2000 nesse mesmo período do ano. Não diz o que fazer: mostra quanto cada escolha pode ganhar ou perder.</p>
+<div class="fm">
+<label>Sacas para vender<input id="smn" type="number" step="50" value="1000"></label>
+<label>Até quando<select id="smm"></select></label>
+<label>% vender hoje<input id="smh" type="number" step="5" value="40"></label>
+<label>% travar hoje para entregar na data<input id="smt" type="number" step="5" value="30"><small>O resto fica guardado sem travar</small></label>
+<label>Custo da saca, R$<input id="smc" type="number" step="10"><small>Padrão: custo total da Conab no Sul de Minas</small></label>
+</div>
+<div class="scroll"><table class="res" id="smt1"></table></div>
+<p class="lede" id="smx" style="max-width:none"></p>
+<p class="note">Usa os juros, armazém e quebra preenchidos acima. "Ano ruim" e "ano bom" são os 20% piores e 20% melhores resultados do Cepea desde 2000 para o mesmo mês de saída e o mesmo prazo. O preço travado assume que o diferencial da sua região fica igual ao de hoje; na prática ele também varia (veja a seção de diferencial por região). Não é recomendação de venda.</p>
 </div></section>
 </div>
 <div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e diferencial</a><a href="#carobarato">Caro ou barato</a><a href="#regiao">Preço na região</a><a href="#regsem">Diferencial por região</a><a href="#decomp">O que moveu o preço</a><a href="#sazon">O que costuma acontecer no mês</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Preço por data de entrega</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Apostas dos fundos</a></div>
