@@ -507,7 +507,11 @@ def fetch_solo():
     O = {}
     for name, (la, lo) in CITIES.items():
         D = {}
-        for y0, y1 in ((1991, 2005), (2006, 2020), (2021, TODAY.year)):
+        prev = json.load(open('data/solo.json')).get(name) if os.path.exists('data/solo.json') else None
+        chunks = ((1991, 2005), (2006, 2020), (2021, TODAY.year))
+        if prev and prev.get('clim'):
+            chunks = ((TODAY.year - 1, TODAY.year),)  # normal 1991-2020 já guardado: só o recente
+        for y0, y1 in chunks:
             end = min(dt.date(y1, 12, 31), TODAY - dt.timedelta(days=6))
             j = json.loads(get(f'https://archive-api.open-meteo.com/v1/archive?latitude={la}&longitude={lo}&start_date={y0}-01-01&end_date={end}'
                                f'&hourly=soil_moisture_0_to_7cm,soil_moisture_7_to_28cm,soil_moisture_28_to_100cm&models=era5_land&timezone=America%2FSao_Paulo', timeout=180))['hourly']
@@ -516,15 +520,17 @@ def fetch_solo():
                     D[t[:10]] = round((7 * a + 21 * b + 72 * c) / 100, 4)
             time.sleep(15)
         if not D: raise RuntimeError('sem umidade do solo para ' + name)
-        clim = {}
+        clim = {int(k): v for k, v in prev['clim'].items()} if prev and prev.get('clim') else {}
         byd = {}
         for d, v in D.items():
             if '1991' <= d[:4] <= '2020': byd.setdefault(dt.date.fromisoformat(d).timetuple().tm_yday, []).append(v)
         for doy in range(1, 367):
+            if not byd: break
             vals = [v for k in range(doy - 7, doy + 8) for v in byd.get((k - 1) % 366 + 1, [])]
             if vals:
                 vals.sort(); n = len(vals)
                 clim[doy] = [vals[int(n * .1)], vals[n // 2], vals[min(n - 1, int(n * .9))]]
+        if prev: D = {**prev.get('d', {}), **D}
         rec = sorted(D)[-400:]
         O[name] = {'d': {d: D[d] for d in rec}, 'clim': clim}
         LOG.append(f'solo {name}: {len(D)} dias, último {rec[-1]}')

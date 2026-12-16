@@ -9,7 +9,7 @@ concurrency: atualizar
 jobs:
   atualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,7 +17,7 @@ jobs:
           python-version: '3.12'
       - run: pip install xlrd==2.0.1 openpyxl==3.1.5
       - name: Baixar dados
-        run: python scripts/fetch.py
+        run: python -u scripts/fetch.py
       - name: Montar o site
         run: |
           python scripts/build_data.py
