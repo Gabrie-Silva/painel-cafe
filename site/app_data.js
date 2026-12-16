@@ -609,8 +609,10 @@ $('#regbtn').innerHTML='<span>Mostrar</span>'+RN.map((n,i)=>`<button class="seg 
 document.querySelectorAll('.rb').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));drawM1()}));
 const MI=[0,1,2,3],ML=['Margem bruta','Margem sobre custo total','Custo variável','Custo total'];
 function drawM1(){const ids=[...on];const fm=v=>mm<2?pct(v):brl(v);
- chart($('#m1 svg'),{xs:RG.yrs,series:ids.map(i=>({v:RG.r[RN[i]].map(d=>d?d[MI[mm]]:null),c:RC[i],dots:3})),yfmt:v=>mm<2?v+'%':nf(v),ymin:mm<2?-40:0,xlab:y=>y===2026?'2026*':String(y),
-  tipf:k=>`<b>Safra ${RG.yrs[k]}${RG.yrs[k]===2026?' (est.)':''}</b> · preço Cepea ${brl(RG.r[RN[0]][k]?.[4]||0)}<br>`+ids.map(i=>{const d=RG.r[RN[i]][k];return `${esc(RN[i])}: ${d&&d[MI[mm]]!=null?fm(d[MI[mm]]):'—'}`}).join('<br>')});heat();}
+ const MY=window.MYMG,myv=MY?(mm<2?(MY.t===mm?MY.mg:null):(MY.t===mm-2?MY.c:null)):null;
+ chart($('#m1 svg'),{xs:RG.yrs,series:ids.map(i=>({v:RG.r[RN[i]].map(d=>d?d[MI[mm]]:null),c:RC[i],dots:3})).concat(myv!=null?[{v:RG.yrs.map(()=>myv),c:'var(--ink)',dash:1}]:[]),yfmt:v=>mm<2?v+'%':nf(v),ymin:mm<2?-40:0,xlab:y=>y===2026?'2026*':String(y),
+  tipf:k=>`<b>Safra ${RG.yrs[k]}${RG.yrs[k]===2026?' (est.)':''}</b> · preço Cepea ${brl(RG.r[RN[0]][k]?.[4]||0)}<br>`+ids.map(i=>{const d=RG.r[RN[i]][k];return `${esc(RN[i])}: ${d&&d[MI[mm]]!=null?fm(d[MI[mm]]):'—'}`}).join('<br>')+(myv!=null?`<br><b>Você (Minha margem): ${fm(myv)}</b>`:'')});heat();}
+window.drawM1=drawM1;
 function heat(){const yrs=RG.yrs;const fm=v=>mm<2?pct(v):nf(v);
  const cell=v=>{if(v==null)return['var(--na)','var(--ink)'];if(mm<2){if(v<0)return['var(--cherry)','#fff'];const f=Math.min(4,Math.floor(v/15));return[`var(--r${f})`,f>=3?'var(--rt4)':'var(--rt0)']}const f=Math.min(4,Math.floor(v/250));return[`var(--r${f})`,f>=3?'var(--rt4)':'var(--rt0)']};
  let h=`<thead><tr><th>${ML[mm]}</th>${yrs.map(y=>`<th class="n" style="text-align:center">${y===2026?'26*':String(y).slice(2)}</th>`).join('')}</tr></thead><tbody>`;
@@ -1010,7 +1012,7 @@ setTimeout(()=>{const FK={precos:'cepea',curva:'ny',diferencial:'conilon',stu:'u
  const tg=v=>v>0?'<span class="sg up">▲ travar</span>':v<0?'<span class="sg dn">▼ esperar</span>':'<span class="sg fl">■ neutro</span>';
  $('#trv').innerHTML=`<div class="biasrow"><div class="bias"><div class="h">Trava com insumo</div><div class="v ${vd[0]==='ok'?'up':vd[0]==='wt'?'dn':'fl'}">${vd[1]}</div><div>Soma dos três pontos: ${sc>0?'+':''}${sc}.</div></div></div><div class="scroll"><table><tr><th>Ponto</th><th>Hoje</th><th>Aponta para</th><th>Por quê</th></tr>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${tg(r[2])}</td><td>${r[3]}</td></tr>`).join('')}</table></div>`;
  /* 5. cartões do topo */
- const sc1=(k,h)=>{const [l,c]=tot(k);return `<a class="bias sumc" href="#vies"><div class="h">${h}</div><div class="v ${c}">Viés ${l==='LATERAL'?l:'de '+l}</div><div>Arábica do Brasil em dólar. Bolsa de NY: <b>${lab(ny[k])[0].toLowerCase()}</b> · Diferencial do Brasil: <b>${lab(df[k])[0].toLowerCase()}</b>.</div><span class="go">Ver ponto a ponto →</span></a>`};
+ const sc1=(k,h)=>{const [l,c]=tot(k),F=fNY.concat(fDF),nm=r=>String(r[0]).replace(/<[^>]+>/g,''),up=F.filter(r=>r[k+2]>0).map(nm),dn=F.filter(r=>r[k+2]<0).map(nm),ls=a=>a.length?a.slice(0,3).join('; ')+(a.length>3?` e mais ${a.length-3}`:''):'nenhum';return `<a class="bias sumc" href="#vies"><div class="h">${h}</div><div class="v ${c}">${c==='up'?'▲':c==='dn'?'▼':'■'} Viés ${l==='LATERAL'?l:'de '+l}</div><div>Arábica do Brasil em dólar. Bolsa de NY: <b>${lab(ny[k])[0].toLowerCase()}</b> · Diferencial do Brasil: <b>${lab(df[k])[0].toLowerCase()}</b>.</div><div style="margin-top:6px;font-size:14px"><b style="color:#17703f">Puxa para cima:</b> ${ls(up)}.<br><b style="color:#b0281a">Puxa para baixo:</b> ${ls(dn)}.</div><span class="go">Ver ponto a ponto →</span></a>`};
  $('#sumc').innerHTML=sc1(0,'Curto prazo · até março de 2027')+sc1(1,'Médio prazo · até a colheita de 2027')+`<a class="bias sumc" href="#trava"><div class="h">Trava com insumo</div><div class="v ${vd[0]==='ok'?'up':vd[0]==='wt'?'dn':'fl'}">${vd[1]}</div><div>Adubo 20-00-20 a ${nf(fz[2],1)} sc/t (média ${nf(m20,1)}). Café: viés de ${cafe[0].toLowerCase()}. Adubo: viés de ${insL[0].toLowerCase()}.</div><span class="go">Ver por quê →</span></a>`;
  window.__trava={vd,p20,m20,fz};
 })();
@@ -1419,4 +1421,70 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
  $('#szt').innerHTML=`<thead><tr><th>Mês</th><th class="n">Cepea R$, média</th><th class="n">Anos de alta</th><th class="n">Faixa comum: variação %, 20º a 80º percentil (6 em 10 anos)</th><th class="n">NY, média</th><th class="n">Anos de alta</th><th class="n">Diferencial, p.p.</th><th class="n">Anos firmando</th></tr></thead><tbody>${SZ.map((r,i)=>`<tr${i===cm-1?' class="cur"':''}><td${i===cm-1?' class="cur"':''}>${MES[i]}${i===cm-1?' (agora)':''}</td><td class="n">${pf(r[1])}%</td><td class="n">${r[3]}/${r[4]}</td><td class="n">${pf(r[5])}% a ${pf(r[6])}%</td><td class="n">${pf(r[7])}%</td><td class="n">${r[9]}/${r[10]}</td><td class="n">${pf(r[13],2)}</td><td class="n">${r[15]}/${r[16]}</td></tr>`).join('')}</tbody>`;
  $('#szn').textContent=`Fonte: Cepea/Esalq (indicador do arábica, médias mensais, ${S.seas.src.replace('; até','; meses completos até')}) e ICE (via Yahoo Finance). Valores em reais sem descontar a inflação, que soma cerca de 0,4% ao mês à média. Diferencial = Cepea em dólar sobre NY em dólar por saca, em pontos percentuais.`;
 }catch(err){console.error('Café hoje',err)}})();
+/* ferramentas para o produtor: calculadora de ofertas, minha margem, abertura do custo, quanto vale entender o preço */
+try{(()=>{const K=1.32276,$=s=>document.querySelector(s),num=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:v},R=v=>v==null?'—':nf(v)+' R$/sc',R2=v=>v==null?'—':nf(v,2);
+ const dk=KCDK.length?KCDK[KCDK.length-1]:null,kc=dk?KCD[dk]:null,fx=dk?fxOn(dk):null;
+ const VR=regSer('Varginha'),vAt=d=>{let x=null;VR.forEach(r=>{if(r[0]<=d)x=r});return x};
+ const CK=Object.keys(CEPD).sort(),cAt=d=>{let x=null;for(const k of CK){if(k>d)break;x=k}return x?[x,CEPD[x][0]]:null};
+ const vL=VR.length?VR[VR.length-1]:null,cL=CK.length?[CK[CK.length-1],CEPD[CK[CK.length-1]][0]]:null;
+ const difOf=r=>{if(!r)return null;const n=nyRS(r[0]);return n?[r[1]-n,(r[1]/n-1)*100,r[0]]:null};
+ const dV=difOf(vL),dC=difOf(cL);
+ /* 1. calculadora de ofertas */
+ if($('#ofertas')){
+  if(kc!=null){$('#ofk').value=kc.toFixed(2);$('#ofkn').textContent=`Fechamento de ${dLab(dk)}/${dk.slice(0,4)}`}
+  if(fx!=null){$('#off').value=fx.toFixed(4);$('#offn').textContent=`${fxSrc(dk)}, ${dLab(dk)}`}
+  const d0=dV||dC;if(d0){$('#ofd').value=Math.round(d0[0]);$('#ofdn').textContent=`Padrão: ${dV?'Varginha':'Cepea'} em ${dLab(d0[2])} (${d0[0]>=0?'+':'−'}${nf(Math.abs(d0[0]))} R$/sc, ${nf(d0[1],1)}% sobre a bolsa). Negativo = abaixo da bolsa.`}
+  if(vL)$('#ofo').value=Math.round(vL[1]);else if(cL)$('#ofo').value=Math.round(cL[1]);
+  let lastU='rs';
+  const run=()=>{const k=num('#ofk'),f=num('#off'),u=$('#ofu').value;let d=num('#ofd');
+   if(k==null||f==null){$('#ofr').textContent='Preencha a bolsa e o dólar';return}
+   const usd=k*K,b=usd*f;
+   if(u!==lastU&&d!=null){d=u==='pc'?d/b*100:d*b/100;$('#ofd').value=u==='pc'?d.toFixed(1):Math.round(d);lastU=u}
+   const dr=d==null?0:(u==='pc'?b*d/100:d),p=b+dr;
+   $('#ofr').innerHTML=`${nf(p)} <small>R$ por saca</small>`;
+   $('#ofs').innerHTML=`<li>Bolsa em dólar por saca: ${nf(k,2)} ¢/lb × 132,28 lb ÷ 100 = <b>US$ ${nf(usd,2)}</b></li><li>Em reais: US$ ${nf(usd,2)} × R$ ${nf(f,4)} = <b>${nf(b)} R$/sc</b></li><li>Diferencial: ${dr>=0?'+':'−'} ${nf(Math.abs(dr))} R$/sc${u==='pc'?` (${nf(d,1)}% da bolsa)`:` (${nf(dr/b*100,1)}% da bolsa)`}</li><li>Preço da saca: <b>${nf(p)} R$/sc</b>. Cada 10 ¢/lb a mais na bolsa somam ${nf(10*K*f)} R$/sc; cada 10 centavos a mais no dólar somam ${nf(usd*0.1)} R$/sc.</li>`;
+   const o=num('#ofo');if(o==null){$('#ofr2').textContent='';return}
+   const od=o-b,op=od/b*100;
+   $('#ofr2').innerHTML=`${od>=0?'+':'−'}${nf(Math.abs(od))} <small>R$/sc de diferencial (${op>=0?'+':'−'}${nf(Math.abs(op),1)}% sobre a bolsa)</small>`;
+   $('#ofs2').innerHTML=`<li>Bolsa em reais (com os números ao lado): ${nf(b)} R$/sc</li><li>Oferta ${nf(o)} − bolsa ${nf(b)} = <b>${od>=0?'+':'−'}${nf(Math.abs(od))} R$/sc</b></li>`;
+   const ref=[];if(dV)ref.push(['Varginha',dV]);if(dC)ref.push(['Cepea (São Paulo)',dC]);
+   $('#ofc').innerHTML=ref.length?'<b>Comparando com o diferencial do mercado:</b><br>'+ref.map(([n,x])=>{const g=op-x[1],gr=g/100*b;return `${n} em ${dLab(x[2])}: ${nf(x[1],1)}% sobre a bolsa. Sua oferta está <span class="tag ${Math.abs(g)<1?'fl':g>0?'up':'dn'}">${Math.abs(g)<1?'parecida':(g>0?'acima':'abaixo')}</span>${Math.abs(g)<1?'':` em ${nf(Math.abs(g),1)} ponto percentual (≈ ${nf(Math.abs(gr))} R$/sc)`}.`}).join('<br>')+'<br><small>Diferença de qualidade (bebida, peneira, defeitos) explica parte disso.</small>':'';};
+  ['#ofk','#off','#ofd','#ofo'].forEach(id=>$(id).addEventListener('input',run));$('#ofu').addEventListener('change',run);run();
+ }
+ /* 2. minha margem */
+ const CI=S.citens&&S.citens.p,CTY=[['Três Pontas-MG-2025','Três Pontas (Sul de Minas)'],['Guaxupé-MG-2025','Guaxupé (Sul de Minas)'],['Patrocínio-MG-2025','Patrocínio (Cerrado Mineiro)'],['Manhuaçu-MG-2025','Manhuaçu (Matas de Minas)']];
+ const tot=(k,re)=>{const it=CI&&CI[k]&&CI[k].it.find(r=>re.test(r[0]));return it?it[2]:null},cv=k=>tot(k,/^CUSTO VARI/),ct=k=>tot(k,/^CUSTO TOTAL/);
+ if($('#minhamg')){
+  const tp=cv('Três Pontas-MG-2025');if(tp){$('#mgc').value=Math.round(tp);$('#mgcn').textContent=`Padrão: custo variável da Conab em Três Pontas (out/2025), ${nf(tp)} R$/sc. Troque pelo seu.`}
+  const p0=vL||cL;if(p0){$('#mgp').value=Math.round(p0[1]);$('#mgpn').textContent=`Padrão: ${vL?'Varginha (Agrolink)':'Cepea'} em ${dLab(p0[0])}`}
+  const SUL=RG.r['Sul de Minas (média das cidades)'];
+  const run=()=>{const c=num('#mgc'),t=+$('#mgt').value,m=$('#mgm').value;$('#mgpl').style.display=m==='p'?'':'none';$('#mgml').style.display=m==='m'?'':'none';
+   if(c==null||c<=0){$('#mgr').textContent='Preencha o seu custo';return}
+   let p,mg;if(m==='p'){p=num('#mgp');if(p==null||p<=0)return;mg=(p-c)/p*100;$('#mgr').innerHTML=`${nf(mg,1)}% <small>de margem · sobram ${nf(p-c)} R$ por saca</small>`;$('#mgs').innerHTML=`<li>(${nf(p)} − ${nf(c)}) ÷ ${nf(p)} = <b>${nf(mg,1)}%</b></li><li>Preço que só empata com o custo: ${nf(c)} R$/sc</li>`}
+   else{mg=num('#mgd');if(mg==null||mg>=100)return;p=c/(1-mg/100);$('#mgr').innerHTML=`${nf(p)} <small>R$ por saca para ter ${nf(mg,0)}% de margem</small>`;$('#mgs').innerHTML=`<li>${nf(c)} ÷ (1 − ${nf(mg,0)}%) = <b>${nf(p)} R$/sc</b></li>${p0?`<li>Hoje: ${nf(p0[1])} R$/sc (${vL?'Varginha':'Cepea'}, ${dLab(p0[0])}). ${p0[1]>=p?`Já está ${nf(p0[1]-p)} R$/sc acima`:`Faltam ${nf(p-p0[1])} R$/sc (${nf((p/p0[1]-1)*100,1)}%)`}.</li>`:''}`}
+   window.MYMG={t,mg,c};
+   const rows=CTY.filter(([k])=>CI&&CI[k]).map(([k,n])=>{const cc=t?ct(k):cv(k);return [n,cc,(p-cc)/p*100]});
+   $('#mgk').innerHTML=`<thead><tr><th>Quem</th><th class="n">Custo ${t?'total':'variável'}, R$/sc</th><th class="n">Margem a ${nf(p)} R$/sc</th></tr></thead><tbody><tr style="font-weight:700"><td>Você</td><td class="n">${nf(c)}</td><td class="n">${nf(mg,1)}%</td></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${nf(r[1])}</td><td class="n">${nf(r[2],1)}%</td></tr>`).join('')}</tbody>`;
+   const h=SUL.map((d,i)=>d&&d[t]!=null?[RG.yrs[i],d[t]]:null).filter(Boolean),below=h.filter(x=>x[1]<mg).length,best=h.reduce((a,b)=>b[1]>a[1]?b:a),worst=h.reduce((a,b)=>b[1]<a[1]?b:a);
+   const tpr=rows[0];
+   $('#mgx').innerHTML=(tpr?`${Math.abs(c-tpr[1])<1?'Seu custo é <b>igual</b> ao do produtor modelo de Três Pontas. ':`Seu custo está <b>${c<tpr[1]?nf(tpr[1]-c)+' R$/sc abaixo':nf(c-tpr[1])+' R$/sc acima'}</b> do produtor modelo de Três Pontas. `}`:'')+`Na história do Sul de Minas (${h[0][0]}–${h[h.length-1][0]}), a margem ${t?'sobre o custo total':'bruta'} ficou abaixo de ${nf(mg,0)}% em ${below} de ${h.length} safras (pior: ${nf(worst[1],0)}% em ${worst[0]}; melhor: ${nf(best[1],0)}% em ${best[0]}).`;
+   if(window.drawM1)window.drawM1();};
+  ['#mgc','#mgp','#mgd'].forEach(id=>$(id).addEventListener('input',run));['#mgt','#mgm'].forEach(id=>$(id).addEventListener('change',run));run();
+ }
+ /* 3. abertura do custo da Conab */
+ if($('#custoitens')&&CI){let cur=CTY[0][0];
+  $('#cibtn').innerHTML='<span>Cidade</span>'+CTY.filter(([k])=>CI[k]).map(([k,n],i)=>`<button class="seg" data-ci="${k}" aria-pressed="${i===0}">${n}</button>`).join('');
+  const draw=()=>{const P=CI[cur],it=P.it,T=ct(cur),V=cv(cur),prev=cur.startsWith('Três Pontas')?CI['Três Pontas-MG-2024']:null,pm=prev?Object.fromEntries(prev.it.map(r=>[r[0].replace(/^\d+(\.\d+)? - /,'').toLowerCase(),r[2]])):null;
+   const top=it.filter(r=>/^\d/.test(r[0])).sort((a,b)=>b[2]-a[2]).slice(0,3);
+   $('#cik').innerHTML=`<div class="kpi"><b>${nf(V)} R$/sc</b>custo variável</div><div class="kpi"><b>${nf(T)} R$/sc</b>custo total</div><div class="kpi"><b>${P.prod.replace(',00','')}</b>produtividade usada (${nf(parseFloat(P.prod)/60,0)} sacas/ha)</div><div class="kpi"><b>${nf(top[0][2]/T*100,0)}%</b>${top[0][0].replace(/^\d+(\.\d+)? - /,'').toLowerCase()}, o maior item; depois ${top.slice(1).map(r=>r[0].replace(/^\d+(\.\d+)? - /,'').toLowerCase()+' ('+nf(r[2]/T*100,0)+'%)').join(' e ')}</div>`;
+   const nm=l=>l.replace(/^\d+(\.\d+)? - /,'').replace('CESSR','CESSR (Funrural, contribuição sobre a venda)').replace('Agrotóxicos','Defensivos (agrotóxicos)').replace('Exaustão do cultivo','Exaustão do cafezal (o pé envelhece)').replace('Terra Própria','Terra própria (aluguel que ela renderia)');
+   $('#cit').innerHTML=`<thead><tr><th>Item</th><th class="n">R$/ha</th><th class="n">R$/saca</th><th class="n">% do custo total</th>${pm?'<th class="n">R$/saca em out/2024</th>':''}</tr></thead><tbody>`+it.map(r=>{const isT=!/^\d/.test(r[0]),k=r[0].replace(/^\d+(\.\d+)? - /,'').toLowerCase(),pv=pm?pm[k]:null;return `<tr${isT?' style="font-weight:700;background:var(--panel)"':''}><td>${isT?r[0].replace(/\s*\(.*\)$/,'').replace(/^TOTAL D[AEO]S? /,'Total: ').toLowerCase().replace(/^./,c=>c.toUpperCase()):nm(r[0])}</td><td class="n">${nf(r[1])}</td><td class="n">${nf(r[2],2)}</td><td class="n">${nf(r[2]/T*100,1)}%</td>${pm?`<td class="n">${pv==null?'—':nf(pv,2)}</td>`:''}</tr>`}).join('')+'</tbody>';
+   $('#cin').innerHTML=`Fonte: <a href="${S.citens.url}" target="_blank" rel="noopener">Conab, série histórica de custos do café arábica</a>, planilha de ${cur.replace(/-MG-/,' (MG), ')}, levantamento de ${P.mes.toLowerCase()}. Itens com valor zero não aparecem. As planilhas mudam de formato entre anos (em 2022–23 o arrendamento ficava na renda de fatores).`};
+  document.querySelectorAll('[data-ci]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-ci]').forEach(x=>x.setAttribute('aria-pressed',x===b));cur=b.dataset.ci;draw()}));draw();
+ }
+ /* 4. quanto vale entender o preço (Sobre nós) */
+ if($('#dezc')&&kc!=null&&fx!=null){const v10=10*K*fx;let n=300;
+  const draw=()=>{$('#dezc').innerHTML=`<div style="font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em">Quanto vale entender o preço</div><p style="margin:6px 0">Hoje, cada <b>10 centavos de dólar</b> na bolsa de Nova York valem <b>${nf(v10,2)} R$ por saca</b> (dólar a R$ ${nf(fx,2)}, ${dLab(dk)}).</p><div class="ctl" style="margin:6px 0">${[100,300,1000].map(x=>`<button class="seg" data-dz="${x}" aria-pressed="${x===n}">${nf(x)} sacas</button>`).join('')}</div><p style="margin:6px 0;font-size:20px">Na sua produção de ${nf(n)} sacas, são <b>${nf(v10*n)} R$</b> de diferença no fim da safra.</p><p style="margin:6px 0">E cada <b>1% a menos de diferencial</b> na oferta que você aceita custa ${nf(kc*K*fx*0.01)} R$/sc, ou <b>${nf(kc*K*fx*0.01*n)} R$</b> em ${nf(n)} sacas. <a href="#ofertas">Confira a sua oferta na calculadora →</a></p>`;
+   document.querySelectorAll('[data-dz]').forEach(b=>b.addEventListener('click',()=>{n=+b.dataset.dz;draw()}))};draw();}
+})()}catch(e){console.error('ferramentas',e)}
 }

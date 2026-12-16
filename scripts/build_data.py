@@ -42,6 +42,8 @@ R={'Brasil (arábica, mediana das cidades Conab)':series(lambda r:True,3),
    'Sul de Minas · Três Pontas':series(lambda r:r['mun']=='Três Pontas'),
    'Sul de Minas · S. S. do Paraíso':series(lambda r:r['mun']=='S.S. Paraíso')}
 D['reg']={'yrs':YR,'r':R}
+try: D['citens']=json.load(open('data/custos_itens.json'))
+except Exception: D['citens']=None
 D['typ']={'yrs':YR,'E':series(lambda r:r['t']=='E',2),'F':series(lambda r:r['t']=='F',2)}
 D['troca']=json.load(open('data/hembed.json'));D['troca'].pop('C',None)
 D['com']={'atual':'2026/27','pts':[['27/jan',8,9,17,None,None,None],['17/mar',12,13,20,None,None,None],['13/mai',16,16,25,None,None,None],['11/jun',19,22,29,21,24,31],['10/set',41,46,53,38,43,49],['09/dez',62,69,73,61,67,70]],'est':73.85,'estsrc':'Safras & Mercado, nov/2026',

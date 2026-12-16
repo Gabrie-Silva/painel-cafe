@@ -16,7 +16,7 @@
 
 <p class="note" id="upd"></p>
 </div></header>
-<div class="topnav"><nav class="tabs" role="tablist"><button class="tab" role="tab" data-g="sobre" aria-selected="false">Sobre nós</button><button class="tab" role="tab" data-g="visao" aria-selected="true">Visão geral</button><button class="tab" role="tab" data-g="hoje" aria-selected="false">Café hoje</button><button class="tab" role="tab" data-g="vies" aria-selected="false">Viés e trava</button><button class="tab" role="tab" data-g="venda" aria-selected="false">Vender ou segurar</button><button class="tab" role="tab" data-g="bolsa" aria-selected="false">Preços e bolsa</button><button class="tab" role="tab" data-g="prod" aria-selected="false">Produção no Brasil</button><button class="tab" role="tab" data-g="sd" aria-selected="false">Oferta e demanda</button><button class="tab" role="tab" data-g="comlog" aria-selected="false">Comércio e logística</button><button class="tab" role="tab" data-g="clima" aria-selected="false">Clima</button><button class="tab" role="tab" data-g="produtor" aria-selected="false">Produtor e cadeia</button><button class="tab" role="tab" data-g="fontes" aria-selected="false">Fontes</button></nav></div>
+<div class="topnav"><nav class="tabs" role="tablist"><button class="tab" role="tab" data-g="sobre" aria-selected="false">Sobre nós</button><button class="tab" role="tab" data-g="visao" aria-selected="true">Visão geral</button><button class="tab" role="tab" data-g="hoje" aria-selected="false">Café hoje</button><button class="tab" role="tab" data-g="vies" aria-selected="false">Viés e trava</button><button class="tab" role="tab" data-g="ferr" aria-selected="false">Ferramentas para o produtor</button><button class="tab" role="tab" data-g="bolsa" aria-selected="false">Preços e bolsa</button><button class="tab" role="tab" data-g="prod" aria-selected="false">Produção no Brasil</button><button class="tab" role="tab" data-g="sd" aria-selected="false">Oferta e demanda</button><button class="tab" role="tab" data-g="comlog" aria-selected="false">Comércio e logística</button><button class="tab" role="tab" data-g="clima" aria-selected="false">Clima</button><button class="tab" role="tab" data-g="produtor" aria-selected="false">Produtor e cadeia</button><button class="tab" role="tab" data-g="fontes" aria-selected="false">Fontes</button></nav></div>
 
 <div class="grp" id="g-sobre" data-grp="sobre" hidden><div class="subnav"><b>Sobre nós:</b><a href="#quem">Quem somos</a><a href="#objetivo">Nosso objetivo</a><a href="#contato">Contato</a></div>
 <style>.about{max-width:46em;font-size:17px;line-height:1.6}.about p{margin:0 0 12px}.about ul{margin:0 0 12px;padding-left:20px}.about li{margin:6px 0}.about a{color:var(--ink)}.ctc{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:12px;margin:12px 0}.ctc a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);text-decoration:none;background:var(--panel)}.ctc a b{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-bottom:2px}.ctc a:hover{border-color:var(--ink)}</style>
@@ -33,6 +33,8 @@
 <li><a href="#vies"><b>Viés de Preço da Casa</b></a>: para onde tende o preço do arábica em dólar, no curto prazo (até março) e no médio prazo (até a colheita), com os motivos de cada lado.</li>
 <li><a href="#trava"><b>Trava com insumo</b></a>: se é ou não momento de travar a compra de adubo com café, comparando quantas sacas pagam uma tonelada hoje com o histórico.</li>
 </ul>
+<div id="dezc" style="border:2px solid var(--ink);border-radius:12px;padding:14px 16px;margin:16px 0;background:var(--bg)"></div>
+<p>Para fazer essa conta com a sua oferta e o seu custo, use as <a href="#ofertas"><b>Ferramentas para o produtor</b></a>: calculadora de ofertas, minha margem, custo de segurar e simulador de venda.</p>
 </div></section>
 <section class="band" id="contato"><div class="wrap about">
 <h2>Contato</h2>
@@ -160,7 +162,43 @@
 <p class="note"><b>Como medimos:</b> notícia relevante = revisão de 2% ou mais da safra de arábica do Brasil sobre a estimativa anterior da mesma fonte (corte = notícia de alta; aumento = notícia de baixa). Reação = variação de NY (1º vencimento, fechamento) do pregão anterior até 3 pregões depois, dividida pela oscilação normal dos 60 pregões anteriores. Reagiu = andou pelo menos meia oscilação normal no sentido da notícia; contra = meia oscilação no sentido oposto; o resto é "não reagiu". "Depois" = do 3º pregão até 1 mês (21 pregões) e 3 meses (63 pregões). Limite: a surpresa deveria ser medida contra o que o mercado esperava antes do dado (consenso), não contra a estimativa anterior; quando houver consenso registrado, a conta passa a usá-lo. Amostra pequena: é pista, não regra.</p>
 </div></section>
 </div>
-<div class="grp" id="g-venda" data-grp="venda" hidden><div class="subnav"><b>Vender ou segurar:</b><a href="#segurar">Custo de segurar o café</a><a href="#simul">Simulador de venda</a></div>
+<div class="grp" id="g-ferr" data-grp="ferr" hidden><div class="subnav"><b>Ferramentas:</b><a href="#ofertas">Calculadora de ofertas</a><a href="#minhamg">Minha margem</a><a href="#segurar">Custo de segurar</a><a href="#simul">Simulador de venda</a></div>
+<style>.ferr-intro{max-width:46em}.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20em,100%),1fr));gap:18px;margin-top:10px}.calc .box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}.calc .box h3{margin:0 0 4px;font-size:18px}.calc .box>p{margin:0 0 8px;font-size:14px;color:var(--mute)}.calc .fm{margin:8px 0}.big{font-size:30px;font-weight:800;margin:6px 0 2px}.big small{font-size:14px;font-weight:600}.steps{font-size:14px;margin:8px 0 0;padding-left:18px}.steps li{margin:3px 0}.cmp{font-size:14px;margin-top:8px}.unit-sw{display:flex;gap:6px;margin:4px 0}.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:13px;font-weight:700}.tag.up{background:#e3f4ea;color:#17703f}.tag.dn{background:#fbe5e3;color:#b0281a}.tag.fl{background:var(--panel);color:var(--ink);border:1px solid var(--line)}</style>
+<section class="band" id="ofertas"><div class="wrap">
+<h2>Calculadora de ofertas: quanto vale a sua saca</h2>
+<p class="lede ferr-intro">O preço da saca no Brasil sai de três peças: a <b>bolsa de Nova York</b>, o <b>dólar</b> e o <b>diferencial</b> da sua praça (quanto o café da região vale acima ou abaixo da bolsa, por qualidade, frete e procura local). Do lado esquerdo, você monta o preço. Do lado direito, digita a oferta que recebeu e descobre quanto de diferencial o comprador está pagando. Os campos já vêm com a bolsa e o dólar do último dia que temos; troque à vontade.</p>
+<div class="calc">
+<div class="box"><h3>Montar o preço</h3><p>Bolsa × dólar ± diferencial = preço da saca de 60 kg.</p>
+<div class="fm">
+<label>Bolsa de NY, centavos de dólar por libra-peso<input id="ofk" type="number" step="0.05"><small id="ofkn"></small></label>
+<label>Dólar, R$<input id="off" type="number" step="0.01"><small id="offn"></small></label>
+<label>Diferencial da sua praça<input id="ofd" type="number" step="5"><small id="ofdn"></small></label>
+<label>O diferencial está em<select id="ofu"><option value="rs">R$ por saca</option><option value="pc">% sobre a bolsa</option></select></label>
+</div>
+<div class="big" id="ofr"></div><ol class="steps" id="ofs"></ol></div>
+<div class="box"><h3>Conferir uma oferta</h3><p>Digite o preço que te ofereceram e veja o diferencial embutido nela.</p>
+<div class="fm"><label>Oferta recebida, R$ por saca<input id="ofo" type="number" step="5"><small>Usa a bolsa e o dólar preenchidos ao lado</small></label></div>
+<div class="big" id="ofr2"></div><ol class="steps" id="ofs2"></ol><div class="cmp" id="ofc"></div></div>
+</div>
+<p class="note">1 saca = 60 kg = 132,28 libras-peso. A bolsa é o 1º vencimento do contrato C de arábica na ICE (Nova York), fechamento do dia via Yahoo Finance. O dólar é o comercial usado pelo Cepea no dia (ou o do Yahoo quando o Cepea ainda não saiu). Diferencial de comparação: Varginha (Agrolink) e Cepea (São Paulo), no mesmo dia da bolsa. Café de bebida, peneira ou tipo diferentes do tipo 6 duro tem diferencial diferente. Não é recomendação de venda.</p>
+</div></section>
+<section class="band" id="minhamg" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+<h2>Minha margem: quanto sobra por saca</h2>
+<p class="lede ferr-intro">Coloque o seu custo por saca. Escolha se quer saber a <b>margem</b> de um preço ou o <b>preço</b> que dá a margem que você quer. Nada fica salvo: é só conta. Depois compare com o produtor modelo da Conab da sua região, no mesmo preço, e com o histórico no <a href="#margem">gráfico da margem do produtor</a>.</p>
+<div class="calc">
+<div class="box"><h3>Sua conta</h3>
+<div class="fm">
+<label>Seu custo, R$ por saca<input id="mgc" type="number" step="10"><small id="mgcn"></small></label>
+<label>O seu custo inclui<select id="mgt"><option value="0">Só o que gasto na safra (custo variável)</option><option value="1">Tudo: também depreciação, terra e capital (custo total)</option></select><small>Muda com quem a sua margem é comparada</small></label>
+<label>Quero calcular<select id="mgm"><option value="p">A margem de um preço</option><option value="m">O preço para a margem que eu quero</option></select></label>
+<label id="mgpl">Preço da saca, R$<input id="mgp" type="number" step="10"><small id="mgpn"></small></label>
+<label id="mgml" hidden>Margem desejada, %<input id="mgd" type="number" step="1" value="30"><small>Quanto do preço sobra depois do custo</small></label>
+</div>
+<div class="big" id="mgr"></div><ol class="steps" id="mgs"></ol></div>
+<div class="box"><h3>Comparar com o produtor modelo da Conab</h3><p>Mesmo preço, custo da planilha da Conab de cada região (out/2025).</p><div class="scroll"><table class="res" id="mgk"></table></div><div class="cmp" id="mgx"></div><p class="cmp"><a href="#margem">Ver a sua margem no gráfico histórico →</a> · <a href="#custoitens">De onde vem o custo da Conab →</a></p></div>
+</div>
+<p class="note">Margem = (preço − custo) ÷ preço. Preço para a margem desejada = custo ÷ (1 − margem). Na Conab, <b>custo variável</b> é o que sai do bolso na safra (mão de obra, adubo, defensivos, máquinas, beneficiamento, frete, Funrural, juros do custeio); <b>custo total</b> soma depreciação, manutenção, arrendamento e a remuneração da terra e do capital. As margens do produtor modelo usam o preço que você digitou, não o da safra.</p>
+</div></section>
 <style>.mom{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0 12px}.mom .mt{font-weight:800;font-size:18px;padding:10px 14px;border-radius:10px;display:flex;align-items:center}.mom .mc{padding:8px 12px;border-radius:10px;min-width:8.5em;font-size:13px}.mom .mc b{display:block;font-size:18px}.mom .up{background:#e3f4ea;color:#17703f}.mom .dn{background:#fbe5e3;color:#b0281a}.mom .fl{background:var(--panel);color:var(--ink)}
 .kpi .upd{display:block;font-size:12px;color:var(--mute);margin-top:6px}.kpi .upd.late{color:#b26b00;font-weight:600}.kpi .upd.old{color:#c0392b;font-weight:600}</style>
 <style>.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px 18px;margin:14px 0 6px}.fm label{display:flex;flex-direction:column;font-size:14px;font-weight:600;gap:4px}.fm input,.fm select{font:inherit;font-weight:400;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.fm small{font-weight:400;color:var(--mute)}.res td.n b{font-size:1.05em}</style>
@@ -620,10 +658,18 @@
 <p class="lede"><b>O que é:</b> quanto sobra do preço da saca depois de pagar os custos. <b>Margem bruta</b> = (preço − custo variável) ÷ preço; o custo variável inclui adubo, defensivos, mão de obra, operações com máquinas, colheita, beneficiamento, frete e juros do custeio. <b>Margem sobre custo total</b> também desconta depreciação, encargos e o custo de oportunidade da terra e do capital. Os custos são das planilhas da Conab para o município típico de cada região; o preço é o indicador Cepea do arábica, média de julho a junho do ano em que a safra é vendida.</p>
 <div class="ctl" role="group" aria-label="Métrica de margem"><button class="seg" data-mm="0" aria-pressed="true">Margem bruta</button><button class="seg" data-mm="1" aria-pressed="false">Margem sobre custo total</button><button class="seg" data-mm="2" aria-pressed="false">Custo variável, R$/saca</button><button class="seg" data-mm="3" aria-pressed="false">Custo total, R$/saca</button></div>
 <div class="ctl" role="group" aria-label="Regiões" id="regbtn"></div>
+<div class="legend"><i style="background:var(--ink);opacity:.55"></i>Linha tracejada: a sua margem, calculada na ferramenta <a href="#minhamg">Minha margem</a> (aparece na margem bruta ou sobre custo total, conforme o tipo de custo que você escolheu lá)</div>
 <div class="fig chart" id="m1" style="height:340px"><svg></svg></div>
 <h3>Tabela por região e cidade</h3>
 <div class="scroll"><table class="heat" id="heat"></table></div>
 <p class="note">Safra 2026 é estimativa (preço de jul a dez/2026). Brasil = mediana das cidades de arábica da Conab no ano. Sul de Minas = média de Guaxupé, Três Pontas (desde 2023) e São Sebastião do Paraíso (até 2017). Cerrado Mineiro = Patrocínio. Matas de Minas = Manhuaçu. "—" = ano sem planilha da Conab. Os preços regionais variam alguns por cento em relação ao indicador de São Paulo.</p>
+<h3 id="custoitens" style="margin-top:22px">De onde vem o custo por saca da Conab</h3>
+<p class="lede" style="max-width:none">A Conab monta o custo de uma lavoura típica de cada região: lista tudo o que se gasta num hectare no ano (quantidade × preço de cada coisa, levantado com produtores, cooperativas e revendas da cidade) e divide pela produtividade média, em sacas por hectare. O custo é somado em camadas: <b>custeio</b> (o que vai para a lavoura) + <b>outras despesas</b> (frete, beneficiamento, Funrural) + <b>juros</b> = custo variável; + <b>depreciação e custos fixos</b> = custo operacional; + <b>renda de fatores</b> (quanto a terra e o capital renderiam em outro uso) = custo total.</p>
+<div class="ctl" role="group" aria-label="Cidade do custo" id="cibtn"></div>
+<div class="kpis" id="cik"></div>
+<div class="scroll"><table class="res" id="cit"></table></div>
+<p class="note" id="cin"></p>
+<p class="note">Margem sua x da Conab: use a <a href="#minhamg">ferramenta Minha margem</a>; a sua margem aparece no gráfico acima como linha tracejada.</p>
 </div></section>
 <section class="band" id="tipo"><div class="wrap two">
 <div><h2>Arábica empresarial x familiar</h2>
