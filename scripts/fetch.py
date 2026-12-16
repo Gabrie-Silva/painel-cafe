@@ -111,6 +111,7 @@ def fetch_usda():
 # ---------- CFTC: posição dos fundos no café C ----------
 def fetch_cftc():
     old = tokens('cot.txt', ',')
+    wk = {}
     for y in (TODAY.year - 1, TODAY.year):
         z = zipfile.ZipFile(io.BytesIO(get(f'https://www.cftc.gov/files/dea/history/fut_disagg_txt_{y}.zip', timeout=180)))
         rows = [r for r in csv.DictReader(io.TextIOWrapper(z.open(z.namelist()[0]), encoding='latin-1'))
@@ -124,7 +125,12 @@ def fetch_cftc():
             oi, ml, ms = f('Open_Interest_All'), f('M_Money_Positions_Long_All'), f('M_Money_Positions_Short_All')
             pn = f('Prod_Merc_Positions_Long_All') - f('Prod_Merc_Positions_Short_All')
             old[k] = f'{k},{round(oi,1)},{round(ml,1)},{round(ms,1)},{round(pn,1)}'
+        # semanal (posição de terça, publicada na sexta): [data, comprados MM, vendidos MM, contratos em aberto], em mil lotes
+        for r in rows:
+            d = r['Report_Date_as_YYYY-MM-DD'][:10]
+            wk[d] = [d, round(float(r['M_Money_Positions_Long_All']) / 1000, 2), round(float(r['M_Money_Positions_Short_All']) / 1000, 2), round(float(r['Open_Interest_All']) / 1000, 1)]
     wr('cot.txt', ' '.join(old[k] for k in sorted(old)))
+    wr('cot_w.json', json.dumps([wk[d] for d in sorted(wk)][-110:]))
 
 # ---------- Comex Stat: exportações de café ----------
 def fetch_comex():
