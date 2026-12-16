@@ -563,10 +563,37 @@ def fetch_frete():
     if not O['ppi'] and not O['wci']: raise RuntimeError('sem dado de frete')
     wr('frete.json', json.dumps(O))
 
+NDVI_PTS = {'tp': ['Três Pontas (Sul de Minas)', -21.367, -45.512], 'pat': ['Patrocínio (Cerrado)', -18.944, -46.993],
+            'man': ['Manhuaçu (Matas)', -20.258, -42.034]}
+
+def ndvi_med(js):
+    o = json.loads(js); out = []
+    for x in o['subset']:
+        v = sorted(a for a in x['data'] if a > 0)
+        if v: out.append([x['calendar_date'], round(v[len(v) // 2] * float(o['scale']), 4)])
+    return out
+
+def fetch_ndvi():
+    """NDVI MODIS (MOD13Q1, 250 m, 16 dias) via ORNL DAAC: mediana de 4x4 km em volta de cada cidade."""
+    path = 'data/ndvi.json'
+    O = json.load(open(path)) if os.path.exists(path) else {'pts': NDVI_PTS}
+    base = 'https://modis.ornl.gov/rst/api/v1/MOD13Q1/'
+    for k, (_, la, lo) in NDVI_PTS.items():
+        have = {r[0] for r in O.get(k, [])}
+        ds = [d for d in json.loads(get(f'{base}dates?latitude={la}&longitude={lo}'))['dates'] if d['calendar_date'] not in have]
+        ds = [d['modis_date'] for d in ds]
+        for i in range(0, len(ds), 10):
+            ch = ds[i:i + 10]
+            js = get(f'{base}subset?latitude={la}&longitude={lo}&band=250m_16_days_NDVI&startDate={ch[0]}&endDate={ch[-1]}&kmAboveBelow=2&kmLeftRight=2', headers={'Accept': 'application/json'}, timeout=180)
+            O.setdefault(k, []).extend(ndvi_med(js))
+        O[k] = sorted({r[0]: r for r in O.get(k, [])}.values())
+    O['pts'] = NDVI_PTS
+    wr('ndvi.json', json.dumps(O, ensure_ascii=False, separators=(',', ':')))
+
 SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
            'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
-           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete}
+           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi}
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(SOURCES)

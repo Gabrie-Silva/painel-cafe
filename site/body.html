@@ -492,7 +492,7 @@
 <p class="note" id="lgn">Fonte: ANP, levantamento semanal de preços de revenda, média do Brasil, R$ por litro. Cecafé: relatórios mensais de exportação (atrasos nos portos). StoneX: "Shipping disruptions continue to reshape coffee logistics in 2026" (27/04/2026).</p>
 </div></section>
 </div>
-<div class="grp" id="g-clima" data-grp="clima" hidden><div class="subnav"><b>Clima:</b><a href="#climavies">Leitura: clima → safra → preço</a><a href="#clima">Chuva e previsões</a><a href="#solo">Água no solo</a><a href="#enso">El Niño e La Niña</a></div>
+<div class="grp" id="g-clima" data-grp="clima" hidden><div class="subnav"><b>Clima:</b><a href="#climavies">Leitura: clima → safra → preço</a><a href="#clima">Chuva e previsões</a><a href="#ndvi">Vigor da lavoura (NDVI)</a><a href="#solo">Água no solo</a><a href="#enso">El Niño e La Niña</a></div>
 <section class="band" id="climavies"><div class="wrap">
 <h2>Clima → safra → preço: a leitura de hoje</h2>
 <p class="lede">Cada linha é um fator de clima, na fase da lavoura em que ele importa. Os números são de 3 regiões de arábica, pesadas pela produção de cada uma (Conab, média dos últimos 3 anos). Chuva conta em % da média 1991–2020 <b>para a mesma época</b>: chover muito na hora errada também é ruim. No fim, os sinais somam num viés para a safra e para o preço.</p>
@@ -535,6 +535,17 @@
 <div class="scroll"><table id="clt3"></table></div>
 <p class="note">Mapas oficiais, atualizados todo dia (abrem fora do painel; a página não consegue exibir imagens de outros sites): <a href="https://www.cpc.ncep.noaa.gov/products/Global_Monsoons/American_Monsoons/SAMS_precip_monitoring.shtml">chuva observada e anomalia de 7, 30 e 90 dias (NOAA/CPC)</a> · <a href="https://www.cpc.ncep.noaa.gov/products/Global_Monsoons/American_Monsoons/gfs_model.shtml">previsão GFS ensemble de 1–7 e 8–14 dias e anomalia (NOAA)</a> · <a href="https://www.cpc.ncep.noaa.gov/products/international/nmme/nmme.shtml">previsão dos próximos meses, NMME/CFS (NOAA)</a> · <a href="https://charts.ecmwf.int/products/seasonal_system5_standard_rain?area=SAME">previsão sazonal do ECMWF para a América do Sul</a> · <a href="https://www.chc.ucsb.edu/data/chirps">anomalia mensal CHIRPS</a>. O modelo sazonal americano (CFS) não está disponível em série aberta por cidade; por isso a comparação mês a mês aqui é só do europeu, e a comparação europeu x americano vai até 5 semanas (GEFS estendido). Varginha e Três Pontas caem na mesma célula do GEFS (grade de 0,5°).</p>
 <p class="note">Fonte: Open-Meteo (reanálise ERA5 para o histórico, até 04/dez/2026; modelos de previsão combinados para os próximos 16 dias; previsão sazonal por conjunto de 50 cenários para as 8 semanas, rodada de 06/dez/2026). A previsão de 3 a 8 semanas tem pouca precisão dia a dia: use a mediana e a faixa entre cenários como tendência, não como número exato. Dados em grade de cerca de 10 km sobre o centro de cada cidade; podem diferir de estações locais. A reanálise tende a mostrar menos chuva que os pluviômetros nos anos recentes; compare sempre com a média da mesma fonte, como aqui.</p>
+</div></section>
+<section class="band" id="ndvi"><div class="wrap">
+<h2>Vigor da lavoura visto do satélite (NDVI) x histórico</h2>
+<p class="lede"><b>O que é:</b> o NDVI mede o verde da vegetação pelo satélite, de 0 (solo nu) a 1 (folhagem densa e sadia). Lavoura de café enfolhada fica perto de 0,7 a 0,85; seca forte, geada ou desfolha derrubam o índice. Aqui, cada linha é a mediana de uma área de 4 × 4 km em volta da cidade, a cada 16 dias, desde 2000, comparada com o normal da mesma época do ano.</p>
+<p class="lede"><b>Para que serve:</b> mostra estresse da lavoura antes dos levantamentos de safra. NDVI bem abaixo do normal no período de florada e pegamento (set a dez) ou de enchimento (jan a mar) é sinal de quebra; acima do normal, lavoura bem enfolhada. <b>Cuidado:</b> a área inclui pasto e mata, não só café, e no verão chuvoso as nuvens podem baixar o valor de uma data isolada; olhe a tendência de várias datas.</p>
+<div class="kpis" id="ndk"></div>
+<div class="ctl" role="group" aria-label="Região"><button class="seg" data-ndr="tp" aria-pressed="true">Três Pontas (Sul de Minas)</button><button class="seg" data-ndr="pat" aria-pressed="false">Patrocínio (Cerrado)</button><button class="seg" data-ndr="man" aria-pressed="false">Manhuaçu (Matas)</button></div>
+<div class="legend" id="lgnd"></div>
+<div class="fig chart" id="nd1" style="height:320px"><svg></svg></div>
+<p class="lede" id="ndt" style="max-width:none"></p>
+<p class="note" id="ndn"></p>
 </div></section>
 <section class="band" id="solo" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Água no solo: quanto de reserva o cafezal tem</h2>

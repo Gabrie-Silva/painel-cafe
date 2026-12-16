@@ -138,6 +138,7 @@ def _csem():
         out.append(r+[cr])
     D['csem']={'src':C['src'],'rows':out}
 _csem()
+if os.path.exists('data/ndvi.json'):D['ndvi']=json.load(open('data/ndvi.json'))
 os.makedirs('build',exist_ok=True);json.dump(D,open('build/data.json','w'),ensure_ascii=False,separators=(',',':'))
 for k,v in R.items(): print(k,[x[0] if x else None for x in v])
 print(len(json.dumps(D)))

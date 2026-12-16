@@ -351,6 +351,26 @@ try{(()=>{if(!$('#segurar'))return;const MS=['jan','fev','mar','abr','mai','jun'
   $('#smx').innerHTML=`Com ${nf(Q)} sacas e venda em ${lab(m)}, a sua mistura rende <b>${fmt(vm)}</b> num ano comum, contra ${fmt(v0)} vendendo tudo hoje e aplicando. Num ano ruim fica em ${fmt(r)}, num ano bom em ${fmt(b)}. Quanto mais café guardado sem travar, maior essa distância: é o risco que você está correndo.`};
  ['#sgp','#sgj','#sga','#sgq'].forEach(id=>$(id).addEventListener('input',draw));['#smn','#smm','#smh','#smt','#smc'].forEach(id=>$(id).addEventListener('input',sim));
  watch('#sg1',draw);sim();})()}catch(e){console.error('segurar',e)}
+/* NDVI */
+try{if(S.ndvi)(()=>{const N=S.ndvi,PT=N.pts,doy=d=>{const t=new Date(d+'T00:00:00Z');return Math.round((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5)+1};
+ const SL=[];for(let x=1;x<=353;x+=16)SL.push(x);const ST=SL.indexOf(241),ORD=SL.slice(ST).concat(SL.slice(0,ST));
+ const MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],slab=x=>{const t=new Date(Date.UTC(2001,0,x));return t.getUTCDate()+'/'+MS[t.getUTCMonth()]};
+ const cy=d=>{const y=+d.slice(0,4);return doy(d)>=241?y:y-1};
+ const q=(a,p)=>{const v=a.slice().sort((x,y)=>x-y);if(!v.length)return null;const k=(v.length-1)*p,f=Math.floor(k);return v[f]+(v[Math.min(f+1,v.length-1)]-v[f])*(k-f)};
+ const prep=k=>{const R=N[k]||[],by={};R.forEach(([d,v])=>{const c=cy(d),s=ORD.indexOf(doy(d));if(s<0)return;(by[c]=by[c]||{})[s]=v});const ys=Object.keys(by).map(Number).sort();const cur=ys[ys.length-1];
+  const hist=ORD.map((_,s)=>ys.filter(y=>y<cur&&by[y][s]!=null).map(y=>by[y][s]));return {R,by,ys,cur,hist}};
+ const rel=k=>{const P=prep(k),L=P.R[P.R.length-1];if(!L)return null;const s=ORD.indexOf(doy(L[0])),h=P.hist[s],m=q(h,.5),rk=h.filter(x=>x<L[1]).length/h.length*100;
+  const last4=P.R.slice(-4).map(([d,v])=>{const hh=P.hist[ORD.indexOf(doy(d))];return v-q(hh,.5)});return {d:L[0],v:L[1],m,rk,an:last4.reduce((a,b)=>a+b,0)/last4.length,n:h.length}};
+ const nm=k=>PT[k][0];
+ $('#ndk').innerHTML=Object.keys(PT).map(k=>{const r=rel(k);if(!r)return '';return `<div class="kpi"><b>${nf(r.v,2)}</b><span>${nm(k)} em ${r.d.slice(8,10)}/${r.d.slice(5,7)}/${r.d.slice(0,4)}: normal da época ${nf(r.m,2)}; maior que ${nf(r.rk,0)}% dos anos</span></div>`}).join('');
+ let K='tp';const draw=()=>{const P=prep(K),xs=ORD.map(slab),c=P.cur,cv=ORD.map((_,s)=>P.by[c]&&P.by[c][s]!=null?P.by[c][s]:null),pv=ORD.map((_,s)=>P.by[c-1]&&P.by[c-1][s]!=null?P.by[c-1][s]:null);
+  const md=P.hist.map(h=>q(h,.5)),lo=P.hist.map(h=>q(h,.1)),hi=P.hist.map(h=>q(h,.9));
+  leg('#lgnd',[[C1,`Safra ${c}/${String(c+1).slice(2)} (set a ago)`],[C2,`${c-1}/${String(c).slice(2)}`],[C3,`Normal (mediana das safras ${P.ys[0]}/${String(P.ys[0]+1).slice(2)} a ${c-1}/${String(c).slice(2)})`],[CM,'10% piores e 10% melhores anos',1]]);
+  chart($('#nd1 svg'),{xs,series:[{v:lo,c:CM,dash:1},{v:hi,c:CM,dash:1},{v:md,c:C3,w:2},{v:pv,c:C2,w:2},{v:cv,c:C1,w:3,dots:3}],unit:'NDVI (0 a 1)',yfmt:x=>nf(x,2),xlab:x=>x,timeAxis:false,nomean:1,zero:false,
+   tipf:i=>`<b>${xs[i]}</b> · ${nm(K)}<br>${c}/${String(c+1).slice(2)}: ${cv[i]==null?'—':nf(cv[i],2)}<br>${c-1}/${String(c).slice(2)}: ${pv[i]==null?'—':nf(pv[i],2)}<br>Normal: ${nf(md[i],2)} (faixa ${nf(lo[i],2)} a ${nf(hi[i],2)})`});
+  const r=rel(K);$('#ndt').innerHTML=r?`Em ${nm(K)}, a média das últimas 4 imagens está <b>${nf(Math.abs(r.an),2)} ${r.an>=0?'acima':'abaixo'}</b> do normal da época. ${Math.abs(r.an)<0.03?'Dentro do normal: sem sinal de estresse visível do satélite.':r.an<0?'Abaixo do normal: vale cruzar com a chuva e o solo da região (seções ao lado) para ver se é seca de verdade ou nuvem.':'Acima do normal: lavoura bem enfolhada, sinal favorável para a próxima safra.'}${r.rk<20&&r.an>-0.03?` A última imagem sozinha está baixa (maior que só ${nf(r.rk,0)}% dos anos) mas as anteriores não: provavelmente é nuvem, não estresse. Espere a próxima imagem.`:''}`:'';
+  $('#ndn').innerHTML=`Fonte: NASA MODIS/Terra MOD13Q1 (250 m, composição de 16 dias), pelo serviço ORNL DAAC. Mediana dos pixels válidos numa área de 4 × 4 km centrada na cidade. Normal = mediana da mesma data nas safras ${P.ys[0]}/${String(P.ys[0]+1).slice(2)} a ${c-1}/${String(c).slice(2)} (a safra vai de setembro a agosto). Última imagem: ${(P.R[P.R.length-1]||[''])[0]}; a NASA publica cada composição com 1 a 3 semanas de atraso.`;};
+ watch('#nd1',draw);group('ndr',x=>{K=x;draw()});})()}catch(e){console.error('ndvi',e)}
 /* ICE */
 (()=>{const IH=S.iceh,L=last(IH),O=S.iceo||{},od=Object.keys(O).sort(),oL=od.length?od[od.length-1]:null,dl=d=>d.split('-').reverse().join('/');
  const first=IH.find(r=>r[1]);
