@@ -99,7 +99,7 @@
 <p class="lede"><b>O que é:</b> quanto o preço do arábica andou no último pregão, na semana e no mês, e o que puxou. O preço em reais na sua região é a bolsa de Nova York mais o diferencial (quanto o café do Brasil vale acima ou abaixo da bolsa), multiplicado pelo dólar. A conta abaixo separa a variação nessas três partes, em reais por saca. Depois mostramos os fatos do período que costumam mexer na bolsa.</p>
 <div class="hp" role="group" aria-label="Período" id="hper"><button class="seg" data-v="1" aria-pressed="false">Último pregão</button><button class="seg" data-v="7" aria-pressed="true">Semana</button><button class="seg" data-v="30" aria-pressed="false">30 dias</button></div>
 <div class="hp" role="group" aria-label="Preço" id="hsrc"><button class="seg" data-v="cep" aria-pressed="true">Cepea (São Paulo)</button><button class="seg" data-v="var" aria-pressed="false">Varginha</button></div>
-<div class="frase" id="hfr"></div>
+<div id="hmom" class="mom"></div><div class="frase" id="hfr"></div>
 <div class="kpis" id="hk"></div>
 <h3 style="margin-top:22px">De onde veio a variação, em R$ por saca</h3>
 <div class="wf" id="hwf"></div>
@@ -161,9 +161,12 @@
 </div></section>
 </div>
 <div class="grp" id="g-venda" data-grp="venda" hidden><div class="subnav"><b>Vender ou segurar:</b><a href="#segurar">Custo de segurar o café</a><a href="#simul">Simulador de venda</a></div>
+<style>.mom{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0 12px}.mom .mt{font-weight:800;font-size:18px;padding:10px 14px;border-radius:10px;display:flex;align-items:center}.mom .mc{padding:8px 12px;border-radius:10px;min-width:8.5em;font-size:13px}.mom .mc b{display:block;font-size:18px}.mom .up{background:#e3f4ea;color:#17703f}.mom .dn{background:#fbe5e3;color:#b0281a}.mom .fl{background:var(--panel);color:var(--ink)}
+.kpi .upd{display:block;font-size:12px;color:var(--mute);margin-top:6px}.kpi .upd.late{color:#b26b00;font-weight:600}.kpi .upd.old{color:#c0392b;font-weight:600}</style>
 <style>.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px 18px;margin:14px 0 6px}.fm label{display:flex;flex-direction:column;font-size:14px;font-weight:600;gap:4px}.fm input,.fm select{font:inherit;font-weight:400;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.fm small{font-weight:400;color:var(--mute)}.res td.n b{font-size:1.05em}</style>
 <section class="band" id="segurar"><div class="wrap">
 <h2>Custo de segurar o café: vale esperar para vender?</h2>
+<div class="mom" id="sgv"></div>
 <p class="lede"><b>A pergunta:</b> você tem o café colhido no armazém. Quanto ele precisa subir até a data escolhida para valer mais do que vender hoje? A conta compara três preços na mesma data:</p>
 <ol class="lede" style="max-width:none">
 <li><b>Preço para empatar</b>: vender hoje e deixar o dinheiro rendendo (ou abatendo a dívida) dá um valor na data. Guardar o café custa armazém e quebra. O preço para empatar é o que o café precisa valer na data para os dois caminhos darem o mesmo.</li>
@@ -226,7 +229,7 @@
 <h2>Diferencial semanal por região: Sul de Minas, Cerrado e Matas</h2>
 <p class="lede"><b>O que é:</b> o preço pago ao produtor em cada praça, média da semana, levantado pela Conab: <b>Guaxupé</b> (Sul de Minas), <b>Patrocínio</b> (Cerrado Mineiro) e <b>Manhuaçu</b> (Matas de Minas). Com a bolsa e o dólar da mesma semana, dá para ver quanto o café de cada região vale acima ou abaixo de Nova York, e quanto paga a mais ou a menos que o Cepea.</p>
 <div class="kpis" id="rsk"></div>
-<div class="ctl" role="group" aria-label="Vista"><button class="seg" data-rsv="0" aria-pressed="true">Diferencial sobre NY, %</button><button class="seg" data-rsv="1" aria-pressed="false">Praça menos Cepea, R$/saca</button><button class="seg" data-rsv="2" aria-pressed="false">Paridade de exportação</button></div>
+<div class="ctl" role="group" aria-label="Vista"><button class="seg" data-rsv="0" aria-pressed="true">Diferencial sobre NY, %</button><button class="seg" data-rsv="1" aria-pressed="false">Praça menos Cepea, R$/saca</button><button class="seg" data-rsv="2" aria-pressed="false">Paridade de exportação</button><button class="seg" data-rsv="3" aria-pressed="false">Folga da paridade, R$/saca</button><button class="seg" data-rsv="4" aria-pressed="false">Folga da paridade, %</button></div>
 <div class="legend" id="lgrs"></div>
 <div class="fig chart" id="rs1" style="height:320px"><svg></svg></div>
 <p class="lede" id="rst" style="max-width:none"></p>
