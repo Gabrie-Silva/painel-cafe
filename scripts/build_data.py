@@ -127,6 +127,17 @@ def _seas():
 D['seas']=_seas()
 if os.path.exists('data/status.json'): D['status']=json.load(open('data/status.json'))
 if os.path.exists('data/cot_w.json'): D['cotw']=json.load(open('data/cot_w.json'))
+def _csem():
+    if not os.path.exists('data/conab_sem.json'):return
+    from datetime import date,timedelta
+    C=json.load(open('data/conab_sem.json'));cd=json.load(open('data/cepea_d.json'));out=[]
+    for r in C['rows']:
+        e=date.fromisoformat(r[0]);ds=[(e-timedelta(i)).isoformat() for i in range(5)]
+        v=[cd[x] for x in ds if x in cd]
+        cr=round(sum(a[0] for a in v)/len(v),1) if v else None
+        out.append(r+[cr])
+    D['csem']={'src':C['src'],'rows':out}
+_csem()
 os.makedirs('build',exist_ok=True);json.dump(D,open('build/data.json','w'),ensure_ascii=False,separators=(',',':'))
 for k,v in R.items(): print(k,[x[0] if x else None for x in v])
 print(len(json.dumps(D)))

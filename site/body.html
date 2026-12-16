@@ -160,7 +160,7 @@
 <p class="note"><b>Como medimos:</b> notícia relevante = revisão de 2% ou mais da safra de arábica do Brasil sobre a estimativa anterior da mesma fonte (corte = notícia de alta; aumento = notícia de baixa). Reação = variação de NY (1º vencimento, fechamento) do pregão anterior até 3 pregões depois, dividida pela oscilação normal dos 60 pregões anteriores. Reagiu = andou pelo menos meia oscilação normal no sentido da notícia; contra = meia oscilação no sentido oposto; o resto é "não reagiu". "Depois" = do 3º pregão até 1 mês (21 pregões) e 3 meses (63 pregões). Limite: a surpresa deveria ser medida contra o que o mercado esperava antes do dado (consenso), não contra a estimativa anterior; quando houver consenso registrado, a conta passa a usá-lo. Amostra pequena: é pista, não regra.</p>
 </div></section>
 </div>
-<div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e diferencial</a><a href="#carobarato">Caro ou barato</a><a href="#regiao">Preço na região</a><a href="#decomp">O que moveu o preço</a><a href="#sazon">O que costuma acontecer no mês</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Preço por data de entrega</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Apostas dos fundos</a></div>
+<div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e diferencial</a><a href="#carobarato">Caro ou barato</a><a href="#regiao">Preço na região</a><a href="#regsem">Diferencial por região</a><a href="#decomp">O que moveu o preço</a><a href="#sazon">O que costuma acontecer no mês</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Preço por data de entrega</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Apostas dos fundos</a></div>
 <section class="band" id="precos" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Preços: físico no Brasil e bolsa internacional</h2>
 <p class="lede"><b>O que é:</b> o <b>indicador Cepea/Esalq do arábica</b> é o preço médio pago pela saca de 60 kg do arábica tipo 6, bebida dura, posto na cidade de São Paulo. É a principal referência do mercado físico brasileiro. O <b>indicador do robusta/conilon</b> é o tipo 6, peneira 13 acima, posto no Espírito Santo. Os preços internacionais são as médias mensais do FMI: "outros suaves" (arábica lavado da América Central e Colômbia, que acompanha a bolsa de Nova York, ICE contrato C) e robusta (que acompanha a bolsa de Londres). O câmbio é a média mensal do real por dólar. O <b>diferencial</b> é a diferença entre o preço do físico no Brasil (Cepea, convertido para US¢ por libra-peso) e o contrato futuro de Nova York (ICE, primeiro vencimento). Diferencial negativo significa que o café brasileiro vale menos que a bolsa (normal, porque o contrato C é de arábica lavado entregue nos EUA); diferencial menos negativo ou positivo indica físico forte no Brasil, produtor segurando café ou demanda firme. Para comparar épocas, use o <b>diferencial em % de NY</b>: em centavos o desconto cresce quando a bolsa sobe, mesmo sem mudança real; em % a média desde 2000 é de cerca de −20%.</p>
@@ -183,6 +183,16 @@
 <div class="legend" id="lgr"></div>
 <div class="fig chart" id="p3" style="height:320px"><svg></svg></div>
 <p class="note" id="p3n"></p>
+</div></section>
+<section class="band" id="regsem"><div class="wrap">
+<h2>Diferencial semanal por região: Sul de Minas, Cerrado e Matas</h2>
+<p class="lede"><b>O que é:</b> o preço pago ao produtor em cada praça, média da semana, levantado pela Conab: <b>Guaxupé</b> (Sul de Minas), <b>Patrocínio</b> (Cerrado Mineiro) e <b>Manhuaçu</b> (Matas de Minas). Com a bolsa e o dólar da mesma semana, dá para ver quanto o café de cada região vale acima ou abaixo de Nova York, e quanto paga a mais ou a menos que o Cepea.</p>
+<div class="kpis" id="rsk"></div>
+<div class="ctl" role="group" aria-label="Vista"><button class="seg" data-rsv="0" aria-pressed="true">Diferencial sobre NY, %</button><button class="seg" data-rsv="1" aria-pressed="false">Praça menos Cepea, R$/saca</button><button class="seg" data-rsv="2" aria-pressed="false">Paridade de exportação</button></div>
+<div class="legend" id="lgrs"></div>
+<div class="fig chart" id="rs1" style="height:320px"><svg></svg></div>
+<p class="lede" id="rst" style="max-width:none"></p>
+<p class="note" id="rsn"></p>
 </div></section>
 <section class="band" id="decomp"><div class="wrap">
 <h2>O que moveu o preço ao produtor: bolsa, dólar ou diferencial</h2>
