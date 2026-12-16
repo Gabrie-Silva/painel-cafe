@@ -524,10 +524,33 @@ def fetch_solo():
         LOG.append(f'solo {name}: {len(D)} dias, último {rec[-1]}')
     wr('solo.json', json.dumps(O, ensure_ascii=False))
 
+# ---------- Frete marítimo: PPI de frete marítimo de longo curso (FRED) e índice de contêiner da Drewry (WCI) ----------
+def fetch_frete():
+    O = json.load(open('data/frete.json')) if os.path.exists('data/frete.json') else {'ppi': {}, 'wci': {}}
+    try:
+        ppi = fred_series('PCU483111483111')
+        O['ppi'] = {k: round(v, 1) for k, v in sorted(ppi.items()) if k >= '200001'}
+    except Exception as ex: LOG.append(f'frete PPI: {ex}')
+    try:
+        h = get('https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry', timeout=60).decode('utf-8', 'ignore')
+        t = re.sub(r'<[^>]+>', ' ', h); t = re.sub(r'\s+', ' ', t)
+        m = re.search(r'composite[^$]{0,200}?\$\s?([\d,]+(?:\.\d+)?)\s*per 40', t, re.I) or re.search(r'\$\s?([\d,]+)\s*per 40ft container', t, re.I)
+        dm = re.search(r'(\d{1,2})(?:st|nd|rd|th)? (January|February|March|April|May|June|July|August|September|October|November|December) (20\d\d)', t)
+        LOG.append('Drewry trecho: ' + (t[t.lower().find('composite') - 150: t.lower().find('composite') + 350] if 'composite' in t.lower() else t[:300]))
+        if m:
+            d = TODAY.isoformat()
+            if dm:
+                mn = ['January','February','March','April','May','June','July','August','September','October','November','December'].index(dm.group(2)) + 1
+                d = f'{dm.group(3)}-{mn:02d}-{int(dm.group(1)):02d}'
+            O['wci'][d] = float(m.group(1).replace(',', ''))
+    except Exception as ex: LOG.append(f'frete Drewry: {ex}')
+    if not O['ppi'] and not O['wci']: raise RuntimeError('sem dado de frete')
+    wr('frete.json', json.dumps(O))
+
 SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
            'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
-           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo}
+           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete}
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(SOURCES)
