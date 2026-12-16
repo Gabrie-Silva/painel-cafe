@@ -31,7 +31,7 @@ def tokens(p, sep=':'):
 
 # ---------- FRED: preços FMI, câmbio, CPI ----------
 def fred_series(code):
-    txt = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}').decode()
+    txt = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd=1999-01-01', timeout=150).decode()
     out = {}
     for l in txt.strip().split('\n')[1:]:
         d, v = l.split(',')
@@ -540,20 +540,24 @@ def fetch_solo():
 def fetch_frete():
     O = json.load(open('data/frete.json')) if os.path.exists('data/frete.json') else {'ppi': {}, 'wci': {}}
     try:
-        ppi = fred_series('PCU483111483111')
+        ppi = {}
+        for _t in range(3):
+            try: ppi = fred_series('PCU483111483111'); break
+            except Exception as ex: LOG.append(f'frete PPI tentativa {_t+1}: {ex}'); time.sleep(20)
         O['ppi'] = {k: round(v, 1) for k, v in sorted(ppi.items()) if k >= '200001'}
     except Exception as ex: LOG.append(f'frete PPI: {ex}')
     try:
         h = get('https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry', timeout=60).decode('utf-8', 'ignore')
         t = re.sub(r'<[^>]+>', ' ', h); t = re.sub(r'\s+', ' ', t)
         m = re.search(r'composite[^$]{0,200}?\$\s?([\d,]+(?:\.\d+)?)\s*per 40', t, re.I) or re.search(r'\$\s?([\d,]+)\s*per 40ft container', t, re.I)
-        dm = re.search(r'(\d{1,2})(?:st|nd|rd|th)? (January|February|March|April|May|June|July|August|September|October|November|December) (20\d\d)', t)
+        dm = re.search(r'World Container Index\s*-\s*(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)', t)
         LOG.append('Drewry trecho: ' + (t[t.lower().find('composite') - 150: t.lower().find('composite') + 350] if 'composite' in t.lower() else t[:300]))
         if m:
             d = TODAY.isoformat()
             if dm:
-                mn = ['January','February','March','April','May','June','July','August','September','October','November','December'].index(dm.group(2)) + 1
-                d = f'{dm.group(3)}-{mn:02d}-{int(dm.group(1)):02d}'
+                mn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].index(dm.group(2)) + 1
+                yy = TODAY.year - (1 if mn > TODAY.month else 0)
+                d = f'{yy}-{mn:02d}-{int(dm.group(1)):02d}'
             O['wci'][d] = float(m.group(1).replace(',', ''))
     except Exception as ex: LOG.append(f'frete Drewry: {ex}')
     if not O['ppi'] and not O['wci']: raise RuntimeError('sem dado de frete')
