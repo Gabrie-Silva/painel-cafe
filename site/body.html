@@ -16,7 +16,7 @@
 
 <p class="note" id="upd"></p>
 </div></header>
-<div class="topnav"><nav class="tabs" role="tablist"><button class="tab" role="tab" data-g="sobre" aria-selected="false">Sobre nós</button><button class="tab" role="tab" data-g="visao" aria-selected="true">Visão geral</button><button class="tab" role="tab" data-g="vies" aria-selected="false">Viés e trava</button><button class="tab" role="tab" data-g="bolsa" aria-selected="false">Preços e bolsa</button><button class="tab" role="tab" data-g="prod" aria-selected="false">Produção no Brasil</button><button class="tab" role="tab" data-g="sd" aria-selected="false">Oferta e demanda</button><button class="tab" role="tab" data-g="comlog" aria-selected="false">Comércio e logística</button><button class="tab" role="tab" data-g="clima" aria-selected="false">Clima</button><button class="tab" role="tab" data-g="produtor" aria-selected="false">Produtor e cadeia</button><button class="tab" role="tab" data-g="fontes" aria-selected="false">Fontes</button></nav></div>
+<div class="topnav"><nav class="tabs" role="tablist"><button class="tab" role="tab" data-g="sobre" aria-selected="false">Sobre nós</button><button class="tab" role="tab" data-g="visao" aria-selected="true">Visão geral</button><button class="tab" role="tab" data-g="hoje" aria-selected="false">Café hoje</button><button class="tab" role="tab" data-g="vies" aria-selected="false">Viés e trava</button><button class="tab" role="tab" data-g="bolsa" aria-selected="false">Preços e bolsa</button><button class="tab" role="tab" data-g="prod" aria-selected="false">Produção no Brasil</button><button class="tab" role="tab" data-g="sd" aria-selected="false">Oferta e demanda</button><button class="tab" role="tab" data-g="comlog" aria-selected="false">Comércio e logística</button><button class="tab" role="tab" data-g="clima" aria-selected="false">Clima</button><button class="tab" role="tab" data-g="produtor" aria-selected="false">Produtor e cadeia</button><button class="tab" role="tab" data-g="fontes" aria-selected="false">Fontes</button></nav></div>
 
 <div class="grp" id="g-sobre" data-grp="sobre" hidden><div class="subnav"><b>Sobre nós:</b><a href="#quem">Quem somos</a><a href="#objetivo">Nosso objetivo</a><a href="#contato">Contato</a></div>
 <style>.about{max-width:46em;font-size:17px;line-height:1.6}.about p{margin:0 0 12px}.about ul{margin:0 0 12px;padding-left:20px}.about li{margin:6px 0}.about a{color:var(--ink)}.ctc{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:12px;margin:12px 0}.ctc a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);text-decoration:none;background:var(--panel)}.ctc a b{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-bottom:2px}.ctc a:hover{border-color:var(--ink)}</style>
@@ -91,6 +91,36 @@
 </div></section>
 
 
+</div>
+<div class="grp" id="g-hoje" data-grp="hoje" hidden><div class="subnav"><b>Café hoje:</b><a href="#hoje">Por que o preço mexeu</a><a href="#hojefat">O que puxou</a><a href="#sazon">O que costuma acontecer no mês</a></div>
+<style>.hp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.frase{font-size:20px;line-height:1.45;max-width:46em;margin:14px 0 6px;padding:14px 18px;border-left:5px solid var(--ink);background:var(--panel);border-radius:0 10px 10px 0}.wf{margin:10px 0 6px}.wf .r{display:grid;grid-template-columns:11em 1fr 7.5em;align-items:center;gap:10px;margin:6px 0;font-size:15px}.wf .bar{position:relative;height:22px;background:transparent}.wf .bar i{position:absolute;top:0;height:22px;border-radius:4px}.wf .bar .z{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--mute)}.wf .r b.n{text-align:right;white-space:nowrap}.fcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(19em,1fr));gap:14px;margin-top:12px}.fc{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--panel)}.fc .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.fc .t b{font-size:16px}.fc .d{font-size:17px;font-weight:700;margin:6px 0 4px}.fc p{margin:4px 0;font-size:14.5px;line-height:1.45}.selo{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eceff3;color:#374151;margin:2px 4px 2px 0;white-space:nowrap}.selo.late{background:#fde8d8;color:#7c2d12}.selo.old{background:#fbd5d5;color:#7f1d1d}.fut{font-size:13px;color:var(--mute);margin-top:6px}.szt td.cur{font-weight:800;background:var(--panel)}</style>
+<section class="band" id="hoje"><div class="wrap">
+<h2>Café hoje: por que o preço mexeu</h2>
+<p class="lede"><b>O que é:</b> quanto o preço do arábica andou no último pregão, na semana e no mês, e o que puxou. O preço em reais na sua região é a bolsa de Nova York mais o diferencial (quanto o café do Brasil vale acima ou abaixo da bolsa), multiplicado pelo dólar. A conta abaixo separa a variação nessas três partes, em reais por saca. Depois mostramos os fatos do período que costumam mexer na bolsa.</p>
+<div class="hp" role="group" aria-label="Período" id="hper"><button class="seg" data-v="1" aria-pressed="false">Último pregão</button><button class="seg" data-v="7" aria-pressed="true">Semana</button><button class="seg" data-v="30" aria-pressed="false">30 dias</button></div>
+<div class="hp" role="group" aria-label="Preço" id="hsrc"><button class="seg" data-v="cep" aria-pressed="true">Cepea (São Paulo)</button><button class="seg" data-v="var" aria-pressed="false">Varginha</button></div>
+<div class="frase" id="hfr"></div>
+<div class="kpis" id="hk"></div>
+<h3 style="margin-top:22px">De onde veio a variação, em R$ por saca</h3>
+<div class="wf" id="hwf"></div>
+<p class="note" id="hwn"></p>
+</div></section>
+<section class="band" id="hojefat" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
+<h2>O que puxou a bolsa no período</h2>
+<p class="lede">Cada cartão mostra um fato do período, para que lado ele costuma empurrar o preço e quando o dado foi atualizado. A bolsa reage a tudo ao mesmo tempo, então esta é a explicação mais provável, não uma medida exata. <b>Selo laranja</b> = dado mais velho do que deveria; <b>selo vermelho</b> = muito atrasado, olhe com cuidado.</p>
+<div class="fcs" id="hfc"></div>
+<h3 style="margin-top:26px">E daqui para frente?</h3>
+<div class="lede" id="hfut" style="max-width:none"></div>
+</div></section>
+<section class="band" id="sazon"><div class="wrap">
+<h2>O que costuma acontecer em cada mês</h2>
+<p class="lede"><b>O que é:</b> a variação média do preço de um mês para o seguinte, em todos os anos com dado. Mostra o padrão da safra: o preço e o diferencial costumam cair na colheita (junho e julho), quando muito café chega de uma vez, e subir de novembro a janeiro, quando o café disponível fica mais escasso. <b>Cuidado:</b> o padrão é fraco perto do tamanho dos movimentos. Num mês típico, o preço varia 6% a 9% para cima ou para baixo, e a média de cada mês fica entre −3% e +4%. Serve para não se assustar com a queda de julho, não para decidir sozinho.</p>
+<div class="kpis" id="szk"></div>
+<div class="legend"><i style="background:var(--s1)"></i>Cepea em R$ (média dos anos) <i style="background:var(--s3);margin-left:10px"></i>Diferencial, pontos percentuais sobre NY</div>
+<div class="fig chart" id="sz1" style="height:300px"><svg></svg></div>
+<div class="scroll"><table class="szt" id="szt"></table></div>
+<p class="note" id="szn"></p>
+</div></section>
 </div>
 <div class="grp" id="g-vies" data-grp="vies" hidden><div class="subnav"><b>Viés e trava:</b><a href="#vies">Viés de Preço da Casa</a><a href="#trava">Trava com insumo</a><a href="#casas">Casas x consenso</a><a href="#reacoes">Reações do mercado</a></div>
 <section class="band" id="detalhe"><div class="wrap">

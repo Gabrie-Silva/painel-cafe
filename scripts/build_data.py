@@ -100,6 +100,33 @@ for _k,_f in (('regp','regional.json'),('kcd','kc_d.json'),('cepd','cepea_d.json
     if _os.path.exists(_p):
         D[_k]=json.load(open(_p))
         if _k in('kcd','cepd','cepr'): D[_k]={d:v for d,v in D[_k].items() if d>='2010-01-01'}
+
+# sazonalidade: variação média de cada mês contra o mês anterior (médias mensais diárias)
+def _seas():
+    C=json.load(open('data/cepea_d.json'));K=json.load(open('data/kc_d.json'))
+    import datetime as _dt
+    cur=max(C)[:7]
+    def mavg(D,f):
+        m={}
+        for d,v in D.items():
+            x=f(v)
+            if x and d[:7]<cur: m.setdefault(d[:7],[]).append(x)
+        return {k:sum(v)/len(v) for k,v in m.items()}
+    R=mavg(C,lambda v:v[0]);U=mavg(C,lambda v:v[1]);N=mavg(K,lambda v:v)
+    DF={k:(U[k]/(N[k]*1.32276)-1)*100 for k in U if k in N}
+    prev=lambda k:(f"{int(k[:4])-1}-12" if k[5:]=='01' else f"{k[:4]}-{int(k[5:])-1:02d}")
+    out=[]
+    for mo in range(1,13):
+        row=[mo]
+        for M,pp in ((R,False),(N,False),(DF,True)):
+            ch=[(M[k]-M[prev(k)]) if pp else (M[k]/M[prev(k)]-1)*100 for k in M if int(k[5:])==mo and prev(k) in M]
+            ch.sort();n=len(ch)
+            row+= [round(sum(ch)/n,2),round(ch[n//2] if n%2 else (ch[n//2-1]+ch[n//2])/2,2),sum(c>0 for c in ch),n,round(ch[int(n*.2)],1),round(ch[int(n*.8)],1)]
+        out.append(row)
+    return {'src':'Cepea desde set/1996, NY desde jan/2000; até '+cur,'rows':out}
+D['seas']=_seas()
+if os.path.exists('data/status.json'): D['status']=json.load(open('data/status.json'))
+if os.path.exists('data/cot_w.json'): D['cotw']=json.load(open('data/cot_w.json'))
 os.makedirs('build',exist_ok=True);json.dump(D,open('build/data.json','w'),ensure_ascii=False,separators=(',',':'))
 for k,v in R.items(): print(k,[x[0] if x else None for x in v])
 print(len(json.dumps(D)))

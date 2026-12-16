@@ -699,11 +699,33 @@ drawBX();group('bn',()=>drawBX());
   const sh=k=>nf(Math.abs(d[k])/(Math.abs(d.ny)+Math.abs(d.fx)+Math.abs(d.b)||1)*100,0)+'%';
   $('#dck').innerHTML=[[fmt(val(d,'tot')),`variação ${SRC==='var'&&DAILY?'em Varginha':'do Cepea'} (${LB(R[i0].ym)} → ${LB(z.ym)})`],[fmt(val(d,'ny')),'veio da bolsa de NY'],[fmt(val(d,'fx')),'veio do dólar'],[fmt(val(d,'b')),'veio do diferencial']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
   const big=['ny','fx','b'].sort((p,q)=>Math.abs(d[q])-Math.abs(d[p]))[0],NM={ny:'a bolsa de Nova York',fx:'o dólar',b:'o diferencial'};
-  $('#dct').innerHTML=`<p>De ${LB(R[i0].ym)} a ${LB(z.ym)}, o arábica ${SRC==='var'&&DAILY?'em Varginha':'no Cepea'} foi de ${nf(R[i0].p)} R$/sc para ${nf(z.p)} R$/sc. Quem mais pesou foi <b>${NM[big]}</b> (${sh(big)} do movimento). NY passou de US$ ${nf(R[i0].ny)} para US$ ${nf(z.ny)} por saca; o dólar, de R$ ${nf(R[i0].fx,2)} para R$ ${nf(z.fx,2)}; o diferencial, de US$ ${nf(R[i0].b)} para US$ ${nf(z.b)} por saca (${z.b<0?'desconto do físico brasileiro sobre a bolsa':'prêmio do físico brasileiro sobre a bolsa'}).</p><p><b>Como ler:</b> diferencial subindo (verde para cima) quer dizer que o físico ficou mais firme que a bolsa, em geral por oferta curta no Brasil ou produtor segurando a venda; diferencial caindo quer dizer físico sobrando ou pressão de colheita. Dólar subindo aumenta o preço em reais mesmo com a bolsa parada.</p><p class="note">Dólar usado: o mesmo que o Cepea usa para converter o indicador (preço em R$ ÷ preço em US$ do Cepea)${DAILY?', do dia':', média do mês'}. Bolsa em R$/sc = US¢/lb × 1,32276 × esse dólar.</p>`;}
+  $('#dct').innerHTML=`<p>De ${LB(R[i0].ym)} a ${LB(z.ym)}, o arábica ${SRC==='var'&&DAILY?'em Varginha':'no Cepea'} foi de ${nf(R[i0].p)} R$/sc para ${nf(z.p)} R$/sc. O que mais mexeu foi <b>${NM[big]}</b> (${sh(big)} do movimento). NY passou de US$ ${nf(R[i0].ny)} para US$ ${nf(z.ny)} por saca; o dólar, de R$ ${nf(R[i0].fx,2)} para R$ ${nf(z.fx,2)}; o diferencial, de US$ ${nf(R[i0].b)} para US$ ${nf(z.b)} por saca (${z.b<0?'desconto do físico brasileiro sobre a bolsa':'prêmio do físico brasileiro sobre a bolsa'}).</p><p><b>Como ler:</b> diferencial subindo (verde para cima) quer dizer que o físico ficou mais firme que a bolsa, em geral por oferta curta no Brasil ou produtor segurando a venda; diferencial caindo quer dizer físico sobrando ou pressão de colheita. Dólar subindo aumenta o preço em reais mesmo com a bolsa parada.</p><p class="note">Dólar usado: o mesmo que o Cepea usa para converter o indicador (preço em R$ ÷ preço em US$ do Cepea)${DAILY?', do dia':', média do mês'}. Bolsa em R$/sc = US¢/lb × 1,32276 × esse dólar.</p>`;}
  function lockTo(){const i0=+$('#dcfrom').value,to=$('#dcto'),mx=to.options.length-1;if(+to.value<=i0)to.value=String(Math.min(i0+1,mx));[...to.options].forEach(o=>o.disabled=+o.value<i0)}
  $('#dcfrom').onchange=()=>{lockTo();summ()};$('#dcto').onchange=()=>{lockTo();summ()};
  watch('#dc1',draw);
 })();
+window.FRESH=(()=>{const T=new Date(),td=T.toISOString().slice(0,10),dd=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+ const lk=o=>o?Object.keys(o).sort().pop():null,br=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'—';
+ const ymEnd=ym=>{const y=+ym.slice(0,4),m=+ym.slice(4);return new Date(Date.UTC(y,m,0)).toISOString().slice(0,10)};
+ const vg=(()=>{const o=S.regp&&S.regp.Varginha&&S.regp.Varginha['Café Arábica Tipo 6 Duro Sc 60Kg'];return o?lk(o):null})();
+ const cw=S.cotw&&S.cotw.length?last(S.cotw)[0]:null;
+ const io=lk(S.iceo);const cx=last(S.comex)[0];
+ const nxtFri=()=>{const d=new Date(T);d.setDate(d.getDate()+((5-d.getDay()+7)%7||7));return br(d.toISOString().slice(0,10))};
+ // [rótulo da fonte, data do dado, dias normais até ficar velho, dias para muito atrasado, próxima atualização]
+ const M={cepea:['Cepea',lk(S.cepd),4,10,'todo dia útil, à tarde'],ny:['ICE/Yahoo',lk(S.kcd),4,10,'todo dia útil'],
+  varginha:['Agrolink',vg,4,10,'todo dia útil'],ice:['ICE',io,4,12,'todo dia útil'],
+  cot:['CFTC',cw||ymEnd(last(S.cot)[0]),10,20,'sexta '+nxtFri()+' (posição de terça)'],
+  clima:['Open-Meteo',S.clima['Três Pontas'].obs[1],3,8,'todo dia'],
+  comex:['Comex Stat',ymEnd(cx),40,70,'começo do mês seguinte'],usda:['USDA',S.revs.filter(r=>r.h==='U').map(r=>r.d).sort().pop(),190,260,'jun e dez'],
+  curva:['ICE/Yahoo',S.spr.curve[0][1],4,10,'todo dia útil'],
+  safras:['Safras & Mercado',null,45,90,'mensal, pela imprensa'],casas:['Casas (manual)',S.casas.safra.map(r=>r[0]).sort().pop(),60,120,'quando sai notícia'],
+  conilon:['Cepea',lk(S.cepr),4,10,'todo dia útil'],news:['Notícias (manual)',S.news.upd,7,21,'manual']};
+ const MS={jan:'01',fev:'02',mar:'03',abr:'04',mai:'05',jun:'06',jul:'07',ago:'08',set:'09',out:'10',nov:'11',dez:'12'};
+ {const p=last(S.com.pts)[0].split('/');M.safras[1]=`${p[2]?('20'+p[2]):T.getFullYear()}-${MS[p[1]]}-${p[0].padStart(2,'0')}`}
+ const f=k=>{const m=M[k];if(!m)return {html:''};const age=m[1]?dd(m[1],td):null,cls=age==null?'old':age>m[3]?'old':age>m[2]?'late':'';
+  const html=`<span class="selo ${cls}" title="Fonte: ${m[0]}. Próxima atualização: ${m[4]}">${m[0]} · dado de ${br(m[1])}${cls==='old'?' · muito atrasado':cls==='late'?' · atrasado':''}</span><span class="selo" title="Quando a fonte publica">atualiza: ${m[4]}</span>`;
+  return {age,cls,html,d:m[1],src:m[0],nxt:m[4]}};
+ return f;})();
 /* viés de preço da casa: bolsa de NY + diferencial do Brasil (o câmbio não entra) */
 (()=>{const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,pct=(a,v)=>a.filter(x=>x<v).length/a.length*100,sg=v=>v>=0?'+':'−',ab=Math.abs;
  const MES={F:'jan',G:'fev',H:'mar',J:'abr',K:'mai',M:'jun',N:'jul',Q:'ago',U:'set',V:'out',X:'nov',Z:'dez'};
@@ -721,7 +743,9 @@ drawBX();group('bn',()=>drawBX());
  const Tc=S.clima['Três Pontas'],Lc=last(Tc.cum);
  const sgn=v=>v>0?['▲ alta','up']:v<0?['▼ baixa','dn']:['■ neutro','fl'];const tag=v=>{const [t,c]=sgn(v);return `<span class="sg ${c}">${t}</span>`};
  const lab=v=>v>=2?['ALTA','up',1]:v<=-2?['BAIXA','dn',-1]:['LATERAL','fl',0];
- const tbl=(id,f)=>{$(id).innerHTML='<tr><th>Fator</th><th>Dado de hoje</th><th>Curto prazo</th><th>Médio prazo</th><th>Por quê</th></tr>'+f.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${tag(r[2])}</td><td>${tag(r[3])}</td><td>${r[4]}</td></tr>`).join('')};
+ const FK=[[/safra de arábica/i,'casas'],[/falta vender/i,'safras'],[/armazéns da bolsa/i,'ice'],[/estoque ÷ consumo/i,'usda'],[/fundos/i,'cot'],[/entrega em/i,'curva'],[/caro ou barato|Direção do preço/i,'ny'],[/Clima nas regiões/i,'clima'],[/Diferencial hoje|Direção do diferencial/i,'cepea'],[/Clima no Sul/i,'clima'],[/conilon/i,'conilon']];
+ const fk=t=>{const m=FK.find(x=>x[0].test(t.replace(/<[^>]+>/g,'')));return m?FRESH(m[1]).html:''};
+ const tbl=(id,f)=>{$(id).innerHTML='<tr><th>Fator</th><th>Dado de hoje</th><th>Curto prazo</th><th>Médio prazo</th><th>Por quê</th></tr>'+f.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}<div style="margin-top:4px">${fk(r[0])}</div></td><td>${tag(r[2])}</td><td>${tag(r[3])}</td><td>${r[4]}</td></tr>`).join('')};
  const why=(f,k,s)=>f.filter(r=>Math.sign(r[k])===s).map(r=>r[0]).join('; ');
  const card=(h,v,f,k)=>{const [l,c]=lab(v);const s=v>=0?1:-1;return `<div class="bias"><div class="h">${h}</div><div class="v ${c}">Viés ${l==='LATERAL'?l:'de '+l}</div><div>Soma dos sinais: ${v>0?'+':''}${v}. Puxam para ${s>0?'cima':'baixo'}: <b>${why(f,k,s)||'nenhum'}</b>.${why(f,k,-s)?` Contra: ${why(f,k,-s)}.`:''}</div></div>`};
  /* 1. bolsa de Nova York */
@@ -1036,4 +1060,101 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
  $('#rpt').innerHTML=`De ${X[0]} a ${X[X.length-1]}, a área de arábica em formação e o preço de NY 2 anos antes têm correlação de <b>${nf(r,2)}</b> (${n} anos; 1 seria andar junto sempre). ${r>0.3?'Preço alto costuma vir seguido de mais plantio.':'A relação é fraca: o plantio depende também de clima, crédito e custo da muda.'} Em ${X[X.length-1]}, há ${nf(Va[Va.length-1],0)} mil hectares em formação, que começam a produzir em ${X[X.length-1]+2}–${X[X.length-1]+3}.`;
 })();
 
+/* ---------- Café hoje: por que o preço mexeu ---------- */
+(()=>{try{
+ const br=d=>d.slice(8,10)+'/'+d.slice(5,7),brY=d=>br(d)+'/'+d.slice(2,4),sgn=v=>v>0?'+':v<0?'−':'',ab=Math.abs,pf=(v,d=1)=>sgn(v)+nf(ab(v),d);
+ const K=S.kcd,C=S.cepd,days=Object.keys(C).filter(d=>K[d]&&C[d][0]&&C[d][1]).sort();
+ const VG=(S.regp&&S.regp.Varginha&&S.regp.Varginha['Café Arábica Tipo 6 Duro Sc 60Kg'])||{};
+ const pt=(d,src)=>{const fx=C[d][0]/C[d][1],ny=K[d]*1.32276,p=src==='var'&&VG[d]?VG[d]:C[d][0],usd=p/fx;return {d,p,fx,ny,b:usd-ny,usd}};
+ const back=(arr,end,n)=>{if(n===1)return arr[arr.length-2];const t=new Date(end+'T12:00:00');t.setDate(t.getDate()-n);const k=t.toISOString().slice(0,10);let r=arr[0];for(const d of arr){if(d<=k)r=d;else break}return r};
+ let PER=7,SRC='cep';
+ const tog=(id,fn)=>document.querySelectorAll(id+' [data-v]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(id+' [data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)}));
+ // custo variável do Sul de Minas (Conab) para a margem de hoje
+ const SM=S.reg.r['Sul de Minas (média das cidades)'];let cvI=SM.length-1;while(cvI>0&&!(SM[cvI]&&SM[cvI][2]))cvI--;const CV=SM[cvI][2],CT=SM[cvI][3],CVY=S.reg.yrs[cvI];
+ function render(){
+  const arr=SRC==='var'?days.filter(d=>VG[d]):days;if(arr.length<2){$('#hfr').textContent='Sem dados suficientes de Varginha ainda.';return}
+  const e=last(arr),s=back(arr,e,PER),a=pt(s,SRC),z=pt(e,SRC);
+  const fxm=(a.fx+z.fx)/2,um=(a.usd+z.usd)/2,dNY=(z.ny-a.ny)*fxm,dB=(z.b-a.b)*fxm,dFX=(z.fx-a.fx)*um,tot=z.p-a.p;
+  const PN=SRC==='var'?'Varginha':'Cepea',PL={1:'no último pregão',7:'na semana',30:'em 30 dias'}[PER];
+  // KPIs
+  const kny=(z.ny/a.ny-1)*100,kfx=(z.fx/a.fx-1)*100,bp=x=>(x.b/x.ny)*100,mg=(z.p-CV)/z.p*100;
+  $('#hk').innerHTML=[[`${nf(z.p)} R$/sc`,`${PN} em ${brY(e)}: ${pf(tot)} R$/sc (${pf(tot/a.p*100)}%) ${PL}`],
+   [`${nf(K[e],1)} US¢/lb`,`Bolsa de NY (1º vencimento): ${pf(kny)}% ${PL}`],[`R$ ${nf(z.fx,2)}`,`Dólar usado pelo Cepea: ${pf(kfx)}% ${PL}`],
+   [`${pf(z.b,0)} US$/sc`,`Diferencial do ${PN} sobre NY (${nf(bp(z),1)}%; era ${nf(bp(a),1)}% em ${br(s)})`],
+   [`${nf(mg,0)}%`,`Margem bruta hoje no Sul de Minas: ${PN} menos o custo variável da Conab (${nf(CV)} R$/sc, ${CVY}); sobre o custo total (${nf(CT)} R$/sc): ${nf((z.p-CT)/z.p*100,0)}%`]]
+   .map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  // cascata
+  const parts=[['Bolsa de NY',dNY,'var(--s1)',`NY foi de ${nf(K[s],1)} para ${nf(K[e],1)} US¢/lb`],['Dólar',dFX,'var(--s2)',`de R$ ${nf(a.fx,2)} para R$ ${nf(z.fx,2)}`],['Diferencial',dB,'var(--s3)',`de ${pf(a.b,0)} para ${pf(z.b,0)} US$/sc`]];
+  const mx=Math.max(...parts.map(p=>ab(p[1])),ab(tot))*1.05||1;let acc=0;
+  const row=(lab,from,to,c,txt,bold)=>{const L=Math.min(from,to),R=Math.max(from,to);return `<div class="r"><span>${bold?'<b>'+lab+'</b>':lab}<br><small style="color:var(--mute)">${txt}</small></span><div class="bar"><span class="z" style="left:${(mx)/(2*mx)*100}%"></span><i style="left:${(L+mx)/(2*mx)*100}%;width:${Math.max(.4,(R-L)/(2*mx)*100)}%;background:${c}"></i></div><b class="n">${pf(to-from,0)} R$/sc</b></div>`};
+  let h='';parts.forEach(p=>{h+=row(p[0],acc,acc+p[1],p[2],p[3]);acc+=p[1]});h+=row('Variação total',0,tot,'var(--ink)',`${PN}: ${nf(a.p)} → ${nf(z.p)} R$/sc (${brY(s)} → ${brY(e)})`,1);
+  $('#hwf').innerHTML=h;
+  $('#hwn').innerHTML=`Conta exata, sem resíduo: variação de NY × dólar médio + variação do diferencial × dólar médio + variação do dólar × preço médio em dólar. NY em US$/saca = US¢/lb × 1,3228. O dólar é o que o próprio Cepea usa (Cepea em R$ ÷ Cepea em US$).${SRC==='var'?' Varginha: cotação da Agrolink (tipo 6 duro), guardada pelo painel desde 04/dez/2026.':''} ${FRESH('cepea').html} ${FRESH('ny').html}`;
+  facts(s,e,{tot,dNY,dB,dFX,kny,PN,PL,a,z});
+ }
+ function facts(s,e,R){
+  const F=[];const add=(k,t,dado,push,txt,fr)=>F.push({k,t,dado,push,txt,fr:FRESH(fr).html});
+  const span=Math.max(1,Math.round((new Date(e)-new Date(s))/864e5));
+  // estoque certificado (diário quando houver)
+  {const O=S.iceo,ks=Object.keys(O).sort(),tot=k=>Object.values(O[k]).reduce((x,y)=>x+y,0),kz=last(ks);
+   const t0=new Date(kz+'T12:00:00');t0.setDate(t0.getDate()-Math.max(span,PER===1?1:span));const k0=ks.filter(k=>k<=t0.toISOString().slice(0,10)).pop()||ks[ks.length-2];
+   const v1=tot(kz),v0=tot(k0),ch=(v1/v0-1)*100,brz=(O[kz].Brasil||0)-(O[k0].Brasil||0);
+   add('ice','Estoque certificado na bolsa',`${nf(v1/1000,0)} mil sacas (${pf(ch)}% desde ${br(k0)}; Brasil ${pf(brz/1000,0)} mil)`,ch>2?-1:ch<-2?1:0,
+    ch>2?'Entrou café nos armazéns da bolsa: mais café disponível para entrega pesa no preço. No teste do painel, o estoque certificado é o dado que mais acompanha NY no curto prazo.':ch<-2?'Saiu café dos armazéns da bolsa: menos café disponível para entrega segura o preço.':'Estoque quase parado no período.','ice')}
+  // fundos
+  {let txt,push,dado;if(S.cotw&&S.cotw.length>2){const W=S.cotw,z=last(W);const t0=new Date(z[0]+'T12:00:00');t0.setDate(t0.getDate()-Math.max(7,span));const a=W.filter(r=>r[0]<=t0.toISOString().slice(0,10)).pop()||W[W.length-2];
+    const nz=z[1]-z[2],na=a[1]-a[2],d=nz-na;push=d>2?1:d<-2?-1:0;dado=`${pf(nz,1)} mil lotes líquidos comprados em ${br(z[0])} (${pf(d,1)} mil desde ${br(a[0])})`;}
+   else{const c=S.cot,z=last(c),a=c[c.length-2],nz=z[2]-z[3],na=a[2]-a[3],d=nz-na;push=d>2?1:d<-2?-1:0;dado=`${pf(nz,1)} mil lotes líquidos (média de ${ymLab(z[0])}; ${pf(d,1)} mil sobre o mês anterior)`}
+   txt=push>0?'Os fundos aumentaram a aposta na alta: compra de fundo empurra o preço para cima enquanto dura.':push<0?'Os fundos reduziram a aposta na alta: venda de fundo empurra o preço para baixo enquanto dura.':'Fundos quase parados.';
+   add('cot','Apostas dos fundos (COT)',dado,push,txt+' Pelo teste do painel, os fundos ampliam o movimento, mas não dizem para onde o preço vai depois.','cot')}
+  // chuva
+  {const reg=[['Três Pontas','Sul de Minas'],['Patrocínio','Cerrado'],['Manhuaçu','Matas']],mo=new Date(e+'T12:00:00').getMonth();
+   const q=reg.map(([c,n])=>{const x=S.clima[c],o=x.obs,nm=x.norm[mo]/30.4;return [n,o[2],o[3],o[2]/(nm*7)*100,o[3]/(nm*30.4)*100,x.det?(x.det.ec.reduce((a,b)=>a+b,0)):null,nm*14]});
+   const m30=q.reduce((t,r)=>t+r[4],0)/q.length,f14=q.reduce((t,r)=>t+(r[5]/r[6]*100),0)/q.length;
+   const wet=mo>=9||mo<=2;const push=!wet?0:m30<60||f14<50?1:m30>130?-1:0;
+   add('clima','Chuva nas regiões de arábica',q.map(r=>`${r[0]}: ${nf(r[1])} mm em 7 dias, ${nf(r[2])} mm em 30 dias (${nf(r[4],0)}% do normal)`).join('<br>')+`<br>Previsão 14 dias (ECMWF): ${nf(f14,0)}% do normal`,push,
+    push>0?'Chuva abaixo do normal na época de enchimento do grão: risco para a safra 2027 sustenta o preço.':push<0?'Chuva acima do normal: bom para o enchimento do grão, tira o prêmio de risco de clima.':wet?'Chuva perto do normal: sem susto de clima no período.':'Fora da época de chuva: clima pesa pouco agora, exceto geada (jun–ago).','clima')}
+  // dólar
+  {const d=(R.z.fx/R.a.fx-1)*100;add('cepea','Dólar',`R$ ${nf(R.a.fx,2)} → R$ ${nf(R.z.fx,2)} (${pf(d)}%)`,d>1?-1:d<-1?1:0,
+   d>1?'Dólar alto deixa o café em reais mais caro e anima o produtor a vender. Mais venda do Brasil costuma pesar na bolsa de NY, mesmo que o preço em reais suba.':d<-1?'Dólar caindo encolhe o preço em reais e o produtor segura o café. Menos venda do Brasil tende a sustentar NY.':'Dólar quase parado: não mexeu no preço.','cepea')}
+  // conilon
+  {const RD=S.cepr,ks=Object.keys(RD).sort(),kz=ks.filter(k=>k<=e).pop(),k0=ks.filter(k=>k<=s).pop();if(kz&&k0){const d=(RD[kz][1]/RD[k0][1]-1)*100;
+   add('conilon','Conilon (robusta) no Brasil',`${nf(RD[kz][0])} R$/sc em ${br(kz)} (${pf(d)}% em dólar)`,d>2?1:d<-2?-1:0,d>2?'O conilon subiu: as torrefadoras perdem o substituto barato e o arábica fica mais disputado.':d<-2?'O conilon caiu: as torrefadoras colocam mais conilon na mistura, o que tira procura do arábica.':'Conilon quase parado.','conilon')}}
+  // curva
+  {const c=S.spr.curve,sp=c[0][2]-c[1][2],sp1=c[0][3]-c[1][3],d=sp-sp1;const cod=window.codMes||(x=>x);
+   add('curva','Café para entrega agora x depois',`${cod(c[0][0])} − ${cod(c[1][0])}: ${pf(sp,1)} US¢/lb (era ${pf(sp1,1)} uma semana antes)`,d>1?1:d<-1?-1:0,
+   `${sp>0?'O café para entrega mais cedo vale mais (falta café disponível agora).':'O café para entrega mais cedo vale menos (sobra café agora).'} ${d>1?'A diferença aumentou na semana: aperto no curtíssimo prazo.':d<-1?'A diferença caiu na semana: aperto aliviando.':''}`,'curva')}
+  // exportações
+  {const X=S.comex,z=last(X),y=X.find(r=>r[0]===(+z[0].slice(0,4)-1)+z[0].slice(4)),v=z[1]+z[3]*2.6+z[4]*1.19,vy=y?y[1]+y[3]*2.6+y[4]*1.19:null,d=vy?(v/vy-1)*100:0;
+   add('comex','Exportação do Brasil',`${nf(v/1000,2)} mi sacas em ${ymLab(z[0])} (${pf(d,0)}% sobre ${ymLab(y?y[0]:z[0])})`,d>10?-1:d<-10?1:0,
+   d>10?'Embarque forte: mais café brasileiro chegando aos compradores pesa no preço.':d<-10?'Embarque fraco: o Brasil está segurando café, o que sustenta o preço.':'Embarque perto do ano anterior.','comex')}
+  // relatórios e estimativas no período (até 30 dias)
+  {const t0=new Date(e+'T12:00:00');t0.setDate(t0.getDate()-Math.max(30,span));const k0=t0.toISOString().slice(0,10);const HN={C:'Conab',U:'USDA',S:'StoneX'};
+   const rv=S.revs.filter(r=>r.d>k0).map(r=>{const pr=S.revs.filter(x=>x.h===r.h&&x.c===r.c&&x.d<r.d).pop();return {...r,pr}});
+   const cs=S.casas.safra.filter(r=>r[0]>k0);
+   const it=[...rv.map(r=>`${HN[r.h]||r.h} ${br(r.d)}: safra ${r.c} em ${nf(r.v,1)} mi sc${r.pr?` (${pf((r.v/r.pr.v-1)*100)}%)`:''}`),...cs.map(r=>`${r[1]} ${br(r[0])}: safra ${r[2]} em ${nf(r[3],1)} mi sc${r[5]?` (<a href="${r[5]}" target="_blank" rel="noopener">fonte</a>)`:''}`)];
+   const sig=rv.reduce((t,r)=>t+(r.pr?(r.v<r.pr.v?1:r.v>r.pr.v?-1:0):0),0);
+   add('casas','Estimativas de safra nos últimos 30 dias',it.length?it.join('<br>'):'Nenhuma estimativa nova.',Math.sign(sig),it.length?'Revisão para cima da safra do Brasil pesa no preço; para baixo, sustenta. É o que mais vira o mercado ao longo do ano.':'Sem fato novo de safra: o mercado anda por fundos, estoque e clima.','casas')}
+  // notícias
+  {const t0=new Date(e+'T12:00:00');t0.setDate(t0.getDate()-Math.max(14,span));const k0=t0.toISOString().slice(0,10),N=S.news.items.filter(n=>n[0]>=k0).slice(0,4);
+   add('news','Notícias da região',N.length?N.map(n=>`<a href="${n[3]}" target="_blank" rel="noopener">${esc(n[2])}</a> <small>(${br(n[0])})</small>`).join('<br>'):'Nenhuma notícia nova lançada.',0,'As notícias são escolhidas à mão; não entram na conta.','news')}
+  const PU={1:['▲ puxa para cima','up'],[-1]:['▼ puxa para baixo','dn'],0:['■ neutro','fl']};
+  $('#hfc').innerHTML=F.map(f=>`<div class="fc"><div class="t"><b>${f.t}</b><span class="sg ${PU[f.push][1]}">${PU[f.push][0]}</span></div><div class="d" style="font-size:15px">${f.dado}</div><p>${f.txt}</p><div>${f.fr}</div></div>`).join('');
+  // frase do dia
+  const dir=R.kny>0.3?1:R.kny<-0.3?-1:0,SL={cepea:'o dólar',casas:'as estimativas de safra do último mês',ice:'o estoque certificado na bolsa',cot:'as apostas dos fundos',clima:'a chuva nas regiões de arábica',fx:'o dólar',dolar:'o dólar',conilon:'o preço do conilon no Brasil',curva:'a diferença entre o café para agora e para depois',exp:'as exportações do Brasil',comex:'as exportações do Brasil',safra:'as estimativas de safra do último mês',news:'as notícias da região'},nm=f=>SL[f.k]||f.t,same=F.filter(f=>f.push===dir&&dir!==0&&f.k!=='news').map(nm),contra=F.filter(f=>f.push===-dir&&dir!==0&&f.k!=='news').map(nm);
+  const big=[['a bolsa de Nova York',R.dNY],['o dólar',R.dFX],['o diferencial',R.dB]].sort((p,q)=>ab(q[1])-ab(p[1]))[0];
+  const lst=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+last(a):a[0];
+  $('#hfr').innerHTML=`<b>O café ${R.tot>0?'subiu':R.tot<0?'caiu':'ficou parado'} ${nf(ab(R.tot))} R$ por saca ${R.PL}</b> ${R.PN==='Varginha'?'em':'no'} ${R.PN} (${pf(R.tot/R.a.p*100)}%). O que mais mexeu foi <b>${big[0]}</b> (${pf(big[1],0)} R$/sc). ${dir?`Na bolsa, que ${dir>0?'subiu':'caiu'} ${nf(ab(R.kny),1)}%, ${same.length?`os fatos que empurraram para ${dir>0?'cima':'baixo'} foram: ${lst(same)}`:'nenhum dos fatos acompanhados explica bem o movimento (pode ser fundo ou notícia de fora)'}${contra.length?`; seguraram o outro lado: ${lst(contra)}`:''}.`:'A bolsa ficou praticamente parada.'}`;
+  // e daqui para frente
+  $('#hfut').innerHTML=`<p>Explicar o que já aconteceu não é prever. Pelo teste do painel (2001 a 2026): <b>estoque certificado</b> subindo ou caindo costuma continuar puxando por semanas; <b>fundos</b> ampliam o movimento, mas viram rápido; <b>chuva já observada</b> quase sempre já está no preço quando sai o dado; <b>revisão de safra</b> é o fato que mais muda a direção ao longo do ano. Para onde a casa acha que o preço vai até março e até a colheita, veja o <a href="#vies">Viés de Preço da Casa</a>. Para o mês, veja o que <a href="#sazon">costuma acontecer em ${MES[new Date(e+'T12:00:00').getMonth()]}</a>.</p>`;
+ }
+ tog('#hper',v=>{PER=+v;render()});tog('#hsrc',v=>{SRC=v;render()});render();
+ // sazonalidade
+ const SZ=S.seas.rows,cm=new Date().getMonth()+1,cur=SZ[cm-1],nx=SZ[cm%12];
+ $('#szk').innerHTML=[[`${pf(cur[1])}%`,`Variação média do Cepea em ${MES[cm-1]} (subiu em ${cur[3]} de ${cur[4]} anos)`],[`${pf(cur[13],1)} p.p.`,`Diferencial em ${MES[cm-1]}: firmou em ${cur[15]} de ${cur[16]} anos`],[`${pf(nx[1])}%`,`Média do Cepea em ${MES[cm%12]} (subiu em ${nx[3]} de ${nx[4]} anos)`]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ watch('#sz1',()=>chart($('#sz1 svg'),{xs:MES,unit:'% ao mês (Cepea) e pontos percentuais (diferencial)',bars:[{v:SZ.map(r=>r[1]),c:C1}],series:[{v:SZ.map(r=>r[13]),c:C3,dots:3,w:2.5}],nomean:1,yfmt:v=>nf(v,0),xlab:x=>x,xevery:1,timeAxis:false,
+  tipf:i=>{const r=SZ[i];return `<b>${MES[i]} x ${MES[(i+11)%12]}</b><br>Cepea: média ${pf(r[1])}%, mediana ${pf(r[2])}%; subiu em ${r[3]} de ${r[4]} anos<br>Em 6 de cada 10 anos ficou entre ${pf(r[5])}% e ${pf(r[6])}%<br>NY: média ${pf(r[7])}%, subiu em ${r[9]} de ${r[10]} anos<br>Diferencial: ${pf(r[13],2)} p.p., firmou em ${r[15]} de ${r[16]} anos`}}));
+ $('#szt').innerHTML=`<thead><tr><th>Mês</th><th class="n">Cepea R$, média</th><th class="n">Anos de alta</th><th class="n">Faixa comum (6 em 10 anos)</th><th class="n">NY, média</th><th class="n">Anos de alta</th><th class="n">Diferencial, p.p.</th><th class="n">Anos firmando</th></tr></thead><tbody>${SZ.map((r,i)=>`<tr${i===cm-1?' class="cur"':''}><td${i===cm-1?' class="cur"':''}>${MES[i]}${i===cm-1?' (agora)':''}</td><td class="n">${pf(r[1])}%</td><td class="n">${r[3]}/${r[4]}</td><td class="n">${pf(r[5])}% a ${pf(r[6])}%</td><td class="n">${pf(r[7])}%</td><td class="n">${r[9]}/${r[10]}</td><td class="n">${pf(r[13],2)}</td><td class="n">${r[15]}/${r[16]}</td></tr>`).join('')}</tbody>`;
+ $('#szn').textContent=`Fonte: Cepea/Esalq (indicador do arábica, médias mensais, ${S.seas.src.replace('; até','; meses completos até')}) e ICE (via Yahoo Finance). Valores em reais sem descontar a inflação, que soma cerca de 0,4% ao mês à média. Diferencial = Cepea em dólar sobre NY em dólar por saca, em pontos percentuais.`;
+}catch(err){console.error('Café hoje',err)}})();
 }
