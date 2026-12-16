@@ -429,7 +429,7 @@ def fetch_analog():
     wr('analog.json', json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 
 # ---------- preço regional diário: Agrolink, praças do Sul de Minas (página pública /regional/, liberada no robots.txt) ----------
-REG_CITIES = {'Varginha': 'varginha', 'Três Pontas': 'tres-pontas'}
+REG_CITIES = {'Varginha': 'varginha', 'Três Pontas': 'tres-pontas', 'Guaxupé': 'guaxupe', 'Paraguaçu': 'paraguacu', 'Patrocínio': 'patrocinio', 'Campos Altos': 'campos-altos', 'Manhuaçu': 'manhuacu'}
 def parse_regional(s):
     s = s.replace('\\"', '"')
     out = {}
@@ -441,7 +441,8 @@ def fetch_regional():
     R = json.loads(rd('regional.json')) if os.path.exists('data/regional.json') else {}
     n = 0
     for city, slug in REG_CITIES.items():
-        s = get(f'https://www.agrolink.com.br/regional/mg/{slug}/cotacoes', headers={'User-Agent': 'Mozilla/5.0'}).decode('utf-8', 'replace')
+        try: s = get(f'https://www.agrolink.com.br/regional/mg/{slug}/cotacoes', headers={'User-Agent': 'Mozilla/5.0'}, tries=2).decode('utf-8', 'replace')
+        except Exception as ex: LOG.append(f'regional {city}: {ex}'); continue
         for prod, ser in parse_regional(s).items():
             for d, v in ser.items():
                 if 300 < v < 6000: R.setdefault(city, {}).setdefault(prod, {})[d] = v; n += 1
@@ -541,10 +542,20 @@ def fetch_frete():
     O = json.load(open('data/frete.json')) if os.path.exists('data/frete.json') else {'ppi': {}, 'wci': {}}
     try:
         ppi = {}
-        for _t in range(3):
-            try: ppi = fred_series('PCU483111483111'); break
-            except Exception as ex: LOG.append(f'frete PPI tentativa {_t+1}: {ex}'); time.sleep(20)
-        O['ppi'] = {k: round(v, 1) for k, v in sorted(ppi.items()) if k >= '200001'}
+        # direto da fonte: BLS (API pública v1, 10 anos por pedido); FRED só se a BLS falhar
+        try:
+            for y0 in range(2000, TODAY.year + 1, 10):
+                js = json.loads(get(f'https://api.bls.gov/publicAPI/v1/timeseries/data/PCU483111483111?startyear={y0}&endyear={min(y0 + 9, TODAY.year)}', timeout=60))
+                if js.get('status') != 'REQUEST_SUCCEEDED': raise RuntimeError(f"BLS: {js.get('message')}")
+                for r in js['Results']['series'][0]['data']:
+                    if r['period'].startswith('M') and r['period'] != 'M13' and r['value'] not in ('-', ''):
+                        ppi[f"{r['year']}{r['period'][1:]}"] = float(r['value'])
+        except Exception as ex:
+            LOG.append(f'frete BLS: {ex}'); ppi = {}
+            for _t in range(3):
+                try: ppi = fred_series('PCU483111483111'); break
+                except Exception as ex2: LOG.append(f'frete PPI FRED tentativa {_t+1}: {ex2}'); time.sleep(20)
+        if ppi: O['ppi'] = {k: round(v, 1) for k, v in sorted(ppi.items()) if k >= '200001'}
     except Exception as ex: LOG.append(f'frete PPI: {ex}')
     try:
         h = get('https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry', timeout=60).decode('utf-8', 'ignore')
@@ -590,10 +601,20 @@ def fetch_ndvi():
     O['pts'] = NDVI_PTS
     wr('ndvi.json', json.dumps(O, ensure_ascii=False, separators=(',', ':')))
 
+# ---------- IPCA (IBGE, pela série 433 do Banco Central), índice mensal ----------
+def fetch_ipca():
+    ini = '01/01/1999'
+    js = json.loads(get(f'https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial={ini}', timeout=60))
+    idx, out = 100.0, {}
+    for r in js:
+        d = r['data']; k = d[6:10] + d[3:5]
+        idx *= 1 + float(r['valor']) / 100; out[k] = round(idx, 4)
+    if len(out) > 300: wr('ipca.json', json.dumps(out, separators=(',', ':')))
+
 SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
            'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
-           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi}
+           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca}
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(SOURCES)

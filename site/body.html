@@ -198,10 +198,10 @@
 </div>
 <div class="scroll"><table class="res" id="smt1"></table></div>
 <p class="lede" id="smx" style="max-width:none"></p>
-<p class="note">Usa os juros, armazém e quebra preenchidos acima. "Ano ruim" e "ano bom" são os 20% piores e 20% melhores resultados do Cepea desde 2000 para o mesmo mês de saída e o mesmo prazo. O preço travado assume que o diferencial da sua região fica igual ao de hoje; na prática ele também varia (veja a seção de diferencial por região). Não é recomendação de venda.</p>
+<p class="note">Usa os juros, armazém e quebra preenchidos acima. "Ano ruim" e "ano bom" usam a <b>variação percentual</b> do Cepea (não o preço em reais) desde 2000, saindo do mesmo mês e no mesmo prazo: ano ruim é o 20º percentil (só 2 em cada 10 anos foram piores), ano bom é o 80º (só 2 em cada 10 foram melhores), e ano comum é a mediana. Essa variação é aplicada ao preço de hoje. Para não favorecer quem guarda, a inflação de cada época é tirada e no lugar entra a inflação atual (IPCA dos últimos 12 meses). O preço travado assume que o diferencial da sua região fica igual ao de hoje; na prática ele também varia (veja a seção de diferencial por região). Não é recomendação de venda.</p>
 </div></section>
 </div>
-<div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e diferencial</a><a href="#carobarato">Caro ou barato</a><a href="#regiao">Preço na região</a><a href="#regsem">Diferencial por região</a><a href="#decomp">O que moveu o preço</a><a href="#sazon">O que costuma acontecer no mês</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Preço por data de entrega</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Apostas dos fundos</a></div>
+<div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e diferencial</a><a href="#carobarato">Caro ou barato</a><a href="#regiao">Preço na região</a><a href="#regsem">Diferencial por região</a><a href="#parid">Paridade até hoje</a><a href="#decomp">O que moveu o preço</a><a href="#sazon">O que costuma acontecer no mês</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Preço por data de entrega</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Apostas dos fundos</a></div>
 <section class="band" id="precos" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Preços: físico no Brasil e bolsa internacional</h2>
 <p class="lede"><b>O que é:</b> o <b>indicador Cepea/Esalq do arábica</b> é o preço médio pago pela saca de 60 kg do arábica tipo 6, bebida dura, posto na cidade de São Paulo. É a principal referência do mercado físico brasileiro. O <b>indicador do robusta/conilon</b> é o tipo 6, peneira 13 acima, posto no Espírito Santo. Os preços internacionais são as médias mensais do FMI: "outros suaves" (arábica lavado da América Central e Colômbia, que acompanha a bolsa de Nova York, ICE contrato C) e robusta (que acompanha a bolsa de Londres). O câmbio é a média mensal do real por dólar. O <b>diferencial</b> é a diferença entre o preço do físico no Brasil (Cepea, convertido para US¢ por libra-peso) e o contrato futuro de Nova York (ICE, primeiro vencimento). Diferencial negativo significa que o café brasileiro vale menos que a bolsa (normal, porque o contrato C é de arábica lavado entregue nos EUA); diferencial menos negativo ou positivo indica físico forte no Brasil, produtor segurando café ou demanda firme. Para comparar épocas, use o <b>diferencial em % de NY</b>: em centavos o desconto cresce quando a bolsa sobe, mesmo sem mudança real; em % a média desde 2000 é de cerca de −20%.</p>
@@ -234,6 +234,23 @@
 <div class="fig chart" id="rs1" style="height:320px"><svg></svg></div>
 <p class="lede" id="rst" style="max-width:none"></p>
 <p class="note" id="rsn"></p>
+<h3>Depois de abr/2025: preço do dia por praça</h3>
+<p class="lede" style="max-width:none">A Conab parou de publicar as praças. Para seguir daqui em diante, o painel guarda todo dia o preço que as cooperativas e corretoras informam ao Agrolink em cada cidade (tipo 6 bebida dura). A série começa em 04/dez/2026 para Varginha e Três Pontas e no dia em que cada cidade nova foi incluída; o histórico vai crescendo. Cidade sem preço no dia aparece com o último valor e a data.</p>
+<div id="rsp"></div>
+</div></section>
+<section class="band" id="parid"><div class="wrap">
+<h2>Paridade de exportação até hoje (estimativa da casa)</h2>
+<p class="lede"><b>O que é:</b> quanto o exportador poderia pagar na porteira, dia a dia, e quanto sobra (a <b>folga</b>) contra o preço pago no físico. A Conab publicava essa conta toda semana, mas depois de abr/2025 o boletim virou imagem sem a paridade. Aqui a conta é a mesma da Conab, refeita com dado diário: <b>FOB na fazenda = (NY + diferencial FOB) × 1,32276 × dólar − despesas até o porto</b>. NY e dólar são do dia. O <b>diferencial FOB</b> não é publicado de graça, então sai do preço médio de exportação do café verde (Comex Stat) contra NY de dois meses antes (o café embarcado hoje foi negociado antes), em média de 3 meses para tirar o ruído, com o ajuste médio que fazia bater com a Conab em 2022–2025. Você pode trocar os dois números.</p>
+<div class="fm" id="pdf">
+<label>Diferencial FOB, ¢/lb<input id="pdd" type="number" step="1"><small id="pdds"></small></label>
+<label>Despesas até o porto, R$/saca<input id="pde" type="number" step="1"><small id="pdes"></small></label>
+</div>
+<div class="kpis" id="pdk"></div>
+<div class="ctl" role="group" aria-label="Vista"><button class="seg" data-pdv="0" aria-pressed="true">Paridade x preço pago, R$/saca</button><button class="seg" data-pdv="1" aria-pressed="false">Folga, R$/saca</button><button class="seg" data-pdv="2" aria-pressed="false">Folga, % do preço</button><button class="seg" data-pdv="3" aria-pressed="false">Diferencial FOB: Conab x Comex</button></div>
+<div class="legend" id="lgpd"></div>
+<div class="fig chart" id="pd1" style="height:320px"><svg></svg></div>
+<p class="lede" id="pdt" style="max-width:none"></p>
+<p class="note" id="pdn"></p>
 </div></section>
 <section class="band" id="decomp"><div class="wrap">
 <h2>O que moveu o preço ao produtor: bolsa, dólar ou diferencial</h2>
@@ -254,8 +271,11 @@
 <h2>O que costuma acontecer em cada mês</h2>
 <p class="lede"><b>O que é:</b> a variação média do preço de um mês para o seguinte, em todos os anos com dado. Mostra o padrão da safra: o preço e o diferencial costumam cair na colheita (junho e julho), quando muito café chega de uma vez, e subir de novembro a janeiro, quando o café disponível fica mais escasso. <b>Cuidado:</b> o padrão é fraco perto do tamanho dos movimentos. Num mês típico, o preço varia 6% a 9% para cima ou para baixo, e a média de cada mês fica entre −3% e +4%. Serve para não se assustar com a queda de julho, não para decidir sozinho.</p>
 <div class="kpis" id="szk"></div>
-<div class="legend"><i style="background:var(--s1)"></i>Cepea em R$ (média dos anos) <i style="background:var(--s3);margin-left:10px"></i>Diferencial, pontos percentuais sobre NY</div>
-<div class="fig chart" id="sz1" style="height:300px"><svg></svg></div>
+<div class="ctl" role="group" aria-label="Série"><button class="seg" data-szv="0" aria-pressed="true">Cepea em R$</button><button class="seg" data-szv="1" aria-pressed="false">Bolsa de NY</button><button class="seg" data-szv="2" aria-pressed="false">Diferencial Brasil x NY</button></div>
+<div class="ctl" role="group" aria-label="Visão"><button class="seg" data-szw="0" aria-pressed="true">Linhas: cada ano no calendário</button><button class="seg" data-szw="1" aria-pressed="false">Heatmap: variação de cada mês, ano a ano</button><button class="seg" data-szw="2" aria-pressed="false">Resumo: mediana e faixa</button></div>
+<p class="lede" id="szl" style="max-width:none;margin:6px 0"></p>
+<div class="legend" id="lgsz"></div>
+<div class="fig" id="sz1" style="height:420px"><svg style="width:100%;height:100%"></svg></div>
 <div class="scroll"><table class="szt" id="szt"></table></div>
 <p class="note" id="szn"></p>
 </div></section>
@@ -285,6 +305,10 @@
 <div><h3>Preço para cada data de entrega: hoje, 1 semana e 1 mês antes</h3><div class="ctl" role="group" aria-label="Unidade"><button class="seg" data-cvu="1" aria-pressed="true">R$ por saca</button><button class="seg" data-cvu="0" aria-pressed="false">US¢ por libra-peso</button></div><div class="legend" id="lgcv"></div><div class="fig chart" id="cv1"><svg></svg></div></div>
 <div><h3>Diferença entre as duas primeiras datas de entrega, US¢/lb</h3><div class="legend"><i style="background:var(--s1)"></i>1º − 2º vencimento (hoje Dez/26 − Mar/27) <i style="background:var(--s2);margin-left:10px"></i>2º − 3º vencimento (hoje Mar/27 − Mai/27)</div><div class="fig chart" id="cv2"><svg></svg></div></div>
 </div>
+<h3 style="margin-top:22px">A curva está invertida ou normal? Cada vencimento comparado com o primeiro</h3>
+<div class="mom" id="cvb"></div>
+<div class="legend" id="lgcvb"></div>
+<div class="fig chart" id="cvb1" style="height:260px"><svg></svg></div>
 <p class="lede" id="cvt"></p>
 <p class="note">Fonte: ICE Futures U.S. via Yahoo Finance (fechamento diário de cada vencimento; série semanal desde dez/2024, que é o histórico disponível dos contratos ainda abertos). Com a atualização automática, a diferença entre o 1º e o 2º vencimento passa a ser gravado todo dia e a série fica mais longa.</p>
 </div></section>
@@ -619,7 +643,7 @@
 <div class="fig chart" id="in1"><svg></svg></div>
 <div class="two" style="margin-top:18px">
 <div><h3>Brasil: ureia CFR Brasil em reais por tonelada</h3><div class="legend"><i style="background:var(--s1)"></i>R$/t (US$/t × dólar do dia)</div><div class="fig chart" id="in2"><svg></svg></div></div>
-<div><h3>Brasil: sacas de arábica para comprar 1 t de ureia</h3><div class="legend"><i style="background:var(--s2)"></i>Sacas por tonelada (ureia em R$ ÷ Cepea do mês)</div><div class="fig chart" id="in3"><svg></svg></div></div>
+<div><h3>Sacas de arábica para comprar 1 t de cada insumo</h3><div class="ctl" role="group" aria-label="Insumo da troca" id="in3btn"></div><div class="legend" id="lgin3"></div><div class="fig chart" id="in3"><svg></svg></div><p class="note">Insumo em US$ por tonelada métrica × dólar do dia ÷ Cepea do dia. Só a ureia e o MAP têm preço diário no porto brasileiro; os outros são referências internacionais (sem frete até o Brasil e sem impostos). O 20-00-20 é a fórmula da seção de relação de troca, com a ureia do dia e o potássio do último mês do Banco Mundial.</p></div>
 </div>
 <h4 style="margin-top:20px">Resumo por insumo</h4>
 <div class="scroll"><table id="inst"></table></div>
@@ -663,28 +687,16 @@
 <div class="grp" id="g-fontes" data-grp="fontes" hidden><div class="subnav"><b>Fontes:</b><a href="#metodo">Fontes e quando cada dado atualiza</a></div>
 <section class="band" id="metodo"><div class="wrap">
 <h2>Fontes, plataformas de referência e atualização</h2>
-<div class="two">
-<div><h3>De onde vem cada dado</h3>
+<h3>De onde vem cada dado</h3>
+<p class="lede" style="max-width:none">A regra é buscar na <b>fonte original</b>. Onde a fonte original não dá o dado aberto (ICE cobra pelos preços; Safras e as casas são pagas; não existe série oficial aberta por praça), a tabela diz qual intermediário é usado.</p>
+<div class="scroll"><table><thead><tr><th>Dado</th><th>Fonte original</th><th>Como o painel pega</th><th>Frequência</th></tr></thead><tbody><tr><td>Preço do arábica no Brasil (diário e mensal, R$ e US$)</td><td><a href="https://www.cepea.org.br/br/indicador/cafe.aspx">Cepea/Esalq</a></td><td>Direto</td><td>Diária</td></tr><tr><td>Bolsa de NY, contrato C (1º vencimento e curva por vencimento)</td><td><a href="https://finance.yahoo.com/quote/KC%3DF/">ICE Futures U.S.</a></td><td>Agregador: Yahoo Finance (a ICE cobra pelo dado direto)</td><td>Diária</td></tr><tr><td>Estoque certificado da bolsa</td><td><a href="https://www.ice.com/report/41">ICE Futures U.S.</a></td><td>Direto (planilha diária pública)</td><td>Diária</td></tr><tr><td>Posição dos fundos (COT)</td><td><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm">CFTC</a></td><td>Direto</td><td>Semanal</td></tr><tr><td>Produção, consumo, estoques por país</td><td><a href="https://apps.fas.usda.gov/psdonline/app/index.html#/app/downloads">USDA FAS, PSD Online</a></td><td>Direto</td><td>Jun e dez</td></tr><tr><td>Safra, área e produtividade do Brasil</td><td><a href="https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/safra-de-cafe">Conab</a></td><td>Direto (boletins), histórico pelo repositório SBICafé/UFV</td><td>4 por ano</td></tr><tr><td>Diferencial por praça e paridade de exportação (até abr/2025)</td><td><a href="https://www.abic.com.br/">Conab, análise semanal de conjuntura</a></td><td>Agregador: PDFs republicados pela ABIC (a Conab não arquiva os antigos)</td><td>Semanal (parou em abr/2025)</td></tr><tr><td>Preço do dia por cidade (Varginha, Três Pontas, Guaxupé, Patrocínio, Manhuaçu…)</td><td><a href="https://www.agrolink.com.br/cotacoes/graos/cafe">Cooperativas e corretoras de cada cidade</a></td><td>Agregador: Agrolink (não há fonte oficial aberta por praça)</td><td>Diária</td></tr><tr><td>Exportações de café (volume e preço médio FOB)</td><td><a href="https://comexstat.mdic.gov.br">Comex Stat/MDIC (Secex)</a></td><td>Direto (API)</td><td>Mensal</td></tr><tr><td>Preços do FMI (outros suaves, robusta) e câmbio</td><td><a href="https://fred.stlouisfed.org/series/PCOFFOTMUSDM">FMI e Federal Reserve</a></td><td>Agregador: FRED (St. Louis Fed)</td><td>Mensal</td></tr><tr><td>Inflação dos EUA (preço real)</td><td><a href="https://fred.stlouisfed.org/series/CPIAUCSL">BLS (CPI)</a></td><td>Agregador: FRED</td><td>Mensal</td></tr><tr><td>Inflação do Brasil (IPCA)</td><td><a href="https://www3.bcb.gov.br/sgspub/">IBGE</a></td><td>Banco Central (SGS, série 433), que republica o IBGE</td><td>Mensal</td></tr><tr><td>Adubos mensais (ureia, KCl, DAP)</td><td><a href="https://www.worldbank.org/en/research/commodity-markets">Banco Mundial, Pink Sheet</a></td><td>Direto</td><td>Mensal</td></tr><tr><td>Adubos diários (ureia, DAP, futuros)</td><td><a href="https://www.cmegroup.com/markets/agriculture/fertilizer.html">CME Group</a></td><td>Agregador: Yahoo Finance</td><td>Diária</td></tr><tr><td>Diesel</td><td><a href="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos">ANP, levantamento de preços</a></td><td>Direto</td><td>Semanal</td></tr><tr><td>Frete marítimo: índice de preços do transporte marítimo</td><td><a href="https://www.bls.gov/ppi/">BLS (PPI PCU483111483111)</a></td><td>Direto (API do BLS), FRED como reserva</td><td>Mensal</td></tr><tr><td>Frete de contêiner (WCI)</td><td><a href="https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry">Drewry</a></td><td>Direto (página pública)</td><td>Semanal</td></tr><tr><td>Chuva e temperatura observadas (desde 1990)</td><td><a href="https://open-meteo.com/en/docs/historical-weather-api">ERA5/ECMWF</a></td><td>Agregador: Open-Meteo (arquivo)</td><td>Diária</td></tr><tr><td>Previsão do tempo 14 dias</td><td><a href="https://open-meteo.com/en/docs">GFS (NOAA) e IFS (ECMWF)</a></td><td>Agregador: Open-Meteo</td><td>Diária</td></tr><tr><td>Previsão de 3 a 6 semanas e de meses</td><td><a href="https://open-meteo.com/en/docs/seasonal-forecast-api">GEFS (NOAA), EC46 e SEAS5 (ECMWF)</a></td><td>Agregador: Open-Meteo</td><td>Diária/mensal</td></tr><tr><td>Água no solo</td><td><a href="https://open-meteo.com/">ERA5-Land/ECMWF</a></td><td>Agregador: Open-Meteo</td><td>Diária</td></tr><tr><td>El Niño / La Niña (ONI e probabilidades)</td><td><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php">NOAA CPC</a></td><td>Direto</td><td>Mensal</td></tr><tr><td>Vigor da lavoura (NDVI)</td><td><a href="https://modis.ornl.gov/">NASA MODIS MOD13Q1</a></td><td>Direto (ORNL DAAC, NASA)</td><td>A cada 16 dias</td></tr><tr><td>Produção e área por cidade</td><td><a href="https://sidra.ibge.gov.br/tabela/1613">IBGE, Produção Agrícola Municipal</a></td><td>Direto (SIDRA, tabela 1613)</td><td>Anual</td></tr><tr><td>Custo de produção do café</td><td><a href="https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/custos-de-producao">Conab</a></td><td>Direto (planilhas)</td><td>Anual</td></tr><tr><td>Consumo interno</td><td><a href="https://estatisticas.abic.com.br/">ABIC</a></td><td>Direto</td><td>Anual</td></tr><tr><td>Exportações por tipo e destino (conferência)</td><td><a href="https://www.cecafe.com.br/dados-estatisticos/exportacoes-brasileiras/">Cecafé</a></td><td>Direto (relatório mensal)</td><td>Mensal</td></tr><tr><td>Preço composto e grupos da OIC</td><td><a href="https://ico.org/resources/coffee-market-report-statistics-section/">OIC (ICO)</a></td><td>Direto (relatório mensal)</td><td>Mensal</td></tr><tr><td>Colheita e comercialização da safra</td><td><a href="https://safras.com.br/">Safras & Mercado (pago)</a></td><td>Agregador: números citados na imprensa</td><td>Mensal</td></tr><tr><td>Estimativas de safra das casas (StoneX, Rabobank etc.) e consenso</td><td>Cada casa; consenso Reuters</td><td>Agregador: matérias abertas</td><td>Quando publicam</td></tr><tr><td>Varejo e xícara (preço ao consumidor)</td><td><a href="https://www.bls.gov/cpi/">Procon-SP, BLS, levantamentos de varejo</a></td><td>Direto</td><td>Mensal</td></tr></tbody></table></div>
+<h3 style="margin-top:26px">Plataformas que já reúnem parte disso</h3>
 <ul class="src">
-<li><a href="https://www.cepea.org.br/br/indicador/cafe.aspx">Cepea/Esalq</a>: indicadores diários do arábica (desde 1996) e do robusta (desde 2001).</li>
-<li><a href="https://apps.fas.usda.gov/psdonline/app/index.html#/app/downloads">USDA FAS, PSD Online</a>: produção, consumo, exportação e estoques por país (CSV aberto).</li>
-<li><a href="https://fred.stlouisfed.org/series/PCOFFOTMUSDM">FRED</a>: preços mensais do FMI (outros suaves e robusta) e câmbio.</li>
-<li><a href="https://comexstat.mdic.gov.br">Comex Stat/MDIC</a>: exportações mensais por NCM (API aberta).</li>
-<li><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm">CFTC</a>: posição semanal de fundos e comerciais.</li>
-<li><a href="https://www.ice.com/report/41">ICE Futures U.S.</a>: estoques certificados diários.</li>
-<li><a href="https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/custos-de-producao/planilhas-de-custos-de-producao">Conab</a>: planilhas de custo de produção do café (arábica 2003 a 2025) e levantamentos de safra.</li>
-<li>Safras &amp; Mercado: colheita e comercialização (via imprensa).</li>
-</ul></div>
-<div><h3>Plataformas que já reúnem parte disso</h3>
-<ul class="src">
-<li><a href="https://www.cecafe.com.br/dados-estatisticos/exportacoes-brasileiras/">Cecafé</a>: relatório mensal de exportações, com arábica x conilon e destinos (aberto).</li>
-<li><a href="https://ico.org/resources/coffee-market-report-statistics-section/">OIC (ICO)</a>: relatório mensal do mercado e preço composto (aberto).</li>
-<li><a href="https://www.noticiasagricolas.com.br/cotacoes/cafe">Notícias Agrícolas</a>: cotações diárias por praça e notícias (aberto).</li>
+<li><a href="https://www.noticiasagricolas.com.br/cotacoes/cafe">Notícias Agrícolas</a>: cotações diárias por praça e notícias (aberto, mas bloqueia download automático).</li>
 <li><a href="https://www.barchart.com/futures/quotes/KC*0/futures-prices">Barchart</a> e <a href="https://www.investing.com/commodities/us-coffee-c">Investing.com</a>: curva de futuros de NY e Londres (aberto com limites).</li>
 <li><a href="https://www.macromicro.me/">MacroMicro</a>: gráficos prontos de estoques da bolsa e apostas dos fundos (parte aberta).</li>
 <li>Pagas: Safras &amp; Mercado, StoneX, Hedgepoint, Bloomberg/Refinitiv, Platts e Barchart Premier têm séries completas de comercialização, curvas e diferenciais.</li>
-</ul></div>
-</div>
+</ul>
 <h3>Como este painel é atualizado</h3>
 <p class="lede" id="updtxt">As séries são baixadas direto das fontes oficiais e recalculadas. Datas do último dado de cada fonte estão no topo da página.</p>
 <h3 style="margin-top:26px">Quando cada dado atualiza</h3>
