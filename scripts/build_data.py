@@ -44,7 +44,7 @@ R={'Brasil (arábica, mediana das cidades Conab)':series(lambda r:True,3),
 D['reg']={'yrs':YR,'r':R}
 D['typ']={'yrs':YR,'E':series(lambda r:r['t']=='E',2),'F':series(lambda r:r['t']=='F',2)}
 D['troca']=json.load(open('data/hembed.json'));D['troca'].pop('C',None)
-D['com']={'atual':'2026/27','pts':[['27/jan',8,9,17,None,None,None],['17/mar',12,13,20,None,None,None],['13/mai',16,16,25,None,None,None],['11/jun',19,22,29,21,24,31],['10/set',41,46,53,38,43,49]],
+D['com']={'atual':'2026/27','pts':[['27/jan',8,9,17,None,None,None],['17/mar',12,13,20,None,None,None],['13/mai',16,16,25,None,None,None],['11/jun',19,22,29,21,24,31],['10/set',41,46,53,38,43,49],['09/dez',62,69,73,61,67,70]],'est':73.85,'estsrc':'Safras & Mercado, nov/2026',
  'velha':'2025/26','vpts':[['10/dez/25',69,79,74,67,77,72],['20/jan',76,85,79],['17/mar',77,93,87],['13/mai',86,None,None],['11/jun',91,None,None]],
  'col':[['13/mai',9,None,None,None,None,None],['29/jul',78,90,85,69,85,78],['12/ago',90,97,94,86,None,None]]}
 D['ice']=[['202411',900548,502300],['202612',335712,237996]]

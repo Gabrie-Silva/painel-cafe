@@ -253,12 +253,40 @@ function drawE1(){if(ex===0){const cy={};CX.forEach(r=>{const y=+r[0].slice(0,4)
 watch('#e1',drawE1);group('ex',v=>{ex=+v;drawE1()});
 /* comercialização */
 const CO=S.com;
-(()=>{const XS=['dez/25','jan','mar','mai','jun','set'],mp=d=>{const m=d.split('/')[1];return m==='dez'?0:XS.indexOf(m)};
+(()=>{const XS=['dez/25','jan','mar','mai','jun','set','dez/26'],mp=d=>{const q=d.split('/'),m=q[1];return m==='dez'?(q[2]==='25'?0:6):XS.indexOf(m)};
  const put=(a,k)=>{const r=Array(XS.length).fill(null);a.forEach(p=>{const i=mp(p[0]);if(i>=0&&p[k]!=null)r[i]=p[k]});return r};
  const n=put(CO.pts,1),o=put(CO.vpts,1),py=put(CO.pts,2),av=put(CO.pts,3);
- watch('#v1',()=>chart($('#v1 svg'),{xs:XS,series:[{v:o,c:C3,dots:4},{v:av,c:CM,dots:3,dash:1},{v:py,c:C2,dots:3},{v:n,c:C1,dots:4,w:3}],yfmt:v=>v+'%',ymin:0,ymax:100,xlab:x=>x,xevery:1,tipf:i=>`<b>${XS[i]}${i?'/26':''}</b><br>Safra 2026/27 vendida: ${n[i]??'—'}${n[i]!=null?'%':''}<br>Mesma data, ano anterior: ${py[i]??'—'}${py[i]!=null?'%':''}<br>Média 5 anos: ${av[i]??'—'}${av[i]!=null?'%':''}<br>Safra 2025/26 vendida: ${o[i]??'—'}${o[i]!=null?'%':''}`}));})();
+ watch('#v1',()=>chart($('#v1 svg'),{xs:XS,series:[{v:o,c:C3,dots:4},{v:av,c:CM,dots:3,dash:1},{v:py,c:C2,dots:3},{v:n,c:C1,dots:4,w:3}],yfmt:v=>v+'%',ymin:0,ymax:100,xlab:x=>x,xevery:1,tipf:i=>`<b>${XS[i]}${i&&i<6?'/26':''}</b><br>Safra 2026/27 vendida: ${n[i]??'—'}${n[i]!=null?'%':''}<br>Mesma data, ano anterior: ${py[i]??'—'}${py[i]!=null?'%':''}<br>Média 5 anos: ${av[i]??'—'}${av[i]!=null?'%':''}<br>Safra 2025/26 vendida: ${o[i]??'—'}${o[i]!=null?'%':''}`}));})();
 (()=>{const r=(t,a)=>a.map(p=>`<tr><td>${t}</td><td>${p[0]}</td><td class="n">${p[1]}%</td><td class="n">${p[2]??'—'}${p[2]!=null?'%':''}</td><td class="n">${p[3]??'—'}${p[3]!=null?'%':''}</td><td class="n">${p[4]!=null?p[4]+'%':'—'}</td></tr>`).join('');
  $('#vt').innerHTML=`<thead><tr><th>Item</th><th>Data</th><th class="n">Atual</th><th class="n">Ano ant.</th><th class="n">Média 5a</th><th class="n">Arábica</th></tr></thead><tbody>${r('Vendas 2026/27',CO.pts)}${r('Vendas 2025/26',CO.vpts)}${r('Colheita 2026/27',CO.col)}</tbody>`;})();
+/* comercialização em sacas */
+try{(()=>{const U=S.usda.Brazil.prod,Y0=S.usda.y0,crop=y=>y===2026?CO.est:U[y-Y0],c25=crop(2025),c5=[2021,2022,2023,2024,2025].map(crop).reduce((a,b)=>a+b,0)/5;
+ const MO={jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
+ const P=CO.pts.map(p=>{const [d,m]=p[0].split('/');return {lab:p[0],ym:2026*12+MO[m]-1,day:+d,mo:MO[m],p:p[1],py:p[2],av:p[3]}});
+ const sold=(x,c)=>x==null?null:x/100*c,rem=(x,c)=>x==null?null:(100-x)/100*c;
+ const xs=P.map(p=>p.lab+'/26');
+ const CXm={};(S.comex||[]).forEach(r=>CXm[r[0]]=r[1]/1000);const CONS=(S.usda.Brazil.cons.slice(-1)[0]||22.4)/12;
+ let cv=0;const draw=()=>{const svg=$('#cms1 svg');
+  if(cv===0){const a=P.map(p=>rem(p.p,CO.est)),b=P.map(p=>rem(p.py,c25)),c=P.map(p=>rem(p.av,c5));
+   leg('#lgcms',[[C1,'Safra 2026/27: sacas que faltam vender'],[C2,'Mesma data, safra 2025/26'],[CM,'Média de 5 anos']]);
+   chart(svg,{xs,series:[{v:c,c:CM,dots:3,dash:1},{v:b,c:C2,dots:3},{v:a,c:C1,dots:4,w:3}],unit:'milhões de sacas',yfmt:v=>nf(v),ymin:0,xlab:x=>x,xevery:1,timeAxis:false,nomean:1,
+    tipf:i=>`<b>${xs[i]}</b> (milhões de sacas ainda com o produtor)<br>2026/27: ${nf(a[i],1)} (${100-P[i].p}% de ${nf(CO.est,1)})<br>Mesma data, 2025/26: ${b[i]==null?'—':nf(b[i],1)}<br>Média 5 anos: ${c[i]==null?'—':nf(c[i],1)}`});
+   const L=P.length-1,d1=a[L]-b[L],d2=a[L]-c[L];
+   $('#cmst').innerHTML=`Em ${P[L].lab}, o produtor ainda tinha <b>${nf(a[L],1)} milhões de sacas</b> da safra 2026/27 para vender. É <b>${nf(Math.abs(d1),1)} milhões ${d1>0?'a mais':'a menos'}</b> que um ano antes e ${nf(Math.abs(d2),1)} milhões ${d2>0?'a mais':'a menos'} que a média de 5 anos. ${d2>0?'Tem mais café na mão do produtor do que o normal: ele está segurando. Isso sustenta o físico enquanto ele não precisa de dinheiro, mas vira oferta quando ele decidir vender (ou perto da próxima colheita).':'Tem menos café na mão do produtor do que o normal: sobra pouco para vender, o que tende a firmar o diferencial.'}`;}
+  else if(cv===1){const pace=(k,c)=>P.map((p,i)=>{if(!i||p[k]==null||P[i-1][k]==null)return null;const m=(p.ym+p.day/30)-(P[i-1].ym+P[i-1].day/30);return (p[k]-P[i-1][k])/100*c/m});
+   const a=pace('p',CO.est),b=pace('py',c25),c=pace('av',c5);
+   leg('#lgcms',[[C1,'Safra 2026/27: sacas vendidas por mês entre um levantamento e outro'],[C2,'Mesma época, safra 2025/26'],[CM,'Média de 5 anos']]);
+   chart(svg,{xs,series:[{v:c,c:CM,dots:3,dash:1},{v:b,c:C2,dots:3},{v:a,c:C1,dots:4,w:3}],unit:'milhões de sacas por mês',yfmt:v=>nf(v,1),ymin:0,xlab:x=>x,xevery:1,timeAxis:false,nomean:1,
+    tipf:i=>`<b>${i?xs[i-1]+' → '+xs[i]:xs[i]}</b> (milhões de sacas vendidas por mês)<br>2026/27: ${a[i]==null?'—':nf(a[i],2)}<br>2025/26: ${b[i]==null?'—':nf(b[i],2)}<br>Média 5 anos: ${c[i]==null?'—':nf(c[i],2)}`});
+   const L=P.length-1;$('#cmst').innerHTML=`Entre ${P[L-1].lab} e ${P[L].lab}, o produtor vendeu cerca de <b>${nf(a[L],1)} milhões de sacas por mês</b>, contra ${b[L]==null?'—':nf(b[L],1)} milhões na mesma época do ano anterior e ${c[L]==null?'—':nf(c[L],1)} na média. ${a[L]>(c[L]||0)?'As vendas destravaram: o produtor aproveitou o preço e o ritmo ficou acima do normal. Venda rápida tira o suporte do físico no curto prazo.':'O ritmo segue abaixo do normal: o produtor segura, o que costuma firmar o diferencial.'}`;}
+  else{const lab=[],s1=[],s2=[];P.filter(p=>p.mo>=7).forEach(p=>{let e=0,mm=0;for(let m=7;m<p.mo;m++){const k='2026'+String(m).padStart(2,'0');if(CXm[k]!=null){e+=CXm[k];mm++}}const fr=p.day/30,k2='2026'+String(p.mo).padStart(2,'0');lab.push(p.lab+'/26');
+    const s0=P.find(q=>q.mo===6),soldNew=sold(p.p,CO.est)-(s0?sold(s0.p,CO.est):0);s1.push(soldNew);s2.push(e+CONS*(mm+fr))});
+   leg('#lgcms',[[C1,'Vendido pelo produtor desde a colheita (safra 2026/27)'],[C2,'Exportado + consumido no Brasil desde julho']]);
+   bars(svg,{xs:lab,v:s2,col:C2,line:s1,lineC:C1,unit:'milhões de sacas',yfmt:v=>nf(v),xlab:x=>x,xevery:1,timeAxis:false,tipf:i=>`<b>${lab[i]}</b> (milhões de sacas, desde julho)<br>Vendido pelo produtor: ${nf(s1[i],1)}<br>Exportado + consumo: ${nf(s2[i],1)}<br>Diferença: ${nf(s1[i]-s2[i],1)}`});
+   const L=lab.length-1,g=s1[L]-s2[L];
+   $('#cmst').innerHTML=`Desde julho até ${lab[L]}, o produtor vendeu cerca de <b>${nf(s1[L],1)} milhões de sacas</b> da safra nova, e saíram do mercado (exportação + consumo) cerca de <b>${nf(s2[L],1)} milhões</b>. ${g<0?`Saiu ${nf(-g,1)} milhões a mais do que o produtor vendeu: exportadores e torrefadoras estão usando estoque próprio ou da safra velha. Quando esse estoque acabar, eles precisam comprar do produtor, o que favorece o diferencial.`:`O produtor vendeu ${nf(g,1)} milhões a mais do que saiu: o café está parado com exportadores e cooperativas, que não precisam correr atrás do produtor agora.`}`;}
+  $('#cmsn').innerHTML=`Conta: % vendido (Safras &amp; Mercado) × tamanho da safra. Safra 2026/27 = ${nf(CO.est,2)} milhões de sacas (${CO.estsrc}, a mesma base do %). Anos anteriores: produção do USDA (2025/26 = ${nf(c25,1)}; média 2021–25 = ${nf(c5,1)}), porque a estimativa da Safras de cada ano não é pública. A safra é do Brasil todo (arábica e conilon). Exportação: café verde do Comex Stat, mês cheio; consumo interno: USDA ÷ 12. "Vendido desde a colheita" desconta o que já estava vendido em junho. São aproximações: servem para comparar, não para contar saca por saca.`;};
+ watch('#cms1',draw);group('cms',v=>{cv=+v;draw()});})()}catch(e){console.error('comerc sacas',e)}
 /* ICE */
 (()=>{const IH=S.iceh,L=last(IH),O=S.iceo||{},od=Object.keys(O).sort(),oL=od.length?od[od.length-1]:null,dl=d=>d.split('-').reverse().join('/');
  const first=IH.find(r=>r[1]);
