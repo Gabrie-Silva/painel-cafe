@@ -2,7 +2,7 @@
 Cada fonte roda separada: se uma falhar, as outras seguem e o arquivo antigo fica.
 Uso: python scripts/fetch.py [fonte ...]   (sem argumento = todas)"""
 import os, re, sys, io, json, csv, zipfile, datetime as dt, statistics as st, time, traceback
-import urllib.request
+import urllib.request, urllib.parse
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 UA = {'User-Agent': 'Mozilla/5.0 (painel-cafe; atualizacao automatica)'}
 TODAY = dt.date.today()
@@ -611,10 +611,35 @@ def fetch_ipca():
         idx *= 1 + float(r['valor']) / 100; out[k] = round(idx, 4)
     if len(out) > 300: wr('ipca.json', json.dumps(out, separators=(',', ':')))
 
+# ---------- Cocatrel (Três Pontas): preço por classificação COC, API pública da página Mercado de Café ----------
+def fetch_cocatrel():
+    # Cocatrel (Três Pontas): preço por classe COC, sem ICMS, catação 10%. API pública do portal.
+    from concurrent.futures import ThreadPoolExecutor
+    C = json.loads(rd('cocatrel.json')) if os.path.exists('data/cocatrel.json') else {}
+    base = 'https://portal.cocatrel.com.br/api/v1/'
+    iso = lambda d: d[6:10] + '-' + d[3:5] + '-' + d[0:2]
+    H = {'Accept': 'application/json'}
+    L = json.loads(get(base + 'loadpagina/cafe/mercado', headers=H))
+    def put(dd, lst):
+        C[dd] = {c['Classificacao']: c['ValorCotacao'] for c in lst or [] if (c.get('ValorCotacao') or 0) >= 100}
+    put(L['DataCotacao'][:10], L.get('CotacaoCafe'))
+    miss = [x['DataCotacao'] for x in L.get('DatasCotacao', []) if iso(x['DataCotacao']) not in C]
+    def one(d):
+        try:
+            a = json.loads(get(base + 'cafe/mercado/dia?DataCotacao=' + urllib.parse.quote(d, safe=''), headers=H, tries=2))
+            return d, a.get('CotacaoCafe')
+        except Exception as ex:
+            LOG.append(f'cocatrel {d}: {ex}'); return d, None
+    with ThreadPoolExecutor(6) as ex:
+        for d, lst in ex.map(one, miss[:1600]):
+            if lst is not None: put(iso(d), lst)
+    if not C: raise RuntimeError('nenhuma cotação da Cocatrel')
+    wr('cocatrel.json', json.dumps(C, ensure_ascii=False, sort_keys=True, separators=(',', ':')))
+
 SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
            'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
-           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca}
+           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca, 'cocatrel': fetch_cocatrel}
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(SOURCES)

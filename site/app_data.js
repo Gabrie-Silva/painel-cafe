@@ -85,6 +85,7 @@ const yrLab=(ym,i,arr)=>ym.slice(4)==='01'&&+ym.slice(0,4)%2===0?ym.slice(0,4):'
 const last=a=>a[a.length-1];
 /* preço regional (Agrolink) e bolsa em R$/saca no mesmo dia */
 const REGP='Café Arábica Tipo 6 Duro Sc 60Kg';
+const COC=S.coc||{},COCK=Object.keys(COC).sort(),COCS=['COC 01','COC 02','COC 03','COC 04','COC 05','COC 06'];const cocL=(c='COC 01')=>{for(let i=COCK.length-1;i>=0;i--)if(COC[COCK[i]][c])return [COCK[i],COC[COCK[i]][c]];return null};
 const regSer=(city,prod=REGP)=>{const o=S.regp&&S.regp[city]&&S.regp[city][prod];return o?Object.keys(o).sort().map(d=>[d,o[d]]):[]};
 const regStale=a=>a.length>=8&&a.slice(-8).every(r=>r[1]===a[a.length-1][1]);
 const KCD=S.kcd||{},CEPD=S.cepd||{},KCDK=Object.keys(KCD).sort();
@@ -330,7 +331,8 @@ try{(()=>{if(!$('#segurar'))return;const MS=['jan','fev','mar','abr','mai','jun'
  const SMr=S.reg.r['Sul de Minas (média das cidades)'];let ci=SMr.length-1;while(ci>0&&!(SMr[ci]&&SMr[ci][3]))ci--;const CT=SMr[ci][3],CTY=S.reg.yrs[ci];
  $('#smc').value=Math.round(CT);
  const sel=$('#smm');for(let i=1;i<=N;i++)sel.insertAdjacentHTML('beforeend',`<option value="${i}" ${i===3?'selected':''}>${lab(i)} (${i} ${i>1?'meses':'mês'})</option>`);
- const P=()=>{const src=$('#sgp').value;return src==='var'&&vL?{p:VG[vL],d:vL,n:'Varginha'}:{p:CD[cL][0],d:cL,n:'Cepea'}};
+ const cc1=cocL();if(!cc1){const o=$('#sgp option[value=coc]');if(o)o.remove()}
+ const P=()=>{const src=$('#sgp').value;return src==='coc'&&cc1?{p:cc1[1],d:cc1[0],n:'Cocatrel COC 01'}:src==='var'&&vL?{p:VG[vL],d:vL,n:'Varginha'}:{p:CD[cL][0],d:cL,n:'Cepea'}};
  const par=()=>({j:(+$('#sgj').value||0)/100,a:+$('#sga').value||0,qb:(+$('#sgq').value||0)/100});
  const calc=m=>{const {p}=P(),{j,a,qb}=par(),f0=fAt(0),fm=fAt(m),H=hist(m).map(h=>h.r);
   const be=(p*Math.pow(1+j,m)+a*m)/(1-qb);
@@ -858,6 +860,27 @@ drawBX();group('bn',()=>drawBX());
  $('#rgb').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#rgb').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));md=+b.dataset.v;draw()});
  watch('#p3',draw);
  const n=Object.keys(VR).length;$('#p3n').innerHTML=`Fontes: Agrolink, praça de Varginha (MG), gravado todo dia útil desde 04/12/2026 (${n} dia${n>1?'s':''} até agora; o histórico cresce a cada dia). Cepea/Esalq, indicador diário. Bolsa: ICE, 1º vencimento, via Yahoo Finance. Dólar: o mesmo que o Cepea usa no dia.`;
+})();
+/* preço da Cocatrel */
+(()=>{if(!COCK.length){const e=$('#cocatrel');if(e)e.style.display='none';const a=document.querySelector('a[href="#cocatrel"]');if(a)a.remove();return}
+ let cls='COC 01',md=0,per=0;const pct=(a,v)=>{const b=a.filter(x=>x!=null);return b.length?b.filter(x=>x<=v).length/b.length*100:null};
+ const dl=d=>d.split('-').reverse().join('/'),L=COCK[COCK.length-1],P1=COCK[COCK.length-2];
+ const ser=c=>COCK.map(d=>COC[d][c]??null),cep=COCK.map(d=>CEPD[d]?CEPD[d][0]:null),ny=COCK.map(d=>nyRS(d));
+ $('#ccc').innerHTML='<b style="margin-right:8px">Classe:</b>'+COCS.map(c=>`<button class="seg" data-v="${c}" aria-pressed="${c===cls}">${c}</button>`).join('');
+ const kp=()=>{const o=COC[L],p=COC[P1]||{},n=nyRS(L),v=o[cls],dv=n&&v?(v/n-1)*100:null,H=COCK.map((d,i)=>COC[d][cls]&&ny[i]?(COC[d][cls]/ny[i]-1)*100:null),pc=dv==null?null:pct(H,dv),ci=(()=>{let i=cep.length-1;while(i>0&&cep[i]==null)i--;return i})(),cp=cep[ci],cv=COC[COCK[ci]][cls];
+  const dd=p[cls]?v-p[cls]:null,sg=x=>(x<0?'−':'+')+nf(Math.abs(x));
+  $('#cck').innerHTML=[[`${nf(v)} R$/sc`,`${cls} em ${dl(L)}${dd==null?'':dd===0?' · igual ao dia anterior':' · '+(dd>0?'▲ +':'▼ −')+nf(Math.abs(dd))+' R$ no dia'}`],dv!=null?[`${dv>0?'+':'−'}${nf(Math.abs(dv),1)}%`,`${cls} sobre a bolsa (${sg(v-n)} R$/sc) · percentil ${nf(pc)} dos dias desde ${COCK[0].slice(0,4)}`]:null,cp&&cv?[`${sg(cv-cp)} R$/sc`,`${cls} menos Cepea em ${dl(COCK[ci])} (Cepea: ${nf(cp)} R$/sc)`]:null].filter(Boolean).map(([a,t])=>`<div class="kpi"><b>${a}</b><span>${t}</span></div>`).join('');
+  $('#cca').innerHTML=`<b>Todas as classes em ${dl(L)}:</b> `+COCS.filter(c=>o[c]).map(c=>`${c} ${nf(o[c])}`).join(' · ')+' R$/sc';
+  $('#cct').innerHTML=dv==null?'':`<b>Leitura de hoje (${cls}):</b> a Cocatrel paga ${nf(v)} R$/sc; a bolsa de NY dá ${nf(n)} R$/sc (${nf(nyOn(L),1)} US¢/lb × 1,32276 × dólar de ${nf(fxOn(L),2)} R$, ${fxSrc(L)}). O preço está ${nf(Math.abs(v-n))} R$/sc (${nf(Math.abs(dv),1)}%) ${dv<0?'abaixo':'acima'} da bolsa. Comparado com todos os dias desde ${dl(COCK[0])}, esse diferencial está no <b>percentil ${nf(pc)}</b>: ${pc<=20?'bem mais fraco que o normal (o físico está barato contra a bolsa)':pc>=80?'bem mais forte que o normal (o físico está caro contra a bolsa)':pc<40?'um pouco mais fraco que o normal':pc>60?'um pouco mais forte que o normal':'perto do normal'}.${cp&&cv?` Contra o Cepea de ${dl(COCK[ci])} (${nf(cp)} R$/sc), a ${cls} do mesmo dia estava ${nf(Math.abs(cv-cp))} R$/sc ${cv<cp?'abaixo':'acima'}.`:''}`};
+ const draw=()=>{const n0=0,ds=COCK.slice(n0),cut=a=>a.slice(n0),v=cut(ser(cls)),c=cut(cep),b=cut(ny);let series,unit,yf=v=>nf(v);
+  if(md===0){series=[{v,c:C1,w:2.6},{v:c,c:C2},{v:b,c:CM,dash:1}];unit='R$ por saca de 60 kg';leg('#lgcc',[[C1,`Cocatrel ${cls}`],[C2,'Cepea (São Paulo)'],[CM,'Bolsa de NY em R$/saca',1]])}
+  else if(md===3){series=[{v:v.map((x,i)=>x!=null&&c[i]!=null?x-c[i]:null),c:C1,w:2.2}];unit='R$ por saca (Cocatrel − Cepea)';leg('#lgcc',[[C1,`${cls} − Cepea`]])}
+  else{const f=(a,i)=>a[i]==null||b[i]==null?null:md===1?a[i]-b[i]:(a[i]/b[i]-1)*100;series=[{v:ds.map((_,i)=>f(v,i)),c:C1,w:2.2},{v:ds.map((_,i)=>f(c,i)),c:C2}];unit=md===1?'R$ por saca (físico − bolsa)':'% sobre a bolsa';leg('#lgcc',[[C1,`${cls} − bolsa`],[C2,'Cepea − bolsa']])}
+  const tf=i=>{const d=ds[i];return `<b>${dl(d)}</b><br>${COCS.map(k=>COC[d][k]?(k===cls?`<b>${k}: ${nf(COC[d][k])} R$/sc</b>`:`${k}: ${nf(COC[d][k])} R$/sc`):'').filter(Boolean).join('<br>')}<br>Cepea: ${c[i]==null?'—':nf(c[i])+' R$/sc'}<br>Bolsa de NY: ${b[i]==null?'—':nf(b[i])+` R$/sc (${nf(nyOn(d),1)} US¢/lb × 1,32276 × dólar de ${nf(fxOn(d),2)} R$)`}${b[i]&&v[i]!=null?`<br>Diferencial ${cls}: ${nf(v[i]-b[i])} R$/sc (${nf((v[i]/b[i]-1)*100,1)}%)`:''}`};
+  chart($('#cc1 svg'),{xs:ds,series,unit,nomean:md===0,keep0:md>0,yfmt:yf,xlab:(d,i)=>i&&d.slice(5,7)!==ds[i-1].slice(5,7)&&(ds.length<300?true:['01','07'].includes(d.slice(5,7)))?MES[+d.slice(5,7)-1]+'/'+d.slice(2,4):'',xevery:1,tipf:tf})};
+ const grp=(id,fn)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);kp();draw()});
+ grp('#ccc',v=>cls=v);grp('#ccv',v=>md=+v);kp();watch('#cc1',draw);
+ $('#ccn').innerHTML=`Fonte: Cocatrel, portal do cooperado, mercado de café (portal.cocatrel.com.br), ${COCK.length} dias com preço de ${dl(COCK[0])} a ${dl(L)}; o painel busca o preço novo todo dia útil. Cepea/Esalq, indicador diário. Bolsa: ICE, 1º vencimento. Dólar: o mesmo que o Cepea usa no dia. O percentil compara o diferencial em % de hoje com todos os dias da série.`;
 })();
 /* decomposição do preço ao produtor */
 (()=>{const kc=Object.fromEntries(S.kc.map(r=>[r[0],r[1]]));
@@ -1456,7 +1479,7 @@ try{(()=>{const K=1.32276,$=s=>document.querySelector(s),num=id=>{const v=parseF
  const tot=(k,re)=>{const it=CI&&CI[k]&&CI[k].it.find(r=>re.test(r[0]));return it?it[2]:null},cv=k=>tot(k,/^CUSTO VARI/),ct=k=>tot(k,/^CUSTO TOTAL/);
  if($('#minhamg')){
   const tp=cv('Três Pontas-MG-2025');if(tp){$('#mgc').value=Math.round(tp);$('#mgcn').textContent=`Padrão: custo variável da Conab em Três Pontas (out/2025), ${nf(tp)} R$/sc. Troque pelo seu.`}
-  const p0=vL||cL;if(p0){$('#mgp').value=Math.round(p0[1]);$('#mgpn').textContent=`Padrão: ${vL?'Varginha (Agrolink)':'Cepea'} em ${dLab(p0[0])}`}
+  const c0=cocL(),p0=c0||vL||cL;if(p0){$('#mgp').value=Math.round(p0[1]);$('#mgpn').textContent=`Padrão: ${c0?'Cocatrel COC 01':vL?'Varginha (Agrolink)':'Cepea'} em ${dLab(p0[0])}. Troque pelo preço da sua classe.`}
   const SUL=RG.r['Sul de Minas (média das cidades)'];
   const run=()=>{const c=num('#mgc'),t=+$('#mgt').value,m=$('#mgm').value;$('#mgpl').style.display=m==='p'?'':'none';$('#mgml').style.display=m==='m'?'':'none';
    if(c==null||c<=0){$('#mgr').textContent='Preencha o seu custo';return}

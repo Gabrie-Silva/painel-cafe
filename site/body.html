@@ -212,7 +212,7 @@
 <li><b>O que costuma acontecer</b>: quanto o Cepea andou, nos anos desde 2000, saindo deste mês e indo até a data escolhida. Mostra a aposta de quem guarda sem travar.</li>
 </ol>
 <div class="fm" id="sgf">
-<label>Preço de hoje<select id="sgp"><option value="cep">Cepea</option><option value="var">Varginha</option></select></label>
+<label>Preço de hoje<select id="sgp"><option value="cep">Cepea</option><option value="var">Varginha</option><option value="coc">Cocatrel COC 01</option></select></label>
 <label>Juros ao mês, %<input id="sgj" type="number" step="0.1" value="1.0"><small>O que o dinheiro renderia, ou o juro da dívida que ele pagaria</small></label>
 <label>Armazém, R$/saca por mês<input id="sga" type="number" step="0.5" value="3"><small>Cobrado pela cooperativa ou armazém</small></label>
 <label>Quebra, % do café<input id="sgq" type="number" step="0.1" value="0.5"><small>Perda de peso e qualidade no período</small></label>
@@ -239,7 +239,7 @@
 <p class="note">Usa os juros, armazém e quebra preenchidos acima. "Ano ruim" e "ano bom" usam a <b>variação percentual</b> do Cepea (não o preço em reais) desde 2000, saindo do mesmo mês e no mesmo prazo: ano ruim é o 20º percentil (só 2 em cada 10 anos foram piores), ano bom é o 80º (só 2 em cada 10 foram melhores), e ano comum é a mediana. Essa variação é aplicada ao preço de hoje. Para não favorecer quem guarda, a inflação de cada época é tirada e no lugar entra a inflação atual (IPCA dos últimos 12 meses). O preço travado assume que o diferencial da sua região fica igual ao de hoje; na prática ele também varia (veja a seção de diferencial por região). Não é recomendação de venda.</p>
 </div></section>
 </div>
-<div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e diferencial</a><a href="#carobarato">Caro ou barato</a><a href="#regiao">Preço na região</a><a href="#regsem">Diferencial por região</a><a href="#parid">Paridade até hoje</a><a href="#decomp">O que moveu o preço</a><a href="#sazon">O que costuma acontecer no mês</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Preço por data de entrega</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Apostas dos fundos</a></div>
+<div class="grp" id="g-bolsa" data-grp="bolsa" hidden><div class="subnav"><b>Preços e bolsa:</b><a href="#precos">Preços e diferencial</a><a href="#carobarato">Caro ou barato</a><a href="#cocatrel">Preço da Cocatrel</a><a href="#regiao">Preço na região</a><a href="#regsem">Diferencial por região</a><a href="#parid">Paridade até hoje</a><a href="#decomp">O que moveu o preço</a><a href="#sazon">O que costuma acontecer no mês</a><a href="#diferencial">Arábica x robusta</a><a href="#oic">Grupos da OIC</a><a href="#curva">Preço por data de entrega</a><a href="#estoques">Estoque certificado</a><a href="#fundos">Apostas dos fundos</a></div>
 <section class="band" id="precos" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Preços: físico no Brasil e bolsa internacional</h2>
 <p class="lede"><b>O que é:</b> o <b>indicador Cepea/Esalq do arábica</b> é o preço médio pago pela saca de 60 kg do arábica tipo 6, bebida dura, posto na cidade de São Paulo. É a principal referência do mercado físico brasileiro. O <b>indicador do robusta/conilon</b> é o tipo 6, peneira 13 acima, posto no Espírito Santo. Os preços internacionais são as médias mensais do FMI: "outros suaves" (arábica lavado da América Central e Colômbia, que acompanha a bolsa de Nova York, ICE contrato C) e robusta (que acompanha a bolsa de Londres). O câmbio é a média mensal do real por dólar. O <b>diferencial</b> é a diferença entre o preço do físico no Brasil (Cepea, convertido para US¢ por libra-peso) e o contrato futuro de Nova York (ICE, primeiro vencimento). Diferencial negativo significa que o café brasileiro vale menos que a bolsa (normal, porque o contrato C é de arábica lavado entregue nos EUA); diferencial menos negativo ou positivo indica físico forte no Brasil, produtor segurando café ou demanda firme. Para comparar épocas, use o <b>diferencial em % de NY</b>: em centavos o desconto cresce quando a bolsa sobe, mesmo sem mudança real; em % a média desde 2000 é de cerca de −20%.</p>
@@ -254,6 +254,18 @@
 <div id="cbk"></div>
 <div class="legend" id="lgcb"></div><div class="fig chart" id="cb1" style="height:340px"><svg></svg></div>
 <p class="note">Fontes: NY 1º vencimento, média mensal (ICE via Yahoo Finance); inflação: CPI dos EUA (FRED, CPIAUCSL), média do ano. Tendência: reta no logaritmo do preço real dos últimos 240 meses.</p>
+</div></section>
+<section class="band" id="cocatrel"><div class="wrap">
+<h2>Preço da Cocatrel (Três Pontas), dia a dia</h2>
+<p class="lede"><b>O que é:</b> o preço que a Cocatrel publica para o cooperado em cada dia, por classe de bebida: <b>COC 01</b> é a melhor bebida da tabela e a nota vai piorando até a COC 16 (aqui ficam da COC 01 à COC 06). Preço sem ICMS, com catação de 10%. Em cima dele a cooperativa aplica ágio ou deságio: catação (± 6 R$/sc por ponto), peneira (+10 a −10), seca acima de 12,5% (−20) e safra velha (−20). O histórico começa em mai/2021.</p>
+<div class="kpis" id="cck"></div>
+<p class="lede" id="cca" style="max-width:none"></p>
+<div class="ctl" role="group" aria-label="Classe" id="ccc"></div>
+<div class="ctl" role="group" aria-label="Vista" id="ccv"><button class="seg" data-v="0" aria-pressed="true">Preço, R$/saca</button><button class="seg" data-v="1" aria-pressed="false">Diferencial sobre a bolsa, R$/saca</button><button class="seg" data-v="2" aria-pressed="false">Diferencial sobre a bolsa, %</button><button class="seg" data-v="3" aria-pressed="false">Cocatrel − Cepea, R$/saca</button></div>
+<div class="legend" id="lgcc"></div>
+<div class="fig chart" id="cc1" style="height:320px"><svg></svg></div>
+<p class="lede" id="cct" style="max-width:none"></p>
+<p class="note" id="ccn"></p>
 </div></section>
 <section class="band" id="regiao"><div class="wrap">
 <h2>Preço na região, dia a dia: Varginha x Cepea x bolsa</h2>

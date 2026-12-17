@@ -97,11 +97,12 @@ D['clima']=json.load(open('data/clima.json'))
 D['analog']=json.load(open('data/analog.json'))
 D['news']=json.load(open('data/news.json'))
 import os as _os
-for _k,_f in (('regp','regional.json'),('kcd','kc_d.json'),('cepd','cepea_d.json'),('cepr','cepea_rd.json'),('iceo','ice_orig.json'),('fala','fala.json'),('casas','casas.json'),('cdest','comex_dest.json'),('anp','anp.json'),('revs','revisoes.json'),('evts','eventos.json'),('solo','solo.json'),('frete','frete.json'),('ensostr','ensostr.json')):
+for _k,_f in (('regp','regional.json'),('kcd','kc_d.json'),('cepd','cepea_d.json'),('cepr','cepea_rd.json'),('iceo','ice_orig.json'),('fala','fala.json'),('casas','casas.json'),('cdest','comex_dest.json'),('anp','anp.json'),('revs','revisoes.json'),('evts','eventos.json'),('solo','solo.json'),('frete','frete.json'),('ensostr','ensostr.json'),('coc','cocatrel.json')):
     _p='data/'+_f
     if _os.path.exists(_p):
         D[_k]=json.load(open(_p))
         if _k in('kcd','cepd','cepr'): D[_k]={d:v for d,v in D[_k].items() if d>='2010-01-01'}
+        if _k=='coc': D[_k]={d:o2 for d,o in D[_k].items() if (o2:={c:v for c,v in o.items() if c in('COC 01','COC 02','COC 03','COC 04','COC 05','COC 06') and v>=100})}
 
 # sazonalidade: variação média de cada mês contra o mês anterior (médias mensais diárias)
 def _seas():
