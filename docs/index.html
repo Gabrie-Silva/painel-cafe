@@ -148,6 +148,7 @@ ul.src a{color:var(--ink)}
 <section class="band" id="hojefat" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>O que puxou a bolsa no período</h2>
 <p class="lede">Cada cartão mostra um fato do período, para que lado ele costuma empurrar o preço e quando o dado foi atualizado. A bolsa reage a tudo ao mesmo tempo, então esta é a explicação mais provável, não uma medida exata. <b>Selo laranja</b> = dado mais velho do que deveria; <b>selo vermelho</b> = muito atrasado, olhe com cuidado.</p>
+<div id="hatr"></div>
 <div class="fcs" id="hfc"></div>
 <div id="hcontra" class="lede" style="max-width:none" hidden></div>
 <h3 style="margin-top:26px">E daqui para frente?</h3>
@@ -2360,6 +2361,31 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
  const tog=(id,fn)=>document.querySelectorAll(id+' [data-v]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(id+' [data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)}));
  // custo variável do Sul de Minas (Conab) para a margem de hoje
  const SM=S.reg.r['Sul de Minas (média das cidades)'];let cvI=SM.length-1;while(cvI>0&&!(SM[cvI]&&SM[cvI][2]))cvI--;const CV=SM[cvI][2],CT=SM[cvI][3],CVY=S.reg.yrs[cvI];
+
+ /* conta da bolsa: quanto conilon (robusta), estoque certificado e fundos explicam da variação de NY.
+    Regressão (mínimos quadrados) feita aqui mesmo com os dados do painel: mensal desde 2016 e semanal desde 2025. */
+ const ATR=(()=>{try{
+  const ols=(X,Y)=>{const k=X[0].length+1,A=X.map(r=>[...r,1]),M=Array.from({length:k},()=>Array(k+1).fill(0));
+   A.forEach((r,i)=>{for(let a=0;a<k;a++){for(let b=0;b<k;b++)M[a][b]+=r[a]*r[b];M[a][k]+=r[a]*Y[i]}});
+   for(let c=0;c<k;c++){let p=c;for(let r=c+1;r<k;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];for(let r=0;r<k;r++){if(r===c)continue;const f=M[r][c]/M[c][c];for(let j=c;j<=k;j++)M[r][j]-=f*M[c][j]}}
+   const b=M.map((r,i)=>r[k]/r[i]),pr=A.map(r=>r.reduce((t,v,j)=>t+v*b[j],0)),my=Y.reduce((a,c)=>a+c,0)/Y.length;
+   const r2=1-Y.reduce((t,y,i)=>t+(y-pr[i])**2,0)/Y.reduce((t,y)=>t+(y-my)**2,0),hs=Y.map((y,i)=>Math.sign(y)===Math.sign(pr[i])?1:0),h12=hs.slice(-12);return {b,r2,n:Y.length,hit:hs.reduce((a,c)=>a+c,0)/hs.length*100,hit12:h12.reduce((a,c)=>a+c,0)/h12.length*100}};
+  const pc=(a,b)=>(b/a-1)*100;
+  // mensal
+  const KM=Object.fromEntries(S.kc.map(r=>[r[0],r[1]])),CM=Object.fromEntries(S.cep.map(r=>[r[0],r])),IM=Object.fromEntries(S.iceh.map(r=>[r[0],r[1]])),FM=Object.fromEntries(S.cot.map(r=>[r[0],r[2]-r[3]]));
+  const ms=Object.keys(KM).filter(m=>CM[m]&&IM[m]&&FM[m]!=null).sort(),Xm=[],Ym=[];
+  ms.forEach((m,i)=>{if(!i)return;const a=CM[ms[i-1]],b=CM[m];if(!(a[2]&&b[2]&&a[3]&&b[3]))return;const ra=a[2]/(a[1]/a[3]),rb=b[2]/(b[1]/b[3]);Ym.push(pc(KM[ms[i-1]],KM[m]));Xm.push([pc(ra,rb),pc(IM[ms[i-1]],IM[m]),FM[m]-FM[ms[i-1]]])});
+  const mo=ols(Xm,Ym);mo.ini=ms[0];
+  // semanal (fundos semanais desde 2025)
+  const W=S.cotw||[],ks=Object.keys(S.kcd).sort(),rk=Object.keys(S.cepr).sort(),ik=Object.keys(S.iceo).sort();
+  const at=(keys,obj,d)=>{let v=null;for(const k of keys){if(k>d)break;v=obj[k]}return v};
+  const itot=d=>{const o=at(ik,S.iceo,d);return o?Object.values(o).reduce((a,b)=>a+b,0):null};
+  const Xw=[],Yw=[];for(let i=1;i<W.length;i++){const a=W[i-1][0],b=W[i][0],ka=at(ks,S.kcd,a),kb=at(ks,S.kcd,b),ra=at(rk,S.cepr,a),rb=at(rk,S.cepr,b),ia=itot(a),ib=itot(b);if(!(ka&&kb&&ra&&rb&&ia&&ib))continue;Yw.push(pc(ka,kb));Xw.push([pc(ra[1],rb[1]),pc(ia,ib),(W[i][1]-W[i][2])-(W[i-1][1]-W[i-1][2])])}
+  const wk=Xw.length>30?ols(Xw,Yw):mo;wk.ini=W.length?W[0][0]:mo.ini;
+  const cotAt=d=>{const r=W.filter(x=>x[0]<=d).pop();if(r)return [r[1]-r[2],r[0]];const m=S.cot.filter(x=>x[0]<=d.slice(0,4)+d.slice(5,7)).pop();return m?[m[2]-m[3],m[0]]:[null,null]};
+  const x=(s,e)=>{const ra=at(rk,S.cepr,s),rb=at(rk,S.cepr,e),ia=itot(s),ib=itot(e),fa=cotAt(s),fb=cotAt(e);return [ra&&rb?pc(ra[1],rb[1]):0,ia&&ib?pc(ia,ib):0,fa[0]!=null&&fb[0]!=null?fb[0]-fa[0]:0]};
+  return {mo,wk,x}}catch(err){console.warn(err);return null}})();
+ window.ATR=ATR;
  function render(){
   const arr=SRC==='coc'?days.filter(d=>CC(d)):SRC==='var'?days.filter(d=>VG[d]):days;if(arr.length<2){$('#hfr').textContent='Sem dados suficientes de Varginha ainda.';return}
   const e=last(arr),s=back(arr,e,PER),a=pt(s,SRC),z=pt(e,SRC);
@@ -2392,6 +2418,7 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
  function facts(s,e,R){
   const F=[];const add=(k,t,dado,push,txt,fr)=>F.push({k,t,dado,push,txt,fr:FRESH(fr).html});
   const span=Math.max(1,Math.round((new Date(e)-new Date(s))/864e5));
+  const MD=ATR?(PER>=90?ATR.mo:ATR.wk):null,XV=ATR?ATR.x(s,e):[0,0,0],CT=MD?{conilon:MD.b[0]*XV[0],ice:MD.b[1]*XV[1],cot:MD.b[2]*XV[2]}:null;
   // estoque certificado (diário quando houver)
   {const O=S.iceo,ks=Object.keys(O).sort(),tot=k=>Object.values(O[k]).reduce((x,y)=>x+y,0),kz=last(ks);
    const t0=new Date(kz+'T12:00:00');t0.setDate(t0.getDate()-Math.max(span,PER===1?1:span));const k0=ks.filter(k=>k<=t0.toISOString().slice(0,10)).pop()||ks[ks.length-2];
@@ -2441,6 +2468,16 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
   {const t0=new Date(e+'T12:00:00');t0.setDate(t0.getDate()-Math.max(14,span));const k0=t0.toISOString().slice(0,10),N=S.news.items.filter(n=>n[0]>=k0).slice(0,4);
    add('news','Notícias da região',N.length?N.map(n=>`<a href="${n[3]}" target="_blank" rel="noopener">${esc(n[2])}</a> <small>(${br(n[0])})</small>`).join('<br>'):'Nenhuma notícia nova lançada.',0,'As notícias são escolhidas à mão; não entram na conta.','news')}
   const PU={1:['▲ puxa para cima','up'],[-1]:['▼ puxa para baixo','dn'],0:['■ neutro','fl']};
+  // cartões medidos: sinal e tamanho vêm da conta, não de regra
+  const ny0=R.a.ny/1.32276;let expl=0;
+  if(CT)F.forEach(f=>{if(!(f.k in CT))return;const c=CT[f.k];expl+=c;f.push=Math.abs(c)<0.1?0:Math.sign(c);f.ctb=c;f.txt+=` <b>Na conta: ${pf(c,1)}% na bolsa (${pf(c/100*ny0,1)} US¢/lb).</b>`});
+  F.forEach(f=>{if(f.k==='cepea'){f.push=0;f.txt+=' <b>Não entra na conta da bolsa</b>: medido mês a mês desde 2016, o dólar sozinho quase não explica NY; ele mexe no preço em reais (barra "Dólar" acima).'}
+   else if(!(f.k in (CT||{}))&&f.k!=='news')f.txt+=' <span class="note">Não entra na conta: sem série diária suficiente para medir.</span>'});
+  const res=R.kny-expl;window.__atr={expl,res};
+  {const el=$('#hatr');if(el&&CT){const rows=[['Fundos (COT)',CT.cot],['Conilon/robusta',CT.conilon],['Estoque certificado',CT.ice],['Não explicado pelos dados',res]],mx=Math.max(...rows.map(r=>Math.abs(r[1])),Math.abs(R.kny))*1.1||1;
+   const bar=(l,v,c,b)=>`<div class="r"><span>${b?'<b>'+l+'</b>':l}</span><div class="bar"><span class="z" style="left:50%"></span><i style="left:${50+Math.min(0,v)/mx*50}%;width:${Math.max(.4,Math.abs(v)/mx*50)}%;background:${c}"></i></div><b class="n">${pf(v,1)}%</b></div>`;
+   const sh=Math.abs(R.kny)>0.05?Math.max(0,Math.min(100,(1-Math.abs(res)/Math.abs(R.kny))*100)):null;
+   el.innerHTML=`<h3 style="margin-top:6px">Quanto os fatos explicam da bolsa ${R.PL}</h3><p class="note" style="margin-top:0">NY ${pf(R.kny,1)}% ${R.PL}. Cada barra é quanto o fato mexeu na bolsa pela conta do painel; a última é o que sobra sem explicação nos dados.</p><div class="wf">`+rows.map((r,i)=>bar(r[0],r[1],i===3?'var(--mute)':r[1]>=0?'#1a7f37':'#b0281a',i===3)).join('')+bar('Bolsa de NY',R.kny,'var(--ink)',1)+`</div><p class="note">Conta: variação de cada fato × o peso medido no histórico (mínimos quadrados, ${PER>=90?`mês a mês desde ${ymLab(MD.ini)}, ${MD.n} meses`:`semana a semana desde ${brY(MD.ini)}, ${MD.n} semanas`}). Pesos: conilon em dólar ${nf(MD.b[0],2)} (1% no conilon ≈ ${pf(MD.b[0],2)}% em NY), estoque ${nf(MD.b[1],3)}, fundos ${nf(MD.b[2],2)}% por mil lotes. Juntos, esses três fatos explicam ${nf(MD.r2*100,0)}% da variação de NY ${PER>=90?'de um mês para outro':'de uma semana para outra'} no histórico${MD.hit!=null?`, e acertam a direção em ${nf(MD.hit,0)}% ${PER>=90?'dos meses':'das semanas'} (${nf(MD.hit12,0)}% ${PER>=90?'nos últimos 12 meses':'nas últimas 12 semanas'})`:''}. ${Math.sign(expl)!==Math.sign(R.kny)&&Math.abs(expl)>0.1?`<b>Neste período os fatos medidos apontavam para ${expl<0?'baixo':'cima'} (${pf(expl,1)}%) e a bolsa foi para o outro lado</b>: a diferença está em "não explicado" e é discutida abaixo.`:sh!=null?`Neste período explicaram ${nf(sh,0)}% do movimento.`:''} Os outros cartões (safra, chuva, curva, exportação) não têm série diária para entrar na conta.</p>`}}
   const PM=v=>v>0?'<b class="pm up" title="puxa o preço para cima">(+)</b> ':v<0?'<b class="pm dn" title="puxa o preço para baixo">(−)</b> ':'<b class="pm fl" title="neutro">(=)</b> ';window.PM=PM;
   $('#hfc').innerHTML=F.map(f=>`<div class="fc"><div class="t"><b>${f.t}</b><span class="sg ${PU[f.push][1]}">${PU[f.push][0]}</span></div><div class="d" style="font-size:15px">${f.dado}</div><p>${PM(f.push)}${f.txt}</p><div>${f.fr}</div></div>`).join('');
   // frase do dia
@@ -2450,7 +2487,10 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
   $('#hfr').innerHTML=`<b>O café ${R.tot>0?'subiu':R.tot<0?'caiu':'ficou parado'} ${nf(ab(R.tot))} R$ por saca ${R.PL}</b> ${R.PN==='Varginha'?'em':'no'} ${R.PN} (${pf(R.tot/R.a.p*100)}%). O que mais mexeu foi <b>${big[0]}</b> (${pf(big[1],0)} R$/sc). ${dir?`Na bolsa, que ${dir>0?'subiu':'caiu'} ${nf(ab(R.kny),1)}%, ${same.length?`os fatos que empurraram para ${dir>0?'cima':'baixo'} foram: ${lst(same)}`:'nenhum dos fatos acompanhados explica bem o movimento (pode ser fundo ou notícia de fora)'}${contra.length?`; seguraram o outro lado: ${lst(contra)}`:''}.`:'A bolsa ficou praticamente parada.'}`;
   // por que a bolsa foi contra os fatos do período
   {const el=$('#hcontra');if(el){const nS=F.filter(f=>f.push===dir&&dir!==0&&f.k!=='news').length,nC=F.filter(f=>f.push===-dir&&dir!==0&&f.k!=='news').length;
-   if(!dir||nC<=nS){el.innerHTML='';el.hidden=true}else{el.hidden=false;const why=[];const up=dir>0;
+   const RS=window.__atr?window.__atr.res:null,big=RS!=null?Math.abs(RS)>=Math.max(0.5,Math.abs(R.kny)*0.5):(dir&&nC>nS);
+   if(!big){el.innerHTML='';el.hidden=true}else{el.hidden=false;const why=[];const up=RS!=null?RS>0:dir>0;
+    {const Q=S.cep.filter(r=>r[2]).map(r=>[r[0],r[1]/r[2]]),q=last(Q),pq=Q.filter(x=>x[1]<q[1]).length/Q.length*100,q3=Q[Q.length-4];
+     if(up?pq>=75:pq<=25)why.push([up?1:-1,`<b>O arábica descolou do conilon.</b> A saca de arábica vale ${nf(q[1],2)} sacas de conilon (Cepea, ${ymLab(q[0])}); eram ${nf(q3[1],2)} em ${ymLab(q3[0])}. ${up?`Está acima de ${nf(pq,0)}%`:`Está abaixo de ${nf(100-pq,0)}%`} dos meses desde ${Q[0][0].slice(0,4)}. Na conta, o conilon ${up?'caindo puxa NY para baixo':'subindo puxa NY para cima'}; desta vez o mercado separou os dois cafés: o problema (ou a folga) é específico do arábica.`])}
     const NX=window.__nxs;if(NX&&(up?NX.d<-3:NX.d>3))why.push([up?1:-1,`<b>A safra que vem.</b> ${NX.a[1]} (${br(NX.a[0])}) estima ${nf(NX.a[4],1)} mi sacas de arábica em ${NX.a[2]}, ${pf(NX.d,0)}% contra ${nf(NX.b[4],1)} mi de ${NX.b[2]} (${NX.b[1]}). Os cartões medem o que aconteceu no período; a bolsa negocia a safra seguinte, e ela é menor.`]);
     {const H=S.iceh.map(r=>r[1]),v=last(H),pc=H.filter(x=>x<v).length/H.length*100;if(up&&pc<25)why.push([1,`<b>O estoque certificado subiu, mas continua baixo.</b> ${nf(v/1000,0)} mil sacas: menor que em ${nf(100-pc,0)}% dos meses desde ${S.iceh[0][0].slice(0,4)}. A entrada de café alivia, mas ainda não tira o aperto.`])}
     {const c=S.spr.curve,sp=c[0][2]-c[1][2];if(up&&sp>0)why.push([1,`<b>O café para agora ainda vale mais que o de depois.</b> ${(window.codMes||(x=>x))(c[0][0])} está ${nf(sp,1)} US¢/lb acima de ${(window.codMes||(x=>x))(c[1][0])}: sinal de que falta café disponível hoje.`])}
@@ -2459,7 +2499,7 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
     {const t0=new Date(e+'T12:00:00');t0.setDate(t0.getDate()-14);const k0=t0.toISOString().slice(0,10),re=up?/chuva|florada|perda|quebra|preju|reduz|seca|recompra|sobe|alta/i:/recorde|aumento|cai|queda|baixa|press/i;
      const N=S.news.items.filter(n=>n[0]>=k0&&re.test(n[2])).slice(0,3);if(N.length)why.push([up?1:-1,`<b>Notícias do período.</b> ${N.map(n=>`<a href="${n[3]}" target="_blank" rel="noopener">${esc(n[2])}</a> (${br(n[0])})`).join('; ')}.`])}
     {const W=S.cot;if(W&&W.length>10){const nz=S.cotw&&S.cotw.length?last(S.cotw)[1]-last(S.cotw)[2]:last(W)[2]-last(W)[3],hs=W.map(r=>r[2]-r[3]).filter(x=>isFinite(x)),pc=hs.filter(x=>x<nz).length/hs.length*100;if(up&&pc<30)why.push([1,`<b>Os fundos estão com pouca aposta na alta.</b> Posição líquida de ${pf(nz,1)} mil lotes, menor que em ${nf(100-pc,0)}% dos meses desde ${W[0][0].slice(0,4)}. Com pouca gente apostando na alta, qualquer recompra empurra o preço.`])}}
-    el.innerHTML=`<h3 style="margin-top:22px">Por que a bolsa ${up?'subiu':'caiu'} se a maioria dos fatos ${up?'puxava para baixo':'puxava para cima'}?</h3><p>Na bolsa, ${up?'+':'−'}${nf(ab(R.kny),1)}% ${R.PL}, com ${nC} fatos contra e ${nS} a favor. O que os dados mostram de ${up?'alta':'baixa'} fora dos cartões:</p>`+(why.length?'<ul>'+why.map(w=>`<li>${PM(w[0])}${w[1]}</li>`).join('')+'</ul>':'<p>Nenhum dado acompanhado explica o movimento. Pode ser notícia de fora do painel ou ajuste de posição antes de vencimento.</p>')+'<p class="note">Os cartões contam o que mudou no período; a bolsa já põe no preço o que espera para a frente. Por isso é comum o preço andar contra a maioria dos cartões por alguns dias.</p>'}}}
+    el.innerHTML=`<h3 style="margin-top:22px">O que pode explicar os ${RS!=null?pf(RS,1)+'%':''} que a conta não explica</h3><p>A bolsa foi ${pf(R.kny,1)}% ${R.PL}; pela conta dos fatos medidos teria ido ${pf(R.kny-(RS||0),1)}%. O que os dados mostram de ${up?'alta':'baixa'} fora da conta:</p>`+(why.length?'<ul>'+why.map(w=>`<li>${PM(w[0])}${w[1]}</li>`).join('')+'</ul>':'<p>Nenhum dado acompanhado explica o movimento. Pode ser notícia de fora do painel ou ajuste de posição antes de vencimento.</p>')+'<p class="note">Os cartões contam o que mudou no período; a bolsa já põe no preço o que espera para a frente. Por isso é comum o preço andar contra a maioria dos cartões por alguns dias.</p>'}}}
   // e daqui para frente
   $('#hfut').innerHTML=`<p>Explicar o que já aconteceu não é prever. Pelo teste do painel (2001 a 2026): <b>estoque certificado</b> subindo ou caindo costuma continuar puxando por semanas; <b>fundos</b> ampliam o movimento, mas viram rápido; <b>chuva já observada</b> quase sempre já está no preço quando sai o dado; <b>revisão de safra</b> é o fato que mais muda a direção ao longo do ano. Para onde a casa acha que o preço vai até março e até a colheita, veja o <a href="#vies">Viés de Preço da Casa</a>. Para o mês, veja o que <a href="#sazon">costuma acontecer em ${MES[new Date(e+'T12:00:00').getMonth()]}</a>.</p>`;
  }
