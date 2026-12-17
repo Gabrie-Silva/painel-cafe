@@ -1839,7 +1839,7 @@ drawBX();group('bn',()=>drawBX());
  const ds=COCK.filter(d=>COC[d]['COC 01']&&nyR(d)),c=d=>COC[d]['COC 01'];
  const pr=[];for(let i=1;i<ds.length;i++){const a=ds[i-1],b=ds[i];pr.push({a,b,x:nyR(b)/nyR(a)-1,y:c(b)/c(a)-1})}
  const fit=pr.slice(-500);const B=fit.reduce((t,o)=>t+o.x*o.y,0)/fit.reduce((t,o)=>t+o.x*o.x,0);
- const bt=pr.map(o=>{const e=r5(c(o.a)*(1+B*o.x));return {...o,e,r:c(o.b),err:e-c(o.b)}}),ae=bt.map(o=>Math.abs(o.err)).sort((a,b)=>a-b);
+ const bt=pr.map((o,i)=>{if(i<120)return null;const w=pr.slice(Math.max(0,i-250),i),Bi=w.reduce((t,q)=>t+q.x*q.y,0)/w.reduce((t,q)=>t+q.x*q.x,0),e=r5(c(o.a)*(1+Bi*o.x));return {...o,e,r:c(o.b),err:e-c(o.b)}}).filter(Boolean),ae=bt.map(o=>Math.abs(o.err)).sort((a,b)=>a-b),ex=ae.filter(v=>v===0).length/ae.length*100;
  const mae=ae.reduce((a,b)=>a+b,0)/ae.length,w10=ae.filter(v=>v<=10).length/ae.length*100,w20=ae.filter(v=>v<=20).length/ae.length*100;
  const L=ds[ds.length-1],kL=KCD[L],fL=fxOn(L),D=d=>c(d)/nyR(d)-1;
  const kk=KCDK[KCDK.length-1],fk=fxOn(kk);
@@ -1870,9 +1870,9 @@ drawBX();group('bn',()=>drawBX());
  </ol>`;
  // acerto
  const last=bt.slice(-10).reverse();
- $('#cet').innerHTML=`<p class="lede" style="max-width:none">Refazendo a conta para cada dia desde ${dl(ds[0])} com a bolsa e o dólar do fechamento, o erro médio foi de <b>${nf(mae,1)} R$/sc</b> na COC 01. Errou 10 R$ ou menos em <b>${nf(w10)}%</b> dos dias e 20 R$ ou menos em <b>${nf(w20)}%</b>. Para comparar: só repetir o preço do dia anterior erra em média ${nf(pr.reduce((t,o)=>t+Math.abs(c(o.b)-c(o.a)),0)/pr.length,1)} R$/sc.</p>
+ $('#cet').innerHTML=`<p class="lede" style="max-width:none">Refazendo a conta para cada dia desde ${dl(bt[0].b)}, cada dia só com o que se sabia antes dele (o repasse medido no ano anterior), com a bolsa e o dólar do fechamento: o erro médio foi de <b>${nf(mae,1)} R$/sc</b> na COC 01. <b>Acerta o preço exato em só ${nf(ex)}% dos dias</b>, erra 10 R$ ou menos em <b>${nf(w10)}%</b> e 20 R$ ou menos em <b>${nf(w20)}%</b>. Não existe uma regra que acerte todo dia: testamos diferencial fixo em %, fixo em R$, repasse em % e em R$, bolsa e dólar separados, dólar de outra fonte e um limite abaixo do qual o preço não mexe. O repasse parcial foi o melhor; em % ou em R$ dá o mesmo erro. Para comparar: só repetir o preço do dia anterior erra em média ${nf(pr.reduce((t,o)=>t+Math.abs(c(o.b)-c(o.a)),0)/pr.length,1)} R$/sc.</p>
  <div class="scroll"><table><thead><tr><th>Dia</th><th class="n">Bolsa, US¢/lb</th><th class="n">Dólar, R$</th><th class="n">Estimativa COC 01</th><th class="n">Preço real</th><th class="n">Erro, R$/sc</th></tr></thead><tbody>${last.map(o=>`<tr><td>${dl(o.b)}</td><td class="n">${nf(KCD[o.b],1)}</td><td class="n">${nf(fxOn(o.b),3)}</td><td class="n">${nf(o.e)}</td><td class="n"><b>${nf(o.r)}</b></td><td class="n">${o.err===0?'0':(o.err>0?'+':'−')+nf(Math.abs(o.err))}</td></tr>`).join('')}</tbody></table></div>`;
- $('#cen').innerHTML=`Fontes: Cocatrel (preço do dia por classe, sem ICMS, catação 10%), ICE via Yahoo Finance (1º vencimento, fechamento), dólar usado pelo Cepea no dia. O repasse de ${nf(B*100)}% é medido nas últimas ${fit.length} variações diárias da COC 01 (cada classe usa a mesma regra). A Cocatrel pega a bolsa e o dólar na hora em que fecha o preço dela, que não é exatamente o fechamento que usamos: parte do erro vem daí. É uma estimativa, não o preço oficial.`;
+ $('#cen').innerHTML=`Fontes: Cocatrel (preço do dia por classe, sem ICMS, catação 10%), ICE via Yahoo Finance (1º vencimento, fechamento), dólar usado pelo Cepea no dia. O repasse de ${nf(B*100)}% da estimativa de hoje é medido nas últimas ${fit.length} variações diárias da COC 01 (cada classe usa a mesma regra). Ele ficou entre 69% e 74% em todos os anos desde 2021. A Cocatrel pega a bolsa e o dólar na hora em que fecha o preço dela, que não é exatamente o fechamento que usamos: parte do erro vem daí. É uma estimativa, não o preço oficial.`;
 })();
 /* decomposição do preço ao produtor */
 (()=>{const kc=Object.fromEntries(S.kc.map(r=>[r[0],r[1]]));
