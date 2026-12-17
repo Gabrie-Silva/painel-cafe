@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install xlrd==2.0.1 openpyxl==3.1.5
+      - run: pip install xlrd==2.0.1 openpyxl==3.1.5 pypdf==5.4.0
       - name: Baixar dados
         run: python -u scripts/fetch.py ${{ inputs.fontes }}
       - name: Montar o site

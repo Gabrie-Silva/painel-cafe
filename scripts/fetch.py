@@ -690,24 +690,124 @@ def fetch_enso():
     wr('ensostr.json', json.dumps(E, ensure_ascii=False, separators=(',', ':')))
     LOG.append(f'ENSO {mlab}: {rows[0]} ... força {rows2[0]}')
 
-# ---------- sonda temporária: guarda os arquivos brutos para montar os leitores ----------
-def fetch_probe():
-    os.makedirs('data/_probe', exist_ok=True)
+# ---------- Conab: séries históricas de café (planilhas oficiais, mudam a cada levantamento) ----------
+def conab_parse(btot, barab):
+    import xlrd
+    def sheet(b, name):
+        wb = xlrd.open_workbook(file_contents=b)
+        sh = next(s for s in wb.sheets() if s.name.strip().lower().startswith(name))
+        hdr = next(r for r in range(sh.nrows) if str(sh.cell_value(r, 1)).startswith('2001'))
+        yrs = [int(str(v)[:4]) for v in sh.row_values(hdr)[1:] if str(v).strip()]
+        rows = {}
+        for r in range(hdr + 1, sh.nrows):
+            k = str(sh.cell_value(r, 0)).strip()
+            if k and k not in rows: rows[k] = sh.row_values(r)[1:1 + len(yrs)]
+        return yrs, rows
+    def line(rows, start):
+        k = next(k for k in rows if k.upper().startswith(start.upper()))
+        return rows[k]
+    num = lambda v: float(v) if isinstance(v, (int, float)) else None
+    def ser(b, sh, start, div=1, nd=1, y0=2001):
+        yrs, rows = sheet(b, sh); vals = line(rows, start)
+        out = [num(v) for y, v in zip(yrs, vals) if y >= y0]
+        return yrs, [round(v / div, nd) if v is not None else None for v in out]
+    yrs, tp = ser(btot, 'produção', 'BRASIL')
+    D = {'y0': yrs[0], 'tp': tp, 'ap': ser(barab, 'produção', 'BRASIL')[1], 'amg': ser(barab, 'produção', 'MG')[1],
+         'asul': ser(barab, 'produção', 'Sul e Cen')[1], 'acer': ser(barab, 'produção', 'Triângulo')[1], 'amat': ser(barab, 'produção', 'Zona da M')[1],
+         'tap': ser(btot, 'área em produção', 'BRASIL', 1000)[1], 'taf': ser(btot, 'área em formação', 'BRASIL', 1000)[1], 'ay0': 2008,
+         'aap': ser(barab, 'área em produção', 'BRASIL', 1000, 1, 2008)[1], 'aaf': ser(barab, 'área em formação', 'BRASIL', 1000, 1, 2008)[1],
+         'ty': ser(btot, 'produtividade', 'BRASIL')[1], 'ay': ser(barab, 'produtividade', 'BRASIL', 1, 1, 2008)[1], 'ult': yrs[-1]}
+    for k in ('asul', 'acer', 'amat'): D[k] = [v or None for v in D[k]]
+    return D
+
+def fetch_conab():
     cb = 'https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/series-historicas/cafe/'
-    for nm, u in [('arabica.xls', cb + 'arabica/cafearabicaseriehist.xls'), ('total.xls', cb + 'total-arabica-e-conilon/cafetotalseriehist.xls'),
-                  ('cmr1026.pdf', 'https://www.ico.org/documents/cy2026-27/cmr-1026-e.pdf'), ('cmr1126.pdf', 'https://www.ico.org/documents/cy2026-27/cmr-1126-e.pdf'),
-                  ('cmr1126b.pdf', 'https://www.icocoffee.org/documents/cy2026-27/cmr-1126-e.pdf'),
-                  ('gn.xml', 'https://news.google.com/rss/search?q=caf%C3%A9+%22Sul+de+Minas%22+when:14d&hl=pt-BR&gl=BR&ceid=BR:pt-419')]:
-        try:
-            b = get(u, tries=1); open('data/_probe/' + nm, 'wb').write(b); LOG.append(f'sonda {nm}: {len(b)} bytes, início {b[:40]!r}')
-        except Exception as ex:
-            LOG.append(f'sonda {nm}: falhou {ex}')
+    bt = get(cb + 'total-arabica-e-conilon/cafetotalseriehist.xls'); ba = get(cb + 'arabica/cafearabicaseriehist.xls')
+    D = conab_parse(bt, ba)
+    if len(D['tp']) < 20 or not D['tp'][-1] or not D['ap'][-1]: raise ValueError('planilha da Conab veio incompleta')
+    O = json.loads(rd('conab.json')) if os.path.exists('data/conab.json') else {}
+    novo = any(O.get(k) != D[k] for k in D if k != 'ult')
+    D['src'] = (f'Conab, séries históricas de café (CafeTotalSerieHist.xls e CafeArábicaSerieHist.xls), baixadas em {TODAY.strftime("%d/%m/%Y")}' if novo or 'src' not in O else O['src'])
+    D.pop('ult')
+    wr('conab.json', json.dumps({'src': D.pop('src'), **D}, ensure_ascii=False, separators=(',', ':')))
+    LOG.append(f'Conab: safra {D["y0"] + len(D["tp"]) - 1}, total {D["tp"][-1]} mil sc, arábica {D["ap"][-1]}' + (' (NOVO levantamento)' if novo else ' (sem mudança)'))
+
+# ---------- OIC (ICO): preços indicativos por grupo, relatório mensal em PDF ----------
+MES3 = {m: i + 1 for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
+
+def ico_parse(b):
+    from pypdf import PdfReader
+    rows = {}
+    for p in PdfReader(io.BytesIO(b)).pages:
+        t = p.extract_text() or ''
+        if 'Table 1' not in t or 'Monthly averages' not in t: continue
+        t = t[t.index('Monthly averages'):]
+        t = t[:t.index('% change')] if '% change' in t else t[:2500]
+        for m, y, nums in re.findall(r'\b([A-Z][a-z]{2})-(\d{2})((?:\s+\d+\.\d+){5,})', t):
+            v = [float(x) for x in nums.split()]
+            if m in MES3: rows[f'20{y}{MES3[m]:02d}'] = v[:5]
+        if rows: break
+    return rows
+
+def fetch_ico():
+    O = json.loads(rd('ico.json')); have = {r[0] for r in O}
+    tried = []
+    for back in range(0, 4):  # relatório do mês M sai no meio do mês M+1
+        y, m = TODAY.year, TODAY.month - 1 - back
+        while m < 1: m += 12; y -= 1
+        k = f'{y}{m:02d}'
+        if k in have: break
+        cy = y if m >= 10 else y - 1
+        for host in ('www.ico.org', 'www.icocoffee.org'):
+            u = f'https://{host}/documents/cy{cy}-{(cy + 1) % 100:02d}/cmr-{m:02d}{y % 100:02d}-e.pdf'
+            try: b = get(u, tries=1, timeout=60)
+            except Exception: continue
+            if not b.startswith(b'%PDF'): continue
+            R = ico_parse(b)
+            if not R: raise ValueError('não achei a Tabela 1 no PDF ' + u)
+            M = {r[0]: r for r in O}
+            for kk, v in R.items(): M[kk] = [kk] + v
+            O = [M[x] for x in sorted(M)]
+            wr('ico.json', json.dumps(O)); LOG.append(f'OIC {k}: {R.get(k)} ({u})'); return
+        tried.append(k)
+    LOG.append(f'OIC: sem relatório novo (último {max(have)}; tentado {tried})')
+
+# ---------- Notícias da região (Google Notícias, últimos 14 dias) ----------
+NEWS_Q = ['café "Sul de Minas"', 'café "Três Pontas"', 'Cocatrel', 'café (Cooxupé OR Minasul OR Varginha)']
+NEWS_SIM = re.compile(r'preç|safra|chuva|seca|geada|florada|colheita|export|cooperativ|cocatrel|cooxup|minasul|mercado|saca|bolsa|produtor|clima|cotaç|calor|estiagem|lavoura|cafeicult|venda|estoque|custo|adubo|fertiliz', re.I)
+NEWS_NAO = re.compile(r'concurso|prêmio|premia|turismo|festival|receita de|gastronom|barista|campeonato|finalistas|leilão|cup of excellence|homenag|melhores cafés|eleit[ao]|destaque', re.I)
+
+def fetch_news():
+    from email.utils import parsedate_to_datetime
+    import xml.etree.ElementTree as ET
+    N = json.loads(rd('news.json')); man = [i for i in N['items'] if len(i) < 6]
+    seen = {re.sub(r'\W+', '', i[2].lower()) for i in N['items']}
+    auto = [i for i in N['items'] if len(i) >= 6]
+    for q in NEWS_Q:
+        u = 'https://news.google.com/rss/search?' + urllib.parse.urlencode({'q': q + ' when:14d', 'hl': 'pt-BR', 'gl': 'BR', 'ceid': 'BR:pt-419'})
+        for it in ET.fromstring(get(u)).iter('item'):
+            src = it.findtext('source') or ''
+            tit = (it.findtext('title') or '').strip()
+            if src and tit.endswith(' - ' + src): tit = tit[:-len(src) - 3].strip()
+            if not NEWS_SIM.search(tit) or NEWS_NAO.search(tit): continue
+            key = re.sub(r'\W+', '', tit.lower())
+            if key in seen: continue
+            seen.add(key)
+            d = parsedate_to_datetime(it.findtext('pubDate')).date().isoformat()
+            auto.append([d, src, tit, it.findtext('link'), '', 'auto'])
+    lim = (TODAY - dt.timedelta(days=45)).isoformat()
+    auto = sorted([i for i in auto if i[0] >= lim], key=lambda i: i[0], reverse=True)[:20]
+    man = [i for i in man if i[0] >= (TODAY - dt.timedelta(days=120)).isoformat()]
+    N = {'upd': TODAY.isoformat(), 'items': sorted(man + auto, key=lambda i: i[0], reverse=True)}
+    wr('news.json', json.dumps(N, ensure_ascii=False, indent=0))
+    LOG.append(f'Notícias: {len(auto)} automáticas + {len(man)} com resumo')
 
 SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
            'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
-           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca, 'cocatrel': fetch_cocatrel, 'aovivo': fetch_aovivo, 'enso': fetch_enso}
-EXTRA = {'probe': fetch_probe}  # só roda quando pedida pelo nome
+           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca, 'cocatrel': fetch_cocatrel, 'aovivo': fetch_aovivo, 'enso': fetch_enso,
+           'conab': fetch_conab, 'ico': fetch_ico, 'news': fetch_news}
+EXTRA = {}  # fontes que só rodam quando pedidas pelo nome
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(SOURCES)
