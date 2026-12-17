@@ -882,6 +882,48 @@ drawBX();group('bn',()=>drawBX());
  grp('#ccc',v=>cls=v);grp('#ccv',v=>md=+v);kp();watch('#cc1',draw);
  $('#ccn').innerHTML=`Fonte: Cocatrel, portal do cooperado, mercado de café (portal.cocatrel.com.br), ${COCK.length} dias com preço de ${dl(COCK[0])} a ${dl(L)}; o painel busca o preço novo todo dia útil. Cepea/Esalq, indicador diário. Bolsa: ICE, 1º vencimento. Dólar: o mesmo que o Cepea usa no dia. O percentil compara o diferencial em % de hoje com todos os dias da série.`;
 })();
+/* estimativa do preço Cocatrel de hoje */
+(()=>{const sec=$('#cocest');if(!sec)return;if(!COCK.length){sec.style.display='none';const a=document.querySelector('a[href="#cocest"]');if(a)a.remove();return}
+ const r5=v=>Math.round(v/5)*5,dl=d=>d.split('-').reverse().join('/'),num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:null};
+ const nyR=d=>KCD[d]&&fxOn(d)?KCD[d]*1.32276*fxOn(d):null;
+ const ds=COCK.filter(d=>COC[d]['COC 01']&&nyR(d)),c=d=>COC[d]['COC 01'];
+ const pr=[];for(let i=1;i<ds.length;i++){const a=ds[i-1],b=ds[i];pr.push({a,b,x:nyR(b)/nyR(a)-1,y:c(b)/c(a)-1})}
+ const fit=pr.slice(-500);const B=fit.reduce((t,o)=>t+o.x*o.y,0)/fit.reduce((t,o)=>t+o.x*o.x,0);
+ const bt=pr.map(o=>{const e=r5(c(o.a)*(1+B*o.x));return {...o,e,r:c(o.b),err:e-c(o.b)}}),ae=bt.map(o=>Math.abs(o.err)).sort((a,b)=>a-b);
+ const mae=ae.reduce((a,b)=>a+b,0)/ae.length,w10=ae.filter(v=>v<=10).length/ae.length*100,w20=ae.filter(v=>v<=20).length/ae.length*100;
+ const L=ds[ds.length-1],kL=KCD[L],fL=fxOn(L),D=d=>c(d)/nyR(d)-1;
+ const kk=KCDK[KCDK.length-1],fk=fxOn(kk);
+ $('#cek').value=KCD[kk].toFixed(2);$('#cekn').textContent=`Último que temos: ${dLab(kk)}/${kk.slice(0,4)}. Troque pelo de agora.`;
+ $('#cef').value=fk.toFixed(3);$('#cefn').textContent=`Último que temos: ${dLab(kk)}. Troque pelo de agora.`;
+ $('#cec').innerHTML=COCS.filter(k=>COC[L][k]).map(k=>`<option>${k}</option>`).join('');
+ const run=()=>{const k=num('#cek'),f=num('#cef'),cl=$('#cec').value;if(k==null||f==null||k<=0||f<=0){$('#cer').textContent='Preencha a bolsa e o dólar';return}
+  const n0=kL*1.32276*fL,n1=k*1.32276*f,x=n1/n0-1,p0=COC[L][cl],e=r5(p0*(1+B*x));
+  $('#cer').innerHTML=`${nf(e)} R$/sc <small>${cl} provável hoje · faixa de ${nf(e-r5(ae[Math.floor(.8*ae.length)]))} a ${nf(e+r5(ae[Math.floor(.8*ae.length)]))} em 8 de cada 10 dias</small>`;
+  $('#ces').innerHTML=`<li>Bolsa em reais no último preço da Cocatrel (${dl(L)}): ${nf(kL,1)} US¢/lb × 1,32276 × dólar de ${nf(fL,3)} R$ = ${nf(n0)} R$/sc</li><li>Bolsa em reais agora: ${nf(k,2)} × 1,32276 × ${nf(f,3)} = ${nf(n1)} R$/sc, ${x>=0?'alta':'queda'} de ${nf(Math.abs(x*100),2)}%</li><li>A Cocatrel repassa ${nf(B*100)}% da variação: ${nf(p0)} × (1 ${x>=0?'+':'−'} ${nf(B,2)} × ${nf(Math.abs(x*100),2)}%) = ${nf(p0*(1+B*x),1)}, arredondado de 5 em 5 = <b>${nf(e)} R$/sc</b></li>`;
+  $('#cea').innerHTML=`<p class="note">Todas as classes hoje (estimativa): ${COCS.filter(q=>COC[L][q]).map(q=>`${q} ${nf(r5(COC[L][q]*(1+B*x)))}`).join(' · ')} R$/sc</p>`};
+ ['#cek','#cef'].forEach(id=>$(id).addEventListener('input',run));$('#cec').addEventListener('change',run);run();
+ // padrão
+ const MM={};ds.forEach(d=>{const m=+d.slice(5,7);(MM[m]=MM[m]||[]).push(D(d)*100)});const mm=m=>MM[m]?MM[m].reduce((a,b)=>a+b,0)/MM[m].length:null;
+ const sa=[2,3,4,5].map(mm),sb=[7,8,9,10,11].map(mm),av=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ const y1=ds.filter(d=>d>=ds[ds.length-1].replace(/^\d{4}/,y=>y-1)&&CEPD[d]),cep=y1.length?av(y1.map(d=>c(d)-CEPD[d][0])):null;
+ const o=COC[L],st=COCS.slice(1).filter(k=>o[k]).map((k,i)=>`${COCS[i].slice(4)}→${k.slice(4)}: ${o[COCS[i]]===o[k]?'igual':'−'+nf(o[COCS[i]]-o[k])}`).join(' · ');
+ const mo=[];for(let i=1;i<ds.length;i++)if(c(ds[i])%5===0)mo.push(1);
+ const dv=D(L);
+ $('#cep').innerHTML=`<ol class="steps">
+ <li><b>Ponto de partida: bolsa de NY × dólar.</b> A Cocatrel olha o contrato de NY que ela mostra na página (hoje, março/27) e o dólar comercial, e converte para R$ por saca (× 1,32276).</li>
+ <li><b>Tira um desconto, o diferencial.</b> Hoje a COC 01 está ${nf(Math.abs(dv*100),1)}% (${nf(Math.abs(c(L)-nyR(L)))} R$/sc) ${dv<0?'abaixo':'acima'} da bolsa em reais. De um dia para o outro esse desconto mexe pouco.</li>
+ <li><b>Funciona como amortecedor.</b> Quando a bolsa em reais sobe 1%, a Cocatrel sobe em média só ${nf(B*100)}% disso; quando cai 1%, cai ${nf(B*100)}%. O resto vai para o diferencial, e medimos que ele não volta nos dias seguintes. Isso protege o caixa da cooperativa em dia de bolsa nervosa.</li>
+ <li><b>Classes em degraus fixos em R$.</b> Hoje: ${st}. Os degraus mudam poucas vezes por ano.</li>
+ <li><b>Arredonda de 5 em 5 reais.</b></li>
+ <li><b>O desconto muda com a safra.</b> Em média desde 2021 ele fica menor de fev a mai (${nf(Math.abs(av(sa)),1)}% abaixo da bolsa: pouco café na mão do produtor) e maior de jul a nov (${nf(Math.abs(av(sb)),1)}% abaixo: colheita, muito café oferecido). Ao longo de semanas ele anda, por isso a conta parte sempre do último preço que a Cocatrel deu, e não de um desconto médio.</li>
+ ${cep!=null?`<li><b>Contra o Cepea:</b> nos últimos 12 meses a COC 01 pagou em média ${nf(Math.abs(cep))} R$/sc ${cep>0?'acima':'abaixo'} do indicador Cepea do mesmo dia.</li>`:''}
+ </ol>`;
+ // acerto
+ const last=bt.slice(-10).reverse();
+ $('#cet').innerHTML=`<p class="lede" style="max-width:none">Refazendo a conta para cada dia desde ${dl(ds[0])} com a bolsa e o dólar do fechamento, o erro médio foi de <b>${nf(mae,1)} R$/sc</b> na COC 01. Errou 10 R$ ou menos em <b>${nf(w10)}%</b> dos dias e 20 R$ ou menos em <b>${nf(w20)}%</b>. Para comparar: só repetir o preço do dia anterior erra em média ${nf(pr.reduce((t,o)=>t+Math.abs(c(o.b)-c(o.a)),0)/pr.length,1)} R$/sc.</p>
+ <div class="scroll"><table><thead><tr><th>Dia</th><th class="n">Bolsa, US¢/lb</th><th class="n">Dólar, R$</th><th class="n">Estimativa COC 01</th><th class="n">Preço real</th><th class="n">Erro, R$/sc</th></tr></thead><tbody>${last.map(o=>`<tr><td>${dl(o.b)}</td><td class="n">${nf(KCD[o.b],1)}</td><td class="n">${nf(fxOn(o.b),3)}</td><td class="n">${nf(o.e)}</td><td class="n"><b>${nf(o.r)}</b></td><td class="n">${o.err===0?'0':(o.err>0?'+':'−')+nf(Math.abs(o.err))}</td></tr>`).join('')}</tbody></table></div>`;
+ $('#cen').innerHTML=`Fontes: Cocatrel (preço do dia por classe, sem ICMS, catação 10%), ICE via Yahoo Finance (1º vencimento, fechamento), dólar usado pelo Cepea no dia. O repasse de ${nf(B*100)}% é medido nas últimas ${fit.length} variações diárias da COC 01 (cada classe usa a mesma regra). A Cocatrel pega a bolsa e o dólar na hora em que fecha o preço dela, que não é exatamente o fechamento que usamos: parte do erro vem daí. É uma estimativa, não o preço oficial.`;
+})();
 /* decomposição do preço ao produtor */
 (()=>{const kc=Object.fromEntries(S.kc.map(r=>[r[0],r[1]]));
  const RM=S.cep.filter(r=>r[1]&&r[3]&&kc[r[0]]).map(r=>{const ny=kc[r[0]]*1.3228,fx=r[1]/r[3];return {ym:r[0],p:r[1],usd:r[3],fx,ny,b:r[3]-ny}});
