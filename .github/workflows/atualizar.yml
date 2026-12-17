@@ -1,7 +1,7 @@
 name: Atualizar painel
 on:
   schedule:
-    - cron: '0 10 * * 1-5'   # dias úteis, 07h de Brasília
+    - cron: '30 7 * * 1-5'   # dias úteis, 04h30 de Brasília (pronto até as 5h)
   workflow_dispatch:
     inputs:
       fontes:

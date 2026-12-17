@@ -1,7 +1,8 @@
 name: Bolsa e dólar ao vivo
 on:
   schedule:
-    - cron: '*/15 9-19 * * 1-5'   # pregão do café em NY (~06h às 16h de Brasília), a cada 15 min
+    - cron: '*/15 9-23 * * 1-5'   # pregão do café em NY (~06h às 16h de Brasília) e a noite, a cada 15 min
+    - cron: '*/15 0-2 * * 2-6'    # até 23h de Brasília: pega o preço da Cocatrel assim que sai
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -9,19 +10,28 @@ concurrency: aovivo
 jobs:
   aovivo:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -u scripts/fetch.py aovivo && cp data/aovivo.json docs/aovivo.json
+      - run: python -u scripts/fetch.py aovivo cocatrel && cp data/aovivo.json docs/aovivo.json
+      - name: Remontar o site se saiu preço novo da Cocatrel
+        run: |
+          if ! git diff --quiet data/cocatrel.json; then pip install xlrd==2.0.1 openpyxl==3.1.5 && python scripts/build_data.py && python scripts/build.py; fi
       - name: Salvar
         run: |
           git config user.name "painel-bot"
           git config user.email "painel-bot@users.noreply.github.com"
-          git add data/aovivo.json docs/aovivo.json
+          for f in data/aovivo.json docs/aovivo.json data/cocatrel.json data/cocatrel_pub.json docs/index.html; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
-          git commit -m "Bolsa e dólar ao vivo $(date -u +%H:%M)"
-          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
+          git commit -m "Ao vivo $(date -u +%H:%M) UTC"
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase -X theirs origin main
+            # se o site foi remontado, remonta de novo em cima do main mais novo
+            if git show --stat HEAD | grep -q docs/index.html; then python scripts/build_data.py && python scripts/build.py && git add docs/index.html && git commit --amend --no-edit; fi
+            sleep 5
+          done
           exit 1

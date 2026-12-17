@@ -622,7 +622,12 @@ def fetch_cocatrel():
     L = json.loads(get(base + 'loadpagina/cafe/mercado', headers=H))
     def put(dd, lst):
         C[dd] = {c['Classificacao']: c['ValorCotacao'] for c in lst or [] if (c.get('ValorCotacao') or 0) >= 100}
-    put(L['DataCotacao'][:10], L.get('CotacaoCafe'))
+    novo = L['DataCotacao'][:10]
+    if novo not in C:  # anota a hora (Brasília) em que o preço do dia apareceu pela primeira vez
+        P = json.loads(rd('cocatrel_pub.json')) if os.path.exists('data/cocatrel_pub.json') else {}
+        P[novo] = (dt.datetime.utcnow() - dt.timedelta(hours=3)).strftime('%Y-%m-%d %H:%M')
+        wr('cocatrel_pub.json', json.dumps(P, sort_keys=True, indent=0))
+    put(novo, L.get('CotacaoCafe'))
     miss = [x['DataCotacao'] for x in L.get('DatasCotacao', []) if iso(x['DataCotacao']) not in C]
     def one(d):
         try:
@@ -658,7 +663,7 @@ def fetch_aovivo():
         h = H.get(c, {}); h.update({k: round(v, 2) for k, v in d.items()}); H[c] = {k: h[k] for k in sorted(h)[-90:]}
         kc[c] = {'p': p, 't': t}
     d, p, t = snap('BRL=X')
-    A = {'ref': codes[0], 'kc': kc, 'fx': {'p': p, 't': t}, 'hist': {c: H[c] for c in codes}, 'buscado': int(time.time())}
+    A = {'ref': codes[0], 'kc': kc, 'fx': {'p': p, 't': t}, 'hist': {c: H[c] for c in codes}}
     wr('aovivo.json', json.dumps(A, separators=(',', ':')))
 
 # ---------- NOAA/CPC: probabilidades oficiais do El Niño (2ª quinta-feira do mês) ----------
