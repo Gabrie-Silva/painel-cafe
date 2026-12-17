@@ -1,0 +1,251 @@
+{
+ "gerado": "2026-12-17",
+ "ativos": [
+  {
+   "id": "ice-sem-2026-12-16",
+   "regra": "ice_semana",
+   "tipo": "evento",
+   "nivel": "atencao",
+   "titulo": "Estoque de café nos armazéns da bolsa subiu 20% em 5 pregões",
+   "texto": "452 mil sacas em 16/12 (eram 375 mil em 08/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
+   "link": "#estoques",
+   "data": "2026-12-16",
+   "expira": "2026-12-21",
+   "enviar": false,
+   "msg": "☕ Estoque de café nos armazéns da bolsa subiu 20% em 5 pregões. 452 mil sacas em 16/12 (eram 375 mil em 08/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
+   "inicio": "2026-12-17",
+   "enviado": false
+  },
+  {
+   "id": "preco-real-alto",
+   "regra": "preco_real",
+   "tipo": "condicao",
+   "nivel": "atencao",
+   "titulo": "Café em reais entre os preços mais altos desde 2000",
+   "texto": "Descontada a inflação, o Cepea de hoje (1.653 R$/saca) é maior que em 92% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
+   "link": "#carobarato",
+   "data": "2026-12-17",
+   "expira": null,
+   "enviar": false,
+   "msg": "☕ Café em reais entre os preços mais altos desde 2000. Descontada a inflação, o Cepea de hoje (1.653 R$/saca) é maior que em 92% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
+   "inicio": "2026-12-17",
+   "enviado": false
+  },
+  {
+   "id": "troca-boa",
+   "regra": "troca",
+   "tipo": "condicao",
+   "nivel": "info",
+   "titulo": "Adubo barato em café: troca boa",
+   "texto": "1,8 sacas por tonelada de 20-00-20 (10/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
+   "link": "#trava",
+   "data": "2026-12-17",
+   "expira": null,
+   "enviar": false,
+   "msg": "☕ Adubo barato em café: troca boa. 1,8 sacas por tonelada de 20-00-20 (10/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
+   "inicio": "2026-12-17",
+   "enviado": false
+  }
+ ],
+ "encerrados": [],
+ "estado": {
+  "dif_mes": null,
+  "preco_real": "alto",
+  "fundos": null,
+  "troca": "boa",
+  "chuva14": null,
+  "vies_curto": "BAIXA",
+  "vies_medio": "ALTA",
+  "trava_rec": "Favorável: travar uma parte",
+  "curva": "invertida"
+ },
+ "vistos": {
+  "preco-real-alto": "2026-12-17",
+  "ice-sem-2026-12-16": "2026-12-16",
+  "troca-boa": "2026-12-17",
+  "safra-2026-11-19-USDA (adido)-2026/27": "2026-11-19",
+  "safra-2026-12-04-StoneX-2027/28": "2026-12-04"
+ },
+ "mudancas": {},
+ "regras": [
+  [
+   "Bolsa de NY mexeu forte no dia",
+   "evento",
+   "variação de 4% ou mais num pregão (6% ou mais = forte)",
+   "2 dias úteis"
+  ],
+  [
+   "Bolsa de NY mexeu forte na semana",
+   "evento",
+   "10% ou mais em 5 pregões",
+   "3 dias úteis"
+  ],
+  [
+   "Café em reais (Cepea) mexeu forte",
+   "evento",
+   "4% ou mais num dia",
+   "2 dias úteis"
+  ],
+  [
+   "Dólar mexeu forte",
+   "evento",
+   "2% ou mais num dia, ou 4% em 5 dias",
+   "2 a 3 dias úteis"
+  ],
+  [
+   "Diferencial do Brasil mexeu forte",
+   "evento",
+   "5 pontos percentuais ou mais em 5 dias",
+   "3 dias úteis"
+  ],
+  [
+   "Diferencial fora do normal do mês",
+   "condição",
+   "entre os 10% dias mais baixos ou mais altos do mesmo mês desde 2000",
+   "enquanto valer (sai só quando volta para dentro dos 20%)"
+  ],
+  [
+   "Café em reais muito caro ou muito barato",
+   "condição",
+   "Cepea sem inflação acima de 90% ou abaixo de 10% dos dias desde 2000",
+   "enquanto valer (sai em 80% / 20%)"
+  ],
+  [
+   "Fundos no extremo",
+   "condição",
+   "aposta líquida acima de 90% ou abaixo de 10% dos meses desde 2006",
+   "enquanto valer (sai em 80% / 20%)"
+  ],
+  [
+   "Estoque da bolsa mexeu forte",
+   "evento",
+   "5% ou mais em 5 pregões",
+   "3 dias úteis"
+  ],
+  [
+   "Troca com adubo boa",
+   "condição",
+   "20-00-20 mais barato em sacas que em 65% dos meses desde 2011",
+   "enquanto valer (sai quando passa de 45%)"
+  ],
+  [
+   "Pouca chuva prevista no Sul de Minas",
+   "condição",
+   "previsão de 14 dias abaixo de 50% do normal, de novembro a março",
+   "enquanto valer (sai acima de 70%)"
+  ],
+  [
+   "Revisão de safra de uma casa",
+   "evento",
+   "nova estimativa (forte se mudar 2% ou mais)",
+   "10 dias corridos"
+  ],
+  [
+   "Relatório oficial saiu (Conab, USDA)",
+   "evento",
+   "nova estimativa de safra publicada",
+   "7 dias corridos"
+  ],
+  [
+   "Viés da casa mudou",
+   "evento",
+   "curto ou médio prazo virou (alta, lateral, baixa)",
+   "7 dias corridos"
+  ],
+  [
+   "Recomendação de trava mudou",
+   "evento",
+   "a recomendação de trava com adubo trocou de faixa",
+   "7 dias corridos"
+  ],
+  [
+   "Curva da bolsa virou",
+   "evento",
+   "contrato mais perto passou a valer mais (ou menos) que o seguinte",
+   "5 dias corridos"
+  ],
+  [
+   "Dado atrasado",
+   "condição",
+   "fonte importante sem atualizar há mais de 3 dias úteis",
+   "enquanto valer (não vai para o celular)"
+  ]
+ ],
+ "limites": {
+  "ny_dia": {
+   "atencao": 4.0,
+   "forte": 6.0,
+   "dias": 2
+  },
+  "ny_semana": {
+   "atencao": 10.0,
+   "dias": 3
+  },
+  "cepea_dia": {
+   "atencao": 4.0,
+   "dias": 2
+  },
+  "dolar_dia": {
+   "atencao": 2.0,
+   "dias": 2
+  },
+  "dolar_semana": {
+   "atencao": 4.0,
+   "dias": 3
+  },
+  "dif_semana": {
+   "atencao": 5.0,
+   "dias": 3
+  },
+  "dif_mes": {
+   "entra": 10,
+   "sai": 20
+  },
+  "preco_real": {
+   "entra": 90,
+   "sai": 80
+  },
+  "fundos": {
+   "entra": 90,
+   "sai": 80
+  },
+  "ice_semana": {
+   "atencao": 5.0,
+   "dias": 3
+  },
+  "troca": {
+   "entra": 35,
+   "sai": 45
+  },
+  "chuva14": {
+   "entra": 50,
+   "sai": 70,
+   "meses": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "safra": {
+   "forte": 2.0,
+   "dias": 10
+  },
+  "relatorio": {
+   "dias": 7
+  },
+  "vies": {
+   "dias": 7
+  },
+  "trava": {
+   "dias": 7
+  },
+  "curva": {
+   "dias": 5
+  },
+  "fonte_parada": {
+   "dias_uteis": 3
+  }
+ }
+}

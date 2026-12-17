@@ -1569,4 +1569,32 @@ try{(()=>{const K=1.32276,$=s=>document.querySelector(s),num=id=>{const v=parseF
   const draw=()=>{$('#dezc').innerHTML=`<div style="font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em">Quanto vale entender o preço</div><p style="margin:6px 0">Hoje, cada <b>10 centavos de dólar</b> na bolsa de Nova York valem <b>${nf(v10,2)} R$ por saca</b> (dólar a R$ ${nf(fx,2)}, ${dLab(dk)}).</p><div class="ctl" style="margin:6px 0">${[100,300,1000].map(x=>`<button class="seg" data-dz="${x}" aria-pressed="${x===n}">${nf(x)} sacas</button>`).join('')}</div><p style="margin:6px 0;font-size:20px">Na sua produção de ${nf(n)} sacas, são <b>${nf(v10*n)} R$</b> de diferença no fim da safra.</p><p style="margin:6px 0">E cada <b>1% a menos de diferencial</b> na oferta que você aceita custa ${nf(kc*K*fx*0.01)} R$/sc, ou <b>${nf(kc*K*fx*0.01*n)} R$</b> em ${nf(n)} sacas. <a href="#ofertas">Confira a sua oferta na calculadora →</a></p>`;
    document.querySelectorAll('[data-dz]').forEach(b=>b.addEventListener('click',()=>{n=+b.dataset.dz;draw()}))};draw();}
 })()}catch(e){console.error('ferramentas',e)}
+/* alertas: os da rodada diária (data/alertas.json, gerados por scripts/alertas.py) + NY ao vivo + preço-alvo do produtor */
+(()=>{const A=S.alertas||{ativos:[],encerrados:[],regras:[]},NV={forte:'Forte',atencao:'Atenção',info:'Para saber'};
+ const db=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'';
+ /* estado da casa para o gerador de alertas (lido por scripts/estado_casa.py) */
+ try{const p=document.createElement('pre');p.id='estado-casa';p.hidden=true;p.textContent=JSON.stringify({curto:VIES.curto[0],medio:VIES.medio[0],trava:window.__trava?__trava.vd[1]:null});document.body.appendChild(p)}catch(e){}
+ const card=a=>`<a class="al ${a.nivel}" href="${a.link||'#alertas'}"><div class="nv">${NV[a.nivel]||''}</div><div class="t">${esc(a.titulo)}</div><div class="x">${esc(a.texto)}</div><div class="q">${a.tipo==='evento'?`Fato de ${db(a.data)} · sai do painel em ${db(a.expira)}`:`Desde ${db(a.inicio)} · fica enquanto valer`}</div></a>`;
+ const td=new Date().toISOString().slice(0,10),at=A.ativos.filter(a=>!a.expira||a.expira>=td);
+ $('#alg').innerHTML=at.length?at.map(card).join(''):'<p class="note">Nenhum alerta agora. O mercado está dentro do normal.</p>';
+ if(A.gerado)$('#alg').insertAdjacentHTML('afterend',`<p class="note">Alertas calculados em ${db(A.gerado)}/${A.gerado.slice(0,4)} com os dados da manhã.</p>`);
+ $('#alold').innerHTML=A.encerrados.length?'<tr><th>Fato</th><th>Alerta</th><th>Saiu do painel</th></tr>'+A.encerrados.slice().reverse().map(a=>`<tr><td>${db(a.data)}</td><td>${esc(a.titulo)}</td><td>${db(a.fim)}</td></tr>`).join(''):'<tr><td>Nenhum ainda.</td></tr>';
+ $('#alreg').innerHTML='<tr><th>Alerta</th><th>Tipo</th><th>Quando dispara</th><th>Quanto tempo fica</th></tr>'+A.regras.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+ /* NY ao vivo: compara o último negócio com o fechamento anterior do mesmo contrato */
+ const live=a=>{try{const c=a.ref,k=a.kc[c],h=a.hist[c];if(!k||!k.p||!h)return;const day=new Date(k.t*1000-3*36e5).toISOString().slice(0,10),pv=Object.keys(h).filter(d=>d<day).sort().pop();if(!pv)return;const v=(k.p/h[pv]-1)*100;if(Math.abs(v)<4){$('#alnow').innerHTML='';return}
+  const hr=new Date(k.t*1000-3*36e5).toISOString().slice(11,16);$('#alnow').innerHTML=`<div class="alg">${card({nivel:Math.abs(v)>=6?'forte':'atencao',tipo:'agora',titulo:`Agora: bolsa de NY ${v>0?'sobe':'cai'} ${nf(Math.abs(v),1)}% hoje`,texto:`Contrato ${window.codMes?codMes(c):c} a ${nf(k.p,2)} centavos de dólar por libra-peso às ${hr} (Brasília), contra ${nf(h[pv],2)} no fechamento de ${db(pv)}.`,link:'#hoje'}).replace(/<div class="q">.*?<\/div>/,'<div class="q">Ao vivo, atualiza a cada 15 minutos no pregão</div>')}</div>`}catch(e){}};
+ if(S.aov)live(S.aov);fetch('aovivo.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(a=>a&&live(a)).catch(()=>{});
+ /* preço-alvo (guardado no aparelho) */
+ const LS='painel-alvo',num=s=>{const v=parseFloat(String(s).replace(/\./g,'').replace(',','.'));return isFinite(v)&&v>0?v:null};
+ const get=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}};
+ const ck=()=>{const o=get(),cp=Object.keys(S.cepd).sort().pop(),c=S.cepd[cp][0];
+  const vg=S.regp&&S.regp.Varginha&&(S.regp.Varginha['Café Arábica Tipo 6 Duro Sc 60Kg']||Object.values(S.regp.Varginha)[0]),vd=vg?Object.keys(vg).sort().pop():null,v=vd?vg[vd]:null;
+  const px=[['Cepea',c,cp]].concat(v?[['Varginha',v,vd]]:[]),out=[];
+  px.forEach(([n,p,d])=>{if(o.a&&p>=o.a)out.push({nivel:'forte',tipo:'condicao',inicio:d,titulo:`${n} passou do seu preço-alvo`,texto:`${nf(p,0)} R$/saca em ${db(d)}; seu alvo é ${nf(o.a,0)} R$/saca.`,link:'#precos'});
+   if(o.b&&p<=o.b)out.push({nivel:'forte',tipo:'condicao',inicio:d,titulo:`${n} ficou abaixo do seu limite`,texto:`${nf(p,0)} R$/saca em ${db(d)}; seu limite é ${nf(o.b,0)} R$/saca.`,link:'#precos'})});
+  $('#alvor').innerHTML=out.length?`<div class="alg">${out.map(a=>card(a).replace(/<div class="q">.*?<\/div>/,`<div class="q">Dado de ${db(a.inicio)}</div>`)).join('')}</div>`:(o.a||o.b)?`<p class="note">Nada passou do seu alvo. Hoje: ${px.map(([n,p,d])=>`${n} ${nf(p,0)} R$/saca (${db(d)})`).join(' · ')}.</p>`:'';
+  if(o.a)$('#alvoa').value=nf(o.a,0);if(o.b)$('#alvob').value=nf(o.b,0)};
+ $('#alvos').onclick=()=>{try{localStorage.setItem(LS,JSON.stringify({a:num($('#alvoa').value),b:num($('#alvob').value)}))}catch(e){}ck()};
+ try{ck()}catch(e){}
+})();
 }
