@@ -2,7 +2,12 @@ name: Atualizar painel
 on:
   schedule:
     - cron: '0 10 * * 1-5'   # dias úteis, 07h de Brasília
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      fontes:
+        description: 'Fontes separadas por espaço (vazio = todas)'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency: atualizar
@@ -17,7 +22,7 @@ jobs:
           python-version: '3.12'
       - run: pip install xlrd==2.0.1 openpyxl==3.1.5
       - name: Baixar dados
-        run: python -u scripts/fetch.py
+        run: python -u scripts/fetch.py ${{ inputs.fontes }}
       - name: Montar o site
         run: |
           python scripts/build_data.py

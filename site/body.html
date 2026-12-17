@@ -166,19 +166,24 @@
 <style>.ferr-intro{max-width:46em}.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20em,100%),1fr));gap:18px;margin-top:10px}.calc .box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}.calc .box h3{margin:0 0 4px;font-size:18px}.calc .box>p{margin:0 0 8px;font-size:14px;color:var(--mute)}.calc .fm{margin:8px 0}.big{font-size:30px;font-weight:800;margin:6px 0 2px}.big small{font-size:14px;font-weight:600}.steps{font-size:14px;margin:8px 0 0;padding-left:18px}.steps li{margin:3px 0}.cmp{font-size:14px;margin-top:8px}.unit-sw{display:flex;gap:6px;margin:4px 0}.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:13px;font-weight:700}.tag.up{background:#e3f4ea;color:#17703f}.tag.dn{background:#fbe5e3;color:#b0281a}.tag.fl{background:var(--panel);color:var(--ink);border:1px solid var(--line)}</style>
 <section class="band" id="cocest"><div class="wrap">
 <h2>Preço da Cocatrel de hoje: estimativa antes de sair</h2>
-<p class="lede ferr-intro">A Cocatrel só divulga o preço no fim do dia, depois que a bolsa e o dólar fecham. Mas o preço dela segue um padrão bem firme, e dá para estimar durante o dia. Digite a bolsa de NY e o dólar <b>de agora</b> (a própria página da Cocatrel mostra os dois em "Bolsa de Commodities") e veja o preço provável de cada classe.</p>
+<p class="lede ferr-intro">A Cocatrel divulga o preço à noite, depois que a bolsa e o dólar fecham. O preço dela segue uma regra bem firme sobre a variação da bolsa e do dólar, então dá para estimar durante o dia. Os campos já vêm com a bolsa (no contrato que a Cocatrel usa) e o dólar da última atualização do painel; troque pelos valores que quiser.</p>
 <div class="calc">
 <div class="box"><h3>Sua estimativa</h3>
 <div class="fm">
-<label>Bolsa de NY agora, centavos de dólar por libra-peso<input id="cek" type="number" step="0.05"><small id="cekn"></small></label>
-<label>Dólar agora, R$<input id="cef" type="number" step="0.001"><small id="cefn"></small></label>
+<label>Bolsa de NY, centavos de dólar por libra-peso<input id="cek" type="number" step="0.05"><small id="cekn"></small></label>
+<label>Dólar, R$<input id="cef" type="number" step="0.001"><small id="cefn"></small></label>
 <label>Classe<select id="cec"></select></label>
 </div>
+<div class="mom" id="cew" style="display:none"></div>
 <div class="big" id="cer"></div><ol class="steps" id="ces"></ol><div id="cea"></div></div>
-<div class="box"><h3>Como a Cocatrel forma o preço</h3><div id="cep"></div></div>
+<div class="box"><h3>A regra</h3><div id="cep"></div></div>
 </div>
-<h3>A conta acerta? Os últimos dias</h3>
-<div id="cet"></div>
+<h3>Histórico: estimativa x preço que a Cocatrel deu</h3>
+<p class="lede" id="cet" style="max-width:none"></p>
+<div class="ctl" role="group" aria-label="Vista" id="cev"><button class="seg" data-v="0" aria-pressed="true">Estimado x real, R$/saca</button><button class="seg" data-v="1" aria-pressed="false">Erro do dia, R$/saca</button></div>
+<div class="legend" id="lgce"></div>
+<div class="fig chart" id="ce1" style="height:300px"><svg></svg></div>
+<div id="cetb"></div>
 <p class="note" id="cen"></p>
 </div></section>
 <section class="band" id="ofertas"><div class="wrap">

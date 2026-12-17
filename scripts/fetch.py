@@ -636,10 +636,35 @@ def fetch_cocatrel():
     if not C: raise RuntimeError('nenhuma cotação da Cocatrel')
     wr('cocatrel.json', json.dumps(C, ensure_ascii=False, sort_keys=True, separators=(',', ':')))
 
+def fetch_aovivo():
+    # NY do contrato que a Cocatrel mostra (o próximo que não vence neste mês) e dólar, com o horário do último negócio
+    MC = {3: 'H', 5: 'K', 7: 'N', 9: 'U', 12: 'Z'}
+    now = dt.datetime.utcnow() - dt.timedelta(hours=3)
+    codes, y, m = [], now.year, now.month
+    while len(codes) < 2:
+        if m in MC and not (y == now.year and m == now.month) and not (m == now.month % 12 + 1 and now.day >= 20):
+            codes.append(f'{MC[m]}{str(y)[2:]}')
+        m += 1
+        if m > 12: m, y = 1, y + 1
+    A = json.loads(rd('aovivo.json')) if os.path.exists('data/aovivo.json') else {}
+    H = A.get('hist', {})
+    def snap(sym):
+        r = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1mo&interval=1d'))['chart']['result'][0]
+        d = {dt.datetime.utcfromtimestamp(t).strftime('%Y-%m-%d'): round(v, 4) for t, v in zip(r['timestamp'], r['indicators']['quote'][0]['close']) if v is not None}
+        return d, r['meta'].get('regularMarketPrice'), r['meta'].get('regularMarketTime')
+    kc = {}
+    for c in codes:
+        d, p, t = snap(f'KC{c}.NYB')
+        h = H.get(c, {}); h.update({k: round(v, 2) for k, v in d.items()}); H[c] = {k: h[k] for k in sorted(h)[-90:]}
+        kc[c] = {'p': p, 't': t}
+    d, p, t = snap('BRL=X')
+    A = {'ref': codes[0], 'kc': kc, 'fx': {'p': p, 't': t}, 'hist': {c: H[c] for c in codes}, 'buscado': int(time.time())}
+    wr('aovivo.json', json.dumps(A, separators=(',', ':')))
+
 SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
            'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
-           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca, 'cocatrel': fetch_cocatrel}
+           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca, 'cocatrel': fetch_cocatrel, 'aovivo': fetch_aovivo}
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(SOURCES)
