@@ -335,7 +335,7 @@ ul.src a{color:var(--ink)}
 <h2>Preço diário dos insumos: global e no Brasil</h2>
 <p class="lede"><b>O que é:</b> o preço, dia a dia, dos insumos que mais pesam no custo do café. O adubo é um dos maiores itens do custo da lavoura, ao lado da mão de obra (planilhas de custo da Conab), e o nitrogênio (ureia) é a maior parte dele. A ureia é feita de gás natural, por isso o gás (TTF na Europa, Henry Hub nos EUA) costuma andar antes dela. O diesel move trator, colheita e frete. O Brasil importa mais de 80% do adubo que usa, então o preço em reais depende também do dólar.</p>
 <div class="kpis" id="insk"></div>
-<h3>Global: contratos futuros diários (últimos 6 meses)</h3>
+<h3>Global: contratos futuros diários (até 5 anos)</h3>
 <p class="note" style="margin-top:0">Escolha o insumo para ver o preço na unidade original, com a média do período tracejada. "Todos em índice" coloca todos na mesma base (primeiro pregão = 100) para comparar o movimento.</p>
 <div class="ctl" role="group" aria-label="Insumo" id="insbtn"></div>
 <div class="legend" id="lgins"></div>
@@ -344,6 +344,12 @@ ul.src a{color:var(--ink)}
 <div><h3>Brasil: ureia CFR Brasil em reais por tonelada</h3><div class="legend"><i style="background:var(--s1)"></i>R$/t (US$/t × dólar do dia)</div><div class="fig chart" id="in2"><svg></svg></div></div>
 <div><h3>Sacas de arábica para comprar 1 t de cada insumo</h3><div class="ctl" role="group" aria-label="Insumo da troca" id="in3btn"></div><div class="legend" id="lgin3"></div><div class="fig chart" id="in3"><svg></svg></div><p class="note">Insumo em US$ por tonelada métrica × dólar do dia ÷ Cepea do dia. Só a ureia e o MAP têm preço diário no porto brasileiro; os outros são referências internacionais (sem frete até o Brasil e sem impostos). O 20-00-20 é a fórmula da seção de relação de troca, com a ureia do dia e o potássio do último mês do Banco Mundial.</p></div>
 </div>
+<h3 style="margin-top:26px">Histórico longo: preço mensal desde 1960</h3>
+<p class="note" style="margin-top:0">Preço médio de cada mês no mercado internacional, do Banco Mundial (Pink Sheet), em dólar da época. Em "sacas de café por tonelada" dividimos pelo arábica do Cepea em dólar no mesmo mês (desde 2000): é a conta que mostra se o adubo está caro ou barato para quem vende café.</p>
+<div class="ctl" role="group" aria-label="Insumo do histórico" id="ilbtn"></div>
+<div class="ctl" role="group" aria-label="Unidade do histórico" id="ilv"></div>
+<div class="fig chart" id="il1" style="height:320px"><svg></svg></div>
+<p class="note" id="iln"></p>
 <h4 style="margin-top:20px">Resumo por insumo</h4>
 <div class="scroll"><table id="inst"></table></div>
 <p class="note">Fonte: contratos futuros da CME/CBOT e ICE (cotação de fechamento via Yahoo Finance): Ureia granular CFR Brasil (UFB, avaliação Argus/CRU), Ureia FOB Golfo dos EUA (UFV), DAP FOB Nova Orleans (DFN), MAP CFR Brasil (MFC), gás TTF Holanda (TTF), gás Henry Hub (NG), petróleo Brent (BZ) e diesel ULSD Nova York (HO); dólar BRL=X. Os futuros de adubo têm pouco negócio: dias sem negócio aparecem como falha na linha, e o MAP Brasil está sem cotação desde 24/set/2026. Cloreto de potássio (KCl) e enxofre não têm preço diário aberto: são avaliados por Argus, CRU, Green Markets e Bloomberg (pagos). Por isso o potássio aparece aqui pelo preço mensal do Banco Mundial. "CFR Brasil" é o preço do adubo posto no porto brasileiro, sem impostos, frete interno e margem da revenda: o produtor em Minas paga mais.</p>
@@ -1043,6 +1049,7 @@ function rangeWrap(fn,kind){return function(svg,o){const fig=svg.closest('.fig')
   const idx=ds.map((d,i)=>d>=cut?i:-1).filter(i=>i>=0);if(idx.length<2)return fn(svg,o);
   const sl=a=>Array.isArray(a)?idx.map(i=>a[i]):a,q={...o,xs:sl(o.xs)};
   if(o.series)q.series=o.series.map(s=>({...s,v:sl(s.v)}));
+  if(o.bands)q.bands=o.bands.map(b=>({...b,lo:sl(b.lo),hi:sl(b.hi)}));
   if(o.bars&&Array.isArray(o.bars))q.bars=o.bars.map(b=>({...b,v:sl(b.v)}));
   if(kind==='bars'){q.v=sl(o.v);if(o.line)q.line=sl(o.line);if(typeof o.col==='function')q.col=(x,k)=>o.col(x,idx[k])}
   if(o.tipf)q.tipf=i=>o.tipf(idx[i]);if(o.xlab)q.xlab=(x,i)=>o.xlab(x,idx[i]);
@@ -2619,6 +2626,20 @@ try{(()=>{const K=1.32276,$=s=>document.querySelector(s),num=id=>{const v=parseF
  $('#alvos').onclick=()=>{try{localStorage.setItem(LS,JSON.stringify({a:num($('#alvoa').value),b:num($('#alvob').value)}))}catch(e){}ck()};
  try{ck()}catch(e){}
 })();
+/* insumos: histórico longo mensal (Banco Mundial, desde 1960) */
+(()=>{const L=S.fertl;if(!L||!$('#il1'))return;
+ const IT=[['ureia','Ureia','US$/t'],['dap','DAP (fosfato)','US$/t'],['tsp','Superfosfato triplo (TSP)','US$/t'],['kcl','Cloreto de potássio (KCl)','US$/t'],['gas_eu','Gás natural Europa','US$/MMBtu'],['brent','Petróleo Brent','US$/barril']].filter(x=>L[x[0]]);
+ const cepU=Object.fromEntries(S.cep.filter(r=>r[3]).map(r=>[r[0],r[3]])),M=L.m;let k=0,u=0;
+ $('#ilbtn').innerHTML=IT.map((x,i)=>`<button class="seg" data-v="${i}" aria-pressed="${i===0}">${x[1]}</button>`).join('');
+ $('#ilv').innerHTML=['US$ da época','Sacas de café por tonelada'].map((x,i)=>`<button class="seg" data-v="${i}" aria-pressed="${i===0}">${x}</button>`).join('');
+ const bind=(id,f)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));f(+b.dataset.v);draw()});
+ bind('#ilbtn',v=>{k=v});bind('#ilv',v=>{u=v});
+ function draw(){const it=IT[k],sac=u===1&&it[2]==='US$/t';const i0=sac?M.findIndex(m=>cepU[m]):M.findIndex((m,i)=>L[it[0]][i]!=null);
+  const xs=M.slice(i0),v=L[it[0]].slice(i0).map((x,i)=>x==null?null:sac?(cepU[xs[i]]?+(x/cepU[xs[i]]).toFixed(2):null):x);
+  const ok=v.filter(x=>x!=null),av=ok.reduce((a,b)=>a+b,0)/ok.length,cur=last(ok),pc=ok.filter(x=>x<cur).length/ok.length*100,mx=Math.max(...ok),im=v.indexOf(mx);
+  chart($('#il1 svg'),{xs,series:[{v,c:C1,w:1.8}],unit:sac?'sacas de café por tonelada':it[2]+' (dólar da época)',yfmt:x=>nf(x,sac?1:0),xlab:ymLab,tipf:i=>`<b>${ymLab(xs[i])}</b><br>${it[1]}: ${v[i]==null?'—':nf(v[i],sac?2:1)+' '+(sac?'sc/t':it[2])}`});
+  $('#iln').innerHTML=`${it[1]}${sac?' em sacas de arábica (Cepea em dólar do mês)':''}: ${nf(cur,sac?2:0)} ${sac?'sc/t':it[2]} em ${ymLab(last(xs.filter((x,i)=>v[i]!=null)))}. Média desde ${xs[0].slice(0,4)}: ${nf(av,sac?2:0)}. Hoje está acima de ${nf(pc,0)}% dos meses. O pico foi ${nf(mx,sac?2:0)} em ${ymLab(xs[im])}.${u===1&&!sac?' (Gás e petróleo não têm conta em sacas por tonelada; mostrado em US$.)':''}`}
+ watch('#il1',draw)})();
 }
 
 </script>
