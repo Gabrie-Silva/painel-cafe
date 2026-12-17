@@ -25,7 +25,9 @@ jobs:
         if: steps.ok.outputs.go == '1'
       - name: Publicar a pasta docs
         if: steps.ok.outputs.go == '1'
-        run: npx --yes wrangler@3 pages deploy docs --project-name=painel-cafe --branch=main --commit-dirty=true
+        run: |
+          npx --yes wrangler@3 pages project create painel-cafe --production-branch=main || true
+          npx --yes wrangler@3 pages deploy docs --project-name=painel-cafe --branch=main --commit-dirty=true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
