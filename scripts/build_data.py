@@ -76,6 +76,9 @@ for t in open('data/fert.txt').read().split():
 D['f20']=_f
 D['fertm']=[[t.split(':')[0],float(t.split(':')[1]),float(t.split(':')[2])] for t in open('data/fert.txt').read().split()][-13:]
 D['insumos']=json.load(open('data/insumos.json'))
+import os
+if os.path.exists('data/fert_long.json'):
+    _L=json.load(open('data/fert_long.json'));_L.pop('fonte',None);D['fertl']=_L
 D['cpi']={t.split(':')[0]:float(t.split(':')[1]) for t in open('data/cpi.txt').read().split()}
 ABIC={2000:13.2,2001:13.6,2002:14.0,2003:13.7,2004:14.9,2005:15.5,2006:16.3,2007:17.1,2008:17.7,2009:18.4,2010:19.1,2011:19.7,2012:20.3,2013:20.1,2014:20.3,2015:20.5,2016:21.2,2017:22.0,2018:21.0,2019:20.9,2020:21.2,2021:21.5,2022:21.3,2023:21.7,2024:21.9,2025:21.4}
 _cx={r[0]:r for r in D['comex']}

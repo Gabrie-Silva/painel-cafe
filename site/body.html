@@ -729,7 +729,7 @@
 <h2>Preço diário dos insumos: global e no Brasil</h2>
 <p class="lede"><b>O que é:</b> o preço, dia a dia, dos insumos que mais pesam no custo do café. O adubo é um dos maiores itens do custo da lavoura, ao lado da mão de obra (planilhas de custo da Conab), e o nitrogênio (ureia) é a maior parte dele. A ureia é feita de gás natural, por isso o gás (TTF na Europa, Henry Hub nos EUA) costuma andar antes dela. O diesel move trator, colheita e frete. O Brasil importa mais de 80% do adubo que usa, então o preço em reais depende também do dólar.</p>
 <div class="kpis" id="insk"></div>
-<h3>Global: contratos futuros diários (últimos 6 meses)</h3>
+<h3>Global: contratos futuros diários (até 5 anos)</h3>
 <p class="note" style="margin-top:0">Escolha o insumo para ver o preço na unidade original, com a média do período tracejada. "Todos em índice" coloca todos na mesma base (primeiro pregão = 100) para comparar o movimento.</p>
 <div class="ctl" role="group" aria-label="Insumo" id="insbtn"></div>
 <div class="legend" id="lgins"></div>
@@ -738,6 +738,12 @@
 <div><h3>Brasil: ureia CFR Brasil em reais por tonelada</h3><div class="legend"><i style="background:var(--s1)"></i>R$/t (US$/t × dólar do dia)</div><div class="fig chart" id="in2"><svg></svg></div></div>
 <div><h3>Sacas de arábica para comprar 1 t de cada insumo</h3><div class="ctl" role="group" aria-label="Insumo da troca" id="in3btn"></div><div class="legend" id="lgin3"></div><div class="fig chart" id="in3"><svg></svg></div><p class="note">Insumo em US$ por tonelada métrica × dólar do dia ÷ Cepea do dia. Só a ureia e o MAP têm preço diário no porto brasileiro; os outros são referências internacionais (sem frete até o Brasil e sem impostos). O 20-00-20 é a fórmula da seção de relação de troca, com a ureia do dia e o potássio do último mês do Banco Mundial.</p></div>
 </div>
+<h3 style="margin-top:26px">Histórico longo: preço mensal desde 1960</h3>
+<p class="note" style="margin-top:0">Preço médio de cada mês no mercado internacional, do Banco Mundial (Pink Sheet), em dólar da época. Em "sacas de café por tonelada" dividimos pelo arábica do Cepea em dólar no mesmo mês (desde 2000): é a conta que mostra se o adubo está caro ou barato para quem vende café.</p>
+<div class="ctl" role="group" aria-label="Insumo do histórico" id="ilbtn"></div>
+<div class="ctl" role="group" aria-label="Unidade do histórico" id="ilv"></div>
+<div class="fig chart" id="il1" style="height:320px"><svg></svg></div>
+<p class="note" id="iln"></p>
 <h4 style="margin-top:20px">Resumo por insumo</h4>
 <div class="scroll"><table id="inst"></table></div>
 <p class="note">Fonte: contratos futuros da CME/CBOT e ICE (cotação de fechamento via Yahoo Finance): Ureia granular CFR Brasil (UFB, avaliação Argus/CRU), Ureia FOB Golfo dos EUA (UFV), DAP FOB Nova Orleans (DFN), MAP CFR Brasil (MFC), gás TTF Holanda (TTF), gás Henry Hub (NG), petróleo Brent (BZ) e diesel ULSD Nova York (HO); dólar BRL=X. Os futuros de adubo têm pouco negócio: dias sem negócio aparecem como falha na linha, e o MAP Brasil está sem cotação desde 24/set/2026. Cloreto de potássio (KCl) e enxofre não têm preço diário aberto: são avaliados por Argus, CRU, Green Markets e Bloomberg (pagos). Por isso o potássio aparece aqui pelo preço mensal do Banco Mundial. "CFR Brasil" é o preço do adubo posto no porto brasileiro, sem impostos, frete interno e margem da revenda: o produtor em Minas paga mais.</p>

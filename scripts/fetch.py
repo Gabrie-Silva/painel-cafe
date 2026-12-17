@@ -170,6 +170,25 @@ def fetch_fert():
         if len(k) == 7 and k[4] == 'M' and k >= '2000M01' and isinstance(r[cu], (int, float)):
             kk = k.replace('M', ''); old[kk] = f'{kk}:{r[cu]:.1f}:{r[ck]:.1f}'
     wr('fert.txt', ' '.join(old[k] for k in sorted(old)))
+    # histórico longo mensal (desde 1960): adubos, gás e petróleo, em US$ da época
+    def col(*names):
+        for i, c in enumerate(H):
+            t = str(c or '').strip().lower()
+            if any(t.startswith(n.lower()) for n in names): return i
+        return None
+    cols = {'ureia': col('Urea'), 'dap': col('DAP'), 'tsp': col('TSP'), 'kcl': col('Potassium chloride'),
+            'rocha': col('Phosphate rock'), 'gas_eu': col('Natural gas, Europe'), 'brent': col('Crude oil, Brent')}
+    cols = {k: v for k, v in cols.items() if v is not None}
+    L = {'fonte': url, 'm': [], **{k: [] for k in cols}}
+    for r in rows[hi + 1:]:
+        k = str(r[0] or '')
+        if len(k) == 7 and k[4] == 'M':
+            L['m'].append(k.replace('M', ''))
+            for c, i in cols.items():
+                v = r[i]; L[c].append(round(v, 2) if isinstance(v, (int, float)) else None)
+    if len(L['m']) < 500: raise RuntimeError('histórico longo curto demais')
+    wr('fert_long.json', json.dumps(L, separators=(',', ':')))
+    LOG.append(f'Banco Mundial longo: {L["m"][0]}–{L["m"][-1]}, colunas {list(cols)}')
 
 # ---------- ICE: estoque certificado de arábica (último pregão disponível) ----------
 ICE_ORIG = {'BRAZIL': 'Brasil', 'COLOMBIA': 'Colômbia', 'HONDURAS': 'Honduras', 'PERU': 'Peru', 'MEXICO': 'México', 'GUATEMALA': 'Guatemala', 'NICARAGUA': 'Nicarágua', 'EL SALVADOR': 'El Salvador', 'COSTA RICA': 'Costa Rica', 'UGANDA': 'Uganda', 'TANZANIA': 'Tanzânia', 'RWANDA': 'Ruanda', 'KENYA': 'Quênia', 'BURUNDI': 'Burundi', 'ETHIOPIA': 'Etiópia', 'VENEZUELA': 'Venezuela', 'ECUADOR': 'Equador', 'PANAMA': 'Panamá', 'INDIA': 'Índia', 'PAPUA NEW GUINEA': 'Papua-Nova Guiné', 'DOMINICAN REPUBLIC': 'Rep. Dominicana'}
@@ -377,11 +396,18 @@ INS = ['UFB=F', 'UFV=F', 'DFN=F', 'MFC=F', 'TTF=F', 'NG=F', 'BZ=F', 'HO=F', 'BRL
 def fetch_insumos():
     ser = {}
     for t in INS:
-        j = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=6mo&interval=1d'))
+        j = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=5y&interval=1d'))
         r = j['chart']['result'][0]; cl = r['indicators']['quote'][0]['close']
         ser[t] = {dt.datetime.utcfromtimestamp(ts).strftime('%y%m%d'): (None if v is None else (round(v, 3) if abs(v) < 20 else round(v, 1)))
                   for ts, v in zip(r['timestamp'], cl)}
         time.sleep(0.5)
+    # junta com o que já estava guardado (o histórico só cresce)
+    try:
+        O = json.loads(rd('insumos.json'))
+        for t in INS:
+            for d, v in zip(O['d'], O.get(t, [])):
+                if v is not None and ser[t].get(d) is None: ser[t][d] = v
+    except Exception: pass
     days = sorted({d for s in ser.values() for d, v in s.items() if v is not None})
     out = {'d': days}
     for t in INS: out[t] = [ser[t].get(d) for d in days]
