@@ -396,7 +396,7 @@ INS = ['UFB=F', 'UFV=F', 'DFN=F', 'MFC=F', 'TTF=F', 'NG=F', 'BZ=F', 'HO=F', 'BRL
 def fetch_insumos():
     ser = {}
     for t in INS:
-        j = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=5y&interval=1d'))
+        j = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=10y&interval=1d'))
         r = j['chart']['result'][0]; cl = r['indicators']['quote'][0]['close']
         ser[t] = {dt.datetime.utcfromtimestamp(ts).strftime('%y%m%d'): (None if v is None else (round(v, 3) if abs(v) < 20 else round(v, 1)))
                   for ts, v in zip(r['timestamp'], cl)}
