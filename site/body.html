@@ -113,7 +113,7 @@
 <h2>Café hoje: por que o preço mexeu</h2>
 <p class="lede"><b>O que é:</b> quanto o preço do arábica andou no último pregão, na semana e no mês, e o que puxou. O preço em reais na sua região é a bolsa de Nova York mais o diferencial (quanto o café do Brasil vale acima ou abaixo da bolsa), multiplicado pelo dólar. A conta abaixo separa a variação nessas três partes, em reais por saca. Depois mostramos os fatos do período que costumam mexer na bolsa.</p>
 <div class="hp" role="group" aria-label="Período" id="hper"><button class="seg" data-v="1" aria-pressed="false">Último pregão</button><button class="seg" data-v="7" aria-pressed="true">Semana</button><button class="seg" data-v="30" aria-pressed="false">30 dias</button></div>
-<div class="hp" role="group" aria-label="Preço" id="hsrc"><button class="seg" data-v="cep" aria-pressed="true">Cepea (São Paulo)</button><button class="seg" data-v="var" aria-pressed="false">Varginha</button></div>
+<div class="hp" role="group" aria-label="Preço" id="hsrc"><button class="seg" data-v="coc" aria-pressed="true">Cocatrel COC 01</button><button class="seg" data-v="cep" aria-pressed="false">Cepea (São Paulo)</button><button class="seg" data-v="var" aria-pressed="false">Varginha</button></div>
 <div id="hmom" class="mom"></div><div class="frase" id="hfr"></div>
 <div class="kpis" id="hk"></div>
 <h3 style="margin-top:22px">De onde veio a variação, em R$ por saca</h3>
@@ -188,7 +188,7 @@
 <label>Classe<select id="cec"></select></label>
 </div>
 <div class="mom" id="cew" style="display:none"></div>
-<div class="big" id="cer"></div><ol class="steps" id="ces"></ol><div id="cea"></div></div>
+<div class="big" id="cer"></div><p class="note" id="ceh"></p><ol class="steps" id="ces"></ol><div id="cea"></div></div>
 <div class="box"><h3>A regra</h3><div id="cep"></div></div>
 </div>
 <h3>Histórico: estimativa x preço que a Cocatrel deu</h3>
@@ -247,7 +247,7 @@
 <li><b>O que costuma acontecer</b>: quanto o Cepea andou, nos anos desde 2000, saindo deste mês e indo até a data escolhida. Mostra a aposta de quem guarda sem travar.</li>
 </ol>
 <div class="fm" id="sgf">
-<label>Preço de hoje<select id="sgp"><option value="cep">Cepea</option><option value="var">Varginha</option><option value="coc">Cocatrel COC 01</option></select></label>
+<label>Preço de hoje<select id="sgp"><option value="coc">Cocatrel COC 01</option><option value="cep">Cepea</option><option value="var">Varginha</option></select></label>
 <label>Juros ao mês, %<input id="sgj" type="number" step="0.1" value="1.0"><small>O que o dinheiro renderia, ou o juro da dívida que ele pagaria</small></label>
 <label>Armazém, R$/saca por mês<input id="sga" type="number" step="0.5" value="3"><small>Cobrado pela cooperativa ou armazém</small></label>
 <label>Quebra, % do café<input id="sgq" type="number" step="0.1" value="0.5"><small>Perda de peso e qualidade no período</small></label>
@@ -303,7 +303,7 @@
 <p class="note" id="ccn"></p>
 </div></section>
 <section class="band" id="regiao"><div class="wrap">
-<h2>Preço na região, dia a dia: Varginha x Cepea x bolsa</h2>
+<h2>Preço na região, dia a dia: Cocatrel x Varginha x Cepea x bolsa</h2>
 <p class="lede"><b>O que é:</b> o preço do arábica tipo 6 duro na praça de Varginha (Agrolink), o indicador Cepea (São Paulo) e a bolsa de Nova York convertida em reais por saca no mesmo dia (US¢/lb × 1,32276 × dólar do dia). O diferencial é o preço físico menos a bolsa em reais: mostra quanto o café da região vale abaixo ou acima de NY.</p>
 <div class="ctl" role="group" aria-label="Série regional" id="rgb"><button class="seg" data-v="0" aria-pressed="true">Preço, R$/saca</button><button class="seg" data-v="1" aria-pressed="false">Diferencial sobre a bolsa, R$/saca</button><button class="seg" data-v="2" aria-pressed="false">Diferencial sobre a bolsa, %</button></div>
 <div class="legend" id="lgr"></div>
@@ -341,7 +341,7 @@
 <h2>O que moveu o preço ao produtor: bolsa, dólar ou diferencial</h2>
 <p class="lede"><b>O que é:</b> o preço do arábica no Brasil em reais (Cepea) é o preço de Nova York, mais o <b>diferencial</b> (o desconto ou prêmio do café físico brasileiro sobre a bolsa), convertido pelo <b>dólar</b>: <b>R$/saca = (NY + diferencial) × dólar</b>. Este gráfico separa a variação do preço em reais nessas três partes. Assim dá para ver se uma alta no Cepea veio da bolsa, do câmbio ou de o mercado físico ter ficado mais firme ou mais fraco do que a bolsa.</p>
 <div class="ctl" role="group" aria-label="Frequência" id="dcf"><b style="margin-right:8px">Dados:</b><button class="seg" data-v="0" aria-pressed="true">Mensal (desde 2000)</button><button class="seg" data-v="1" aria-pressed="false">Diário (últimos 2 anos)</button></div>
-<div class="ctl" role="group" aria-label="Preço" id="dcp" style="display:none"><b style="margin-right:8px">Preço:</b><button class="seg" data-v="cep" aria-pressed="true">Cepea</button><button class="seg" data-v="var" aria-pressed="false">Varginha</button></div>
+<div class="ctl" role="group" aria-label="Preço" id="dcp" style="display:none"><b style="margin-right:8px">Preço:</b><button class="seg" data-v="coc" aria-pressed="true">Cocatrel COC 01</button><button class="seg" data-v="cep" aria-pressed="false">Cepea</button><button class="seg" data-v="var" aria-pressed="false">Varginha</button></div>
 <div class="ctl" role="group" aria-label="Prazo da variação" id="dch"><b style="margin-right:8px">Variação de:</b><button class="seg" data-v="1" aria-pressed="false">1 mês</button><button class="seg" data-v="3" aria-pressed="false">3 meses</button><button class="seg" data-v="6" aria-pressed="false">6 meses</button><button class="seg" data-v="12" aria-pressed="true">12 meses</button><button class="seg" data-v="24" aria-pressed="false">24 meses</button></div>
 <div class="ctl" role="group" aria-label="Período do gráfico" id="dcr"><b style="margin-right:8px">Mostrar:</b><button class="seg" data-v="3" aria-pressed="false">3 anos</button><button class="seg" data-v="10" aria-pressed="true">10 anos</button><button class="seg" data-v="99" aria-pressed="false">Desde 2006</button></div>
 <div class="ctl" role="group" aria-label="Unidade" id="dcu"><b style="margin-right:8px">Unidade:</b><button class="seg" data-v="0" aria-pressed="true">R$ por saca</button><button class="seg" data-v="1" aria-pressed="false">% do preço</button></div>

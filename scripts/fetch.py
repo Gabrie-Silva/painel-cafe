@@ -663,7 +663,11 @@ def fetch_aovivo():
         h = H.get(c, {}); h.update({k: round(v, 2) for k, v in d.items()}); H[c] = {k: h[k] for k in sorted(h)[-90:]}
         kc[c] = {'p': p, 't': t}
     d, p, t = snap('BRL=X')
-    A = {'ref': codes[0], 'kc': kc, 'fx': {'p': p, 't': t}, 'hist': {c: H[c] for c in codes}}
+    # série contínua do contrato de referência (o que a Cocatrel usa): cada dia guarda o contrato que era a referência naquele dia
+    RS = A.get('refser', {})
+    for d0, v in H[codes[0]].items():
+        if d0 not in RS: RS[d0] = [codes[0], v]
+    A = {'ref': codes[0], 'kc': kc, 'fx': {'p': p, 't': t}, 'hist': {c: H[c] for c in codes}, 'refser': {k: RS[k] for k in sorted(RS)}}
     wr('aovivo.json', json.dumps(A, separators=(',', ':')))
 
 # ---------- NOAA/CPC: probabilidades oficiais do El Niño (2ª quinta-feira do mês) ----------
