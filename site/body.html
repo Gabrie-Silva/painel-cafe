@@ -11,9 +11,8 @@
 </style>
 <body>
 <header class="band top"><div class="wrap">
-<h1>Painel do café arábica: cadeia, preços, oferta, fundos e margem do produtor</h1>
-<p class="lede">Tudo o que move o preço do café num lugar só, com histórico longo e foco no arábica e no Sul de Minas. Cada seção explica o que é o dado, de onde vem e como ler. Passe o mouse (ou toque) nos gráficos para ver os valores.</p>
-
+<h1>Painel do café arábica<small>Três Pontas e Sul de Minas</small></h1>
+<div class="tick" id="tick" aria-label="Cotações de hoje"></div>
 <p class="note" id="upd"></p>
 </div></header>
 <div class="topnav"><nav class="tabs" role="tablist"><button class="tab" role="tab" data-g="sobre" aria-selected="false">Sobre nós</button><button class="tab" role="tab" data-g="visao" aria-selected="true">Visão geral</button><button class="tab" role="tab" data-g="hoje" aria-selected="false">Café hoje</button><button class="tab" role="tab" data-g="vies" aria-selected="false">Viés e trava</button><button class="tab" role="tab" data-g="ferr" aria-selected="false">Ferramentas para o produtor</button><button class="tab" role="tab" data-g="bolsa" aria-selected="false">Preços e bolsa</button><button class="tab" role="tab" data-g="prod" aria-selected="false">Produção no Brasil</button><button class="tab" role="tab" data-g="sd" aria-selected="false">Oferta e demanda</button><button class="tab" role="tab" data-g="comlog" aria-selected="false">Comércio e logística</button><button class="tab" role="tab" data-g="clima" aria-selected="false">Clima</button><button class="tab" role="tab" data-g="produtor" aria-selected="false">Produtor e cadeia</button><button class="tab" role="tab" data-g="fontes" aria-selected="false">Fontes</button></nav></div>
@@ -290,7 +289,7 @@
 </div></section>
 <section class="band" id="carobarato"><div class="wrap">
 <h2>O café em NY está caro ou barato?</h2>
-<p class="lede"><b>Como ler:</b> a linha azul é o preço de NY de cada mês corrigido pela inflação dos EUA (em centavos de dólar de 2026 por libra-peso). A cinza tracejada é a mediana dos 10 anos anteriores a cada mês: o "preço normal" daquela época. A vermelha tracejada é a tendência de longo prazo (últimos 20 anos), que leva em conta que o café ficou mais caro com o tempo. Preço muito acima das duas = caro; no teste do painel (2001–2026), preço assim caro acertou queda nos 12 meses seguintes em cerca de 68% das vezes. Não diz quando vira.</p>
+<p class="lede"><b>Como ler:</b> a linha escura é o preço de NY de cada mês corrigido pela inflação dos EUA (em centavos de dólar de 2026 por libra-peso). A cinza tracejada é a mediana dos 10 anos anteriores a cada mês: o "preço normal" daquela época. A vermelha tracejada é a tendência de longo prazo (últimos 20 anos), que leva em conta que o café ficou mais caro com o tempo. Preço muito acima das duas = caro; no teste do painel (2001–2026), preço assim caro acertou queda nos 12 meses seguintes em cerca de 68% das vezes. Não diz quando vira.</p>
 <div id="cbk"></div>
 <div class="legend" id="lgcb"></div><div class="fig chart" id="cb1" style="height:340px"><svg></svg></div>
 <p class="note">Fontes: NY 1º vencimento, média mensal (ICE via Yahoo Finance); inflação: CPI dos EUA (FRED, CPIAUCSL), média do ano. Tendência: reta no logaritmo do preço real dos últimos 240 meses.</p>
@@ -553,7 +552,7 @@
 <section class="band" id="comerc"><div class="wrap">
 <h2>Andamento da colheita e da comercialização</h2>
 <p class="lede"><b>O que é:</b> a Safras &amp; Mercado pesquisa todo mês quanto da safra brasileira já foi colhido e quanto já foi vendido pelos produtores, e compara com o ano anterior e com a média de cinco anos. Produtor vendendo devagar significa que ele está segurando café à espera de preço melhor, o que tende a sustentar o físico no curto prazo. Venda antecipada (antes da colheita) baixa indica que o produtor não gostou do preço da safra futura.</p>
-<p class="lede"><b>Por que nunca chega a 100%:</b> o percentual é sobre a produção estimada e mede só o que o produtor já negociou. A colheita termina em agosto ou setembro, mas o café é vendido aos poucos ao longo de um ano e meio: antes da colheita (venda antecipada), durante e depois. Em junho do ano seguinte, quando começa a próxima colheita, o normal é estar em 85% a 95%; o resto fica estocado na fazenda ou na cooperativa como reserva, para vender quando o preço subir ou para fazer caixa no ano de baixa da bienalidade. Por isso cada safra aparece em dois anos no gráfico. <b>Como ler:</b> a linha azul abaixo da cinza (média de 5 anos) significa produtor vendendo mais devagar que o normal e mais café na mão dele; isso segura o físico agora, mas é oferta que vai aparecer mais tarde.</p>
+<p class="lede"><b>Por que nunca chega a 100%:</b> o percentual é sobre a produção estimada e mede só o que o produtor já negociou. A colheita termina em agosto ou setembro, mas o café é vendido aos poucos ao longo de um ano e meio: antes da colheita (venda antecipada), durante e depois. Em junho do ano seguinte, quando começa a próxima colheita, o normal é estar em 85% a 95%; o resto fica estocado na fazenda ou na cooperativa como reserva, para vender quando o preço subir ou para fazer caixa no ano de baixa da bienalidade. Por isso cada safra aparece em dois anos no gráfico. <b>Como ler:</b> a linha escura abaixo da cinza (média de 5 anos) significa produtor vendendo mais devagar que o normal e mais café na mão dele; isso segura o físico agora, mas é oferta que vai aparecer mais tarde.</p>
 <div class="two">
 <div><h3>% da safra vendida, do começo das vendas até a colheita seguinte</h3>
 <div class="legend"><i style="background:var(--s1)"></i>Safra 2026/27 <i style="background:var(--s3);margin-left:10px"></i>Safra 2025/26 <i style="background:var(--s2);margin-left:10px"></i>Mesma data, ano anterior <i style="background:var(--mute);margin-left:10px"></i>Média de 5 anos</div>
@@ -623,7 +622,7 @@
 <div class="ctl" role="group" aria-label="Cidade" id="clbtn"></div>
 <div class="kpis" id="clk"></div>
 <div hidden><h3>Chuva acumulada no ano-safra (1º de setembro a 31 de agosto), mm</h3>
-<p class="note" style="margin-top:0"><b>O que é:</b> soma da chuva dia a dia desde 1º de setembro, início do ano-safra do café (florada em set–nov, enchimento em dez–mar, colheita em mai–ago). Compara o ano atual com os dois anteriores, com a média de 1991–2020 e com o ano do histórico (desde 1990) cuja curva mais se parece com a de agora. Depois de hoje, a linha azul tracejada mostra onde o ano atual chegaria <b>se repetisse a chuva que o ano análogo teve dali em diante</b>: é uma referência, não uma previsão.</p>
+<p class="note" style="margin-top:0"><b>O que é:</b> soma da chuva dia a dia desde 1º de setembro, início do ano-safra do café (florada em set–nov, enchimento em dez–mar, colheita em mai–ago). Compara o ano atual com os dois anteriores, com a média de 1991–2020 e com o ano do histórico (desde 1990) cuja curva mais se parece com a de agora. Depois de hoje, a linha escura tracejada mostra onde o ano atual chegaria <b>se repetisse a chuva que o ano análogo teve dali em diante</b>: é uma referência, não uma previsão.</p>
 <div class="ctl" role="group" aria-label="Ano análogo" id="anbtn"></div>
 <div class="legend" id="lgan"></div>
 <div class="fig chart" id="cl1" style="height:400px"><svg></svg></div>
