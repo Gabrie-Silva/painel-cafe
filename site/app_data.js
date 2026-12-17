@@ -172,8 +172,8 @@ let ppf=0;
 function drawP1D(){const CR=S.cepr||{},VR=Object.fromEntries(regSer('Varginha')),dl=d=>d.split('-').reverse().join('/'),xl=d=>MES[+d.slice(5,7)-1]+'/'+d.slice(2,4);
  let xs,series,tf,yf=v=>nf(v),unit;
  const cd=Object.keys(CEPD).sort();
- if(pp===0){xs=cd;series=[{v:xs.map(d=>CEPD[d][0]),c:C1},{v:xs.map(d=>CR[d]?CR[d][0]:null),c:C2},{v:xs.map(d=>VR[d]??null),c:C3,dots:3}];leg('#lgp',[[C1,'Arábica (Cepea)'],[C2,'Robusta/conilon (Cepea)'],[C3,'Varginha, tipo 6 duro (Agrolink, desde 04/12/2026)']]);unit='R$ por saca de 60 kg';
-  tf=i=>{const d=xs[i];return `<b>${dl(d)}</b><br>Arábica Cepea: ${brl(CEPD[d][0])}/sc${CR[d]?`<br>Conilon Cepea: ${brl(CR[d][0])}/sc`:''}${VR[d]!=null?`<br>Varginha: ${brl(VR[d])}/sc`:''}`}}
+ if(pp===0){xs=cd;series=[{v:xs.map(d=>CEPD[d][0]),c:C1},{v:xs.map(d=>CR[d]?CR[d][0]:null),c:C2}];leg('#lgp',[[C1,'Arábica (Cepea)'],[C2,'Robusta/conilon (Cepea)']]);unit='R$ por saca de 60 kg';
+  tf=i=>{const d=xs[i];return `<b>${dl(d)}</b><br>Arábica Cepea: ${brl(CEPD[d][0])}/sc${CR[d]?`<br>Conilon Cepea: ${brl(CR[d][0])}/sc`:''}`}}
  else if(pp===1){xs=cd;series=[{v:xs.map(d=>CEPD[d][1]),c:C1},{v:xs.map(d=>CR[d]?CR[d][1]:null),c:C2}];leg('#lgp',[[C1,'Arábica (Cepea, US$)'],[C2,'Robusta/conilon (Cepea, US$)']]);unit='US$ por saca de 60 kg';
   tf=i=>{const d=xs[i];return `<b>${dl(d)}</b><br>Arábica: US$ ${nf(CEPD[d][1])}/sc${CR[d]?`<br>Conilon: US$ ${nf(CR[d][1])}/sc`:''}`}}
  else if(pp===2){xs=KCDK;series=[{v:xs.map(d=>KCD[d]),c:C1}];leg('#lgp',[[C1,'NY contrato C (ICE, 1º vencimento, fechamento do dia)']]);unit='US¢ por libra-peso';
@@ -434,9 +434,9 @@ try{(()=>{const LB=1.32276,KD=S.kcd,CD=S.cepd,VG=(S.regp&&S.regp.Varginha&&S.reg
   $('#pdk').innerHTML=[[nf(pL,0),`paridade FOB na fazenda hoje, R$/saca (${L.split('-').reverse().join('/')})`],[nf(cL,0),'Cepea no mesmo dia, R$/saca'],[(fol>=0?'+':'')+nf(fol,0),`folga contra o Cepea, R$/saca (${nf(fol/cL*100,1)}%). Maior que em ${nf(pct(fol),0)}% das semanas da Conab 2021–2025`],[folV==null?'—':(folV>=0?'+':'')+nf(folV,0),`folga contra Varginha, R$/saca (${vL?vL.split('-').reverse().join('/'):''})`]].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join('');
   const ys=dd;let ser,unit,yf=x=>nf(x,0),tip;
   const conW={};rows.forEach(r=>conW[r[0]]=r);
-  if(V===0){const cw=ys.map(d=>conW[d]?conW[d][10]:null);ser=[{v:ys.map(par),c:C1},{v:ys.map(d=>CD[d][0]),c:C2},{v:ys.map(d=>VG[d]??null),c:C3,connect:1},{v:cw,c:'var(--ink)',dash:1,connect:1}];unit='R$ por saca';
-   leg('#lgpd',[[C1,'Paridade FOB na fazenda (estimada, diária)'],[C2,'Cepea'],[C3,'Varginha'],['var(--ink)','Paridade da Conab (semanal, até abr/2025)',1]]);
-   tip=i=>{const d=ys[i];return `<b>${d.split('-').reverse().join('/')}</b><br>Paridade estimada: ${nf(par(d),0)}<br>Cepea: ${nf(CD[d][0],0)}${VG[d]?'<br>Varginha: '+nf(VG[d],0):''}${conW[d]?'<br>Conab: '+nf(conW[d][10],0):''}<br><span style="opacity:.8">NY ${nf(KD[d],1)}¢ · dif. ${nf(useUser?dUser:difOn(d),0)}¢ · dólar ${nf(fx(d),2)}</span>`}}
+  if(V===0){const cw=ys.map(d=>conW[d]?conW[d][10]:null);ser=[{v:ys.map(par),c:C1},{v:ys.map(d=>CD[d][0]),c:C2},{v:cw,c:'var(--ink)',dash:1,connect:1}];unit='R$ por saca';
+   leg('#lgpd',[[C1,'Paridade FOB na fazenda (estimada, diária)'],[C2,'Cepea'],['var(--ink)','Paridade da Conab (semanal, até abr/2025)',1]]);
+   tip=i=>{const d=ys[i];return `<b>${d.split('-').reverse().join('/')}</b><br>Paridade estimada: ${nf(par(d),0)}<br>Cepea: ${nf(CD[d][0],0)}${conW[d]?'<br>Conab: '+nf(conW[d][10],0):''}<br><span style="opacity:.8">NY ${nf(KD[d],1)}¢ · dif. ${nf(useUser?dUser:difOn(d),0)}¢ · dólar ${nf(fx(d),2)}</span>`}}
   else if(V<3){const pc=V===2,f=d=>pc?(par(d)/CD[d][0]-1)*100:par(d)-CD[d][0],cw=ys.map(d=>conW[d]&&conW[d][11]?(pc?(conW[d][10]/conW[d][11]-1)*100:conW[d][10]-conW[d][11]):null);
    ser=[{v:ys.map(f),c:C1},{v:cw,c:'var(--ink)',dash:1,connect:1}];unit=pc?'Folga, % do Cepea':'Folga, R$ por saca';yf=x=>nf(x,pc?1:0)+(pc?'%':'');
    leg('#lgpd',[[C1,'Paridade estimada menos Cepea'],['var(--ink)','Conab: FOB fazenda menos Cepea da semana',1]]);
@@ -450,7 +450,7 @@ try{(()=>{const LB=1.32276,KD=S.kcd,CD=S.cepd,VG=(S.regp&&S.regp.Varginha&&S.reg
   $('#pdt').innerHTML=V===0?`Quando a linha azul fica acima do preço pago, o exportador tem espaço para pagar mais: o físico está barato contra a bolsa. Quando fica abaixo, o mercado interno paga mais do que a exportação comporta (comum na entressafra).`:`A <b>folga</b> é a paridade estimada menos o Cepea do dia${V===2?', em % do Cepea':', em R$ por saca'}. A linha tracejada é a mesma conta com os números da própria Conab até abr/2025, para comparar com o histórico.`;
  };
  const corr=(a,b)=>{const n=a.length,ma=a.reduce((x,y)=>x+y,0)/n,mb=b.reduce((x,y)=>x+y,0)/n;let c=0,va=0,vb=0;for(let i=0;i<n;i++){c+=(a[i]-ma)*(b[i]-mb);va+=(a[i]-ma)**2;vb+=(b[i]-mb)**2}return c/Math.sqrt(va*vb)};
- $('#pdn').innerHTML=`Fontes: ICE (NY, 1º vencimento), Cepea/Esalq (indicador do arábica e dólar implícito), Agrolink (Varginha), Comex Stat/MDIC (preço médio de exportação do café verde, NCM 0901.11), Conab (paridade semanal até ${lr[0].split('-').reverse().join('/')}). Ajuste do Comex: +${nf(adj,1)} ¢/lb, a mediana da diferença para a Conab em ${both.length} meses.`;
+ $('#pdn').innerHTML=`Fontes: ICE (NY, 1º vencimento), Cepea/Esalq (indicador do arábica e dólar implícito), Comex Stat/MDIC (preço médio de exportação do café verde, NCM 0901.11), Conab (paridade semanal até ${lr[0].split('-').reverse().join('/')}). Ajuste do Comex: +${nf(adj,1)} ¢/lb, a mediana da diferença para a Conab em ${both.length} meses.`;
  watch('#pd1',draw);group('pdv',x=>{V=+x;draw()});[dI,eI].forEach(e=>e.addEventListener('input',draw));
 })()}catch(e){console.error('parid',e)}
 /* PRAÇAS AGROLINK */
@@ -868,16 +868,16 @@ drawBX();group('bn',()=>drawBX());
  watch('#cu2',()=>chart($('#cu2 svg'),{xs:[...HY,yl+1],unit:'milhões de sacas de 60 kg',series:[{v:[...hv,null],c:C1,dots:3,w:2.4},{v:[...HY.map(y=>y===yl?u0:null),proj],c:'var(--cherry)',dots:5,dash:1,w:2.4}],nomean:1,yfmt:v=>nf(v),xlab:y=>String(y).slice(2)==='02'||y%4===2||y===yl+1?String(y):'',xevery:1,tipf:i=>{const y=[...HY,yl+1][i];return y>yl?`<b>${y}/${String(y+1).slice(2)}</b><br>Consenso*: ${nf(proj,1)} mi sc<br>= USDA ${yl}/${String(yl+1).slice(2)} × (1 ${vr>=0?'+':'−'} ${nf(Math.abs(vr),1)}%)`:`<b>${y}/${String(y+1).slice(2)}</b><br>USDA: ${nf(hv[i],1)} mi sc${VARF.est('Conab',y)?`<br>Conab (referência): ${nf(VARF.est('Conab',y),1)} mi sc`:''}`}}));
 })();
 /* preço na região, diário */
-(()=>{let md=0;const VR=Object.fromEntries(regSer('Varginha')),KC=Object.fromEntries(COCK.filter(d=>COC[d]['COC 01']).map(d=>[d,COC[d]['COC 01']])),ds=[...new Set([...Object.keys(CEPD),...Object.keys(VR),...Object.keys(KC)])].sort();
+(()=>{let md=0;const VR=Object.fromEntries(regSer('Varginha')),KC=Object.fromEntries(COCK.filter(d=>COC[d]['COC 01']).map(d=>[d,COC[d]['COC 01']])),ds=[...new Set([...Object.keys(CEPD),...Object.keys(KC)])].sort();
  const ny=ds.map(d=>nyRS(d)),cp=ds.map(d=>CEPD[d]?CEPD[d][0]:null),vg=ds.map(d=>VR[d]??null),kc=ds.map(d=>KC[d]??null);
  const draw=()=>{let series,unit,tf,yf=v=>nf(v);
-  if(md===0){series=[{v:kc,c:'var(--cherry)',w:2.6},{v:vg,c:C1,w:2.4,dots:vg.filter(v=>v!=null).length<40?3:0},{v:cp,c:C2},{v:ny,c:CM,dash:1}];unit='R$ por saca de 60 kg';leg('#lgr',[['var(--cherry)','Cocatrel COC 01 (Três Pontas)'],[C1,'Varginha, tipo 6 duro (Agrolink)'],[C2,'Cepea (São Paulo)'],[CM,'Bolsa de NY em R$/saca',1]])}
-  else{const f=(a,i)=>a[i]==null||ny[i]==null?null:md===1?a[i]-ny[i]:(a[i]/ny[i]-1)*100;series=[{v:ds.map((_,i)=>f(kc,i)),c:'var(--cherry)',w:2.4},{v:ds.map((_,i)=>f(vg,i)),c:C1,w:2.4,dots:3},{v:ds.map((_,i)=>f(cp,i)),c:C2}];unit=md===1?'R$ por saca (físico − bolsa)':'% sobre a bolsa';yf=v=>nf(v,md===2?0:0);leg('#lgr',[['var(--cherry)','Cocatrel COC 01 − bolsa'],[C1,'Varginha − bolsa'],[C2,'Cepea − bolsa']])}
-  tf=i=>`<b>${ds[i].split('-').reverse().join('/')}</b><br>Cocatrel COC 01: ${kc[i]==null?'—':nf(kc[i])+' R$/sc'}<br>Varginha: ${vg[i]==null?'—':nf(vg[i])+' R$/sc'}<br>Cepea: ${cp[i]==null?'—':nf(cp[i])+' R$/sc'}<br>Bolsa de NY: ${ny[i]==null?'—':nf(ny[i])+' R$/sc'+` (${nf(nyOn(ds[i]),1)} US¢/lb × 1,32276 × dólar de ${nf(fxOn(ds[i]),2)} R$, ${fxSrc(ds[i])})`}${ny[i]&&vg[i]!=null?`<br>Diferencial Varginha: ${nf(vg[i]-ny[i])} R$/sc (${nf((vg[i]/ny[i]-1)*100,1)}%)`:''}${ny[i]&&cp[i]!=null?`<br>Diferencial Cepea: ${nf(cp[i]-ny[i])} R$/sc (${nf((cp[i]/ny[i]-1)*100,1)}%)`:''}`;
+  if(md===0){series=[{v:kc,c:'var(--cherry)',w:2.6},{v:cp,c:C2},{v:ny,c:CM,dash:1}];unit='R$ por saca de 60 kg';leg('#lgr',[['var(--cherry)','Cocatrel COC 01 (Três Pontas)'],[C2,'Cepea (São Paulo)'],[CM,'Bolsa de NY em R$/saca',1]])}
+  else{const f=(a,i)=>a[i]==null||ny[i]==null?null:md===1?a[i]-ny[i]:(a[i]/ny[i]-1)*100;series=[{v:ds.map((_,i)=>f(kc,i)),c:'var(--cherry)',w:2.4},{v:ds.map((_,i)=>f(cp,i)),c:C2}];unit=md===1?'R$ por saca (físico − bolsa)':'% sobre a bolsa';yf=v=>nf(v,md===2?0:0);leg('#lgr',[['var(--cherry)','Cocatrel COC 01 − bolsa'],[C2,'Cepea − bolsa']])}
+  tf=i=>`<b>${ds[i].split('-').reverse().join('/')}</b><br>Cocatrel COC 01: ${kc[i]==null?'—':nf(kc[i])+' R$/sc'}<br>Cepea: ${cp[i]==null?'—':nf(cp[i])+' R$/sc'}<br>Bolsa de NY: ${ny[i]==null?'—':nf(ny[i])+' R$/sc'+` (${nf(nyOn(ds[i]),1)} US¢/lb × 1,32276 × dólar de ${nf(fxOn(ds[i]),2)} R$, ${fxSrc(ds[i])})`}${ny[i]&&kc[i]!=null?`<br>Diferencial Cocatrel: ${nf(kc[i]-ny[i])} R$/sc (${nf((kc[i]/ny[i]-1)*100,1)}%)`:''}${ny[i]&&cp[i]!=null?`<br>Diferencial Cepea: ${nf(cp[i]-ny[i])} R$/sc (${nf((cp[i]/ny[i]-1)*100,1)}%)`:''}`;
   chart($('#p3 svg'),{xs:ds,series,unit,nomean:1,keep0:md>0,yfmt:yf,xlab:(d,i)=>i&&d.slice(5,7)!==ds[i-1].slice(5,7)&&['01','04','07','10'].includes(d.slice(5,7))?MES[+d.slice(5,7)-1]+'/'+d.slice(2,4):'',xevery:1,tipf:tf})};
  $('#rgb').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#rgb').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));md=+b.dataset.v;draw()});
  watch('#p3',draw);
- const n=Object.keys(VR).length;$('#p3n').innerHTML=`Fontes: Cocatrel (COC 01, sem ICMS, desde mai/2021). Agrolink, praça de Varginha (MG), gravado todo dia útil desde 04/12/2026 (${n} dia${n>1?'s':''} até agora; o histórico cresce a cada dia). Cepea/Esalq, indicador diário. Bolsa: ICE, 1º vencimento, via Yahoo Finance. Dólar: o mesmo que o Cepea usa no dia.`;
+ const n=Object.keys(VR).length;$('#p3n').innerHTML=`Fontes: Cocatrel (COC 01, sem ICMS, desde mai/2021). Cepea/Esalq, indicador diário. Bolsa: ICE, 1º vencimento, via Yahoo Finance. Dólar: o mesmo que o Cepea usa no dia.`;
 })();
 /* preço da Cocatrel */
 (()=>{if(!COCK.length){const e=$('#cocatrel');if(e)e.style.display='none';const a=document.querySelector('a[href="#cocatrel"]');if(a)a.remove();return}
@@ -1609,7 +1609,7 @@ try{(()=>{const K=1.32276,$=s=>document.querySelector(s),num=id=>{const v=parseF
  if($('#ofertas')){
   const AK=S.aov&&S.aov.ref&&S.aov.kc&&S.aov.kc[S.aov.ref];if(AK&&AK.p){$('#ofk').value=AK.p.toFixed(2);$('#ofkn').textContent=`Contrato ${S.aov.ref} (o que a Cocatrel usa), último negócio na atualização do painel`}else if(kc!=null){$('#ofk').value=kc.toFixed(2);$('#ofkn').textContent=`Fechamento de ${dLab(dk)}/${dk.slice(0,4)}`}
   if(fx!=null){$('#off').value=fx.toFixed(4);$('#offn').textContent=`${fxSrc(dk)}, ${dLab(dk)}`}
-  const d0=dK||dV||dC;if(d0){$('#ofd').value=Math.round(d0[0]);$('#ofdn').textContent=`Padrão: ${dK?'Cocatrel COC 01':dV?'Varginha':'Cepea'} em ${dLab(d0[2])} (${d0[0]>=0?'+':'−'}${nf(Math.abs(d0[0]))} R$/sc, ${nf(d0[1],1)}% sobre a bolsa). Negativo = abaixo da bolsa.`}
+  const d0=dK||dC;if(d0){$('#ofd').value=Math.round(d0[0]);$('#ofdn').textContent=`Padrão: ${dK?'Cocatrel COC 01':'Cepea'} em ${dLab(d0[2])} (${d0[0]>=0?'+':'−'}${nf(Math.abs(d0[0]))} R$/sc, ${nf(d0[1],1)}% sobre a bolsa). Negativo = abaixo da bolsa.`}
   if(cK)$('#ofo').value=Math.round(cK[1]);else if(vL)$('#ofo').value=Math.round(vL[1]);else if(cL)$('#ofo').value=Math.round(cL[1]);
   let lastU='rs';
   const run=()=>{const k=num('#ofk'),f=num('#off'),u=$('#ofu').value;let d=num('#ofd');
@@ -1623,7 +1623,7 @@ try{(()=>{const K=1.32276,$=s=>document.querySelector(s),num=id=>{const v=parseF
    const od=o-b,op=od/b*100;
    $('#ofr2').innerHTML=`${od>=0?'+':'−'}${nf(Math.abs(od))} <small>R$/sc de diferencial (${op>=0?'+':'−'}${nf(Math.abs(op),1)}% sobre a bolsa)</small>`;
    $('#ofs2').innerHTML=`<li>Bolsa em reais (com os números ao lado): ${nf(b)} R$/sc</li><li>Oferta ${nf(o)} − bolsa ${nf(b)} = <b>${od>=0?'+':'−'}${nf(Math.abs(od))} R$/sc</b></li>`;
-   const ref=[];if(dK)ref.push(['Cocatrel COC 01',dK]);if(dV)ref.push(['Varginha',dV]);if(dC)ref.push(['Cepea (São Paulo)',dC]);
+   const ref=[];if(dK)ref.push(['Cocatrel COC 01',dK]);if(dC)ref.push(['Cepea (São Paulo)',dC]);
    $('#ofc').innerHTML=ref.length?'<b>Comparando com o diferencial do mercado:</b><br>'+ref.map(([n,x])=>{const g=op-x[1],gr=g/100*b;return `${n} em ${dLab(x[2])}: ${nf(x[1],1)}% sobre a bolsa. Sua oferta está <span class="tag ${Math.abs(g)<1?'fl':g>0?'up':'dn'}">${Math.abs(g)<1?'parecida':(g>0?'acima':'abaixo')}</span>${Math.abs(g)<1?'':` em ${nf(Math.abs(g),1)} ponto percentual (≈ ${nf(Math.abs(gr))} R$/sc)`}.`}).join('<br>')+'<br><small>Diferença de qualidade (bebida, peneira, defeitos) explica parte disso.</small>':'';
    if(HDR.length>60){const sn=(v,d=0)=>(v<0?'−':v>0?'+':'')+nf(Math.abs(v),d),R$=HDR.map(r=>r[1]),P=HDR.map(r=>r[2]),m=new Date().getMonth()+1,PM=HDR.filter(r=>+r[0].slice(5,7)===m).map(r=>r[2]),y0=HDR[0][0],yl=HDR.filter(r=>r[0]>=HDR[HDR.length-1][0].replace(/^\d{4}/,y=>y-1)),RY=yl.map(r=>r[1]),pR=pctl(R$,od),pP=pctl(P,op),lv=v=>v<=20?'bem abaixo do normal (oferta fraca)':v<=40?'um pouco abaixo do normal':v<60?'normal':v<80?'um pouco acima do normal':'bem acima do normal (oferta boa)';
     $('#ofc').innerHTML+=`<div style="margin-top:10px"><b>E contra o histórico da Cocatrel (COC 01 desde ${dLab(y0)}/${y0.slice(0,4)}, ${HDR.length} dias):</b><div class="scroll"><table><thead><tr><th>Medida</th><th class="n">Sua oferta</th><th class="n">Mediana</th><th class="n">Faixa 20–80%</th><th class="n">Percentil</th></tr></thead><tbody>
@@ -1691,7 +1691,7 @@ try{(()=>{const K=1.32276,$=s=>document.querySelector(s),num=id=>{const v=parseF
  const get=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}};
  const ck=()=>{const o=get(),cp=Object.keys(S.cepd).sort().pop(),c=S.cepd[cp][0];
   const vg=S.regp&&S.regp.Varginha&&(S.regp.Varginha['Café Arábica Tipo 6 Duro Sc 60Kg']||Object.values(S.regp.Varginha)[0]),vd=vg?Object.keys(vg).sort().pop():null,v=vd?vg[vd]:null;
-  const px=[['Cepea',c,cp]].concat(v?[['Varginha',v,vd]]:[]),out=[];
+  const k0=cocL('COC 01'),px=(k0?[['Cocatrel COC 01',k0[1],k0[0]]]:[]).concat([['Cepea',c,cp]]),out=[];
   px.forEach(([n,p,d])=>{if(o.a&&p>=o.a)out.push({nivel:'forte',tipo:'condicao',inicio:d,titulo:`${n} passou do seu preço-alvo`,texto:`${nf(p,0)} R$/saca em ${db(d)}; seu alvo é ${nf(o.a,0)} R$/saca.`,link:'#precos'});
    if(o.b&&p<=o.b)out.push({nivel:'forte',tipo:'condicao',inicio:d,titulo:`${n} ficou abaixo do seu limite`,texto:`${nf(p,0)} R$/saca em ${db(d)}; seu limite é ${nf(o.b,0)} R$/saca.`,link:'#precos'})});
   $('#alvor').innerHTML=out.length?`<div class="alg">${out.map(a=>card(a).replace(/<div class="q">.*?<\/div>/,`<div class="q">Dado de ${db(a.inicio)}</div>`)).join('')}</div>`:(o.a||o.b)?`<p class="note">Nada passou do seu alvo. Hoje: ${px.map(([n,p,d])=>`${n} ${nf(p,0)} R$/saca (${db(d)})`).join(' · ')}.</p>`:'';
