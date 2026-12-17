@@ -118,5 +118,20 @@
   "quando": "2026-12-17",
   "resultado": "ok",
   "ultimo_ok": "2026-12-17"
+ },
+ "conab": {
+  "quando": "2026-12-17",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-17"
+ },
+ "ico": {
+  "quando": "2026-12-17",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-17"
+ },
+ "news": {
+  "quando": "2026-12-17",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-17"
  }
 }
