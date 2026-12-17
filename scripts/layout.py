@@ -10,7 +10,7 @@ import re
 # (id da aba, nome na barra, [ids das seções na ordem])
 LAYOUT = [
     ('sobre', 'Sobre nós', ['quem', 'objetivo', 'contato']),
-    ('hoje', 'Café hoje', ['hoje', 'hojefat']),
+    ('hoje', 'Café hoje', ['hoje', 'hojemerc']),
     ('visao', 'Visão geral', ['painel', 'alertas', 'agenda', 'fala']),
     ('notrel', 'Notícias e relatórios', ['noticias', 'relatorios']),
     ('clima', 'Clima', ['climavies', 'clima', 'ndvi', 'solo', 'enso']),
