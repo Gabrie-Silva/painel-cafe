@@ -1131,14 +1131,14 @@ setTimeout(()=>{const FK={precos:'cepea',curva:'ny',diferencial:'conilon',stu:'u
   ...(dif!=null?(()=>{const KM=Object.fromEntries(S.kc.map(r=>[r[0],r[1]]));const H=S.cep.filter(r=>r[3]&&KM[r[0]]).map(r=>(r[3]/(KM[r[0]]*1.32276)-1)*100);
    const cd=CEPD[vL[0]]||CEPD[Object.keys(CEPD).sort().filter(d=>d<=vL[0]).pop()],cpd=cd?(cd[1]/(nyOn(vL[0])*1.32276)-1)*100:null,vp=dif/nyR*100;
    const avH=H.reduce((a,b)=>a+b,0)/H.length,H5=H.slice(-60),av5=H5.reduce((a,b)=>a+b,0)/H5.length,pc=cpd!=null?H.filter(x=>x<cpd).length/H.length*100:null;
-   const vs=cpd==null?'':cpd<avH-5?'O café do Brasil está <b>mais barato que o normal</b> em relação à bolsa.':cpd>avH+5?'O café do Brasil está <b>mais caro que o normal</b> em relação à bolsa.':'O desconto está <b>perto do normal</b>.';
+   const vs=cpd==null?'':cpd<avH-5?'O café do Brasil está mais barato que o normal em relação à bolsa.':cpd>avH+5?'O café do Brasil está mais caro que o normal em relação à bolsa.':'O desconto está perto do normal.';
    return [['regiao',`${dif>=0?'+':'−'}${nf(Math.abs(dif))} R$/sc`,`diferencial da ${VN} sobre a bolsa de NY em ${dLab(vL[0])} (${vp>=0?'+':'−'}${nf(Math.abs(vp),1)}%). O normal desde 2000 é ${nf(avH,1)}% (últimos 5 anos: ${nf(av5,1)}%). ${vs}`]]})():[]),
   ['troca',nf(f20[2],1)+' sc/t',`sacas de café para 1 t de adubo 20-00-20 (${ymLab(f20[0])}). ${p20<=35?'Troca boa.':p20>=65?'Troca ruim.':'Troca normal.'} Média desde 2011: ${nf(m20,1)} sc/t.`],
   ['insumos',us?nf(us,2)+' sc/t':'—',us?`sacas de café para 1 t de ureia no porto hoje (sem frete e impostos). ${pu<=35?'Barata':pu>=65?'Cara':'Normal'}: média desde 2011 de ${nf(mu,2)} sc/t.`:'ureia sem cotação hoje'],
   ['clima',nf(Lc[1])+' mm',`chuva em Três Pontas desde 1º/set (${Lc[1]>=Lc[2]?'+':''}${nf((Lc[1]/Lc[2]-1)*100,0)}% vs a média de ${nf(Lc[2])} mm); ${nf(fs)} mm previstos em 16 dias (normal: ${nf(fn)} mm)`],
   ['comerc',nf(last(S.com.pts)[1])+'%',`da safra ${S.com.atual} já vendida até ${last(S.com.pts)[0]} (Safras); média de 5 anos: ${last(S.com.pts)[3]}%. Venda atrasada = mais café a ofertar adiante`]];
  $('#tpk').innerHTML=k.map(x=>`<a class="kpi" href="#${x[0]}"><b>${x[1]}</b><span>${x[2]}</span><span class="go">Ver no gráfico →</span></a>`).join('');
- $('#tpn').innerHTML=`Preço regional: Agrolink, praça de Varginha, café arábica tipo 6 duro, gravado todo dia útil desde 04/12/2026 (o histórico cresce a cada dia).${regStale(TPR)?` A praça de Três Pontas no Agrolink está parada em ${brl(last(TPR)[1])}/sc desde ${dLab(TPR[0][0])} ou antes, por isso usamos Varginha.`:''} A Cocatrel publica a cotação diária por classificação (COC 01 a 12) só no <a href="https://portal.cocatrel.com.br/DPmercadoCafe.aspx">portal do cooperado</a>.`;
+ $('#tpn').innerHTML=`Preço da região: Cocatrel COC 01 (cotação do dia da cooperativa). Cepea: indicador de São Paulo, média do mês. <a href="#cocatrel">Ver todas as classes da Cocatrel</a>.`;
  const N=S.news;if(N){const lim=new Date(Date.now()-15*864e5).toISOString().slice(0,10),it=[...N.items].filter(r=>r[0]>=lim).sort((a,b)=>b[0].localeCompare(a[0]));const dd=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
   $('#news').innerHTML=it.map(r=>`<div class="nw"><div class="m">${dd(r[0])} · ${esc(r[1])}</div><a href="${r[3]}" target="_blank" rel="noopener">${esc(r[2])}</a>${r[4]?`<div>${esc(r[4])}</div>`:''}</div>`).join('');
   if(!it.length)$('#news').innerHTML='<p class="note">Nenhuma notícia da região nos últimos 15 dias.</p>';
@@ -1407,7 +1407,7 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
    .map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
   // cascata
   const parts=[['Bolsa de NY',dNY,'var(--s1)',`NY foi de ${nf(K[s],1)} para ${nf(K[e],1)} US¢/lb`],['Dólar',dFX,'var(--s2)',`de R$ ${nf(a.fx,2)} para R$ ${nf(z.fx,2)}`],['Diferencial',dB,'var(--s3)',`de ${pf(a.b,0)} para ${pf(z.b,0)} US$/sc`]];
-  const mx=Math.max(...parts.map(p=>ab(p[1])),ab(tot))*1.05||1;let acc=0;
+  const mx=(()=>{let c=0,m=ab(tot);parts.forEach(p=>{m=Math.max(m,ab(c),ab(c+p[1]));c+=p[1]});return m})()*1.05||1;let acc=0;
   const row=(lab,from,to,c,txt,bold)=>{const L=Math.min(from,to),R=Math.max(from,to);return `<div class="r"><span>${bold?'<b>'+lab+'</b>':lab}<br><small style="color:var(--mute)">${txt}</small></span><div class="bar"><span class="z" style="left:${(mx)/(2*mx)*100}%"></span><i style="left:${(L+mx)/(2*mx)*100}%;width:${Math.max(.4,(R-L)/(2*mx)*100)}%;background:${c}"></i></div><b class="n">${pf(to-from,0)} R$/sc</b></div>`};
   let h='';parts.forEach(p=>{h+=row(p[0],acc,acc+p[1],p[2],p[3]);acc+=p[1]});h+=row('Variação total',0,tot,'var(--ink)',`${PN}: ${nf(a.p)} → ${nf(z.p)} R$/sc (${brY(s)} → ${brY(e)})`,1);
   $('#hwf').innerHTML=h;
