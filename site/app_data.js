@@ -1651,8 +1651,6 @@ try{(()=>{const K=1.32276,$=s=>document.querySelector(s),num=id=>{const v=parseF
  $('#alvos').onclick=()=>{try{localStorage.setItem(LS,JSON.stringify({a:num($('#alvoa').value),b:num($('#alvob').value)}))}catch(e){}ck()};
  try{ck()}catch(e){}
 })();
-}
-
 /* insumos: histórico longo mensal (Banco Mundial, desde 1960) */
 (()=>{const L=S.fertl;if(!L||!$('#il1'))return;
  const IT=[['ureia','Ureia','US$/t'],['dap','DAP (fosfato)','US$/t'],['tsp','Superfosfato triplo (TSP)','US$/t'],['kcl','Cloreto de potássio (KCl)','US$/t'],['gas_eu','Gás natural Europa','US$/MMBtu'],['brent','Petróleo Brent','US$/barril']].filter(x=>L[x[0]]);
@@ -1667,3 +1665,4 @@ try{(()=>{const K=1.32276,$=s=>document.querySelector(s),num=id=>{const v=parseF
   chart($('#il1 svg'),{xs,series:[{v,c:C1,w:1.8}],unit:sac?'sacas de café por tonelada':it[2]+' (dólar da época)',yfmt:x=>nf(x,sac?1:0),xlab:ymLab,tipf:i=>`<b>${ymLab(xs[i])}</b><br>${it[1]}: ${v[i]==null?'—':nf(v[i],sac?2:1)+' '+(sac?'sc/t':it[2])}`});
   $('#iln').innerHTML=`${it[1]}${sac?' em sacas de arábica (Cepea em dólar do mês)':''}: ${nf(cur,sac?2:0)} ${sac?'sc/t':it[2]} em ${ymLab(last(xs.filter((x,i)=>v[i]!=null)))}. Média desde ${xs[0].slice(0,4)}: ${nf(av,sac?2:0)}. Hoje está acima de ${nf(pc,0)}% dos meses. O pico foi ${nf(mx,sac?2:0)} em ${ymLab(xs[im])}.${u===1&&!sac?' (Gás e petróleo não têm conta em sacas por tonelada; mostrado em US$.)':''}`}
  watch('#il1',draw)})();
+}
