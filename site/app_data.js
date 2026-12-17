@@ -921,8 +921,6 @@ drawBX();group('bn',()=>drawBX());
  const useRef=!!(H&&H[L]&&A.kc[ref]&&A.kc[ref].p),kL=useRef?H[L]:KCD[L],fL=fxOn(L);
  if(useRef){$('#cek').value=A.kc[ref].p.toFixed(2);$('#cekn').textContent=`Contrato ${ctn(ref)}, o mesmo que a Cocatrel mostra. Último negócio: ${hm(A.kc[ref].t)} (Brasília), Yahoo Finance, até 10 min de atraso.`}
  else{const kk=KCDK[KCDK.length-1];$('#cek').value=KCD[kk].toFixed(2);$('#cekn').textContent=`1º vencimento, fechamento de ${dLab(kk)}. Troque pelo de agora.`}
- if(A&&A.fx&&A.fx.p){$('#cef').value=A.fx.p.toFixed(4);$('#cefn').textContent=`Dólar comercial, último negócio: ${hm(A.fx.t)} (Brasília), Yahoo Finance.`}
- else{const kk=KCDK[KCDK.length-1];$('#cef').value=fxOn(kk).toFixed(4);$('#cefn').textContent=`${fxSrc(kk)}, ${dLab(kk)}.`}
  $('#cec').innerHTML=COCS.filter(k=>COC[L][k]).map(k=>`<option>${k}</option>`).join('');
  const run=()=>{const k=num('#cek'),f=num('#cef'),cl=$('#cec').value;if(k==null||f==null||k<=0||f<=0){$('#cer').textContent='Preencha a bolsa e o dólar';return}
   const M=model(cl),BK=M.BK,BF=M.BF,BIN=M.BIN,xk=k/kL-1,xf=f/fL-1,x=BK*xk+BF*xf,p0=COC[L][cl],e=rr(p0*(1+x),p0),b=M.binOf(x),w=r5(e*b.p80/100),ny=(k*f)/(kL*fL)-1;
@@ -933,13 +931,23 @@ drawBX();group('bn',()=>drawBX());
   if(big)$('#cew').innerHTML=`<b>Atenção: dia de variação grande.</b> A conta pede ${x>0?'alta':'queda'} de ${pc(Math.abs(x*100))}% (bolsa em reais ${ny>0?'+':'−'}${pc(Math.abs(ny*100))}%). Nos dias assim, a Cocatrel fugiu da regra mais de 1% em ${nf(BIN[3].g1)}% das vezes (nos dias calmos, em ${nf(BIN[0].g1)}%). A faixa já está mais larga.`;
   $('#ces').innerHTML=`<li>Bolsa: ${nf(kL,2)} → ${nf(k,2)} US¢/lb (${xk>=0?'+':'−'}${pc(Math.abs(xk*100))}%)${useRef?`, contrato ${ctn(ref)}, fechamento de ${dl(L)} contra o valor de agora`:''}</li><li>Dólar: ${nf(fL,3)} → ${nf(f,3)} R$ (${xf>=0?'+':'−'}${pc(Math.abs(xf*100))}%), fechamento usado pelo Cepea em ${dl(L)} contra o valor de agora</li><li>Regra da ${cl}: ${nf(p0)} × (1 ${xk>=0?'+':'−'} ${nf(BK,2)} × ${pc(Math.abs(xk*100))}% ${xf>=0?'+':'−'} ${nf(BF,2)} × ${pc(Math.abs(xf*100))}%) = ${nf(p0*(1+x),1)}, arredondado de 5 em 5${((p0%5)+5)%5?` (mantendo o final ${((p0%5)+5)%5} da ${cl})`:''} = <b>${nf(e)} R$/sc</b></li><li>Faixa: ± ${nf(w)} R$ (${pc(b.p80)}%), o erro que não foi passado em 8 de cada 10 dias com variação parecida (${b.hi<99?`${b.lo} a ${b.hi}%`:`acima de ${b.lo}%`}; ${b.n} dias)</li>`;
   $('#cea').innerHTML=`<p class="note">Todas as classes (mais provável): ${COCS.filter(q=>COC[L][q]).map(q=>{const m=model(q),y=m.BK*xk+m.BF*xf;return `${q} ${nf(rr(COC[L][q]*(1+y),COC[L][q]))}`}).join(' · ')} R$/sc. Base: preço da Cocatrel de ${dl(L)}.</p>`};
- ['#cek','#cef'].forEach(id=>$(id).addEventListener('input',run));$('#cec').addEventListener('change',()=>{run();hist()});run();
- // ao vivo: só funciona no site do GitHub (o painel do Claude bloqueia buscas externas)
- let edK=0,edF=0;$('#cek').addEventListener('input',e=>{if(e.isTrusted)edK=1});$('#cef').addEventListener('input',e=>{if(e.isTrusted)edF=1});
+ ['#cek','#cef'].forEach(id=>$(id).addEventListener('input',run));$('#cec').addEventListener('change',()=>{run();hist()});
+ // dólar: mostra o das 16h30 de hoje (o horário do Cepea, o mais perto do que a Cocatrel usa) e o de agora; depois das 16h30 o padrão é o das 16h30
+ const hojeB=()=>new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
+ const FX={now:A&&A.fx&&A.fx.p?{p:A.fx.p,t:A.fx.t,src:'Yahoo Finance'}:null,f16:A&&A.fx1630&&A.fx1630.p?A.fx1630:null};
+ let edF=0,fxPick=null;
+ const fxShow=()=>{const f16=FX.f16&&FX.f16.d===hojeB()?FX.f16:null,nw=FX.now;
+  const use=fxPick||(f16?'16':'now'),v=use==='16'&&f16?f16.p:nw?nw.p:null;
+  if(!edF){if(v!=null)$('#cef').value=v.toFixed(4);else{const kk=KCDK[KCDK.length-1];$('#cef').value=fxOn(kk).toFixed(4)}}
+  $('#cefn').innerHTML=`<b>16h30 de hoje:</b> ${f16?`R$ ${nf(f16.p,4)} <a href="#cocest" data-fx="16">usar</a>`:'ainda não (sai às 16h30)'} · <b>Agora:</b> ${nw?`R$ ${nf(nw.p,4)} (${hm(nw.t)}, ${nw.src}) <a href="#cocest" data-fx="now">usar</a>`:'—'}<br>No campo: ${edF?'o valor que você digitou':use==='16'&&f16?'o dólar das 16h30, o mesmo horário que o Cepea usa (o mais perto do fechamento que a Cocatrel usa)':'o dólar de agora (depois das 16h30 passa a ser o das 16h30)'}.`;
+  $('#cefn').querySelectorAll('[data-fx]').forEach(x=>x.onclick=e=>{e.preventDefault();edF=0;fxPick=x.dataset.fx;fxShow();run()})};
+ fxShow();
+ let edK=0;$('#cek').addEventListener('input',e=>{if(e.isTrusted)edK=1});$('#cef').addEventListener('input',e=>{if(e.isTrusted){edF=1;fxShow()}});
  const live=async()=>{let ok=0;
-  try{const r=await fetch('aovivo.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const a=await r.json(),kc=a.kc&&a.kc[ref];if(useRef&&a.ref===ref&&kc&&kc.p&&!edK){$('#cek').value=kc.p.toFixed(2);$('#cekn').textContent=`Contrato ${ctn(ref)}, o mesmo que a Cocatrel mostra. Ao vivo: último negócio ${hm(kc.t)} (Brasília), Yahoo Finance, até 10 min de atraso; busca de novo a cada 15 min.`;ok=1}}}catch(e){}
-  try{const r=await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL',{cache:'no-store'});if(r.ok){const u=(await r.json()).USDBRL;if(u&&+u.bid>0&&!edF){$('#cef').value=(+u.bid).toFixed(4);$('#cefn').textContent=`Dólar comercial ao vivo: ${hm(+u.timestamp)} (Brasília), AwesomeAPI.`;ok=1}}}catch(e){}
-  if(ok)run()};
+  try{const r=await fetch('aovivo.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const a=await r.json(),kc=a.kc&&a.kc[ref];if(a.fx1630&&a.fx1630.p){FX.f16=a.fx1630;ok=1}if(useRef&&a.ref===ref&&kc&&kc.p&&!edK){$('#cek').value=kc.p.toFixed(2);$('#cekn').textContent=`Contrato ${ctn(ref)}, o mesmo que a Cocatrel mostra. Ao vivo: último negócio ${hm(kc.t)} (Brasília), Yahoo Finance, até 10 min de atraso; busca de novo a cada 15 min.`;ok=1}}}catch(e){}
+  try{const r=await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL',{cache:'no-store'});if(r.ok){const u=(await r.json()).USDBRL;if(u&&+u.bid>0){FX.now={p:+u.bid,t:+u.timestamp,src:'ao vivo, AwesomeAPI'};ok=1}}}catch(e){}
+  if(ok){fxShow();run()}};
+ run();
  if(location.protocol.startsWith('http')&&!/claude/.test(location.hostname)){live();setInterval(live,60000)}
  const M1=model('COC 01'),BK=M1.BK,BF=M1.BF,o=COC[L],stp=COCS.slice(1).filter(k=>o[k]).map((k,i)=>`${COCS[i].slice(4)}→${k.slice(4)}: ${o[COCS[i]]===o[k]?'igual':'−'+nf(o[COCS[i]]-o[k])}`).join(' · ');
  $('#cep').innerHTML=`<p><b>Preço de hoje = preço de ontem × (1 + ${nf(BK,2)} × variação da bolsa + ${nf(BF,2)} × variação do dólar)</b>, arredondado de 5 em 5 reais. Os pesos são da COC 01; cada classe tem os seus, medidos do mesmo jeito (COC 02 a 05 quase iguais; a COC 06 repassa um pouco mais e termina em 2 ou 7).</p><ol class="steps">

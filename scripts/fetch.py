@@ -689,11 +689,19 @@ def fetch_aovivo():
         h = H.get(c, {}); h.update({k: round(v, 2) for k, v in d.items()}); H[c] = {k: h[k] for k in sorted(h)[-90:]}
         kc[c] = {'p': p, 't': t}
     d, p, t = snap('BRL=X')
+    # dólar das 16h30 de Brasília (o horário que o Cepea usa): último negócio até 16h30 de hoje
+    fx1630 = A.get('fx1630')
+    try:
+        r = json.loads(get('https://query1.finance.yahoo.com/v8/finance/chart/BRL=X?range=1d&interval=5m'))['chart']['result'][0]
+        hoje = now.strftime('%Y-%m-%d'); lim = int((dt.datetime.strptime(hoje + ' 16:30', '%Y-%m-%d %H:%M') + dt.timedelta(hours=3)).replace(tzinfo=dt.timezone.utc).timestamp())
+        pts = [(ts, v) for ts, v in zip(r['timestamp'], r['indicators']['quote'][0]['close']) if v is not None and ts <= lim and ts >= lim - 6 * 3600]
+        if pts and now.hour * 60 + now.minute >= 16 * 60 + 30: fx1630 = {'d': hoje, 'p': round(pts[-1][1], 4), 't': pts[-1][0]}
+    except Exception as ex: LOG.append(f'fx1630: {ex}')
     # série contínua do contrato de referência (o que a Cocatrel usa): cada dia guarda o contrato que era a referência naquele dia
     RS = A.get('refser', {})
     for d0, v in H[codes[0]].items():
         if d0 not in RS: RS[d0] = [codes[0], v]
-    A = {'ref': codes[0], 'kc': kc, 'fx': {'p': p, 't': t}, 'hist': {c: H[c] for c in codes}, 'refser': {k: RS[k] for k in sorted(RS)}}
+    A = {'ref': codes[0], 'kc': kc, 'fx': {'p': p, 't': t}, 'fx1630': fx1630, 'hist': {c: H[c] for c in codes}, 'refser': {k: RS[k] for k in sorted(RS)}}
     wr('aovivo.json', json.dumps(A, separators=(',', ':')))
 
 # ---------- NOAA/CPC: probabilidades oficiais do El Niño (2ª quinta-feira do mês) ----------
