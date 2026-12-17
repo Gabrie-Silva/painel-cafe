@@ -1,0 +1,27 @@
+name: Bolsa e dólar ao vivo
+on:
+  schedule:
+    - cron: '*/15 9-19 * * 1-5'   # pregão do café em NY (~06h às 16h de Brasília), a cada 15 min
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: aovivo
+jobs:
+  aovivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -u scripts/fetch.py aovivo && cp data/aovivo.json docs/aovivo.json
+      - name: Salvar
+        run: |
+          git config user.name "painel-bot"
+          git config user.email "painel-bot@users.noreply.github.com"
+          git add data/aovivo.json docs/aovivo.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Bolsa e dólar ao vivo $(date -u +%H:%M)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
+          exit 1
