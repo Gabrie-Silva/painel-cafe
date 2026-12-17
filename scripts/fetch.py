@@ -661,17 +661,60 @@ def fetch_aovivo():
     A = {'ref': codes[0], 'kc': kc, 'fx': {'p': p, 't': t}, 'hist': {c: H[c] for c in codes}, 'buscado': int(time.time())}
     wr('aovivo.json', json.dumps(A, separators=(',', ':')))
 
+# ---------- NOAA/CPC: probabilidades oficiais do El Niño (2ª quinta-feira do mês) ----------
+def cpc_table(url):
+    h = get(url).decode('utf-8', 'replace')
+    iss = re.search(r'Issued\s+([A-Za-z]+)\s+(\d{4})', h)
+    t = re.search(r'<table id="probabilities-table">(.*?)</table>', h, re.S).group(1)
+    rows = []
+    for tr in re.findall(r'<tr>(.*?)</tr>', t, re.S):
+        se = re.search(r'<abbr>\s*([A-Z]{3})', tr)
+        nums = [int(x) for x in re.findall(r'<td>\s*(\d+)\s*</td>', tr)]
+        if se and nums: rows.append([se.group(1)] + nums)
+    if not rows: raise ValueError('tabela vazia em ' + url)
+    return (iss.group(1), int(iss.group(2))) if iss else None, rows
+
+MES_EN = {m: i + 1 for i, m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'])}
+MES_PT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+
+def fetch_enso():
+    base = 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/'
+    iss, rows = cpc_table(base + 'probabilities/')
+    if any(len(r) != 4 for r in rows): raise ValueError('layout mudou (probabilidades)')
+    mlab = f'{MES_PT[MES_EN[iss[0]] - 1]}/{iss[1]}' if iss else TODAY.strftime('%m/%Y')
+    wr('ensoprob.json', json.dumps({'issued': mlab, 'src': f'NOAA/CPC, Official ENSO Probabilities (RONI), emitido em {mlab} (baixado automaticamente em {TODAY.isoformat()})', 'rows': rows}, ensure_ascii=False))
+    iss2, rows2 = cpc_table(base + 'strengths/')
+    if any(len(r) != 10 for r in rows2): raise ValueError('layout mudou (força)')
+    E = json.loads(rd('ensostr.json'))
+    E['s'] = rows2; E['emitido'] = f'{iss2[1]}-{MES_EN[iss2[0]]:02d}' if iss2 else TODAY.isoformat(); E['baixado'] = TODAY.isoformat()
+    wr('ensostr.json', json.dumps(E, ensure_ascii=False, separators=(',', ':')))
+    LOG.append(f'ENSO {mlab}: {rows[0]} ... força {rows2[0]}')
+
+# ---------- sonda temporária: guarda os arquivos brutos para montar os leitores ----------
+def fetch_probe():
+    os.makedirs('data/_probe', exist_ok=True)
+    cb = 'https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/series-historicas/cafe/'
+    for nm, u in [('arabica.xls', cb + 'arabica/cafearabicaseriehist.xls'), ('total.xls', cb + 'total-arabica-e-conilon/cafetotalseriehist.xls'),
+                  ('cmr1026.pdf', 'https://www.ico.org/documents/cy2026-27/cmr-1026-e.pdf'), ('cmr1126.pdf', 'https://www.ico.org/documents/cy2026-27/cmr-1126-e.pdf'),
+                  ('cmr1126b.pdf', 'https://www.icocoffee.org/documents/cy2026-27/cmr-1126-e.pdf'),
+                  ('gn.xml', 'https://news.google.com/rss/search?q=caf%C3%A9+%22Sul+de+Minas%22+when:14d&hl=pt-BR&gl=BR&ceid=BR:pt-419')]:
+        try:
+            b = get(u, tries=1); open('data/_probe/' + nm, 'wb').write(b); LOG.append(f'sonda {nm}: {len(b)} bytes, início {b[:40]!r}')
+        except Exception as ex:
+            LOG.append(f'sonda {nm}: falhou {ex}')
+
 SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
            'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
-           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca, 'cocatrel': fetch_cocatrel, 'aovivo': fetch_aovivo}
+           'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca, 'cocatrel': fetch_cocatrel, 'aovivo': fetch_aovivo, 'enso': fetch_enso}
+EXTRA = {'probe': fetch_probe}  # só roda quando pedida pelo nome
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(SOURCES)
     status = {}
     for n in pick:
         try:
-            SOURCES[n](); status[n] = 'ok'
+            {**SOURCES, **EXTRA}[n](); status[n] = 'ok'
         except Exception as ex:
             status[n] = f'falhou: {type(ex).__name__}: {ex}'; traceback.print_exc()
     st_path = 'data/status.json'
