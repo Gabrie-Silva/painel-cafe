@@ -8,6 +8,7 @@ const leg=(id,items)=>{$(id).innerHTML=items.map(([c,t,dash])=>`<i style="backgr
 function niceStep(range){const raw=range/6,p=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
 function boldTip(h){const L=h.split('<br>');if(L.length<4)return h;const re=/:\s*(?:R\$|US\$)?\s*([−-]?[\d.]+(?:,\d+)?)/;const vals=L.map((l,k)=>{if(!k)return null;const m=l.replace(/<[^>]+>/g,'').match(re);return m?parseFloat(m[1].replace(/\./g,'').replace(',','.').replace('−','-')):null});const nv=vals.filter(v=>v!=null);if(nv.length<3)return h;const mx=Math.max(...nv);return L.map((l,k)=>k&&(vals[k]===mx||/Três Pontas/.test(l))&&!/^<b>/.test(l)?`<b>${l}</b>`:l).join('<br>')}
 function chart(svg,o){let {xs,series,yfmt,ymin,ymax,xlab,tipf,xevery,zero=true,bars,keep0,nomean}=o;
+ {const f0=yfmt||(v=>nf(v));yfmt=v=>{const r=f0(v);return r==null?r:String(r).replace(/(\d+)\.(\d{4,})/g,(m,a,b)=>nf(+(a+'.'+b),2))}}// rótulos com no máximo 2 casas (número cru do JS vira 14,16)
  const W=svg.clientWidth,H=svg.clientHeight,UN=unitOf(svg,o),m={l:54,r:26,t:UN?26:12,b:30};if(!W)return;
  const n=xs.length;const stackTop=bars?[...xs.map((_,i)=>bars.reduce((s,b)=>s+Math.max(0,b.v[i]||0),0)),...xs.map((_,i)=>bars.reduce((s,b)=>s+Math.min(0,b.v[i]||0),0))]:[];
  const vals=series.flatMap(s=>s.v).concat(stackTop).filter(v=>v!=null);
@@ -216,6 +217,15 @@ let wm=0;function drawW1(){const W=wm<2?U.World:U.Brazil;let series,tf,lab=wm<2?
  else{const pa=wm===1?W.ara[n]+dA:CASA.ara;series=[{v:ext(W.ara),c:C1,dots:3},{v:ext(W.rob),c:C2,dots:3},{v:prj(W.ara,pa),c:C1,dots:5,dash:1},{v:prj(W.rob,W.rob[n]),c:C2,dots:5,dash:1}];leg('#lgw',[[C1,'Arábica'],[C2,'Robusta/conilon'],['var(--mute)','Tracejado: consenso* para a próxima safra (robusta mantida)',1]]);tf=i=>isP(i)?`<b>${lab} ${cy}</b><br>Arábica: ${nf(pa,1)} mi sc<br>Robusta: ${nf(W.rob[n],1)} mi sc (mantida)`:`<b>${lab} ${sy(YS[i])}</b><br>Arábica: ${nf(W.ara[i],1)} mi sc<br>Robusta: ${nf(W.rob[i],1)} mi sc`}
  chart($('#w1 svg'),{xs:XS,series,yfmt:v=>nf(v),ymin:0,xlab:y=>String(y),tipf:tf});}
 watch('#w1',drawW1);group('wm',v=>{wm=+v;drawW1()});
+/* crescimento anual do consumo (USDA): mundo e Brasil */
+if($('#cg1')){const gW=U.World.cons.map((v,i)=>i&&U.World.cons[i-1]>50?+((v/U.World.cons[i-1]-1)*100).toFixed(2):null),gB=U.Brazil.cons.map((v,i)=>i&&U.Brazil.cons[i-1]>0?+((v/U.Brazil.cons[i-1]-1)*100).toFixed(2):null);
+ const i0=gW.findIndex(v=>v!=null),XS=YS.slice(i0),W=gW.slice(i0),B=gB.slice(i0),av=(a,k)=>{const x=a.slice(-k).filter(v=>v!=null);return x.reduce((s,v)=>s+v,0)/x.length};
+ leg('#lgcg',[[C1,'Mundo'],[C2,'Brasil']]);
+ const draw=()=>chart($('#cg1 svg'),{xs:XS,series:[{v:W,c:C1,dots:3,w:2.4},{v:B,c:C2,dots:3,w:2}],yfmt:v=>nf(v,1)+'%',xlab:y=>String(y),nomean:1,tipf:i=>`<b>Safra ${sy(XS[i])}</b><br>Mundo: ${W[i]==null?'—':(W[i]>=0?'+':'')+nf(W[i],1)+'%'} (${nf(U.World.cons[i+i0],1)} mi sc)<br>Brasil: ${B[i]==null?'—':(B[i]>=0?'+':'')+nf(B[i],1)+'%'} (${nf(U.Brazil.cons[i+i0],1)} mi sc)`});
+ watch('#cg1',draw);
+ const cw=(a,b)=>(Math.pow(a[a.length-1]/a[a.length-1-b],1/b)-1)*100;
+ $('#cgn').innerHTML=`Média por ano nos últimos 10 anos-safra: mundo ${nf(cw(U.World.cons,10),1)}%, Brasil ${nf(cw(U.Brazil.cons,10),1)}%. Nos últimos 5: mundo ${nf(cw(U.World.cons,5),1)}%, Brasil ${nf(cw(U.Brazil.cons,5),1)}%. Ano a ano o número oscila bastante (revisões do USDA e estoque guardado entram na conta); para tendência, olhe a média de vários anos. O último ano é estimativa ou projeção do USDA. Fonte: USDA FAS, PSD Online (consumo doméstico; ano-safra de cada país). Os anos 2000/01 e 2001/02 do consumo mundial vêm incompletos no PSD e ficam fora.`}
+
 const STU=YS.map((y,i)=>U.World.cons[i]?U.World.es[i]/U.World.cons[i]*100:null),BSTU=YS.map((y,i)=>U.Brazil.es[i]/(U.Brazil.cons[i]+U.Brazil.exp[i])*100);
 watch('#w2',()=>chart($('#w2 svg'),{xs:[...YS,CASA.y],series:[{v:[...STU,null],c:C1,dots:3},{v:[...BSTU,null],c:C2,dots:3},{v:[...YS.map((y,i)=>i===YS.length-1?STU[i]:null),CASA.stu],c:'var(--cherry)',dots:5,dash:1,w:2.4}],yfmt:v=>v+'%',ymin:0,xlab:y=>String(y),tipf:i=>i>=YS.length?`<b>${CASA.y}/${String(CASA.y+1).slice(2)}: consenso*</b><br>Mundo: ${nf(CASA.stu,1)}% (estoque ${nf(CASA.es,1)} mi sc)<br>Arábica do Brasil: ${nf(CASA.ara,1)} mi sc`:`<b>${sy(YS[i])}</b><br>Mundo: ${STU[i]?nf(STU[i],1)+'%':'—'} (estoque ${nf(U.World.es[i],1)} mi sc)<br>Brasil: ${nf(BSTU[i],1)}% (estoque ${nf(U.Brazil.es[i],1)} mi sc)`}));
 /* estoque/consumo x preço */
@@ -381,7 +391,12 @@ try{(()=>{if(!$('#segurar'))return;const MS=['jan','fev','mar','abr','mai','jun'
   $('#smt1').innerHTML=`<thead><tr><th>Estratégia, valor em ${lab(m)}</th>${sc.map(x=>`<th class="n">${x[0]}<br><small>Cepea ${nf(x[1])}</small></th>`).join('')}<th class="n">Diferença entre ano bom e ruim</th><th class="n">Margem sobre o custo (ano comum)</th></tr></thead><tbody>${strat.map((s,k)=>{const v=sc.map(x=>val(s,x[1]));return `<tr${k===3?' style="font-weight:700"':''}><td>${s[0]}</td>${v.map(x=>`<td class="n">${fmt(x)}</td>`).join('')}<td class="n">${fmt(v[2]-v[0])}</td><td class="n">${nf((v[1]/Q-cost*Math.pow(1+j,m))/(v[1]/Q)*100,0)}%</td></tr>`}).join('')}</tbody>`;
   const v0=val(strat[0],c.med),vm=val(strat[3],c.med),r=val(strat[3],c.p20),b=val(strat[3],c.p80);
   $('#smx').innerHTML=`Com ${nf(Q)} sacas e venda em ${lab(m)}, a sua mistura rende <b>${fmt(vm)}</b> num ano comum, contra ${fmt(v0)} vendendo tudo hoje e aplicando. Num ano ruim fica em ${fmt(r)}, num ano bom em ${fmt(b)}. Quanto mais café guardado sem travar, maior essa distância: é o risco que você está correndo.`};
- ['#sgp','#sgj','#sga','#sgq'].forEach(id=>$(id).addEventListener('input',draw));['#smn','#smm','#smh','#smt','#smc'].forEach(id=>$(id).addEventListener('input',sim));
+ ['#sgp','#sgj','#sga','#sgq'].forEach(id=>$(id).addEventListener('input',draw));{const smL=e=>{const cl=v=>Math.min(100,Math.max(0,Math.round(+v||0)));let h=cl($('#smh').value),t=cl($('#smt').value);
+  if(h+t>100){if(e&&e.target&&e.target.id==='smt')h=100-t;else t=100-h}// vender + travar nunca passa de 100%
+  if(e&&e.target&&(+e.target.value!==(e.target.id==='smh'?h:t)||h+t<=100)){if(+$('#smh').value!==h)$('#smh').value=h;if(+$('#smt').value!==t)$('#smt').value=t}
+  const sm=$('#smt').parentElement.querySelector('small');if(sm)sm.textContent=`O resto (${100-h-t}%) fica guardado sem travar`};
+ ['#smh','#smt'].forEach(id=>{$(id).min=0;$(id).max=100;$(id).addEventListener('input',smL)});smL()}
+ ['#smn','#smm','#smh','#smt','#smc'].forEach(id=>$(id).addEventListener('input',sim));
  watch('#sg1',draw);sim();})()}catch(e){console.error('segurar',e)}
 /* NDVI */
 try{if(S.ndvi)(()=>{const N=S.ndvi,PT=N.pts,doy=d=>{const t=new Date(d+'T00:00:00Z');return Math.round((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5)+1};
