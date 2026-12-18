@@ -1,0 +1,15 @@
+{
+ "gerado": "2026-12-18T17:38:47Z",
+ "checagens": 92,
+ "erros": 0,
+ "avisos": 1,
+ "itens": [
+  {
+   "nivel": "aviso",
+   "tipo": "falha",
+   "fonte": "FRED (preço mundial e dólar mensal)",
+   "msg": "Download de FRED (preço mundial e dólar mensal) falhou na última rodada (último sucesso em 11/12).",
+   "desde": "2026-12-11"
+  }
+ ]
+}

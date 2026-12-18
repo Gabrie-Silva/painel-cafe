@@ -133,6 +133,7 @@ def _seas():
     return {'src':'Cepea desde set/1996, NY desde jan/2000; até '+cur,'rows':out}
 D['seas']=_seas()
 if os.path.exists('data/status.json'): D['status']=json.load(open('data/status.json'))
+if os.path.exists('data/conferencia.json'): D['conf']=json.load(open('data/conferencia.json'))
 if os.path.exists('data/cot_w.json'): D['cotw']=json.load(open('data/cot_w.json'))
 def _csem():
     if not os.path.exists('data/conab_sem.json'):return

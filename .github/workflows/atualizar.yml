@@ -33,6 +33,11 @@ jobs:
           python scripts/alertas.py
           python scripts/build_data.py
           python scripts/build.py
+      - name: Conferir os dados (dado velho, data fixa, salto, conta)
+        run: |
+          python scripts/conferir.py
+          python scripts/build_data.py
+          python scripts/build.py
       - name: Salvar
         run: |
           git config user.name "painel-bot"
@@ -48,3 +53,7 @@ jobs:
             git add docs && (git diff --cached --quiet || git commit -m "Remonta o site após juntar com o main")
           done
           exit 1
+      - name: Avisar por e-mail se a conferência achou erro
+        # o site já foi publicado com a faixa amarela; falhar aqui faz o GitHub mandar e-mail
+        run: |
+          python -c "import json,sys;c=json.load(open('data/conferencia.json'));[print('::error::'+i['msg']) for i in c['itens'] if i['nivel']=='erro'];[print('::warning::'+i['msg']) for i in c['itens'] if i['nivel']!='erro'];sys.exit(1 if c['erros'] else 0)"

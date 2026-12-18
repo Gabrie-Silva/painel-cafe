@@ -106,7 +106,7 @@ const dLab=d=>d.slice(8)+'/'+d.slice(5,7);
 const cepL=last(S.cep),imfL=last(S.imf),cotL=last(S.cot),cxL=last(S.comex),U=S.usda,uy=i=>U.y0+i;
 /* USDA: consumo mundial de 2000/01 e 2001/02 está incompleto na base (só ~27 mi sc, contra ~110 mi depois): fica fora das contas */
 {const W=U.World,mx=Math.max(...W.cons);W.cons.forEach((v,i)=>{if(v!=null&&v<0.5*mx){W.cons[i]=null;W.es[i]=null}})}
-$('#upd').textContent=`Último dado: Cepea ${ymLab(cepL[0])} · FMI ${ymLab(imfL[0])} · Comex Stat ${ymLab(cxL[0])} · CFTC ${ymLab(cotL[0])} · USDA safra ${uy(U.World.prod.length-1)}/${String(uy(U.World.prod.length)).slice(2)} · Conab custos 2025 · ICE 04/dez/2026 · Clima 04/dez/2026 · Relatórios até 04/dez/2026.`;
+$('#upd').textContent=`Último dado: Cepea ${ymLab(cepL[0])} · FMI ${ymLab(imfL[0])} · Comex Stat ${ymLab(cxL[0])} · CFTC ${ymLab(cotL[0])} · USDA safra ${uy(U.World.prod.length-1)}/${String(uy(U.World.prod.length)).slice(2)} · Conab custos 2025 · ICE ${(()=>{const k=S.iceo?Object.keys(S.iceo).sort().pop():null;return k?k.slice(8,10)+'/'+MES[+k.slice(5,7)-1]+'/'+k.slice(0,4):'—'})()} · Clima ${(()=>{const k=S.clima['Três Pontas'].obs[1];return k.slice(8,10)+'/'+MES[+k.slice(5,7)-1]+'/'+k.slice(0,4)})()} · Notícias até ${S.news&&S.news.upd?S.news.upd.split('-').reverse().join('/'):'—'}.`;
 /* KPIs */
 const stu=i=>U.World.es[i]/U.World.cons[i]*100,ni=U.World.prod.length-1;
 /* consenso*: arábica do Brasil na próxima safra e o efeito no estoque/consumo mundial */
@@ -571,8 +571,8 @@ function drawAN(){const dd=(()=>{const [y,m,d]=S.analog.d0.split('-');return +d+
  $('#anbtn').innerHTML=[`Ano mais parecido pela curva: ${sy(A.any)}`,`Ano com El Niño forte mais parecido: ${sy(A.eny)}`].map((t,i)=>`<button class="seg" data-anx="${i}" aria-pressed="${i===anSel.k}">${esc(t)}${(i===1)===recE?' · recomendado':''}</button>`).join('');
  $('#anbtn').querySelectorAll('button').forEach(b=>b.onclick=()=>{anSel.k=+b.dataset.anx;drawAN()});
  const ay=anSel.k?A.eny:A.any,av=anSel.k?A.en:A.an,N=av.length;
- const d0=new Date(2025,8,1),xs=[...Array(N)].map((_,k)=>{const d=new Date(d0);d.setDate(d.getDate()+3*k);return String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')});
- const mean=[];{let s=0;const d=new Date(d0);for(let i=0;i<N*3;i++){if(i%3===0)mean.push(Math.round(s));const m=d.getMonth();s+=c.norm[m]/new Date(2026,m+1,0).getDate();d.setDate(d.getDate()+1)}}
+ const _t=new Date(),_ys=_t.getMonth()>=8?_t.getFullYear():_t.getFullYear()-1,d0=new Date(_ys,8,1),xs=[...Array(N)].map((_,k)=>{const d=new Date(d0);d.setDate(d.getDate()+3*k);return String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')});
+ const mean=[];{let s=0;const d=new Date(d0);for(let i=0;i<N*3;i++){if(i%3===0)mean.push(Math.round(s));const m=d.getMonth();s+=c.norm[m]/new Date(d.getFullYear(),m+1,0).getDate();d.setDate(d.getDate()+1)}}
  const cur=c.cum.filter(r=>xs.includes(r[0])).map(r=>r[1]),kL=cur.length-1;const cu=xs.map((_,k)=>k<=kL?cur[k]:null);
  const proj=xs.map((_,k)=>k<kL?null:Math.round(cur[kL]+av[k]-av[kL]));
  const a1=av.map((v,k)=>k<=kL?v:null),a2=av.map((v,k)=>k>=kL?v:null);
@@ -582,7 +582,7 @@ function drawAN(){const dd=(()=>{const [y,m,d]=S.analog.d0.split('-');return +d+
  chart($('#cl1 svg'),{xs,series:[{v:A.y24,c:col24,w:1.4},{v:A.y25,c:col25,w:1.4},{v:mean,c:CM,dash:1,w:1.5},{v:a1,c:colA,w:2},{v:a2,c:colA,w:2,dash:1},{v:proj,c:C1,w:2.2,dash:1},{v:cu,c:C1,w:3.2}],yfmt:v=>nf(v),ymin:0,keep0:1,xevery:1,
   xlab:(x,k)=>{const m=+x.slice(0,2);if(k>0&&+xs[k-1].slice(0,2)===m)return '';const mi=(m+3)%12;return narrow&&mi%2?'':MES[m-1]},
   tipf:k=>`<b>${xs[k].split('-').reverse().join('/')}</b><br>`+(cu[k]!=null?`2026/27: <b>${nf(cu[k])} mm</b><br>`:`2026/27 se repetir ${sy(ay)}: ${nf(proj[k])} mm<br>`)+`Análogo ${sy(ay)}: ${nf(av[k])} mm<br>2025/26: ${nf(A.y25[k])} mm<br>2024/25: ${nf(A.y24[k])} mm<br>Média: ${nf(mean[k])} mm`});
- const nm=A.norm,pc=(v,b)=>nf(v/b*100,0)+'%',on=v=>v==null?'—':(v>0?'+':'')+nf(v,1);
+ const nm=A.norm,vr=x=>(x>=0?'+':'−')+nf(Math.abs(x-100),0)+'%',pc=(v,b)=>vr(v/b*100)+' contra a média',on=v=>v==null?'—':(v>0?'+':'')+nf(v,1);
  const rows=[...A.rank.map((r,i)=>[...r,i+1]),...A.ens.filter(r=>!A.rank.some(q=>q[0]===r[0])).map(r=>[r[0],r[1],r[2],r[3],r[4],r[6],r[5]])];
  $('#ant').innerHTML=`<tr><th>Safra</th><th>Posição</th><th>Distância</th><th>Até ${dd}</th><th>ONI out–dez</th><th>${dd}–31/mar</th><th>Safra inteira</th></tr>`+
   `<tr><td><b>2026/27</b></td><td></td><td></td><td><b>${nf(A.cur)} mm</b></td><td>${on(S.analog.oni_now)} (set–nov)</td><td>?</td><td>?</td></tr>`+
@@ -591,8 +591,8 @@ function drawAN(){const dd=(()=>{const [y,m,d]=S.analog.d0.split('-');return +d+
  const top=A.rank.map(r=>r[3]/nm[1]*100),lo=Math.min(...top),hi=Math.max(...top),en=A.ens.map(r=>r[3]/nm[1]*100),R=A.rank[0];
  const pj=Math.round(A.cur+(anSel.k?E[3]:R[3]));
  $('#antx').innerHTML=`<p><b>Por que ${sy(A.any)} é a curva mais parecida:</b> entre os ${S.analog.n} anos-safra desde 1990, é o que tem a menor distância média para a curva de 2026/27 em ${esc(n)} (${nf(R[1])} mm), medida a cada 3 dias desde 1º de setembro. A distância pega volume e ritmo: um ano com o mesmo total mas que choveu tudo em outubro fica longe. Até ${dd} ele somava ${nf(R[2])} mm, contra ${nf(A.cur)} mm agora e ${nf(nm[0])} mm na média.</p>`+
- `<p><b>O que ela apontava para frente:</b> de ${dd} a 31/mar, ${sy(A.any)} teve ${nf(R[3])} mm (${pc(R[3],nm[1])} da média). Mas parecer até aqui não garante o resto: nos 5 anos mais parecidos a chuva de dez–mar variou de ${nf(lo,0)}% a ${nf(hi,0)}% da média. A chuva de setembro a novembro diz pouco sobre a de dezembro a março.</p>`+
- `<p><b>Por que olhar também ${sy(A.eny)}:</b> o que mais muda o verão é o oceano, e 2026 tem El Niño forte (ONI ${on(S.analog.oni_now)}). ${sy(A.eny)} é o ano de El Niño forte com curva mais próxima (${E[5]}º lugar, distância ${nf(E[1])} mm); depois de ${dd} teve ${nf(E[3])} mm (${pc(E[3],nm[1])}). Nos ${S.analog.strong.length} El Niños fortes do histórico (${S.analog.strong.map(y=>String(y).slice(2)+'/'+String(y+1).slice(2)).join(', ')}) a chuva de dez–mar ficou entre ${nf(Math.min(...en),0)}% e ${nf(Math.max(...en),0)}% da média: em Minas o sinal do El Niño é fraco e irregular (mais calor e veranicos possíveis), bem mais claro no Sul do Brasil e no Norte/Nordeste.</p>`+
+ `<p><b>O que ela apontava para frente:</b> de ${dd} a 31/mar, ${sy(A.any)} teve ${nf(R[3])} mm (${pc(R[3],nm[1])}). Mas parecer até aqui não garante o resto: nos 5 anos mais parecidos a chuva de dez–mar variou de ${vr(lo)} a ${vr(hi)} contra a média. A chuva de setembro a novembro diz pouco sobre a de dezembro a março.</p>`+
+ `<p><b>Por que olhar também ${sy(A.eny)}:</b> o que mais muda o verão é o oceano, e 2026 tem El Niño forte (ONI ${on(S.analog.oni_now)}). ${sy(A.eny)} é o ano de El Niño forte com curva mais próxima (${E[5]}º lugar, distância ${nf(E[1])} mm); depois de ${dd} teve ${nf(E[3])} mm (${pc(E[3],nm[1])}). Nos ${S.analog.strong.length} El Niños fortes do histórico (${S.analog.strong.map(y=>String(y).slice(2)+'/'+String(y+1).slice(2)).join(', ')}) a chuva de dez–mar ficou entre ${vr(Math.min(...en))} e ${vr(Math.max(...en))} contra a média: em Minas o sinal do El Niño é fraco e irregular (mais calor e veranicos possíveis), bem mais claro no Sul do Brasil e no Norte/Nordeste.</p>`+
  `<p><b>Qual tomar como referência:</b> ${recE?`${sy(A.eny)}, porque junta as duas coisas: está entre os 10 anos mais parecidos na curva e tem o mesmo tipo de oceano. Por ele, ${esc(n)} chegaria a cerca de ${nf(Math.round(A.cur+E[3]))} mm em 31/mar.`:`${sy(A.any)}, a mais parecida na curva; aqui o ano de El Niño forte mais próximo fica longe (${E[5]}º lugar), então trate o El Niño como risco, não como base. Por ele, ${esc(n)} chegaria a cerca de ${nf(Math.round(A.cur+R[3]))} mm em 31/mar.`} Atualize a leitura a cada semana: o ano análogo muda conforme a chuva cai.</p>`;
 }
 (()=>{const nd=(c,d0,n)=>{let s=0;const d=new Date(d0+'T12:00:00');for(let k=0;k<n;k++){const m=d.getMonth();s+=c.norm[m]/new Date(d.getFullYear(),m+1,0).getDate();d.setDate(d.getDate()+1)}return s};
@@ -1060,7 +1060,7 @@ window.FRESH=(()=>{const T=new Date(),td=T.toISOString().slice(0,10),dd=(a,b)=>M
  const f=k=>{const m=M[k];if(!m)return {html:''};const age=m[1]?dd(m[1],td):null,cls=age==null?'old':age>m[3]?'old':age>m[2]?'late':'';
   const html=`<span class="selo ${cls}" title="Fonte: ${m[0]}. Próxima atualização: ${m[4]}">${m[0]} · dado de ${br(m[1])}${cls==='old'?' · muito atrasado':cls==='late'?' · atrasado':''}</span><span class="selo" title="Quando a fonte publica">atualiza: ${m[4]}</span>`;
   return {age,cls,html,d:m[1],src:m[0],nxt:m[4]}};
- return f;})();
+ f.keys=Object.keys(M);return f;})();
 /* data da última atualização em cada destaque */
 setTimeout(()=>{const FK={precos:'cepea',curva:'ny',diferencial:'conilon',stu:'usda',fundos:'cot',estoques:'ice',export:'comex',comerc:'safras',regiao:'varginha',troca:'troca',insumos:'insumos',clima:'clima'};
  document.querySelectorAll('#kpis a.kpi,#tpk a.kpi').forEach(a=>{const k=FK[(a.getAttribute('href')||'').slice(1)];if(!k)return;const f=FRESH(k);if(!f.d)return;const sp=document.createElement('span');sp.className='upd '+f.cls;sp.textContent=`Atualizado: dado de ${f.d.slice(8,10)}/${f.d.slice(5,7)}/${f.d.slice(0,4)}${f.cls==='old'?' · muito atrasado':f.cls==='late'?' · atrasado':''}`;sp.title=`Fonte: ${f.src}. Atualiza: ${f.nxt}`;a.insertBefore(sp,a.querySelector('.go'))})},0);
@@ -1335,6 +1335,7 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
   $('#cvtab').innerHTML=`<thead><tr><th>Fator</th><th>Quando importa</th>${R.map(r=>`<th class="n">${r.n}<br><span class="note">peso ${nf(r.w*100,0)}%</span></th>`).join('')}<th>Sinal (ponderado)</th><th>O que significa para o produtor</th></tr></thead><tbody>`+rows.map(x=>{const w=K.wsum(x[2]);return `<tr><td><b>${x[0]}</b></td><td>${x[1]}</td>${R.map((r,i)=>`<td class="n">${x[3](x[4][i])}<br>${sg(r.g[x[2]])}${pt(r.g[x[2]])}</td>`).join('')}<td>${sg(Math.round(w))} <span class="note">(${w>0?'+':w<0?'−':''}${nf(Math.abs(w),1)})</span></td><td>${x[5]}</td></tr>`}).join('')+
    `<tr><td><b>El Niño</b></td><td>dez–mar</td>${R.map(()=>`<td class="n">${sg(K.en)}${pt(K.en)}</td>`).join('')}<td>${sg(K.en)} <span class="note">(${K.en<0?'−':''}${nf(Math.abs(K.en),1)})</span></td><td>${K.en?`Índice ${nf(K.oni,1)} °C (forte a partir de 1,5). Risco de calor forte e veranico no enchimento: acompanhar a previsão de 14 dias.`:'Sem El Niño forte.'}</td></tr>`+
    `<tr><td><b>Soma</b></td><td></td>${R.map(r=>{const t=r.tot+K.en;return `<td class="n"><b>${t>0?'+':t<0?'−':''}${nf(Math.abs(t),t%1?1:0)}</b></td>`}).join('')}<td><b>${K.tot>0?'+':K.tot<0?'−':''}${nf(Math.abs(K.tot),1)}</b></td><td></td></tr></tbody>`;
+  (window.__conf=window.__conf||{}).clima={tot:K.tot,en:K.en,reg:R.map(r=>[r.n,r.w,r.tot+K.en])};
   const pr=K.sig<0?'<span class="sg up">▲ alta</span>':K.sig>0?'<span class="sg dn">▼ baixa</span>':'<span class="sg">■ neutro</span>';
   $('#cvk').innerHTML=`<div style="border:1px solid var(--line);border-left:4px solid var(--cherry);border-radius:8px;padding:12px 16px;margin:12px 0;background:var(--bg)"><p><b>Viés de clima para a safra 2027/28: ${K.lab}</b> (soma ${K.tot>0?'+':K.tot<0?'−':''}${nf(Math.abs(K.tot),1)}). ${K.sig<0?'O que pesa contra: florada em várias ondas pelo excesso de chuva em set–out'+(K.wsum('f14')<-0.2?', previsão seca para as Matas nos próximos 14 dias':'')+' e o risco do El Niño forte.':''} ${K.wsum('peg')>0?'O que ajuda: chuva normal no pegamento e solo com reserva.':''}</p>
   <p><b>Viés de preço pelo clima:</b> ${pr} leve para NY no médio prazo (até a colheita). No Brasil, clima pior nas regiões de arábica tende a <b>firmar o diferencial</b> (o arábica brasileiro fica mais disputado). Como o consenso ainda não mede o efeito da florada, o risco é de revisão para baixo da safra quando sair a 1ª Conab de 2027 (fev).</p>
@@ -1430,6 +1431,7 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
   if(hasE){const hB=new Date(Date.now()-3*3600e3).getUTCHours();
    est=`<p class="hest"><b>Hoje:</b> entre <b>${nf(E.lo)} e ${nf(E.hi)} R$/sc</b> (mais provável ${nf(E.e)}), pela bolsa e pelo dólar até agora. ${hB<14?'Ainda é cedo: a conta fica firme depois do fechamento de NY (15h30).':'A Cocatrel publica o preço oficial à noite.'} <a href="#cocest">Ver a conta</a></p>`}
   $('#hp1').innerHTML=`<div class="hbig"><b>${nf(z.p)} R$/sc</b><span>${SN()} em ${brY(e)}${SRC==='coc'?' (melhor bebida, sem ICMS)':' (indicador São Paulo)'}</span></div>${est}<div class="mom hv">${vs}</div>`;
+  (window.__conf=window.__conf||{}).hoje={src:SRC,data:e,preco:z.p};
   const eC=last(arr);return {arr,e:eC,z:pt(eC,SRC),ultimo:{arr:arrP,e,z,pp}}}
 
  /* bloco 2: caro ou barato */
@@ -1456,6 +1458,7 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
   const row=(lab,from,to,c,txt,bold)=>{const L=Math.min(from,to),R=Math.max(from,to);return `<div class="r"><span>${bold?'<b>'+lab+'</b>':lab}<br><small style="color:var(--mute)">${txt}</small></span><div class="bar"><span class="z" style="left:50%"></span><i style="left:${(L+mx)/(2*mx)*100}%;width:${Math.max(.4,(R-L)/(2*mx)*100)}%;background:${c}"></i></div><b class="n">${pf(to-from,0)} R$/sc</b></div>`};
   let h='';rows.forEach(p=>{h+=row(p[0],acc,acc+p[1],p[2],p[3]);acc+=p[1]});h+=row('Variação total',0,tot,'var(--ink)',`${SN()}: ${nf(a.p)} → ${nf(z.p)} R$/sc (${brY(s)} → ${brY(e)})`,1);
   $('#hwf').innerHTML=h;
+  (window.__conf=window.__conf||{}).porque={src:SRC,per:PER,ini:s,fim:e,nyIni:K[s],nyFim:K[e],pIni:a.p,pFim:z.p,tot,soma:dNY+dFX+dB};
   $('#hwn').innerHTML=`Conta exata, sem sobra: é só aritmética do preço (bolsa × dólar + diferencial), não é modelo. NY em US$/saca = US¢/lb × 1,3228; dólar = o que o Cepea usa (Cepea em R$ ÷ Cepea em US$).${SRC==='coc'?' Cocatrel: COC 01 sem ICMS, publicado à noite.':''} ${FRESH('cepea').html} ${FRESH('ny').html}`}
 
  /* bloco 4: o que o mercado está discutindo. Os assuntos são os que aparecem nas análises de mercado (Reuters, Barchart, Cepea,

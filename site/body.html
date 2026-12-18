@@ -13,6 +13,7 @@
 <header class="band top"><div class="wrap">
 <h1>Painel do café arábica<small>Três Pontas e Sul de Minas</small></h1>
 <div class="tick" id="tick" aria-label="Cotações de hoje"></div>
+<div id="conf" class="conf" aria-live="polite"></div>
 <p class="note" id="upd"></p>
 </div></header>
 <div class="topnav"><nav class="tabs" role="tablist"><button class="tab" role="tab" data-g="sobre" aria-selected="false">Sobre nós</button><button class="tab" role="tab" data-g="visao" aria-selected="true">Visão geral</button><button class="tab" role="tab" data-g="hoje" aria-selected="false">Café hoje</button><button class="tab" role="tab" data-g="vies" aria-selected="false">Viés e trava</button><button class="tab" role="tab" data-g="ferr" aria-selected="false">Ferramentas para o produtor</button><button class="tab" role="tab" data-g="bolsa" aria-selected="false">Preços e bolsa</button><button class="tab" role="tab" data-g="prod" aria-selected="false">Produção no Brasil</button><button class="tab" role="tab" data-g="sd" aria-selected="false">Oferta e demanda</button><button class="tab" role="tab" data-g="comlog" aria-selected="false">Comércio e logística</button><button class="tab" role="tab" data-g="clima" aria-selected="false">Clima</button><button class="tab" role="tab" data-g="produtor" aria-selected="false">Produtor e cadeia</button><button class="tab" role="tab" data-g="fontes" aria-selected="false">Fontes</button></nav></div>
@@ -514,7 +515,7 @@
 <p class="note">As estimativas das casas para a safra do Brasil, o consenso e o viés da casa estão na aba <a href="#safra">Produção no Brasil</a>.</p>
 <h3>Produção por país, milhões de sacas</h3>
 <div class="scroll"><table id="wt"></table></div>
-<p class="note">Fonte: USDA FAS, PSD Online (Coffee, Green). Ano-safra de cada país (o Brasil é julho a junho; 2026 = safra 2026/27). <b>Realizado x esperado:</b> até 2024/25 os números são realizados (fechados); 2025/26 é estimativa e 2026/27 é projeção do USDA de junho de 2026, que será revista em 18/dez/2026. A projeção para 2027/28 só sai em junho de 2027; até lá, as referências são consultorias e a Conab (ver "Expectativa para a próxima safra" abaixo). Consumo mundial antes de 2002 tem lacunas no banco do USDA e foi omitido.</p>
+<p class="note">Fonte: USDA FAS, PSD Online (Coffee, Green). Ano-safra de cada país (o Brasil é julho a junho; 2026 = safra 2026/27). <b>Realizado x esperado:</b> até 2024/25 os números são realizados (fechados); 2025/26 é estimativa e 2026/27 é projeção do USDA, revista em junho e em dezembro de cada ano. A projeção para 2027/28 só sai em junho de 2027; até lá, as referências são consultorias e a Conab (ver "Expectativa para a próxima safra" abaixo). Consumo mundial antes de 2002 tem lacunas no banco do USDA e foi omitido.</p>
 </div></section>
 <section class="band" id="stu"><div class="wrap">
 <h2>Estoque/consumo x preço: a relação é inversa e forte no mundo, mais fraca no Brasil</h2>
@@ -806,12 +807,12 @@
 <p class="lede" id="updtxt">As séries são baixadas direto das fontes oficiais e recalculadas. Datas do último dado de cada fonte estão no topo da página.</p>
 <h3 style="margin-top:26px">Quando cada dado atualiza</h3>
 <div class="scroll"><table><thead><tr><th>Dado</th><th>Frequência</th><th>Próxima atualização</th></tr></thead><tbody>
-<tr><td>Preço Cepea, bolsa NY (KC), diferencial, estoques ICE, chuva e previsão</td><td>Diária (dias úteis)</td><td>07/dez/2026</td></tr>
-<tr><td>Posição dos fundos (CFTC)</td><td>Semanal (sexta, dados de terça)</td><td>11/dez/2026</td></tr>
-<tr><td>Destaques de relatórios</td><td>Semanal</td><td>11/dez/2026</td></tr>
-<tr><td>Exportações Cecafé · comercialização Safras</td><td>Mensal</td><td>por volta de 10/dez/2026*</td></tr>
-<tr><td>Balanço mundial e do Brasil (USDA)</td><td>Semestral (jun e dez)</td><td>18/dez/2026</td></tr>
-<tr><td>Exportações Comex Stat · preços FMI</td><td>Mensal</td><td>por volta de 05/jan/2027*</td></tr>
+<tr><td>Preço Cepea, bolsa NY (KC), diferencial, estoques ICE, chuva e previsão</td><td>Diária (dias úteis)</td><td>todo dia útil, até as 5h</td></tr>
+<tr><td>Posição dos fundos (CFTC)</td><td>Semanal (sexta, dados de terça)</td><td>toda sexta à noite</td></tr>
+<tr><td>Destaques de relatórios</td><td>Semanal</td><td>toda semana</td></tr>
+<tr><td>Exportações Cecafé · comercialização Safras</td><td>Mensal</td><td>por volta do dia 10 de cada mês*</td></tr>
+<tr><td>Balanço mundial e do Brasil (USDA)</td><td>Semestral (jun e dez)</td><td>jun/2027 (o de dez/2026 saiu em 18/dez)</td></tr>
+<tr><td>Exportações Comex Stat · preços FMI</td><td>Mensal</td><td>começo de cada mês*</td></tr>
 <tr><td>Safra, área e produtividade (Conab)</td><td>4 por ano</td><td>07/jan/2027</td></tr>
 <tr><td>Custos de produção (Conab)</td><td>Anual</td><td>2º semestre de 2027*</td></tr>
 <tr><td>Produção e área por cidade (IBGE PAM)</td><td>Anual</td><td>set/out de 2027*</td></tr>
