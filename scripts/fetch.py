@@ -649,9 +649,14 @@ def fetch_cocatrel():
     def put(dd, lst):
         C[dd] = {c['Classificacao']: c['ValorCotacao'] for c in lst or [] if (c.get('ValorCotacao') or 0) >= 100}
     novo = L['DataCotacao'][:10]
-    if novo not in C:  # anota a hora (Brasília) em que o preço do dia apareceu pela primeira vez
+    if '/' in novo: novo = iso(novo)
+    # anota a hora (Brasília) em que cada preço novo apareceu pela primeira vez (o dia pode vir na página ou só na lista de datas)
+    agora = dt.datetime.utcnow() - dt.timedelta(hours=3)
+    novas = {novo} | {iso(x['DataCotacao'][:10]) if '/' in x['DataCotacao'] else x['DataCotacao'][:10] for x in L.get('DatasCotacao', [])}
+    novas = [d for d in novas if d not in C and d >= (agora - dt.timedelta(days=4)).strftime('%Y-%m-%d')]
+    if novas and C:
         P = json.loads(rd('cocatrel_pub.json')) if os.path.exists('data/cocatrel_pub.json') else {}
-        P[novo] = (dt.datetime.utcnow() - dt.timedelta(hours=3)).strftime('%Y-%m-%d %H:%M')
+        for d in novas: P.setdefault(d, agora.strftime('%Y-%m-%d %H:%M'))
         wr('cocatrel_pub.json', json.dumps(P, sort_keys=True, indent=0))
     put(novo, L.get('CotacaoCafe'))
     miss = [x['DataCotacao'] for x in L.get('DatasCotacao', []) if iso(x['DataCotacao']) not in C]

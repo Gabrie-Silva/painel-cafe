@@ -1,8 +1,8 @@
 name: Bolsa e dólar ao vivo
 on:
   schedule:
-    - cron: '*/15 9-23 * * 1-5'   # pregão do café em NY (~06h às 16h de Brasília) e a noite, a cada 15 min
-    - cron: '*/15 0-2 * * 2-6'    # até 23h de Brasília: pega o preço da Cocatrel assim que sai
+    - cron: '7,22,37,52 9-23 * * 1-5'   # pregão do café em NY (~06h às 16h de Brasília) e a noite, a cada 15 min (minutos fora do :00/:15, que o GitHub costuma pular)
+    - cron: '7,22,37,52 0-2 * * 2-6'    # até 23h de Brasília: pega o preço da Cocatrel assim que sai
   workflow_dispatch: {}
 permissions:
   contents: write
