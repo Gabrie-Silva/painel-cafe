@@ -271,6 +271,68 @@ function drawE1(){if(ex===0){const cy={};CX.forEach(r=>{const y=+r[0].slice(0,4)
  else if(ex===1){const A=CX.filter(r=>r[0]>='201001'),xs=A.map(r=>r[0]);leg('#lge',[[C1,'Café verde, mil sacas/mês']]);chart($('#e1 svg'),{xs,series:[{v:A.map(r=>r[1]),c:C1}],yfmt:v=>nf(v),ymin:0,xlab:yrLab,xevery:1,tipf:i=>`<b>${ymLab(xs[i])}</b><br>Verde: ${nf(A[i][1])} mil sc<br>Torrado: ${nf(A[i][4])} mil sc`});}
  else{const A=CX,xs=A.map(r=>r[0]);leg('#lge',[[C1,'Preço médio FOB do café verde, US$/saca']]);chart($('#e1 svg'),{xs,series:[{v:A.map(r=>r[2]),c:C1}],yfmt:v=>nf(v),ymin:0,xlab:yrLab,xevery:1,tipf:i=>`<b>${ymLab(xs[i])}</b><br>US$ ${nf(A[i][2])} por saca`});}}
 watch('#e1',drawE1);group('ex',v=>{ex=+v;drawE1()});
+/* classificação da ICE: aprovado, reprovado e fila */
+try{(()=>{const G=S.iceg;if(!G||!$('#ig1'))return;const ds=Object.keys(G).sort();if(!ds.length)return;
+ const dl=d=>d.split('-').reverse().join('/'),MIN=5000;
+ // por mês: [aprov, reprov, aprov BR, reprov BR, tem origem?, fila no último pregão, fila BR, último pregão]
+ const M={};ds.forEach(d=>{const v=G[d],k=d.slice(0,4)+d.slice(5,7),m=M[k]??=[0,0,0,0,false,0,null,d];m[0]+=v[0];m[1]+=v[1];if(v[3]!=null){m[2]+=v[3];m[3]+=v[4];m[4]=true}m[5]=v[2];m[6]=v[5];m[7]=d});
+ const ms=Object.keys(M).sort(),pc=(r,a)=>a+r>=MIN?r/(a+r)*100:null;
+ const br=ms.map(k=>M[k][4]?pc(M[k][3],M[k][2]):null),ot=ms.map(k=>M[k][4]?pc(M[k][1]-M[k][3],M[k][0]-M[k][2]):null),tt=ms.map(k=>pc(M[k][1],M[k][0]));
+ // janelas
+ const L=ds[ds.length-1],lim=(n)=>{const t=new Date(L);t.setDate(t.getDate()-n);return t.toISOString().slice(0,10)};
+ const soma=(f,t)=>{let a=0,r=0,ab=0,rb=0,det=0;ds.forEach(d=>{if(d>f&&d<=t){const v=G[d];a+=v[0];r+=v[1];if(v[3]!=null){ab+=v[3];rb+=v[4];det=1}}});return {a,r,ab,rb,det}};
+ const w30=soma(lim(30),L),fo=ds.find(d=>G[d][3]!=null&&(G[d][3]||G[d][4]))||L,hist=soma(ds[ds.indexOf(fo)-1]||'0000',lim(30));
+ const pBR=w30.ab+w30.rb?w30.rb/(w30.ab+w30.rb)*100:null,hBR=hist.ab+hist.rb?hist.rb/(hist.ab+hist.rb)*100:null,hOT=(hist.a-hist.ab)+(hist.r-hist.rb)?(hist.r-hist.rb)/((hist.a-hist.ab)+(hist.r-hist.rb))*100:null;
+ const fila=G[L][2],filaBR=G[L][5],fs=ds.map(d=>G[d][2]),mx=Math.max(...fs),dmx=ds[fs.indexOf(mx)];
+ const pfila=fs.filter(v=>v<fila).length/fs.length*100;
+ const brm=br.map((v,i)=>[ms[i],v]).filter(r=>r[1]!=null),brv=brm.map(r=>r[1]).sort((a,b)=>a-b),pr=pBR==null?null:brv.filter(v=>v<pBR).length/brv.length*100;
+ $('#igk').innerHTML=[[nf(fila/1000,1)+' mil sc',`aguardando classificação em ${dl(L)}${filaBR!=null&&fila?` (${nf(filaBR/fila*100,0)}% do Brasil)`:''}; recorde da série: ${nf(mx/1000,0)} mil em ${dl(dmx)}`],
+  [pBR==null?'—':nf(pBR,0)+'%',`do café do Brasil reprovado nos últimos 30 dias (${nf((w30.ab+w30.rb)/1000,0)} mil sacas classificadas)`],
+  [hBR==null?'—':nf(hBR,0)+'%',`reprovação média do Brasil desde ${dl(fo)} (antes disso a ICE não separava por origem)`],
+  [hOT==null?'—':nf(hOT,0)+'%',`reprovação média das outras origens no mesmo período`]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ let ig=0;const draw=()=>{const svg=$('#ig1 svg');
+  if(ig===0){const i0=ms.findIndex((k,i)=>br[i]!=null||ot[i]!=null),xs=ms.slice(i0);
+   leg('#lgig',[[C1,'Brasil'],[C2,'Outras origens'],[CM,'Todas (antes da separação por origem)',1]]);
+   chart(svg,{xs,unit:'% das sacas classificadas no mês que foram reprovadas',series:[{v:tt.slice(i0).map((v,i)=>br[i0+i]==null&&ot[i0+i]==null?v:null),c:CM,dots:3,dash:1},{v:ot.slice(i0),c:C2,dots:3},{v:br.slice(i0),c:C1,dots:3,w:3}],yfmt:v=>nf(v)+'%',ymin:0,ymax:100,xlab:yrLab,xevery:1,
+    tipf:i=>{const k=xs[i],m=M[k];let h=`<b>${ymLab(k)}</b> (classificação da ICE no mês)<br>Classificadas: ${nf((m[0]+m[1])/1000,1)} mil sc, reprovadas ${nf(m[1]/(m[0]+m[1]||1)*100,0)}%`;if(m[4])h+=`<br>Brasil: ${nf((m[2]+m[3])/1000,1)} mil sc, ${br[i0+i]==null?'pouco café para calcular':nf(br[i0+i],0)+'% reprovado'}<br>Outras: ${nf((m[0]-m[2]+m[1]-m[3])/1000,1)} mil sc, ${ot[i0+i]==null?'pouco café para calcular':nf(ot[i0+i],0)+'% reprovado'}`;return h}})}
+  else if(ig===1){const xs=ms;leg('#lgig',[['var(--up)','Aprovadas, Brasil'],['var(--dn)','Reprovadas, Brasil'],['#9fc9ae','Aprovadas, outras origens'],['#e9a39b','Reprovadas, outras origens']]);
+   const A=k=>M[k][4]?M[k][2]:null,R=k=>M[k][4]?M[k][3]:null;
+   chart(svg,{xs,unit:'mil sacas classificadas no mês',bars:[{v:xs.map(k=>(A(k)??0)/1000),c:'var(--up)'},{v:xs.map(k=>(R(k)??0)/1000),c:'var(--dn)'},{v:xs.map(k=>(M[k][0]-(A(k)??0))/1000),c:'#9fc9ae'},{v:xs.map(k=>(M[k][1]-(R(k)??0))/1000),c:'#e9a39b'}],series:[],nomean:1,ymin:0,yfmt:v=>nf(v),xlab:yrLab,xevery:1,
+    tipf:i=>{const k=xs[i],m=M[k];return `<b>${ymLab(k)}</b> (mil sacas)<br>Aprovadas: ${nf(m[0]/1000,1)}<br>Reprovadas: ${nf(m[1]/1000,1)}`+(m[4]?`<br>Brasil aprovado: ${nf(m[2]/1000,1)}<br>Brasil reprovado: ${nf(m[3]/1000,1)}`:'<br>(sem separação por origem)')}})}
+  else{const xs=ds.map(d=>d.slice(0,4)+d.slice(5,7)),v=fs.map(x=>x/1000),vb=ds.map(d=>G[d][5]==null?null:G[d][5]/1000);
+   leg('#lgig',[[C1,'Total aguardando classificação'],[C2,'Só café do Brasil']]);
+   chart(svg,{xs,unit:'mil sacas na fila, cada pregão',series:[{v,c:C1},{v:vb,c:C2}],ymin:0,yfmt:v=>nf(v),xlab:yrLab,xevery:1,nomean:1,tipf:i=>`<b>${dl(ds[i])}</b><br>Aguardando: ${nf(v[i],1)} mil sc${vb[i]!=null?`<br>Brasil: ${nf(vb[i],1)} mil sc`:''}<br>Classificadas no dia: ${nf((G[ds[i]][0]+G[ds[i]][1])/1000,1)} mil (${nf(G[ds[i]][1]/((G[ds[i]][0]+G[ds[i]][1])||1)*100,0)}% reprovadas)`})}};
+ watch('#ig1',draw);group('ig',v=>{ig=+v;draw()});
+ const dif=pBR!=null&&hBR!=null?pBR-hBR:null;
+ $('#igt').innerHTML=pBR==null?'':`<b>O café do Brasil está sendo mais reprovado?</b> Nos últimos 30 dias a ICE reprovou <b>${nf(pBR,0)}%</b> das ${nf((w30.ab+w30.rb)/1000,0)} mil sacas brasileiras que classificou. A média do Brasil desde ${dl(fo)} é ${nf(hBR,0)}%${hOT!=null?` e a das outras origens, ${nf(hOT,0)}%`:''}. ${Math.abs(dif)<5?'Ou seja, a reprovação está <b>perto do normal</b> para o café brasileiro: muita reprovação é a regra do Brasil na bolsa, não uma novidade desta safra.':dif>0?`Ou seja, <b>acima do normal</b> (${nf(dif,0)} pontos a mais), o que confirma que a qualidade do que está indo para a bolsa piorou.`:`Ou seja, <b>abaixo do normal</b> (${nf(-dif,0)} pontos a menos): o café brasileiro está passando mais do que de costume.`} Em ${nf(pr,0)}% dos meses desde ${dl(fo).slice(3)} a reprovação do Brasil foi menor que a de agora. A fila tem ${nf(fila/1000,1)} mil sacas, maior que em ${nf(pfila,0)}% dos pregões desde ${dl(ds[0]).slice(3)}.${(()=>{const r=ds.filter(d=>d>lim(60)),pk=r.reduce((a,d)=>G[d][2]>G[a][2]?d:a,r[0]),ant=ds.filter(d=>d<r[0]&&G[d][2]>=G[pk][2]).pop();return pk&&G[pk][2]>fila*1.5?` Nos últimos 60 dias ela chegou a <b>${nf(G[pk][2]/1000,0)} mil sacas</b> em ${dl(pk)}${ant?`, a maior desde ${dl(ant).slice(3)}`:', a maior da série'}; desde então a ICE classificou o café e a fila caiu.`:''})()}`;
+ $('#ign').innerHTML=`Fonte: ICE Futures U.S., relatório diário de estoques certificados do café C (seções "Today's grading summary" e "Pending grading report"), todos os pregões desde ${dl(ds[0])}. Até ${dl(fo)} a ICE só informava aprovado/reprovado por porto, sem a origem. % reprovado = sacas reprovadas ÷ sacas classificadas; meses com menos de ${nf(MIN)} sacas classificadas ficam sem %. A mesma saca pode ser classificada de novo depois de rebeneficiada e aparece de novo na conta.`;
+})()}catch(e){console.error('classificação ICE',e)}
+/* exportação semanal (Secex) */
+try{(()=>{const W=S.secs;if(!W||!$('#xs1'))return;const ks=Object.keys(W).sort();if(!ks.length)return;const R=W[ks[ks.length-1]];
+ const y=+R.mes.slice(0,4),mo=+R.mes.slice(5,7),MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][mo-1];
+ // dias úteis do mês: dias de semana menos feriados nacionais (aprox. do calendário da Secex)
+ const pascoa=a=>{const b=a%19,c=Math.floor(a/100),d=a%100,e=Math.floor(c/4),f=c%4,g=Math.floor((c+8)/25),h=Math.floor((c-g+1)/3),i=(19*b+c-e-h+15)%30,k=Math.floor(d/4),l=d%4,m=(32+2*f+2*k-i-l)%7,n=Math.floor((b+11*i+22*m)/451),mm=Math.floor((i+m-7*n+114)/31),dd=(i+m-7*n+114)%31+1;return new Date(Date.UTC(a,mm-1,dd))};
+ const du=(a,m)=>{const p=pascoa(a),off=n=>{const t=new Date(p);t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(5,10)};
+  const F=new Set(['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25',off(-48),off(-47),off(-2),off(60)]);let n=0;
+  for(let d=1;d<=31;d++){const t=new Date(Date.UTC(a,m-1,d));if(t.getUTCMonth()!==m-1)break;const w=t.getUTCDay();if(w&&w<6&&!F.has(t.toISOString().slice(5,10)))n++}return n};
+ const duM=du(y,mo),duA=R.md_aa?Math.round(R.usd_aa/R.md_aa):du(y-1,mo);
+ const CX=Object.fromEntries(S.comex.map(r=>[r[0],r])),prev=S.comex.filter(r=>r[0]<`${y}${String(mo).padStart(2,'0')}`&&r[2]).pop();
+ const pr=prev?prev[2]:null,scD=pr?R.md*1e6/pr:null,proj=scD?scD*duM/1000:null,acum=scD?scD*R.du/1000:null;
+ const same=S.comex.filter(r=>+r[0].slice(4)===mo&&r[0]>='2010'&&r[0]<`${y}`),aa=CX[`${y-1}${String(mo).padStart(2,'0')}`];
+ const usdP=R.md*duM;
+ $('#xsk').innerHTML=[[`US$ ${nf(R.usd,0)} mi`,`café não torrado embarcado em ${MESL} até a ${R.sem}ª semana (${R.du} dias úteis)`],
+  [`${R.var_md>=0?'+':''}${nf(R.var_md,1)}%`,`média por dia útil contra ${MESL}/${y-1} (US$ ${nf(R.md,1)} mi x US$ ${nf(R.md_aa,1)} mi por dia)`],
+  [proj==null?'—':`≈ ${nf(proj/1000,2)} mi sc`,`se o ritmo seguir até o fim do mês (${duM} dias úteis), em sacas pelo preço médio de ${prev?ymLab(prev[0]):'—'} (US$ ${nf(pr,0)}/sc)`],
+  [aa?`${nf(aa[1]/1000,2)} mi sc`:'—',`exportado em ${MESL}/${y-1} (Comex Stat, café verde)`]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ const xs=[...same.map(r=>r[0].slice(0,4)),`${y}*`],v=[...same.map(r=>r[1]/1000),null],vp=[...same.map(()=>null),proj==null?null:proj/1000];
+ leg('#lgxs',[[C2,`${MESL} de cada ano (Comex Stat, café verde)`],[C1,`${MESL}/${y}: projeção pelo ritmo até a ${R.sem}ª semana`]]);
+ watch('#xs1',()=>chart($('#xs1 svg'),{xs,unit:'milhões de sacas exportadas no mês',bars:[{v,c:C2},{v:vp,c:C1}],series:[],nomean:1,ymin:0,yfmt:v=>nf(v,1),xlab:x=>x,xevery:1,timeAxis:false,
+  tipf:i=>i<same.length?`<b>${MESL}/${xs[i]}</b><br>${nf(v[i],2)} milhões de sacas (US$ ${nf(same[i][1]*same[i][2]/1000,0)} mi)`:`<b>${MESL}/${y}, projeção</b><br>${nf(vp[i],2)} milhões de sacas<br>US$ ${nf(usdP,0)} mi se a média diária seguir<br>Até agora: US$ ${nf(R.usd,0)} mi em ${R.du} dias úteis`}));
+ const sv=same.map(r=>r[1]/1000).sort((a,b)=>a-b),pos=proj==null?null:sv.filter(x=>x<proj/1000).length;
+ $('#xst').innerHTML=`<b>Leitura:</b> até a ${R.sem}ª semana de ${MESL} o Brasil embarcou US$ ${nf(R.usd,0)} milhões de café não torrado, média de US$ ${nf(R.md,1)} milhões por dia útil, <b>${nf(Math.abs(R.var_md),1)}% ${R.var_md>=0?'acima':'abaixo'}</b> do mesmo mês de ${y-1}. ${proj==null?'':`Se o ritmo seguir, o mês fecha perto de <b>${nf(proj/1000,2)} milhões de sacas</b>, ${pos>=sv.length?`o maior ${MESL} desde 2010`:pos===0?`o menor ${MESL} desde 2010`:`acima de ${pos} dos ${sv.length} meses de ${MESL} desde 2010`}. `}Valor em dólar mistura volume e preço: com o café mais caro que um ano antes, o mesmo valor quer dizer menos sacas. A conversão em sacas usa o preço médio do último mês fechado, então é estimativa. O número fechado sai no Comex Stat no começo do mês seguinte.`;
+ $('#xstb').innerHTML=`<thead><tr><th>Divulgação</th><th>Mês</th><th class="n">Até a semana</th><th class="n">Dias úteis</th><th class="n">US$ mi no mês</th><th class="n">US$ mi por dia</th><th class="n">Ano anterior, US$ mi por dia</th><th class="n">Var. por dia</th></tr></thead><tbody>`+ks.slice().reverse().map(k=>{const r=W[k];return `<tr><td>${r.pub.split('-').reverse().join('/')}</td><td>${ymLab(r.mes.replace('-',''))}</td><td class="n">${r.sem}ª</td><td class="n">${r.du}</td><td class="n">${nf(r.usd,1)}</td><td class="n">${nf(r.md,2)}</td><td class="n">${nf(r.md_aa,2)}</td><td class="n">${r.var_md>=0?'+':''}${nf(r.var_md,1)}%</td></tr>`}).join('')+'</tbody>';
+ $('#xsn').innerHTML=`Fonte: Secex/MDIC, balança comercial semanal (balanca.economia.gov.br, "Principais resultados", linha Café não torrado), divulgada às segundas; histórico mensal do Comex Stat desde 2010. A Secex só publica o acumulado do mês corrente, então o histórico semanal começa em dez/2026 e cresce a cada divulgação. Dias úteis do mês = dias de semana menos feriados nacionais (aproximação).`;
+})()}catch(e){console.error('exportação semanal',e)}
 /* comercialização */
 const CO=S.com;
 (()=>{const XS=['dez/25','jan','mar','mai','jun','set','dez/26'],mp=d=>{const q=d.split('/'),m=q[1];return m==='dez'?(q[2]==='25'?0:6):XS.indexOf(m)};

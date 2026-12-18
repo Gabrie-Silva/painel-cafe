@@ -8,12 +8,12 @@ UA = {'User-Agent': 'Mozilla/5.0 (painel-cafe; atualizacao automatica)'}
 TODAY = dt.date.today()
 LOG = []
 
-def get(url, data=None, headers=None, timeout=90, tries=3):
+def get(url, data=None, headers=None, timeout=90, tries=3, ctx=None):
     h = dict(UA); h.update(headers or {})
     for k in range(tries):
         try:
             req = urllib.request.Request(url, data=data, headers=h)
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
                 return r.read()
         except Exception:
             if k == tries - 1: raise
@@ -195,26 +195,52 @@ ICE_ORIG = {'BRAZIL': 'Brasil', 'COLOMBIA': 'Colômbia', 'HONDURAS': 'Honduras',
 def ice_get(d):
     b = get(f'https://www.ice.com/publicdocs/futures_us_reports/coffee/coffee_cert_stock_{d:%Y%m%d}.xls', tries=1)
     return b if b[:4] == b'\xd0\xcf\x11\xe0' else None
-def ice_parse(b):
+def ice_sections(b):
+    """Lê as seções do relatório diário da ICE: c = certificado, a = aprovado na classificação do dia,
+    r = reprovado, p = aguardando classificação. Cada uma: {origem em inglês: sacas, '_t': total}.
+    Até ~2023 a ICE só dava aprovado/reprovado por porto (sem origem): aí fica só o total."""
     import xlrd
     sh = xlrd.open_workbook(file_contents=b, ignore_workbook_corruption=True).sheet_by_index(0)
-    cells = [[sh.cell_value(r, c) for c in range(sh.ncols)] for r in range(sh.nrows)]
-    def rownum(pred):
-        for row in cells:
-            txt = ' '.join(str(x) for x in row if isinstance(x, str)).upper()
-            if pred(txt):
-                nums = [x for x in row if isinstance(x, (int, float)) and x > 0]
-                if nums: return nums
-        return None
-    tot = rownum(lambda t: 'TOTAL' in t and 'BAG' not in t) or rownum(lambda t: 'TOTAL' in t)
-    br = rownum(lambda t: t.strip().startswith('BRAZIL'))
-    pend = rownum(lambda t: 'PENDING' in t or 'AWAIT' in t)
-    og = {}
-    for row in cells:
-        nm = next((x for x in row if isinstance(x, str) and x.strip()), '').strip().upper()
-        nums = [x for x in row if isinstance(x, (int, float)) and x > 0]
-        if nm in ICE_ORIG and nums and ICE_ORIG[nm] not in og: og[ICE_ORIG[nm]] = int(nums[-1])  # 1ª ocorrência = estoque certificado
-    return tot, br, pend, og, cells
+    out = {}; cur = 'c'
+    def add(sec, k, v): d = out.setdefault(sec, {}); d[k] = d.get(k, 0) + v
+    for r in range(sh.nrows):
+        row = [sh.cell_value(r, c) for c in range(sh.ncols)]
+        txt = [x.strip() for x in row if isinstance(x, str) and x.strip()]
+        nums = [x for x in row if isinstance(x, (int, float))]
+        u = ' '.join(txt).upper()
+        if txt and not nums and len(u) < 60:  # título de seção (ignora avisos longos no topo)
+            if 'TOTAL BAGS CERTIFIED' in u: cur = 'c'
+            elif any(w in u for w in ('TRANSITION', 'FLAGGED', 'REBAG', 'EXCHANGE NOTICE')): cur = None
+            elif 'PASSED GRADING' in u: cur = 'a'
+            elif 'FAILED GRADING' in u: cur = 'r'
+            elif 'GRADING SUMMARY' in u: cur = 'g'
+            elif 'PENDING GRADING' in u: cur = 'p'
+            continue
+        if not nums: continue
+        if not (cur and txt): continue
+        nm, v = txt[0], int(nums[-1])
+        if cur == 'g':
+            if nm.upper() == 'PASSED': add('a', '_t', v)
+            elif nm.upper() == 'FAILED': add('r', '_t', v)
+            continue
+        if nm.upper().startswith(('TOTAL', 'GRAND TOTAL')) or nm.upper().endswith(' TOTAL'):
+            out.setdefault(cur, {})['_t'] = v; continue
+        if cur == 'p' and len(nm) <= 6 and nm.isupper(): continue  # layout antigo: pendente por porto
+        out.setdefault(cur, {})[nm] = v
+    return out
+def ice_grad_row(sec):
+    """[aprovado, reprovado, aguardando, aprovado Brasil, reprovado Brasil, aguardando Brasil]; None = relatório sem origem."""
+    a, r, p = sec.get('a', {}), sec.get('r', {}), sec.get('p', {})
+    det = lambda *ds: any(k != '_t' for d in ds for k in d)  # só o layout novo (desde out/2023) separa por origem
+    ar = det(a, r); pp = det(p)
+    return [a.get('_t', 0), r.get('_t', 0), p.get('_t', 0), a.get('Brazil', 0) if ar else None, r.get('Brazil', 0) if ar else None, p.get('Brazil', 0) if pp else None]
+def ice_parse(b):
+    sec = ice_sections(b); c = sec.get('c', {})
+    tot = [c['_t']] if c.get('_t') else None
+    br = [c['Brazil']] if c.get('Brazil') else None
+    pend = [sec.get('p', {}).get('_t', 0)]
+    og = {ICE_ORIG[k.upper()]: v for k, v in c.items() if k.upper() in ICE_ORIG and v > 0}
+    return tot, br, pend, og, sec
 def fetch_ice():
     old = tokens('ice.txt')
     d = TODAY
@@ -227,10 +253,22 @@ def fetch_ice():
         d -= dt.timedelta(days=1)
     else:
         raise RuntimeError('nenhum arquivo da ICE nos últimos 10 dias')
-    tot, br, pend, og, cells = ice_parse(b)
+    tot, br, pend, og, sec = ice_parse(b)
     if not tot:
-        for row in cells[:60]: LOG.append('ICE linha: ' + ' | '.join(str(x) for x in row if x not in ('', None)))
-        raise RuntimeError('layout da ICE mudou: total não encontrado (linhas no log)')
+        LOG.append('ICE seções lidas: ' + json.dumps(sec)[:1500])
+        raise RuntimeError('layout da ICE mudou: total não encontrado (seções no log)')
+    # classificação do dia (aprovado / reprovado / aguardando): um registro por pregão; completa até 15 dias que faltem
+    G = json.loads(rd('ice_grad.json')) if os.path.exists('data/ice_grad.json') else {}
+    G[d.isoformat()] = ice_grad_row(sec)
+    e, n = d - dt.timedelta(days=1), 0
+    while e > d - dt.timedelta(days=22) and n < 15:
+        if e.weekday() < 5 and e.isoformat() not in G:
+            try:
+                bb = ice_get(e); n += 1; time.sleep(2)
+                if bb: G[e.isoformat()] = ice_grad_row(ice_sections(bb))
+            except Exception as ex: LOG.append(f'ICE classificação {e}: {ex}')
+        e -= dt.timedelta(days=1)
+    wr('ice_grad.json', json.dumps({k: G[k] for k in sorted(G)}, separators=(',', ':')))
     O = json.loads(rd('ice_orig.json')) if os.path.exists('data/ice_orig.json') else {}
     if og: O[d.strftime('%Y-%m-%d')] = og
     # histórico: último pregão de cada mês desde 2019, até 30 arquivos novos por rodada (a ICE bloqueia downloads em série)
@@ -255,6 +293,10 @@ def fetch_ice():
     wr('ice_orig.json', json.dumps(O, ensure_ascii=False, sort_keys=True))
     k = f'{d:%Y%m}'
     old[k] = f'{k}:{int(tot[-1])}:{int(br[-1]) if br else ""}:{int(pend[-1]) if pend else ""}'
+    # campo "aguardando classificação" de cada mês = último pregão do mês no registro diário
+    for kk, t in list(old.items()):
+        a = t.split(':'); dd = [x for x in G if x[:4] + x[5:7] == kk]
+        if dd and len(a) > 3: a[3] = str(G[max(dd)][2]); old[kk] = ':'.join(a)
     wr('ice.txt', ' '.join(old[x] for x in sorted(old)))
     LOG.append(f'ICE {d}: total {tot[-1]}; histórico por origem: {len(O)} datas')
 
@@ -850,11 +892,67 @@ def fetch_news():
     wr('news.json', json.dumps(N, ensure_ascii=False, indent=0))
     LOG.append(f'Notícias: {len(auto)} automáticas + {len(man)} com resumo')
 
+# ---------- Secex: exportação semanal (acumulado do mês, divulgado toda segunda) ----------
+SECEX = 'https://balanca.economia.gov.br/balanca/'
+SECTIGO_R36 = 'http://crt.sectigo.com/SectigoPublicServerAuthenticationCAOVR36.crt'
+def secex_ctx():
+    """O site da balança não manda o certificado intermediário (Sectigo OV R36). Baixa o intermediário pelo
+    endereço oficial (o mesmo que o navegador usa) e valida a cadeia normalmente até a raiz confiável."""
+    import ssl
+    ctx = ssl.create_default_context()
+    try:
+        get(SECEX + 'pg_principal_bc/principais_resultados.html', tries=1, timeout=30, ctx=ctx); return ctx
+    except Exception: pass
+    ctx = ssl.create_default_context()
+    ctx.load_verify_locations(cadata=get(SECTIGO_R36, timeout=30))
+    return ctx
+def num_br(x):
+    return float(x.replace('.', '').replace(',', '.'))
+def fetch_secex_sem():
+    import html as H
+    ctx = secex_ctx()
+    pg = get(SECEX + 'pg_principal_bc/principais_resultados.html', ctx=ctx).decode('utf-8', 'ignore')
+    t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', pg, flags=re.S)
+    t = H.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)))
+    m = re.search(r'(\d)º Semana de (\w+)/(\d{4}).*?Atualizado em (\d\d)/(\d\d)/(\d{4})', t)
+    if not m: raise RuntimeError('não achei "Nº Semana de Mês/Ano" na página da balança')
+    sem, mes_nome, ano = int(m.group(1)), m.group(2).lower(), int(m.group(3))
+    MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+    mes = MESES.index(mes_nome) + 1
+    pub = f'{m.group(6)}-{m.group(5)}-{m.group(4)}'
+    # linha "Café não torrado" da tabela da agropecuária: valor do mês, média diária (MD), mesmo mês do ano anterior, MD, var% MD
+    c = re.search(r'Café não torrado ([\d.,-]+) ([\d.,-]+) ([\d.,-]+) ([\d.,-]+) ([\d.,-]+)', t)
+    if not c: raise RuntimeError('linha do café não torrado não encontrada na página da balança')
+    v, md, v1, md1, var = (num_br(x) for x in c.groups())
+    R = {'pub': pub, 'mes': f'{ano}-{mes:02d}', 'sem': sem, 'du': round(v / md) if md else None,
+         'usd': v, 'md': md, 'usd_aa': v1, 'md_aa': md1, 'var_md': var}
+    # planilha por produto: tenta pegar volume (kg) e preço; guarda a planilha bruta para conferir o layout
+    try:
+        import openpyxl
+        b = get(SECEX + 'semanal/Setores_Produtos.xlsx', ctx=ctx, timeout=120)
+        open('data/secex_setores_ultimo.xlsx', 'wb').write(b)
+        wb = openpyxl.load_workbook(io.BytesIO(b), read_only=True, data_only=True)
+        for ws in wb.worksheets:
+            rows = list(ws.iter_rows(values_only=True)); head = []
+            for i, row in enumerate(rows):
+                cells = [x for x in row if x is not None]
+                if any(isinstance(x, str) and 'Café não torrado' in x for x in cells):
+                    nums = [x for x in cells if isinstance(x, (int, float))]
+                    hd = next((rows[j] for j in range(i - 1, max(-1, i - 12), -1) if sum(isinstance(x, str) for x in rows[j]) >= 3), ())
+                    R.setdefault('xlsx', []).append({'aba': ws.title, 'cab': [str(x) for x in hd if x is not None], 'nums': nums})
+                    LOG.append(f'Secex planilha [{ws.title}] café: {nums} | cabeçalho: {[x for x in hd if x is not None]}')
+    except Exception as ex:
+        LOG.append(f'Secex planilha por produto: {type(ex).__name__}: {ex}')
+    S = json.loads(rd('secex_sem.json')) if os.path.exists('data/secex_sem.json') else {}
+    S[f"{R['mes']}-s{sem}"] = R
+    wr('secex_sem.json', json.dumps({k: S[k] for k in sorted(S)}, ensure_ascii=False, indent=0))
+    LOG.append(f"Secex semanal: {mes_nome}/{ano} até a {sem}ª semana, café não torrado US$ {v} mi, MD {md} ({var:+}% x ano anterior)")
+
 SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
            'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
            'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca, 'cocatrel': fetch_cocatrel, 'aovivo': fetch_aovivo, 'enso': fetch_enso,
-           'conab': fetch_conab, 'ico': fetch_ico, 'news': fetch_news}
+           'conab': fetch_conab, 'secex_sem': fetch_secex_sem, 'ico': fetch_ico, 'news': fetch_news}
 EXTRA = {}  # fontes que só rodam quando pedidas pelo nome
 
 if __name__ == '__main__':
