@@ -1407,21 +1407,23 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
 
  /* bloco 1: preço de hoje */
  function preco(){
-  const arr=SRC==='coc'?days.filter(d=>CC(d)):days,e=last(arr),z=pt(e,SRC);
-  const vs=[[1,'No dia'],[7,'Na semana'],[30,'Em 30 dias'],[365,'Em 1 ano']].map(([n,l])=>{const b=pt(back(arr,e,n),SRC),v=z.p-b.p;return `<div class="mc ${v>0?'up':v<0?'dn':'fl'}">${l}<b>${pf(v,0)} R$</b><small>${pf((z.p/b.p-1)*100)}% · desde ${brY(b.d)}</small></div>`}).join('');
-  const E=window.__cocest;let est='';
-  if(SRC==='coc'&&E&&E.L===e){const hB=new Date(Date.now()-3*3600e3).getUTCHours();
+  const arr=SRC==='coc'?days.filter(d=>CC(d)):days;
+  // o número grande usa o último preço publicado, mesmo que o Cepea do dia ainda não tenha saído
+  const arrP=SRC==='coc'?COCK.filter(d=>CC(d)):days,e=last(arrP),z={d:e,p:SRC==='coc'?CC(e):C[e][0]},pp=d=>({d,p:SRC==='coc'?CC(d):C[d][0]});
+  const E=window.__cocest,hasE=SRC==='coc'&&E&&E.L===e;let est='';
+  const vs=(hasE?(()=>{const v=E.e-z.p;return `<div class="mc ${v>0?'up':v<0?'dn':'fl'}">Hoje (estimado)<b>${pf(v,0)} R$</b><small>${pf(v/z.p*100)}% · ${nf(E.lo)} a ${nf(E.hi)} R$/sc</small></div>`})():'')+[[1,`No dia ${br(e)}`],[7,'Na semana'],[30,'Em 30 dias'],[365,'Em 1 ano']].map(([n,l])=>{const b=pp(back(arrP,e,n)),v=z.p-b.p;return `<div class="mc ${v>0?'up':v<0?'dn':'fl'}">${l}<b>${pf(v,0)} R$</b><small>${pf((z.p/b.p-1)*100)}% · desde ${brY(b.d)}</small></div>`}).join('');
+  if(hasE){const hB=new Date(Date.now()-3*3600e3).getUTCHours();
    est=`<p class="hest"><b>Hoje:</b> entre <b>${nf(E.lo)} e ${nf(E.hi)} R$/sc</b> (mais provável ${nf(E.e)}), pela bolsa e pelo dólar até agora. ${hB<14?'Ainda é cedo: a conta fica firme depois do fechamento de NY (15h30).':'A Cocatrel publica o preço oficial à noite.'} <a href="#cocest">Ver a conta</a></p>`}
   $('#hp1').innerHTML=`<div class="hbig"><b>${nf(z.p)} R$/sc</b><span>${SN()} em ${brY(e)}${SRC==='coc'?' (melhor bebida, sem ICMS)':' (indicador São Paulo)'}</span></div>${est}<div class="mom hv">${vs}</div>`;
-  return {arr,e,z}}
+  const eC=last(arr);return {arr,e:eC,z:pt(eC,SRC),ultimo:{arr:arrP,e,z,pp}}}
 
  /* bloco 2: caro ou barato */
  function regua(P){
-  const zc=last(days),rv=real(zc),pr=pctl(REAL,rv),y1=back(P.arr,P.e,365),p1=pt(y1,SRC).p,mv=(P.z.p-CV)/P.z.p*100,mt=(P.z.p-CT)/P.z.p*100;
+  const U=P.ultimo,zc=last(days),rv=real(zc),pr=pctl(REAL,rv),y1=back(U.arr,U.e,365),p1=U.pp(y1).p,mv=(U.z.p-CV)/U.z.p*100,mt=(U.z.p-CT)/U.z.p*100;
   const hi=pr>=80?'Alto':pr>=60?'Acima do normal':pr>=40?'Normal':pr>=20?'Abaixo do normal':'Baixo';
   const card=(t,big,txt,cl)=>`<div class="fc"><div class="t"><b>${t}</b></div><div class="d ${cl||''}">${big}</div><p>${txt}</p></div>`;
   $('#hp2').innerHTML=card('Na história',`${hi} na história`,`O Cepea de hoje (${nf(C[zc][0])} R$/sc), corrigido pela inflação, está acima de <b>${nf(pr,0)}%</b> dos dias desde ${days[0].slice(0,4)} (${nf(days.length,0)} pregões, IPCA).`)
-   +card('Contra 1 ano atrás',`${pf((P.z.p/p1-1)*100,0)}%`,`${SN()}: ${nf(P.z.p)} R$/sc hoje contra ${nf(p1)} R$/sc em ${brY(y1)} (${pf(P.z.p-p1,0)} R$).`,P.z.p>=p1?'up':'dn')
+   +card('Contra 1 ano atrás',`${pf((U.z.p/p1-1)*100,0)}%`,`${SN()}: ${nf(U.z.p)} R$/sc em ${brY(U.e)} contra ${nf(p1)} R$/sc em ${brY(y1)} (${pf(U.z.p-p1,0)} R$).`,U.z.p>=p1?'up':'dn')
    +card('Contra o custo',`margem de ${nf(mv,0)}%`,`Sobre o custo variável da Conab no Sul de Minas (${nf(CV)} R$/sc, ${CVY}). Sobre o custo total (${nf(CT)} R$/sc, com depreciação e terra): ${nf(mt,0)}%. <a href="#margem">Ver margem</a>`,mv>=0?'up':'dn');}
 
  /* bloco 3: por que mudou (conta exata) */
