@@ -173,7 +173,7 @@ if av.get('kc') and av.get('ref') in av['kc']:
 # ---------- 5. fonte que falhou no download ----------
 st = J('status.json', {})
 # seções do site que usam cada fonte (para o selo na seção)
-SECF = {'fred': ['oic', 'diferencial', 'troca', 'carobarato'], 'kc': ['precos', 'curva'], 'cepea': ['precos'], 'cocatrel': ['cocatrel'],
+SECF = {'fred': ['precos', 'oic', 'diferencial', 'troca', 'carobarato'], 'kc': ['precos', 'curva'], 'cepea': ['precos'], 'cocatrel': ['cocatrel'],
         'cftc': ['fundos'], 'usda': ['stu', 'mundo'], 'comex': ['export'], 'ice': ['estoques'], 'clima': ['clima'], 'aovivo': ['hoje'], 'regional': ['regiao'],
         'solo': ['solo'], 'ndvi': ['ndvi'], 'insumos': ['insumos'], 'news': ['noticias'], 'oni': ['enso'], 'curva': ['curva'], 'conab': ['safra'], 'ico': ['oic']}
 NOME = {'fred': 'FRED (preço mundial e dólar mensal)', 'kc': 'Bolsa de NY', 'cepea': 'Cepea', 'cocatrel': 'Cocatrel', 'cftc': 'CFTC (fundos)',
