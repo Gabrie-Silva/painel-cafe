@@ -1,6 +1,68 @@
 {
- "gerado": "2026-12-17",
+ "gerado": "2026-12-18",
  "ativos": [
+  {
+   "id": "chuva14-seco",
+   "regra": "chuva14",
+   "tipo": "condicao",
+   "nivel": "forte",
+   "titulo": "Previsão de pouca chuva no Sul de Minas nos próximos 14 dias",
+   "texto": "Chuva prevista: Três Pontas 27 mm (24% do normal); Varginha 20 mm (19% do normal); Guaxupé 50 mm (36% do normal). Veranico nas águas prejudica o enchimento do grão.",
+   "link": "#clima",
+   "data": "2026-12-18",
+   "expira": null,
+   "enviar": true,
+   "msg": "☕ Previsão de pouca chuva no Sul de Minas nos próximos 14 dias. Chuva prevista: Três Pontas 27 mm (24% do normal); Varginha 20 mm (19% do normal); Guaxupé 50 mm (36% do normal). Veranico nas águas prejudica o enchimento do grão.",
+   "inicio": "2026-12-18",
+   "enviado": false
+  },
+  {
+   "id": "ice-sem-2026-12-17",
+   "regra": "ice_semana",
+   "tipo": "evento",
+   "nivel": "atencao",
+   "titulo": "Estoque de café nos armazéns da bolsa subiu 19% em 5 pregões",
+   "texto": "454 mil sacas em 17/12 (eram 382 mil em 09/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
+   "link": "#estoques",
+   "data": "2026-12-17",
+   "expira": "2026-12-22",
+   "enviar": false,
+   "msg": "☕ Estoque de café nos armazéns da bolsa subiu 19% em 5 pregões. 454 mil sacas em 17/12 (eram 382 mil em 09/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
+   "inicio": "2026-12-18",
+   "enviado": false
+  },
+  {
+   "id": "preco-real-alto",
+   "regra": "preco_real",
+   "tipo": "condicao",
+   "nivel": "atencao",
+   "titulo": "Café em reais entre os preços mais altos desde 2000",
+   "texto": "Descontada a inflação, o Cepea de hoje (1.668 R$/saca) é maior que em 92% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
+   "link": "#carobarato",
+   "data": "2026-12-18",
+   "expira": null,
+   "enviar": false,
+   "msg": "☕ Café em reais entre os preços mais altos desde 2000. Descontada a inflação, o Cepea de hoje (1.668 R$/saca) é maior que em 92% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
+   "inicio": "2026-12-17",
+   "enviado": false
+  },
+  {
+   "id": "troca-boa",
+   "regra": "troca",
+   "tipo": "condicao",
+   "nivel": "info",
+   "titulo": "Adubo barato em café: troca boa",
+   "texto": "1,8 sacas por tonelada de 20-00-20 (10/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
+   "link": "#trava",
+   "data": "2026-12-18",
+   "expira": null,
+   "enviar": false,
+   "msg": "☕ Adubo barato em café: troca boa. 1,8 sacas por tonelada de 20-00-20 (10/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
+   "inicio": "2026-12-17",
+   "enviado": false
+  }
+ ],
+ "encerrados": [
   {
    "id": "ice-sem-2026-12-16",
    "regra": "ice_semana",
@@ -14,46 +76,16 @@
    "enviar": false,
    "msg": "☕ Estoque de café nos armazéns da bolsa subiu 20% em 5 pregões. 452 mil sacas em 16/12 (eram 375 mil em 08/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
    "inicio": "2026-12-17",
-   "enviado": false
-  },
-  {
-   "id": "preco-real-alto",
-   "regra": "preco_real",
-   "tipo": "condicao",
-   "nivel": "atencao",
-   "titulo": "Café em reais entre os preços mais altos desde 2000",
-   "texto": "Descontada a inflação, o Cepea de hoje (1.653 R$/saca) é maior que em 92% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
-   "link": "#carobarato",
-   "data": "2026-12-17",
-   "expira": null,
-   "enviar": false,
-   "msg": "☕ Café em reais entre os preços mais altos desde 2000. Descontada a inflação, o Cepea de hoje (1.653 R$/saca) é maior que em 92% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
-   "inicio": "2026-12-17",
-   "enviado": false
-  },
-  {
-   "id": "troca-boa",
-   "regra": "troca",
-   "tipo": "condicao",
-   "nivel": "info",
-   "titulo": "Adubo barato em café: troca boa",
-   "texto": "1,8 sacas por tonelada de 20-00-20 (10/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
-   "link": "#trava",
-   "data": "2026-12-17",
-   "expira": null,
-   "enviar": false,
-   "msg": "☕ Adubo barato em café: troca boa. 1,8 sacas por tonelada de 20-00-20 (10/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
-   "inicio": "2026-12-17",
-   "enviado": false
+   "enviado": false,
+   "fim": "2026-12-18"
   }
  ],
- "encerrados": [],
  "estado": {
   "dif_mes": null,
   "preco_real": "alto",
   "fundos": null,
   "troca": "boa",
-  "chuva14": null,
+  "chuva14": "seco",
   "vies_curto": "BAIXA",
   "vies_medio": "ALTA",
   "trava_rec": "Favorável: travar uma parte",
@@ -64,7 +96,9 @@
   "ice-sem-2026-12-16": "2026-12-16",
   "troca-boa": "2026-12-17",
   "safra-2026-11-19-USDA (adido)-2026/27": "2026-11-19",
-  "safra-2026-12-04-StoneX-2027/28": "2026-12-04"
+  "safra-2026-12-04-StoneX-2027/28": "2026-12-04",
+  "ice-sem-2026-12-17": "2026-12-18",
+  "chuva14-seco": "2026-12-18"
  },
  "mudancas": {},
  "regras": [
