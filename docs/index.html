@@ -140,6 +140,15 @@ th{text-transform:uppercase;font-size:11.5px!important;letter-spacing:.04em}
 svg text{font-family:"IBM Plex Sans",system-ui,sans-serif!important}
 svg text.lbl{font-size:12px;font-weight:600}
 .tip{border-radius:3px!important;font-family:"IBM Plex Sans",sans-serif}
+/* espaçamento entre tópicos (pedido do Gabriel, 18/dez): título de bloco sempre separado do gráfico/tabela de cima */
+.wrap>h3:not(:first-child){margin-top:40px!important}
+.wrap>h4:not(:first-child){margin-top:30px!important}
+.wrap>h2+h3,.wrap>h2+h4,.wrap>h3+h4{margin-top:14px!important}
+.wrap>.two{margin-top:36px!important}
+.two>div>h3{margin-top:0!important}
+.wrap>details{margin-top:18px}
+.wrap>.fig+.scroll,.wrap>.scroll+.fig,.wrap>.fig+.legend,.wrap>.scroll+.legend,.wrap>.scroll+.scroll{margin-top:24px}
+.wrap>.fig+.note,.wrap>.scroll+.note{margin-top:10px}
 </style>
 </head>
 <style>
@@ -457,7 +466,7 @@ svg text.lbl{font-size:12px;font-weight:600}
 <p class="note"><b>Como foi montado:</b> preços finais de pesquisas públicas (VR para o pacote de 500 g, Procon-SP para a xícara, BLS dos EUA para a libra de café moído). Matéria-prima pelo Cepea do mês; 1,19 kg de café verde para cada kg torrado (perda de cerca de 16% na torra); produtor recebe cerca de 95% do Cepea (o resto é frete, corretagem, cooperativa e rebenefício; estimativa nossa); insumos são cerca de 20% do preço recebido pelo produtor em 2026 (adubo = 10,6% da receita, planilhas da Conab); lucro do produtor pela margem sobre custo total da Conab em 2026 (36%). <b>Margens dos outros elos:</b> não existe pesquisa pública da margem do café dentro de cada empresa, então usamos o balanço anual de uma empresa grande de cada elo como referência medida: <a href="https://www.yara.com/corporate-releases/yara-reports-strong-fourth-quarter-and-full-year-results/">Yara</a> (adubo, 2025: receita US$ 15,6 bi, margem bruta 28%, lucro líquido 8,8%; em 2024 foi 0,1%), <a href="https://www.cnnbrasil.com.br/agro/cooxupe-tem-faturamento-de-r-1699-bilhoes-em-2025/">Cooxupé</a> (2025: faturamento R$ 16,99 bi, resultado operacional R$ 470 mi, sobras R$ 186 mi), <a href="https://www.jdepeets.com/news-container/jde-peets-reports-full-year-results-2025-3243158/">JDE Peet’s</a> (2025: vendas € 9,9 bi, lucro € 803 mi), <a href="https://s203.q4cdn.com/703080298/files/doc_financials/2026/q4/The-J-M-Smucker-Co-Announces-Fiscal-Year-2026-Fourth-Quarter-Results-and-Provides-Full-Year-Fiscal-2027-Outlook.pdf">Smucker</a> (café nos EUA: vendas US$ 3,3 bi, lucro do segmento US$ 702 mi), <a href="https://investimentos.com.br/artigos/resultados-assai-4t25-panorama-completo/">Assaí</a> (2025: receita ~R$ 77 bi, lucro R$ 497 mi; margem bruta de 17,4% no 4º tri, <a href="https://www.montebravo.com.br/wp-content/uploads/2026/02/Monte-Bravo-Analisa-Resultado-Assai-4T25.pdf">Monte Bravo</a>), <a href="https://ir.kroger.com/news/news-details/2026/Kroger-Reports-Fourth-Quarter-and-Full-Year-2025-Results-andAnnounces-Guidance-for-2026/default.aspx">Kroger</a> (2025: vendas US$ 147,6 bi, margem bruta 22,9%, lucro US$ 1,0 bi) e <a href="https://www.sec.gov/Archives/edgar/data/829224/000082922425000074/sbux-09282025xexhibit991.htm">Starbucks</a> (ano fiscal 2025: receita US$ 37,2 bi, margem operacional 7,9%). A margem da empresa inteira não é a margem do café dentro dela, e um ano pode fugir do normal (Yara saiu de 0,1% em 2024 para 8,8% em 2025). <b>Estimativas nossas, sem dado medido:</b> a divisão entre torrefação e supermercado (usamos para o supermercado a margem bruta média de Assaí e Kroger, cerca de 20% do preço), o preço da torrefação ao food service (R$ 90/kg) e o imposto da padaria (8%). A coluna "lucro estimado" é a receita do elo vezes a margem líquida da empresa de referência. A divisão muda com o preço do café: com café caro (2025–2026) o produtor fica com mais; em 2018–2019, com café barato, a parte dele no supermercado era perto de 25% (conta nossa com os preços da época).</p>
 </div></section>
 </div>
-<div class="grp" id="g-vies" data-grp="vies" hidden><div class="subnav"><b>Viés e trava:</b><a href="#detalhe">detalhe</a><a href="#casas">Casas x consenso</a><a href="#reacoes">Reações do mercado</a></div>
+<div class="grp" id="g-vies" data-grp="vies" hidden><div class="subnav"><b>Viés e trava:</b><a href="#detalhe">Viés, consenso e trava</a><a href="#reacoes">Reações do mercado</a></div>
 <section class="band" id="detalhe"><div class="wrap">
 <h2>Viés de Preço da Casa e trava com insumo, ponto a ponto</h2>
 <h3 id="vies" style="margin-top:10px">Viés de Preço da Casa</h3>
@@ -465,6 +474,15 @@ svg text.lbl{font-size:12px;font-weight:600}
 <h4 class="vh">1. Bolsa de Nova York</h4>
 <div class="biasrow" id="biasny"></div>
 <div class="scroll"><table id="drvny"></table></div>
+<h4 class="vh" id="casas">Consenso de mercado para a bolsa de NY</h4>
+<p class="note" style="margin-top:0"><b>Como as casas apostam:</b> quase sempre em <b>nível de preço para o fim do ano</b> (ex.: "arábica a US$ 3,00 por libra em dezembro") ou numa <b>faixa</b> para o ano. Ninguém diz quando vai virar. O <b>consenso</b> é a pesquisa da Reuters com 10 a 11 analistas, que sai duas vezes por ano (fevereiro/março e agosto). Desde 2023 o consenso acertou a direção em 5 de 7 pesquisas, mas errou o tamanho nas viradas: em choque de oferta, o consenso anda atrás do preço.</p>
+<div class="legend" id="lgcs"></div><div class="fig chart" id="cs1" style="height:330px"><svg></svg></div>
+<p class="note">Quando a casa dá uma faixa de preço, a área entre o piso e o teto fica pintada na cor dela. No consenso da Reuters, a área clara é a faixa entre a menor e a maior previsão dos analistas.</p>
+<details class="wq"><summary>Histórico da visão das casas</summary>
+<div class="scroll"><table id="cst"></table></div>
+<p class="note">As estimativas de safra de cada casa e as revisões estão na aba <a href="#safra">Produção no Brasil</a>.</p>
+<p class="note">Fontes: matérias abertas que citam cada casa pelo nome (links nas tabelas); os relatórios completos de StoneX, Rabobank, Hedgepoint, Sucden e Volcafe são pagos. A Conab estima em ano civil (safra 2026 = colhida em 2026); as casas, em ano-safra (2026/27). Análise completa: <a href="https://claude.ai/artifact/4ucriMdgt3r7vSpreZzfKS">o que as casas usam para justificar o viés (2021–2026)</a>.</p>
+</details>
 <h4 class="vh">2. Diferencial do café do Brasil sobre a bolsa</h4>
 <div class="biasrow" id="biasdf"></div>
 <div class="scroll"><table id="drvdf"></table></div>
@@ -483,26 +501,15 @@ svg text.lbl{font-size:12px;font-weight:600}
 <ul class="note"><li><b>Custo de produção:</b> gás natural (ureia e amônia), enxofre e rocha fosfática (MAP, DAP), minas de potássio.</li><li><b>Oferta dos grandes exportadores:</b> China (cotas de exportação de ureia e fosfato), Rússia, Oriente Médio, Canadá e Belarus; sanções e guerras.</li><li><b>Procura:</b> leilões de compra da Índia (ureia), plantio de soja e milho no Brasil (o país mais importa entre julho e outubro) e nos EUA (março a maio).</li><li><b>Frete marítimo e estoque nos portos brasileiros.</b></li><li><b>Preço futuro</b> da ureia na bolsa (CME).</li></ul>
 <p class="note">Entram no viés de forma automática: direção da ureia, gás natural, época do ano, nível x histórico e potássio. China, Índia e frete ainda são acompanhados pelas notícias, sem nota automática.</p></details>
 </div></section>
-<section class="band" id="casas" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
-<h2>O que dizem as casas e o consenso</h2>
-<p class="lede"><b>Como as casas apostam:</b> quase sempre em <b>nível de preço para o fim do ano</b> (ex.: "arábica a US$ 3,00 por libra em dezembro") ou numa <b>faixa</b> para o ano. Ninguém diz quando vai virar. O <b>consenso</b> é a pesquisa da Reuters com 10 a 11 analistas, que sai duas vezes por ano (fevereiro/março e agosto). Desde 2023 o consenso acertou a direção em 5 de 7 pesquisas, mas errou o tamanho nas viradas: em choque de oferta, o consenso anda atrás do preço.</p>
-<h3>Bolsa de NY x o que o consenso previa para o fim do ano</h3>
-<div class="legend" id="lgcs"></div><div class="fig chart" id="cs1" style="height:330px"><svg></svg></div>
-<p class="note">Quando a casa dá uma faixa de preço, a área entre o piso e o teto fica pintada na cor dela. No consenso da Reuters, a área clara é a faixa entre a menor e a maior previsão dos analistas.</p>
-<div class="scroll"><table id="cst"></table></div>
-<p class="note">As estimativas de safra de cada casa e as revisões estão na aba <a href="#safra">Produção no Brasil</a>.</p>
-<p class="note">Fontes: matérias abertas que citam cada casa pelo nome (links nas tabelas); os relatórios completos de StoneX, Rabobank, Hedgepoint, Sucden e Volcafe são pagos. A Conab estima em ano civil (safra 2026 = colhida em 2026); as casas, em ano-safra (2026/27). Análise completa: <a href="https://claude.ai/artifact/4ucriMdgt3r7vSpreZzfKS">o que as casas usam para justificar o viés (2021–2026)</a>.</p>
-</div></section>
-<section class="band" id="reacoes"><div class="wrap">
+<section class="band" id="reacoes" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Reações do mercado: a notícia mexeu no preço?</h2>
 <p class="lede"><b>A ideia:</b> não adianta só prever o dado; vale comparar o que a notícia deveria fazer com o que o preço fez. Quando uma notícia de baixa (safra maior) não derruba NY, quem queria vender já vendeu. Quando uma notícia de alta (safra menor) não sobe NY, quem queria comprar já comprou. Isso é uma <b>distorção</b>, e várias distorções seguidas do mesmo lado apontam para onde o preço deve ir.</p>
 <div id="rqk"></div>
 <h3>Bolsa de NY e cada revisão de safra (Conab, USDA, StoneX)</h3>
 <div class="legend" id="lgrq"></div><div class="fig chart" id="rq1" style="height:330px"><svg></svg></div>
-<h3>O que aconteceu depois, por tipo de reação</h3>
-<div class="scroll"><table id="rqs"></table></div>
-<h3>Diário de eventos</h3>
+<details class="wq"><summary>Diário de eventos</summary>
 <div class="scroll"><table id="rqt"></table></div>
+</details>
 <p class="note"><b>Como medimos:</b> notícia relevante = revisão de 2% ou mais da safra de arábica do Brasil sobre a estimativa anterior da mesma fonte (corte = notícia de alta; aumento = notícia de baixa). Reação = variação de NY (1º vencimento, fechamento) do pregão anterior até 3 pregões depois, dividida pela oscilação normal dos 60 pregões anteriores. Reagiu = andou pelo menos meia oscilação normal no sentido da notícia; contra = meia oscilação no sentido oposto; o resto é "não reagiu". "Depois" = do 3º pregão até 1 mês (21 pregões) e 3 meses (63 pregões). Limite: a surpresa deveria ser medida contra o que o mercado esperava antes do dado (consenso), não contra a estimativa anterior; quando houver consenso registrado, a conta passa a usá-lo. Amostra pequena: é pista, não regra.</p>
 </div></section>
 </div>
@@ -1885,9 +1892,10 @@ drawBX();group('bn',()=>drawBX());
    chart($('#in1 svg'),{xs:DX,series:ks.map((k,j)=>({v:idx[j],c:COLS[k],w:k==='UFB=F'?3:1.8})),unit:'índice (1º dia do período = 100)',yfmt:v=>nf(v),xlab:xl,xevery:1,tipf:i=>`<b>${dl(D[i])}</b> · índice, 1º pregão = 100<br>`+ks.map((k,j)=>`${IT.find(t=>t[0]===k)[1]}: ${idx[j][i]==null?'sem negócio':nf(idx[j][i],1)}`).join('<br>')});LASTC['in1']=draw;}
   else{const t=IT[sel-1],a=I[t[0]];$('#lgins').innerHTML=`<i style="background:${C1}"></i>${t[1]}, ${t[2]}`;
    chart($('#in1 svg'),{xs:DX,unit:t[2],series:[{v:a,c:C1,w:2.6}],yfmt:v=>nf(v,t[3]),xlab:xl,xevery:1,tipf:i=>`<b>${dl(D[i])}</b><br>${t[1]}: ${a[i]==null?'sem negócio':nf(a[i],t[3])+' '+t[2]}`});}
-  chart($('#in2 svg'),{xs:DX,series:[{v:urR,c:C1,w:2.6}],yfmt:v=>nf(v),xlab:xl,xevery:1,tipf:i=>`<b>${dl(D[i])}</b><br>Ureia CFR Brasil: ${urR[i]==null?'sem negócio':'R$ '+nf(urR[i])+'/t'}<br>US$ ${nf(valAt(I['UFB=F'],i))}/t × R$ ${nf(valAt(brl,i),3)}`});
-  {const o=TRO[tsel],v=troS(o);$('#lgin3').innerHTML=`<i style="background:${C2}"></i>Sacas de arábica por tonelada de ${o[1]} (${o[2]})`;
-   chart($('#in3 svg'),{xs:DX,series:[{v,c:C2,w:2.6}],yfmt:x=>nf(x,1),xlab:xl,xevery:1,tipf:i=>`<b>${dl(D[i])}</b><br>${v[i]==null?'sem negócio':nf(v[i],2)+' sacas por tonelada de '+o[1]}<br>${o[1]}: ${tUSD(o,i)==null?'—':'US$ '+nf(tUSD(o,i))+'/t métrica'} × dólar ${nf(valAt(brl,i),2)}<br>Cocatrel COC 01 do dia: R$ ${nf(cepD(D[i])||0)}/saca`});}}
+  {const j0=Math.max(0,urR.findIndex(v=>v!=null));// começa no 1º dia com preço (a ureia CFR Brasil só existe desde 2019)
+   chart($('#in2 svg'),{xs:DX.slice(j0),series:[{v:urR.slice(j0),c:C1,w:2.6}],yfmt:v=>nf(v),xlab:(x,i)=>xl(x,i+j0),xevery:1,tipf:k=>{const i=k+j0;return `<b>${dl(D[i])}</b><br>Ureia CFR Brasil: ${urR[i]==null?'sem negócio':'R$ '+nf(urR[i])+'/t'}<br>US$ ${nf(valAt(I['UFB=F'],i))}/t × R$ ${nf(valAt(brl,i),3)}`}})}
+  {const o=TRO[tsel],v0=troS(o),j0=Math.max(0,v0.findIndex(x=>x!=null)),v=v0.slice(j0),DXs=DX.slice(j0);$('#lgin3').innerHTML=`<i style="background:${C2}"></i>Sacas de arábica por tonelada de ${o[1]} (${o[2]})`;
+   chart($('#in3 svg'),{xs:DXs,series:[{v,c:C2,w:2.6}],yfmt:x=>nf(x,1),xlab:(x,k)=>xl(x,k+j0),xevery:1,tipf:k=>{const i=k+j0;return `<b>${dl(D[i])}</b><br>${v0[i]==null?'sem negócio':nf(v0[i],2)+' sacas por tonelada de '+o[1]}<br>${o[1]}: ${tUSD(o,i)==null?'—':'US$ '+nf(tUSD(o,i))+'/t métrica'} × dólar ${nf(valAt(brl,i),2)}<br>Cocatrel COC 01 do dia: R$ ${nf(cepD(D[i])||0)}/saca`}});}}
  ['#in1','#in2','#in3'].forEach(s=>watch(s,draw));
  $('#in3btn').innerHTML=TRO.map((o,i)=>`<button class="seg" data-tro="${i}" aria-pressed="${i===0}">${esc(o[1])}</button>`).join('');
  $('#in3btn').querySelectorAll('button').forEach(b=>b.onclick=()=>{tsel=+b.dataset.tro;$('#in3btn').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
@@ -2113,7 +2121,9 @@ setTimeout(()=>{const FK={precos:'cepea',curva:'ny',diferencial:'conilon',stu:'u
  const lab=v=>v>=2?['ALTA','up',1]:v<=-2?['BAIXA','dn',-1]:['LATERAL','fl',0];
  const FK=[[/safra de arábica/i,'casas'],[/falta vender/i,'safras'],[/armazéns da bolsa/i,'ice'],[/estoque ÷ consumo/i,'usda'],[/fundos/i,'cot'],[/entrega em/i,'curva'],[/caro ou barato|Direção do preço/i,'ny'],[/Clima nas regiões/i,'clima'],[/Diferencial hoje|Direção do diferencial/i,'cepea'],[/Clima no Sul/i,'clima'],[/conilon/i,'conilon']];
  const fk=t=>{const m=FK.find(x=>x[0].test(t.replace(/<[^>]+>/g,'')));return m?FRESH(m[1]).html:''};
- const tbl=(id,f)=>{$(id).innerHTML='<tr><th>Fator</th><th>Dado de hoje</th><th>Curto prazo</th><th>Médio prazo</th><th>Por quê</th></tr>'+f.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}<div style="margin-top:4px">${fk(r[0])}</div></td><td>${tag(r[2])}</td><td>${tag(r[3])}</td><td>${r[4]}</td></tr>`).join('')};
+ const LK=[[/^Tamanho da safra/,'#safra'],[/falta vender/,'#comerc'],[/armazéns da bolsa/,'#estoques'],[/^Sobra de café/,'#stu'],[/fundos/,'#fundos'],[/^Preço para entrega/,'#curva'],[/^Direção do preço/,'#precos'],[/El Niño/,'#climavies'],[/^Clima no Sul/,'#clima'],[/^Diferencial hoje|^Direção do diferencial/,'#cocatrel'],[/conilon/,'#diferencial'],[/^Três Pontas x Cepea/,'#regiao'],[/[Uu]reia|[Gg]ás natural|^Época do ano|[Pp]otássio/,'#insumos']],
+  lk=n=>{if(/<a /.test(n))return n;const m=LK.find(x=>x[0].test(n));return m?`<a href="${m[1]}">${n}</a>`:n};
+ const tbl=(id,f)=>{$(id).innerHTML='<tr><th>Fator</th><th>Dado de hoje</th><th>Curto prazo</th><th>Médio prazo</th><th>Por quê</th></tr>'+f.map(r=>`<tr><td><b>${lk(r[0])}</b></td><td>${r[1]}<div style="margin-top:4px">${fk(r[0])}</div></td><td>${tag(r[2])}</td><td>${tag(r[3])}</td><td>${r[4]}</td></tr>`).join('')};
  const why=(f,k,s)=>f.filter(r=>Math.sign(r[k])===s).map(r=>r[0]).join('; ');
  const card=(h,v,f,k)=>{const [l,c]=lab(v);const s=v>=0?1:-1;return `<div class="bias"><div class="h">${h}</div><div class="v ${c}">Viés ${l==='LATERAL'?l:'de '+l}</div><div>Soma dos sinais: ${v>0?'+':''}${v}. Puxam para ${s>0?'cima':'baixo'}: <b>${why(f,k,s)||'nenhum'}</b>.${why(f,k,-s)?` Contra: ${why(f,k,-s)}.`:''}</div></div>`};
  /* 1. bolsa de Nova York */
@@ -2302,7 +2312,7 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
   /* resumo */
   const G=[];[[1,'Notícia de alta (corte de safra)'],[-1,'Notícia de baixa (aumento de safra)']].forEach(([dr,lab])=>['reagiu','nao','contra'].forEach(c=>{const a=E.filter(e=>e.dir===dr&&e.cls===c);if(!a.length)return;const m=k=>{const v=a.map(e=>e[k]).filter(x=>x!=null);return v.length?(v.reduce((x,y)=>x+y,0)/v.length):null};G.push([lab,CL[c],a.length,m('m1'),m('m3')])}));
   const pc=v=>v==null?'—':(v>0?'+':v<0?'−':'')+nf(Math.abs(v),1)+'%';
-  $('#rqs').innerHTML=`<thead><tr><th>Notícia</th><th>Reação de NY em 3 pregões</th><th class="n">Casos</th><th class="n">NY 1 mês depois</th><th class="n">NY 3 meses depois</th></tr></thead><tbody>`+G.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td><td class="n">${g[2]}</td><td class="n">${pc(g[3])}</td><td class="n">${pc(g[4])}</td></tr>`).join('')+'</tbody>';
+  if($('#rqs'))$('#rqs').innerHTML=`<thead><tr><th>Notícia</th><th>Reação de NY em 3 pregões</th><th class="n">Casos</th><th class="n">NY 1 mês depois</th><th class="n">NY 3 meses depois</th></tr></thead><tbody>`+G.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td><td class="n">${g[2]}</td><td class="n">${pc(g[3])}</td><td class="n">${pc(g[4])}</td></tr>`).join('')+'</tbody>';
   $('#rqt').innerHTML=`<thead><tr><th>Data</th><th>Quem</th><th>O que saiu</th><th>Notícia</th><th class="n">NY no dia</th><th class="n">NY em 3 pregões</th><th class="n">Em oscilações normais</th><th>Leitura</th><th class="n">1 mês depois</th><th class="n">3 meses depois</th></tr></thead><tbody>`+E.slice().reverse().map(e=>`<tr><td>${dl(e.d)}</td><td>${e.quem}</td><td>${e.o}</td><td>${e.dir>0?'<span class="sg up">de alta</span>':'<span class="sg dn">de baixa</span>'}</td><td class="n">${pc(e.r1)}</td><td class="n">${pc(e.r3)}</td><td class="n">${e.z>0?'+':'−'}${nf(Math.abs(e.z),1)}</td><td>${CL[e.cls]}</td><td class="n">${pc(e.m1)}</td><td class="n">${pc(e.m3)}</td></tr>`).join('')+'</tbody>';
   /* sinal das últimas 6 semanas */
   const lastD=K[K.length-1],d42=(()=>{const d=new Date(lastD);d.setDate(d.getDate()-42);return d.toISOString().slice(0,10)})(),REC=E.filter(e=>e.d>=d42),dist=REC.filter(e=>e.cls!=='reagiu'),sig=dist.reduce((t,e)=>t-e.dir,0);

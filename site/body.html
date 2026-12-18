@@ -130,7 +130,7 @@
 <p class="note">Agenda completa em <a href="#agenda">O que acompanhar</a>. Para onde a casa acha que o preço vai até março e até a colheita: <a href="#vies">Viés de Preço da Casa</a>.</p>
 </div></section>
 </div>
-<div class="grp" id="g-vies" data-grp="vies" hidden><div class="subnav"><b>Viés e trava:</b><a href="#vies">Viés de Preço da Casa</a><a href="#trava">Trava com insumo</a><a href="#casas">Casas x consenso</a><a href="#reacoes">Reações do mercado</a></div>
+<div class="grp" id="g-vies" data-grp="vies" hidden><div class="subnav"><b>Viés e trava:</b><a href="#detalhe">Viés, consenso e trava</a><a href="#reacoes">Reações do mercado</a></div>
 <section class="band" id="detalhe"><div class="wrap">
 <h2>Viés de Preço da Casa e trava com insumo, ponto a ponto</h2>
 <h3 id="vies" style="margin-top:10px">Viés de Preço da Casa</h3>
@@ -138,6 +138,15 @@
 <h4 class="vh">1. Bolsa de Nova York</h4>
 <div class="biasrow" id="biasny"></div>
 <div class="scroll"><table id="drvny"></table></div>
+<h4 class="vh" id="casas">Consenso de mercado para a bolsa de NY</h4>
+<p class="note" style="margin-top:0"><b>Como as casas apostam:</b> quase sempre em <b>nível de preço para o fim do ano</b> (ex.: "arábica a US$ 3,00 por libra em dezembro") ou numa <b>faixa</b> para o ano. Ninguém diz quando vai virar. O <b>consenso</b> é a pesquisa da Reuters com 10 a 11 analistas, que sai duas vezes por ano (fevereiro/março e agosto). Desde 2023 o consenso acertou a direção em 5 de 7 pesquisas, mas errou o tamanho nas viradas: em choque de oferta, o consenso anda atrás do preço.</p>
+<div class="legend" id="lgcs"></div><div class="fig chart" id="cs1" style="height:330px"><svg></svg></div>
+<p class="note">Quando a casa dá uma faixa de preço, a área entre o piso e o teto fica pintada na cor dela. No consenso da Reuters, a área clara é a faixa entre a menor e a maior previsão dos analistas.</p>
+<details class="wq"><summary>Histórico da visão das casas</summary>
+<div class="scroll"><table id="cst"></table></div>
+<p class="note">As estimativas de safra de cada casa e as revisões estão na aba <a href="#safra">Produção no Brasil</a>.</p>
+<p class="note">Fontes: matérias abertas que citam cada casa pelo nome (links nas tabelas); os relatórios completos de StoneX, Rabobank, Hedgepoint, Sucden e Volcafe são pagos. A Conab estima em ano civil (safra 2026 = colhida em 2026); as casas, em ano-safra (2026/27). Análise completa: <a href="https://claude.ai/artifact/4ucriMdgt3r7vSpreZzfKS">o que as casas usam para justificar o viés (2021–2026)</a>.</p>
+</details>
 <h4 class="vh">2. Diferencial do café do Brasil sobre a bolsa</h4>
 <div class="biasrow" id="biasdf"></div>
 <div class="scroll"><table id="drvdf"></table></div>
@@ -156,26 +165,15 @@
 <ul class="note"><li><b>Custo de produção:</b> gás natural (ureia e amônia), enxofre e rocha fosfática (MAP, DAP), minas de potássio.</li><li><b>Oferta dos grandes exportadores:</b> China (cotas de exportação de ureia e fosfato), Rússia, Oriente Médio, Canadá e Belarus; sanções e guerras.</li><li><b>Procura:</b> leilões de compra da Índia (ureia), plantio de soja e milho no Brasil (o país mais importa entre julho e outubro) e nos EUA (março a maio).</li><li><b>Frete marítimo e estoque nos portos brasileiros.</b></li><li><b>Preço futuro</b> da ureia na bolsa (CME).</li></ul>
 <p class="note">Entram no viés de forma automática: direção da ureia, gás natural, época do ano, nível x histórico e potássio. China, Índia e frete ainda são acompanhados pelas notícias, sem nota automática.</p></details>
 </div></section>
-<section class="band" id="casas" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
-<h2>O que dizem as casas e o consenso</h2>
-<p class="lede"><b>Como as casas apostam:</b> quase sempre em <b>nível de preço para o fim do ano</b> (ex.: "arábica a US$ 3,00 por libra em dezembro") ou numa <b>faixa</b> para o ano. Ninguém diz quando vai virar. O <b>consenso</b> é a pesquisa da Reuters com 10 a 11 analistas, que sai duas vezes por ano (fevereiro/março e agosto). Desde 2023 o consenso acertou a direção em 5 de 7 pesquisas, mas errou o tamanho nas viradas: em choque de oferta, o consenso anda atrás do preço.</p>
-<h3>Bolsa de NY x o que o consenso previa para o fim do ano</h3>
-<div class="legend" id="lgcs"></div><div class="fig chart" id="cs1" style="height:330px"><svg></svg></div>
-<p class="note">Quando a casa dá uma faixa de preço, a área entre o piso e o teto fica pintada na cor dela. No consenso da Reuters, a área clara é a faixa entre a menor e a maior previsão dos analistas.</p>
-<div class="scroll"><table id="cst"></table></div>
-<p class="note">As estimativas de safra de cada casa e as revisões estão na aba <a href="#safra">Produção no Brasil</a>.</p>
-<p class="note">Fontes: matérias abertas que citam cada casa pelo nome (links nas tabelas); os relatórios completos de StoneX, Rabobank, Hedgepoint, Sucden e Volcafe são pagos. A Conab estima em ano civil (safra 2026 = colhida em 2026); as casas, em ano-safra (2026/27). Análise completa: <a href="https://claude.ai/artifact/4ucriMdgt3r7vSpreZzfKS">o que as casas usam para justificar o viés (2021–2026)</a>.</p>
-</div></section>
 <section class="band" id="reacoes"><div class="wrap">
 <h2>Reações do mercado: a notícia mexeu no preço?</h2>
 <p class="lede"><b>A ideia:</b> não adianta só prever o dado; vale comparar o que a notícia deveria fazer com o que o preço fez. Quando uma notícia de baixa (safra maior) não derruba NY, quem queria vender já vendeu. Quando uma notícia de alta (safra menor) não sobe NY, quem queria comprar já comprou. Isso é uma <b>distorção</b>, e várias distorções seguidas do mesmo lado apontam para onde o preço deve ir.</p>
 <div id="rqk"></div>
 <h3>Bolsa de NY e cada revisão de safra (Conab, USDA, StoneX)</h3>
 <div class="legend" id="lgrq"></div><div class="fig chart" id="rq1" style="height:330px"><svg></svg></div>
-<h3>O que aconteceu depois, por tipo de reação</h3>
-<div class="scroll"><table id="rqs"></table></div>
-<h3>Diário de eventos</h3>
+<details class="wq"><summary>Diário de eventos</summary>
 <div class="scroll"><table id="rqt"></table></div>
+</details>
 <p class="note"><b>Como medimos:</b> notícia relevante = revisão de 2% ou mais da safra de arábica do Brasil sobre a estimativa anterior da mesma fonte (corte = notícia de alta; aumento = notícia de baixa). Reação = variação de NY (1º vencimento, fechamento) do pregão anterior até 3 pregões depois, dividida pela oscilação normal dos 60 pregões anteriores. Reagiu = andou pelo menos meia oscilação normal no sentido da notícia; contra = meia oscilação no sentido oposto; o resto é "não reagiu". "Depois" = do 3º pregão até 1 mês (21 pregões) e 3 meses (63 pregões). Limite: a surpresa deveria ser medida contra o que o mercado esperava antes do dado (consenso), não contra a estimativa anterior; quando houver consenso registrado, a conta passa a usá-lo. Amostra pequena: é pista, não regra.</p>
 </div></section>
 </div>

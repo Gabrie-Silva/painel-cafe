@@ -58,3 +58,12 @@ th{text-transform:uppercase;font-size:11.5px!important;letter-spacing:.04em}
 svg text{font-family:"IBM Plex Sans",system-ui,sans-serif!important}
 svg text.lbl{font-size:12px;font-weight:600}
 .tip{border-radius:3px!important;font-family:"IBM Plex Sans",sans-serif}
+/* espaçamento entre tópicos (pedido do Gabriel, 18/dez): título de bloco sempre separado do gráfico/tabela de cima */
+.wrap>h3:not(:first-child){margin-top:40px!important}
+.wrap>h4:not(:first-child){margin-top:30px!important}
+.wrap>h2+h3,.wrap>h2+h4,.wrap>h3+h4{margin-top:14px!important}
+.wrap>.two{margin-top:36px!important}
+.two>div>h3{margin-top:0!important}
+.wrap>details{margin-top:18px}
+.wrap>.fig+.scroll,.wrap>.scroll+.fig,.wrap>.fig+.legend,.wrap>.scroll+.legend,.wrap>.scroll+.scroll{margin-top:24px}
+.wrap>.fig+.note,.wrap>.scroll+.note{margin-top:10px}
