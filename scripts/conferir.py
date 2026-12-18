@@ -172,6 +172,10 @@ if av.get('kc') and av.get('ref') in av['kc']:
 
 # ---------- 5. fonte que falhou no download ----------
 st = J('status.json', {})
+# seções do site que usam cada fonte (para o selo na seção)
+SECF = {'fred': ['oic', 'diferencial', 'troca', 'carobarato'], 'kc': ['precos', 'curva'], 'cepea': ['precos'], 'cocatrel': ['cocatrel'],
+        'cftc': ['fundos'], 'usda': ['stu', 'mundo'], 'comex': ['export'], 'ice': ['estoques'], 'clima': ['clima'], 'aovivo': ['hoje'], 'regional': ['regiao'],
+        'solo': ['solo'], 'ndvi': ['ndvi'], 'insumos': ['insumos'], 'news': ['noticias'], 'oni': ['enso'], 'curva': ['curva'], 'conab': ['safra'], 'ico': ['oic']}
 NOME = {'fred': 'FRED (preço mundial e dólar mensal)', 'kc': 'Bolsa de NY', 'cepea': 'Cepea', 'cocatrel': 'Cocatrel', 'cftc': 'CFTC (fundos)',
         'usda': 'USDA', 'comex': 'Comex Stat', 'ice': 'Estoque ICE', 'clima': 'Clima', 'aovivo': 'Bolsa ao vivo', 'regional': 'Preço regional'}
 for k, v in st.items():
@@ -179,7 +183,10 @@ for k, v in st.items():
     r = str(v.get('resultado', ''))
     if r != 'ok' and v.get('quando', '') >= (HOJE - dt.timedelta(7)).isoformat():
         uo = v.get('ultimo_ok')
-        item('aviso', 'falha', f'Download de {NOME.get(k, k)} falhou na última rodada' + (f' (último sucesso em {br(uo)})' if uo else '') + '.', NOME.get(k, k), None, uo)
+        sec = SECF.get(k, [None])
+        item('aviso', 'falha', f'Download de {NOME.get(k, k)} falhou na última rodada' + (f' (último sucesso em {br(uo)})' if uo else '') + '.', NOME.get(k, k), sec[0], uo)
+        if len(sec) > 1:
+            itens[-1]['secoes'] = sec
 
 # ---------- 3. salto estranho ----------
 def saltos(nome, serie, lim, secao, n=5):

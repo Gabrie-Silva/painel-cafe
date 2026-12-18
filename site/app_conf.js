@@ -16,8 +16,8 @@
   el.innerHTML=ok?`<span>✓ Dados conferidos ${quando}: ${CF.checagens} checagens, tudo certo.</span>`
    :`<details><summary>⚠ ${it.length} ${it.length>1?'pontos':'ponto'} para conferir nos dados (rodada ${quando}). <u>Ver quais</u></summary><ul>${it.map(li).join('')}</ul><p class="note">O site continua mostrando os números, mas os marcados acima podem estar atrasados ou errados. As outras ${CF.checagens-CF.itens.length} checagens passaram.</p></details>`;
   // marca na seção afetada
-  const curto=i=>i.tipo==='velho'&&i.desde?`desatualizado desde ${dm(i.desde)}`:i.tipo==='falha'?'download falhou':i.tipo==='salto'?'salto a conferir':i.tipo==='conta'?'conta a conferir':'a conferir';
-  const por={};CF.itens.forEach(i=>{if(i.secao)(por[i.secao]=por[i.secao]||[]).push(i)});
+  const curto=i=>i.tipo==='velho'&&i.desde?`desatualizado desde ${dm(i.desde)}`:i.tipo==='falha'?(i.desde?`não atualiza desde ${dm(i.desde)}`:'atualização falhou'):i.tipo==='salto'?'salto a conferir':i.tipo==='conta'?'conta a conferir':'a conferir';
+  const por={};CF.itens.forEach(i=>(i.secoes||[i.secao]).forEach(x=>{if(x)(por[x]=por[x]||[]).push(i)}));
   Object.entries(por).forEach(([s,L])=>{const h=document.querySelector('#'+s+' h2');if(!h)return;const sp=document.createElement('span');sp.className='confmk';sp.textContent='⚠ '+[...new Set(L.map(curto))].join(' · ');sp.title=L.map(i=>i.msg).join('\n');h.appendChild(sp)});
  }
  // para o conferente (lido por scripts/conferir.py num Chrome sem tela)
