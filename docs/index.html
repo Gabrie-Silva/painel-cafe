@@ -2461,7 +2461,7 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
   const U=P.ultimo,zc=last(days),rv=real(zc),pr=pctl(REAL,rv),y1=back(U.arr,U.e,365),p1=U.pp(y1).p,mv=(U.z.p-CV)/U.z.p*100,mt=(U.z.p-CT)/U.z.p*100;
   const hi=pr>=80?'Alto':pr>=60?'Acima do normal':pr>=40?'Normal':pr>=20?'Abaixo do normal':'Baixo';
   const card=(t,big,txt,cl)=>`<div class="fc"><div class="t"><b>${t}</b></div><div class="d ${cl||''}">${big}</div><p>${txt}</p></div>`;
-  $('#hp2').innerHTML=card('Na história',`${hi} na história`,`O Cepea de hoje (${nf(C[zc][0])} R$/sc), corrigido pela inflação, está acima de <b>${nf(pr,0)}%</b> dos dias desde ${days[0].slice(0,4)} (${nf(days.length,0)} pregões, IPCA).`)
+  $('#hp2').innerHTML=card('Na história',`${hi} na história`,`O Cepea de hoje (${nf(C[zc][0])} R$/sc), corrigido pela inflação, está acima de <b>${nf(pr,0)}%</b> dos dias desde ${days[0].slice(0,4)}.`)
    +card('Contra 1 ano atrás',`${pf((U.z.p/p1-1)*100,0)}%`,`${SN()}: ${nf(U.z.p)} R$/sc em ${brY(U.e)} contra ${nf(p1)} R$/sc em ${brY(y1)} (${pf(U.z.p-p1,0)} R$).`,U.z.p>=p1?'up':'dn')
    +card('Contra o custo',`margem de ${nf(mv,0)}%`,`Sobre o custo variável da Conab no Sul de Minas (${nf(CV)} R$/sc, ${CVY}). Sobre o custo total (${nf(CT)} R$/sc, com depreciação e terra): ${nf(mt,0)}%. <a href="#margem">Ver margem</a>`,mv>=0?'up':'dn');}
 
