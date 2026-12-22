@@ -96,7 +96,7 @@
  },
  "ipca": {
   "quando": "2026-12-22",
-  "resultado": "ok",
+  "resultado": "falhou: HTTPError: HTTP Error 503: Service Unavailable",
   "ultimo_ok": "2026-12-22"
  },
  "cocatrel": {
