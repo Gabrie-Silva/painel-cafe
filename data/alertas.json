@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-21",
+ "gerado": "2026-12-22",
  "ativos": [
   {
    "id": "chuva14-seco",
@@ -7,28 +7,28 @@
    "tipo": "condicao",
    "nivel": "forte",
    "titulo": "Previsão de pouca chuva no Sul de Minas nos próximos 14 dias",
-   "texto": "Chuva prevista: Três Pontas 23 mm (20% do normal); Varginha 20 mm (19% do normal); Guaxupé 21 mm (15% do normal). Veranico nas águas prejudica o enchimento do grão.",
+   "texto": "Chuva prevista: Três Pontas 12 mm (10% do normal); Varginha 14 mm (13% do normal); Guaxupé 50 mm (35% do normal). Veranico nas águas prejudica o enchimento do grão.",
    "link": "#clima",
-   "data": "2026-12-21",
+   "data": "2026-12-22",
    "expira": null,
    "enviar": true,
-   "msg": "☕ Previsão de pouca chuva no Sul de Minas nos próximos 14 dias. Chuva prevista: Três Pontas 23 mm (20% do normal); Varginha 20 mm (19% do normal); Guaxupé 21 mm (15% do normal). Veranico nas águas prejudica o enchimento do grão.",
+   "msg": "☕ Previsão de pouca chuva no Sul de Minas nos próximos 14 dias. Chuva prevista: Três Pontas 12 mm (10% do normal); Varginha 14 mm (13% do normal); Guaxupé 50 mm (35% do normal). Veranico nas águas prejudica o enchimento do grão.",
    "inicio": "2026-12-18",
    "enviado": false
   },
   {
-   "id": "ice-sem-2026-12-18",
+   "id": "ice-sem-2026-12-21",
    "regra": "ice_semana",
    "tipo": "evento",
    "nivel": "atencao",
-   "titulo": "Estoque de café nos armazéns da bolsa subiu 16% em 5 pregões",
-   "texto": "467 mil sacas em 18/12 (eram 403 mil em 10/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
+   "titulo": "Estoque de café nos armazéns da bolsa subiu 13% em 5 pregões",
+   "texto": "467 mil sacas em 21/12 (eram 414 mil em 11/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
    "link": "#estoques",
-   "data": "2026-12-18",
-   "expira": "2026-12-23",
+   "data": "2026-12-21",
+   "expira": "2026-12-24",
    "enviar": false,
-   "msg": "☕ Estoque de café nos armazéns da bolsa subiu 16% em 5 pregões. 467 mil sacas em 18/12 (eram 403 mil em 10/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
-   "inicio": "2026-12-21",
+   "msg": "☕ Estoque de café nos armazéns da bolsa subiu 13% em 5 pregões. 467 mil sacas em 21/12 (eram 414 mil em 11/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
+   "inicio": "2026-12-22",
    "enviado": false
   },
   {
@@ -37,12 +37,12 @@
    "tipo": "condicao",
    "nivel": "atencao",
    "titulo": "Café em reais entre os preços mais altos desde 2000",
-   "texto": "Descontada a inflação, o Cepea de hoje (1.690 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
+   "texto": "Descontada a inflação, o Cepea de hoje (1.704 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
    "link": "#carobarato",
-   "data": "2026-12-21",
+   "data": "2026-12-22",
    "expira": null,
    "enviar": false,
-   "msg": "☕ Café em reais entre os preços mais altos desde 2000. Descontada a inflação, o Cepea de hoje (1.690 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
+   "msg": "☕ Café em reais entre os preços mais altos desde 2000. Descontada a inflação, o Cepea de hoje (1.704 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
    "inicio": "2026-12-17",
    "enviado": false
   },
@@ -54,7 +54,7 @@
    "titulo": "Adubo barato em café: troca boa",
    "texto": "1,8 sacas por tonelada de 20-00-20 (10/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
    "link": "#trava",
-   "data": "2026-12-21",
+   "data": "2026-12-22",
    "expira": null,
    "enviar": false,
    "msg": "☕ Adubo barato em café: troca boa. 1,8 sacas por tonelada de 20-00-20 (10/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
@@ -94,6 +94,22 @@
    "inicio": "2026-12-18",
    "enviado": false,
    "fim": "2026-12-21"
+  },
+  {
+   "id": "ice-sem-2026-12-18",
+   "regra": "ice_semana",
+   "tipo": "evento",
+   "nivel": "atencao",
+   "titulo": "Estoque de café nos armazéns da bolsa subiu 16% em 5 pregões",
+   "texto": "467 mil sacas em 18/12 (eram 403 mil em 10/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
+   "link": "#estoques",
+   "data": "2026-12-18",
+   "expira": "2026-12-23",
+   "enviar": false,
+   "msg": "☕ Estoque de café nos armazéns da bolsa subiu 16% em 5 pregões. 467 mil sacas em 18/12 (eram 403 mil em 10/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
+   "inicio": "2026-12-21",
+   "enviado": false,
+   "fim": "2026-12-22"
   }
  ],
  "estado": {
@@ -115,7 +131,8 @@
   "safra-2026-12-04-StoneX-2027/28": "2026-12-04",
   "ice-sem-2026-12-17": "2026-12-18",
   "chuva14-seco": "2026-12-18",
-  "ice-sem-2026-12-18": "2026-12-21"
+  "ice-sem-2026-12-18": "2026-12-21",
+  "ice-sem-2026-12-21": "2026-12-22"
  },
  "mudancas": {},
  "regras": [
