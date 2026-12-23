@@ -1,8 +1,8 @@
 {
- "gerado": "2026-12-23T08:01:19Z",
+ "gerado": "2026-12-23T15:28:39Z",
  "checagens": 93,
  "erros": 0,
- "avisos": 6,
+ "avisos": 5,
  "itens": [
   {
    "nivel": "aviso",
@@ -18,14 +18,6 @@
     "troca",
     "carobarato"
    ]
-  },
-  {
-   "nivel": "aviso",
-   "tipo": "falha",
-   "fonte": "Estoque ICE",
-   "secao": "estoques",
-   "msg": "Download de Estoque ICE falhou na última rodada (último sucesso em 22/12).",
-   "desde": "2026-12-22"
   },
   {
    "nivel": "aviso",

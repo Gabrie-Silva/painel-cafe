@@ -7,28 +7,13 @@
    "tipo": "condicao",
    "nivel": "forte",
    "titulo": "Previsão de pouca chuva no Sul de Minas nos próximos 14 dias",
-   "texto": "Chuva prevista: Três Pontas 4 mm (4% do normal); Varginha 6 mm (5% do normal); Guaxupé 7 mm (5% do normal). Veranico nas águas prejudica o enchimento do grão.",
+   "texto": "Chuva prevista: Três Pontas 4 mm (4% do normal); Varginha 7 mm (6% do normal); Guaxupé 7 mm (5% do normal). Veranico nas águas prejudica o enchimento do grão.",
    "link": "#clima",
    "data": "2026-12-23",
    "expira": null,
    "enviar": true,
-   "msg": "☕ Previsão de pouca chuva no Sul de Minas nos próximos 14 dias. Chuva prevista: Três Pontas 4 mm (4% do normal); Varginha 6 mm (5% do normal); Guaxupé 7 mm (5% do normal). Veranico nas águas prejudica o enchimento do grão.",
+   "msg": "☕ Previsão de pouca chuva no Sul de Minas nos próximos 14 dias. Chuva prevista: Três Pontas 4 mm (4% do normal); Varginha 7 mm (6% do normal); Guaxupé 7 mm (5% do normal). Veranico nas águas prejudica o enchimento do grão.",
    "inicio": "2026-12-18",
-   "enviado": false
-  },
-  {
-   "id": "ice-sem-2026-12-21",
-   "regra": "ice_semana",
-   "tipo": "evento",
-   "nivel": "atencao",
-   "titulo": "Estoque de café nos armazéns da bolsa subiu 13% em 5 pregões",
-   "texto": "467 mil sacas em 21/12 (eram 414 mil em 11/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
-   "link": "#estoques",
-   "data": "2026-12-21",
-   "expira": "2026-12-24",
-   "enviar": false,
-   "msg": "☕ Estoque de café nos armazéns da bolsa subiu 13% em 5 pregões. 467 mil sacas em 21/12 (eram 414 mil em 11/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
-   "inicio": "2026-12-22",
    "enviado": false
   },
   {
@@ -110,6 +95,22 @@
    "inicio": "2026-12-21",
    "enviado": false,
    "fim": "2026-12-22"
+  },
+  {
+   "id": "ice-sem-2026-12-21",
+   "regra": "ice_semana",
+   "tipo": "evento",
+   "nivel": "atencao",
+   "titulo": "Estoque de café nos armazéns da bolsa subiu 13% em 5 pregões",
+   "texto": "467 mil sacas em 21/12 (eram 414 mil em 11/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
+   "link": "#estoques",
+   "data": "2026-12-21",
+   "expira": "2026-12-24",
+   "enviar": false,
+   "msg": "☕ Estoque de café nos armazéns da bolsa subiu 13% em 5 pregões. 467 mil sacas em 21/12 (eram 414 mil em 11/12). Mais café chegando à bolsa alivia a falta e pesa no preço.",
+   "inicio": "2026-12-22",
+   "enviado": false,
+   "fim": "2026-12-23"
   }
  ],
  "estado": {

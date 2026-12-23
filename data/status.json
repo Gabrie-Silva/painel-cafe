@@ -31,8 +31,8 @@
  },
  "ice": {
   "quando": "2026-12-23",
-  "resultado": "falhou: RuntimeError: nenhum arquivo da ICE nos últimos 10 dias",
-  "ultimo_ok": "2026-12-22"
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-23"
  },
  "cepea": {
   "quando": "2026-12-23",
