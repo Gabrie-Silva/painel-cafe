@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-22",
+ "gerado": "2026-12-23",
  "ativos": [
   {
    "id": "chuva14-seco",
@@ -7,12 +7,12 @@
    "tipo": "condicao",
    "nivel": "forte",
    "titulo": "Previsão de pouca chuva no Sul de Minas nos próximos 14 dias",
-   "texto": "Chuva prevista: Três Pontas 23 mm (20% do normal); Varginha 32 mm (30% do normal); Guaxupé 33 mm (24% do normal). Veranico nas águas prejudica o enchimento do grão.",
+   "texto": "Chuva prevista: Três Pontas 4 mm (4% do normal); Varginha 6 mm (5% do normal); Guaxupé 7 mm (5% do normal). Veranico nas águas prejudica o enchimento do grão.",
    "link": "#clima",
-   "data": "2026-12-22",
+   "data": "2026-12-23",
    "expira": null,
    "enviar": true,
-   "msg": "☕ Previsão de pouca chuva no Sul de Minas nos próximos 14 dias. Chuva prevista: Três Pontas 23 mm (20% do normal); Varginha 32 mm (30% do normal); Guaxupé 33 mm (24% do normal). Veranico nas águas prejudica o enchimento do grão.",
+   "msg": "☕ Previsão de pouca chuva no Sul de Minas nos próximos 14 dias. Chuva prevista: Três Pontas 4 mm (4% do normal); Varginha 6 mm (5% do normal); Guaxupé 7 mm (5% do normal). Veranico nas águas prejudica o enchimento do grão.",
    "inicio": "2026-12-18",
    "enviado": false
   },
@@ -37,12 +37,12 @@
    "tipo": "condicao",
    "nivel": "atencao",
    "titulo": "Café em reais entre os preços mais altos desde 2000",
-   "texto": "Descontada a inflação, o Cepea de hoje (1.704 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
+   "texto": "Descontada a inflação, o Cepea de hoje (1.699 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
    "link": "#carobarato",
-   "data": "2026-12-22",
+   "data": "2026-12-23",
    "expira": null,
    "enviar": false,
-   "msg": "☕ Café em reais entre os preços mais altos desde 2000. Descontada a inflação, o Cepea de hoje (1.704 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
+   "msg": "☕ Café em reais entre os preços mais altos desde 2000. Descontada a inflação, o Cepea de hoje (1.699 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
    "inicio": "2026-12-17",
    "enviado": false
   },
@@ -54,7 +54,7 @@
    "titulo": "Adubo barato em café: troca boa",
    "texto": "1,8 sacas por tonelada de 20-00-20 (10/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
    "link": "#trava",
-   "data": "2026-12-22",
+   "data": "2026-12-23",
    "expira": null,
    "enviar": false,
    "msg": "☕ Adubo barato em café: troca boa. 1,8 sacas por tonelada de 20-00-20 (10/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
