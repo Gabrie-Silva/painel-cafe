@@ -1,8 +1,8 @@
 {
- "gerado": "2026-12-23T15:28:39Z",
+ "gerado": "2026-12-24T08:08:28Z",
  "checagens": 93,
  "erros": 0,
- "avisos": 5,
+ "avisos": 6,
  "itens": [
   {
    "nivel": "aviso",
@@ -46,6 +46,13 @@
    "fonte": "Agenda",
    "secao": "agenda",
    "msg": "Agenda \"O que acompanhar\": \"Vendas e colheita do Brasil (Safras & Mercado)\" marcado para 15/12, que já passou. Atualizar a data ou tirar."
+  },
+  {
+   "nivel": "aviso",
+   "tipo": "data_fixa",
+   "fonte": "Agenda",
+   "secao": "agenda",
+   "msg": "Agenda \"O que acompanhar\": \"USDA: Coffee, World Markets and Trade\" marcado para 18/12, que já passou. Atualizar a data ou tirar."
   }
  ]
 }
