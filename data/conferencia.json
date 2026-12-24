@@ -1,8 +1,8 @@
 {
- "gerado": "2026-12-24T08:08:28Z",
+ "gerado": "2026-12-24T15:12:48Z",
  "checagens": 93,
  "erros": 0,
- "avisos": 6,
+ "avisos": 5,
  "itens": [
   {
    "nivel": "aviso",
@@ -22,17 +22,10 @@
   {
    "nivel": "aviso",
    "tipo": "falha",
-   "fonte": "anp",
-   "msg": "Download de anp falhou na última rodada (último sucesso em 22/12).",
-   "desde": "2026-12-22"
-  },
-  {
-   "nivel": "aviso",
-   "tipo": "falha",
-   "fonte": "conab",
-   "secao": "safra",
-   "msg": "Download de conab falhou na última rodada (último sucesso em 22/12).",
-   "desde": "2026-12-22"
+   "fonte": "Estoque ICE",
+   "secao": "estoques",
+   "msg": "Download de Estoque ICE falhou na última rodada (último sucesso em 24/12).",
+   "desde": "2026-12-24"
   },
   {
    "nivel": "aviso",

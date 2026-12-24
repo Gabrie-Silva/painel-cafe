@@ -7,28 +7,13 @@
    "tipo": "condicao",
    "nivel": "forte",
    "titulo": "Previsão de pouca chuva no Sul de Minas nos próximos 14 dias",
-   "texto": "Chuva prevista: Três Pontas 16 mm (14% do normal); Varginha 12 mm (11% do normal); Guaxupé 28 mm (20% do normal). Veranico nas águas prejudica o enchimento do grão.",
+   "texto": "Chuva prevista: Três Pontas 16 mm (14% do normal); Varginha 12 mm (12% do normal); Guaxupé 27 mm (19% do normal). Veranico nas águas prejudica o enchimento do grão.",
    "link": "#clima",
    "data": "2026-12-24",
    "expira": null,
    "enviar": true,
-   "msg": "☕ Previsão de pouca chuva no Sul de Minas nos próximos 14 dias. Chuva prevista: Três Pontas 16 mm (14% do normal); Varginha 12 mm (11% do normal); Guaxupé 28 mm (20% do normal). Veranico nas águas prejudica o enchimento do grão.",
+   "msg": "☕ Previsão de pouca chuva no Sul de Minas nos próximos 14 dias. Chuva prevista: Três Pontas 16 mm (14% do normal); Varginha 12 mm (12% do normal); Guaxupé 27 mm (19% do normal). Veranico nas águas prejudica o enchimento do grão.",
    "inicio": "2026-12-18",
-   "enviado": false
-  },
-  {
-   "id": "ny-dia-2026-12-23",
-   "regra": "ny_dia",
-   "tipo": "evento",
-   "nivel": "atencao",
-   "titulo": "Bolsa de NY subiu 5,4% no pregão de 23/12",
-   "texto": "Fechou a 295,4 centavos de dólar por libra-peso. Movimento desse tamanho acontece em poucos dias do ano.",
-   "link": "#hoje",
-   "data": "2026-12-23",
-   "expira": "2026-12-28",
-   "enviar": true,
-   "msg": "☕ Bolsa de NY subiu 5,4% no pregão de 23/12. Fechou a 295,4 centavos de dólar por libra-peso. Movimento desse tamanho acontece em poucos dias do ano.",
-   "inicio": "2026-12-24",
    "enviado": false
   },
   {
@@ -126,6 +111,22 @@
    "inicio": "2026-12-22",
    "enviado": false,
    "fim": "2026-12-23"
+  },
+  {
+   "id": "ny-dia-2026-12-23",
+   "regra": "ny_dia",
+   "tipo": "evento",
+   "nivel": "atencao",
+   "titulo": "Bolsa de NY subiu 5,4% no pregão de 23/12",
+   "texto": "Fechou a 295,4 centavos de dólar por libra-peso. Movimento desse tamanho acontece em poucos dias do ano.",
+   "link": "#hoje",
+   "data": "2026-12-23",
+   "expira": "2026-12-28",
+   "enviar": true,
+   "msg": "☕ Bolsa de NY subiu 5,4% no pregão de 23/12. Fechou a 295,4 centavos de dólar por libra-peso. Movimento desse tamanho acontece em poucos dias do ano.",
+   "inicio": "2026-12-24",
+   "enviado": false,
+   "fim": "2026-12-24"
   }
  ],
  "estado": {

@@ -31,7 +31,7 @@
  },
  "ice": {
   "quando": "2026-12-24",
-  "resultado": "ok",
+  "resultado": "falhou: RuntimeError: nenhum arquivo da ICE nos últimos 10 dias",
   "ultimo_ok": "2026-12-24"
  },
  "cepea": {
@@ -76,8 +76,8 @@
  },
  "anp": {
   "quando": "2026-12-24",
-  "resultado": "falhou: RuntimeError: planilha da ANP não baixou",
-  "ultimo_ok": "2026-12-22"
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-24"
  },
  "solo": {
   "quando": "2026-12-24",
@@ -121,8 +121,8 @@
  },
  "conab": {
   "quando": "2026-12-24",
-  "resultado": "falhou: URLError: <urlopen error [Errno 101] Network is unreachable>",
-  "ultimo_ok": "2026-12-22"
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-24"
  },
  "ico": {
   "quando": "2026-12-24",
