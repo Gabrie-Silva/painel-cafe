@@ -1,8 +1,8 @@
 {
- "gerado": "2026-12-24T15:12:48Z",
+ "gerado": "2026-12-25T07:55:36Z",
  "checagens": 93,
  "erros": 0,
- "avisos": 5,
+ "avisos": 6,
  "itens": [
   {
    "nivel": "aviso",
@@ -25,6 +25,14 @@
    "fonte": "Estoque ICE",
    "secao": "estoques",
    "msg": "Download de Estoque ICE falhou na última rodada (último sucesso em 24/12).",
+   "desde": "2026-12-24"
+  },
+  {
+   "nivel": "aviso",
+   "tipo": "falha",
+   "fonte": "news",
+   "secao": "noticias",
+   "msg": "Download de news falhou na última rodada (último sucesso em 24/12).",
    "desde": "2026-12-24"
   },
   {
