@@ -1,8 +1,8 @@
 {
- "gerado": "2026-12-25T07:55:36Z",
+ "gerado": "2026-12-25T15:15:59Z",
  "checagens": 93,
  "erros": 0,
- "avisos": 6,
+ "avisos": 4,
  "itens": [
   {
    "nivel": "aviso",
@@ -18,22 +18,6 @@
     "troca",
     "carobarato"
    ]
-  },
-  {
-   "nivel": "aviso",
-   "tipo": "falha",
-   "fonte": "Estoque ICE",
-   "secao": "estoques",
-   "msg": "Download de Estoque ICE falhou na última rodada (último sucesso em 24/12).",
-   "desde": "2026-12-24"
-  },
-  {
-   "nivel": "aviso",
-   "tipo": "falha",
-   "fonte": "news",
-   "secao": "noticias",
-   "msg": "Download de news falhou na última rodada (último sucesso em 24/12).",
-   "desde": "2026-12-24"
   },
   {
    "nivel": "aviso",

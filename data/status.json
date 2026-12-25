@@ -31,8 +31,8 @@
  },
  "ice": {
   "quando": "2026-12-25",
-  "resultado": "falhou: RuntimeError: nenhum arquivo da ICE nos últimos 10 dias",
-  "ultimo_ok": "2026-12-24"
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-25"
  },
  "cepea": {
   "quando": "2026-12-25",
@@ -131,8 +131,8 @@
  },
  "news": {
   "quando": "2026-12-25",
-  "resultado": "falhou: HTTPError: HTTP Error 503: Service Unavailable",
-  "ultimo_ok": "2026-12-24"
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-25"
  },
  "secex_sem": {
   "quando": "2026-12-25",
