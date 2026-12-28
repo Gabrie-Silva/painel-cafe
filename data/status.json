@@ -1,118 +1,118 @@
 {
  "fred": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "falhou: TimeoutError: The read operation timed out",
   "ultimo_ok": "2026-12-11"
  },
  "kc": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "usda": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "cftc": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "comex": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "fert": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "ice": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "cepea": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "clima": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "oni": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "curva": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "insumos": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "analogo": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "regional": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "comex_dest": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "anp": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "solo": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "frete": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "ndvi": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "ipca": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "cocatrel": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "aovivo": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "enso": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "probe": {
   "quando": "2026-12-17",
@@ -120,22 +120,22 @@
   "ultimo_ok": "2026-12-17"
  },
  "conab": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "ico": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "news": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-25"
+  "ultimo_ok": "2026-12-28"
  },
  "secex_sem": {
-  "quando": "2026-12-25",
+  "quando": "2026-12-28",
   "resultado": "falhou: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>",
   "ultimo_ok": null
  }

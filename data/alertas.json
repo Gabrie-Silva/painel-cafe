@@ -1,21 +1,6 @@
 {
- "gerado": "2026-12-25",
+ "gerado": "2026-12-28",
  "ativos": [
-  {
-   "id": "chuva14-seco",
-   "regra": "chuva14",
-   "tipo": "condicao",
-   "nivel": "forte",
-   "titulo": "Previsão de pouca chuva no Sul de Minas nos próximos 14 dias",
-   "texto": "Chuva prevista: Três Pontas 30 mm (26% do normal); Varginha 30 mm (28% do normal); Guaxupé 32 mm (22% do normal). Veranico nas águas prejudica o enchimento do grão.",
-   "link": "#clima",
-   "data": "2026-12-25",
-   "expira": null,
-   "enviar": true,
-   "msg": "☕ Previsão de pouca chuva no Sul de Minas nos próximos 14 dias. Chuva prevista: Três Pontas 30 mm (26% do normal); Varginha 30 mm (28% do normal); Guaxupé 32 mm (22% do normal). Veranico nas águas prejudica o enchimento do grão.",
-   "inicio": "2026-12-18",
-   "enviado": false
-  },
   {
    "id": "preco-real-alto",
    "regra": "preco_real",
@@ -24,7 +9,7 @@
    "titulo": "Café em reais entre os preços mais altos desde 2000",
    "texto": "Descontada a inflação, o Cepea de hoje (1.737 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
    "link": "#carobarato",
-   "data": "2026-12-25",
+   "data": "2026-12-28",
    "expira": null,
    "enviar": false,
    "msg": "☕ Café em reais entre os preços mais altos desde 2000. Descontada a inflação, o Cepea de hoje (1.737 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
@@ -39,7 +24,7 @@
    "titulo": "Adubo barato em café: troca boa",
    "texto": "1,8 sacas por tonelada de 20-00-20 (10/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
    "link": "#trava",
-   "data": "2026-12-25",
+   "data": "2026-12-28",
    "expira": null,
    "enviar": false,
    "msg": "☕ Adubo barato em café: troca boa. 1,8 sacas por tonelada de 20-00-20 (10/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
@@ -127,6 +112,22 @@
    "inicio": "2026-12-24",
    "enviado": false,
    "fim": "2026-12-24"
+  },
+  {
+   "id": "chuva14-seco",
+   "regra": "chuva14",
+   "tipo": "condicao",
+   "nivel": "forte",
+   "titulo": "Previsão de pouca chuva no Sul de Minas nos próximos 14 dias",
+   "texto": "Chuva prevista: Três Pontas 30 mm (26% do normal); Varginha 30 mm (28% do normal); Guaxupé 32 mm (22% do normal). Veranico nas águas prejudica o enchimento do grão.",
+   "link": "#clima",
+   "data": "2026-12-25",
+   "expira": null,
+   "enviar": true,
+   "msg": "☕ Previsão de pouca chuva no Sul de Minas nos próximos 14 dias. Chuva prevista: Três Pontas 30 mm (26% do normal); Varginha 30 mm (28% do normal); Guaxupé 32 mm (22% do normal). Veranico nas águas prejudica o enchimento do grão.",
+   "inicio": "2026-12-18",
+   "enviado": false,
+   "fim": "2026-12-28"
   }
  ],
  "estado": {
@@ -134,7 +135,7 @@
   "preco_real": "alto",
   "fundos": null,
   "troca": "boa",
-  "chuva14": "seco",
+  "chuva14": null,
   "vies_curto": "BAIXA",
   "vies_medio": "ALTA",
   "trava_rec": "Favorável: travar uma parte",
