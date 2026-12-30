@@ -380,6 +380,7 @@ def fetch_clima():
         mon = {}
         for t, v in daily.items():
             if v is not None: mon[t[:7]] = mon.get(t[:7], 0) + v
+        c['y0'] = y0  # ano em que 'recent' começa (o site usa para achar o mês)
         c['recent'] = [round(mon.get(f'{y}-{m:02d}', 0)) for y in range(y0, y0 + 3) for m in range(1, 13)]
         sy = TODAY.year if TODAY.month >= 9 else TODAY.year - 1
         d = dt.date(sy, 9, 1); cum = 0; ncum = 0; pts = []; i = 0
