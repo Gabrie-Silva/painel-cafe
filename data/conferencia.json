@@ -1,7 +1,7 @@
 {
- "gerado": "2026-12-30T04:17:48Z",
- "checagens": 80,
- "erros": 1,
+ "gerado": "2026-12-30T04:19:48Z",
+ "checagens": 95,
+ "erros": 0,
  "avisos": 2,
  "itens": [
   {
@@ -19,12 +19,6 @@
    "secao": "diferencial",
    "msg": "Cepea conilon: último dado é de 28/12 (falta 1 dia útil).",
    "desde": "2026-12-28"
-  },
-  {
-   "nivel": "erro",
-   "tipo": "site",
-   "fonte": "Site",
-   "msg": "O site não terminou de montar (erro no código da página): partes podem estar vazias."
   }
  ]
 }
