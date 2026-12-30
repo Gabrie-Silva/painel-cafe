@@ -288,7 +288,7 @@
 <p class="lede"><b>Como ler:</b> a linha escura é o preço de NY de cada mês corrigido pela inflação dos EUA (em centavos de dólar de 2026 por libra-peso). A cinza tracejada é a mediana dos 10 anos anteriores a cada mês: o "preço normal" daquela época. A vermelha tracejada é a tendência de longo prazo (últimos 20 anos), que leva em conta que o café ficou mais caro com o tempo. Preço muito acima das duas = caro; no teste do painel (2001–2026), preço assim caro acertou queda nos 12 meses seguintes em cerca de 68% das vezes. Não diz quando vira.</p>
 <div id="cbk"></div>
 <div class="legend" id="lgcb"></div><div class="fig chart" id="cb1" style="height:340px"><svg></svg></div>
-<p class="note">Fontes: NY 1º vencimento, média mensal (ICE via Yahoo Finance); inflação: CPI dos EUA (BLS, CUSR0000SA0), média do ano. Tendência: reta no logaritmo do preço real dos últimos 240 meses.</p>
+<p class="note">Fontes: NY 1º vencimento, média mensal (ICE via Yahoo Finance); inflação: CPI dos EUA de cada mês (BLS, CUSR0000SA0); mês ainda sem CPI usa o último publicado. Tendência: reta no logaritmo do preço real dos últimos 240 meses.</p>
 </div></section>
 <section class="band" id="cocatrel"><div class="wrap">
 <h2>Preço da Cocatrel (Três Pontas), dia a dia</h2>
@@ -730,7 +730,7 @@
 <p class="note" style="margin-top:0">Clique em quantas regiões quiser para ligar ou desligar cada linha.</p>
 <div class="legend"><i style="background:var(--ink);opacity:.55"></i>Linha tracejada: a sua margem, calculada na ferramenta <a href="#minhamg">Minha margem</a> (aparece na margem bruta ou sobre custo total, conforme o tipo de custo que você escolheu lá)</div>
 <div class="fig chart" id="m1" style="height:340px"><svg></svg></div>
-<p class="note">Safra 2026 é estimativa (preço de jul a dez/2026). Brasil = mediana das cidades de arábica da Conab no ano. Sul de Minas = média de Guaxupé, Três Pontas (desde 2023) e São Sebastião do Paraíso (até 2017). Cerrado Mineiro = Patrocínio. Matas de Minas = Manhuaçu. Ano sem planilha da Conab fica em branco no gráfico. Os preços regionais variam alguns por cento em relação ao indicador de São Paulo.</p>
+<p class="note">Safra 2026 é estimativa (preço de jul a dez/2026). Brasil = mediana das cidades de arábica da Conab no ano. Sul de Minas = média de Guaxupé, Três Pontas (desde 2023) e São Sebastião do Paraíso (até 2017). <b>Atenção:</b> como as cidades mudam em 2017 e em 2023, parte da mudança na linha do Sul de Minas é troca de cidade; para comparar anos, use a linha de Guaxupé. Cerrado Mineiro = Patrocínio. Matas de Minas = Manhuaçu. Ano sem planilha da Conab fica em branco no gráfico. Os preços regionais variam alguns por cento em relação ao indicador de São Paulo.</p>
 <details class="wq" id="custoitens" style="margin-top:18px"><summary class="btnsum">De onde vem o custo por saca da Conab</summary>
 <p class="lede" style="max-width:none">A Conab monta o custo de uma lavoura típica de cada região: lista tudo o que se gasta num hectare no ano (quantidade × preço de cada coisa, levantado com produtores, cooperativas e revendas da cidade) e divide pela produtividade média, em sacas por hectare. O custo é somado em camadas: <b>custeio</b> (o que vai para a lavoura) + <b>outras despesas</b> (frete, beneficiamento, Funrural) + <b>juros</b> = custo variável; + <b>depreciação e custos fixos</b> = custo operacional; + <b>renda de fatores</b> (quanto a terra e o capital renderiam em outro uso) = custo total.</p>
 <div class="ctl" role="group" aria-label="Cidade do custo" id="cibtn"></div>

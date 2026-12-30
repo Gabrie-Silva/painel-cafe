@@ -131,17 +131,26 @@ def fetch_usda():
 # ---------- CFTC: posição dos fundos no café C ----------
 def fetch_cftc():
     old = tokens('cot.txt', ',')
-    wk = {}
-    for y in (TODAY.year - 1, TODAY.year):
-        z = zipfile.ZipFile(io.BytesIO(get(f'https://www.cftc.gov/files/dea/history/fut_disagg_txt_{y}.zip', timeout=180)))
+    wk = {}; B = 'https://www.cftc.gov/files/dea/history/fut_disagg_txt_'
+    # o mês é o último relatório do mês (não a média); na 1ª vez refaz tudo desde 2006
+    fim = json.loads(rd('cot_fim.json')) if os.path.exists('data/cot_fim.json') else {}
+    fontes = [f'{y}.zip' for y in range((TODAY.year - 1) if fim else 2017, TODAY.year + 1)]
+    if not fim: fontes = ['hist_2006_2016.zip'] + fontes
+    for a in fontes:
+        try: z = zipfile.ZipFile(io.BytesIO(get(B + a, timeout=180)))
+        except Exception as ex:
+            if a == f'{TODAY.year}.zip' and TODAY.month == 1: LOG.append(f'cftc: arquivo de {TODAY.year} ainda não saiu'); continue
+            raise
         rows = [r for r in csv.DictReader(io.TextIOWrapper(z.open(z.namelist()[0]), encoding='latin-1'))
                 if r.get('CFTC_Contract_Market_Code', '').strip() == '083731']
         m = {}
         for r in rows:
             d = r['Report_Date_as_YYYY-MM-DD'][:10]
+            if len(d) != 10 or d[4] != '-': raise RuntimeError(f'data da CFTC em formato novo: {d}')
             m.setdefault(d[:4] + d[5:7], []).append(r)
         for k, rs in m.items():
-            f = lambda c: st.mean(float(r[c]) for r in rs) / 1000
+            u = max(rs, key=lambda r: r['Report_Date_as_YYYY-MM-DD'][:10]); fim[k] = u['Report_Date_as_YYYY-MM-DD'][:10]
+            f = lambda c: float(u[c]) / 1000
             oi, ml, ms = f('Open_Interest_All'), f('M_Money_Positions_Long_All'), f('M_Money_Positions_Short_All')
             pn = f('Prod_Merc_Positions_Long_All') - f('Prod_Merc_Positions_Short_All')
             old[k] = f'{k},{round(oi,1)},{round(ml,1)},{round(ms,1)},{round(pn,1)}'
@@ -150,6 +159,7 @@ def fetch_cftc():
             d = r['Report_Date_as_YYYY-MM-DD'][:10]
             wk[d] = [d, round(float(r['M_Money_Positions_Long_All']) / 1000, 2), round(float(r['M_Money_Positions_Short_All']) / 1000, 2), round(float(r['Open_Interest_All']) / 1000, 1)]
     wr('cot.txt', ' '.join(old[k] for k in sorted(old)))
+    wr('cot_fim.json', json.dumps({k: fim[k] for k in sorted(fim)}))
     wr('cot_w.json', json.dumps([wk[d] for d in sorted(wk)][-110:]))
 
 # ---------- Comex Stat: exportações de café ----------

@@ -93,9 +93,13 @@ kd = sorted(K)
 cd = sorted(d for d in C if C[d][1] > 0)
 
 
+ROL = js('rolagem.json', {})  # troca de contrato em NY: a variação é medida no mesmo contrato
+
+
 def move(series, ks, lag):
     if len(ks) <= lag: return None
     a, b = series[ks[-1 - lag]], series[ks[-1]]
+    if series is K: a += sum(r['salto'] for x, r in ROL.items() if ks[-1 - lag] < x <= ks[-1])
     return ks[-1], (b / a - 1) * 100
 
 
@@ -111,7 +115,7 @@ if K:
     if abs(v) >= R['ny_semana']['atencao']:
         add(f'ny-sem-{d}', 'ny_semana', 'evento', 'atencao',
             f'Bolsa de NY {"subiu" if v > 0 else "caiu"} {nf(abs(v))}% em 5 pregões',
-            f'De {nf(K[kd[-6]])} para {nf(K[d])} centavos de dólar por libra-peso até {br(d)}.', '#hoje', d, R['ny_semana']['dias'])
+            f'De {nf(K[kd[-6]] + sum(r["salto"] for x, r in ROL.items() if kd[-6] < x <= d))} para {nf(K[d])} centavos de dólar por libra-peso até {br(d)}.', '#hoje', d, R['ny_semana']['dias'])
 
 # 2. Cepea em reais e dólar (dólar = R$ ÷ US$ do próprio Cepea)
 if C:
