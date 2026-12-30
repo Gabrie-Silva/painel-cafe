@@ -2,7 +2,7 @@
 Cada fonte roda separada: se uma falhar, as outras seguem e o arquivo antigo fica.
 Uso: python scripts/fetch.py [fonte ...]   (sem argumento = todas)"""
 import os, re, sys, io, json, csv, zipfile, datetime as dt, statistics as st, time, traceback
-import urllib.request, urllib.parse
+import urllib.request, urllib.parse, urllib.error
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 UA = {'User-Agent': 'Mozilla/5.0 (painel-cafe; atualizacao automatica)'}
 TODAY = dt.date.today()
@@ -905,10 +905,40 @@ def secex_ctx():
     return ctx
 def num_br(x):
     return float(x.replace('.', '').replace(',', '.'))
+# Exceção aprovada pelo Gabriel em 29/dez/2026: o certificado do site venceu em 03/10/2026 e o governo ainda não trocou.
+# Aceita SÓ este certificado (impressão digital SHA-256; assinatura conferida até a raiz da Sectigo), só neste endereço,
+# e só quando a verificação normal falha por validade. Certificado renovado passa pela verificação normal.
+SECEX_HOST = 'balanca.economia.gov.br'
+SECEX_VENCIDO = '706983475ef2d94fc3f5fd1f956a1a1ae71990e133f43359342316576a149804'
+
+def secex_get_vencido(url, timeout=60):
+    import ssl, http.client, hashlib
+    u = urllib.parse.urlsplit(url)
+    if u.scheme != 'https' or u.netloc != SECEX_HOST: raise ValueError('exceção de certificado só vale para ' + SECEX_HOST)
+    ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
+    c = http.client.HTTPSConnection(SECEX_HOST, 443, timeout=timeout, context=ctx)
+    try:
+        c.connect()  # confere o certificado antes de mandar qualquer pedido
+        fp = hashlib.sha256(c.sock.getpeercert(binary_form=True) or b'').hexdigest()
+        if fp != SECEX_VENCIDO: raise ssl.SSLError(f'certificado da Secex não é o conhecido ({fp}): recusado')
+        c.request('GET', u.path, headers=UA); r = c.getresponse()
+        if r.status != 200: raise RuntimeError(f'Secex respondeu HTTP {r.status}')  # não segue redirecionamento
+        return r.read()
+    finally: c.close()
+
+def secex_get(url, ctx, timeout=60):
+    import ssl
+    try: return get(url, ctx=ctx, timeout=timeout, tries=1)
+    except urllib.error.URLError as ex:
+        r = getattr(ex, 'reason', None)
+        if not (isinstance(r, ssl.SSLCertVerificationError) and r.verify_code == 10): raise  # 10 = vencido
+    LOG.append('Secex: certificado vencido em 03/10/2026, aceito pela impressão digital')
+    return secex_get_vencido(url, timeout)
+
 def fetch_secex_sem():
     import html as H
     ctx = secex_ctx()
-    pg = get(SECEX + 'pg_principal_bc/principais_resultados.html', ctx=ctx).decode('utf-8', 'ignore')
+    pg = secex_get(SECEX + 'pg_principal_bc/principais_resultados.html', ctx).decode('utf-8', 'ignore')
     t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', pg, flags=re.S)
     t = H.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)))
     m = re.search(r'(\d)º Semana de (\w+)/(\d{4}).*?Atualizado em (\d\d)/(\d\d)/(\d{4})', t)
@@ -926,7 +956,7 @@ def fetch_secex_sem():
     # planilha por produto: tenta pegar volume (kg) e preço; guarda a planilha bruta para conferir o layout
     try:
         import openpyxl
-        b = get(SECEX + 'semanal/Setores_Produtos.xlsx', ctx=ctx, timeout=120)
+        b = secex_get(SECEX + 'semanal/Setores_Produtos.xlsx', ctx, timeout=120)
         open('data/secex_setores_ultimo.xlsx', 'wb').write(b)
         wb = openpyxl.load_workbook(io.BytesIO(b), read_only=True, data_only=True)
         for ws in wb.worksheets:
@@ -943,6 +973,7 @@ def fetch_secex_sem():
     S = json.loads(rd('secex_sem.json')) if os.path.exists('data/secex_sem.json') else {}
     S[f"{R['mes']}-s{sem}"] = R
     wr('secex_sem.json', json.dumps({k: S[k] for k in sorted(S)}, ensure_ascii=False, indent=0))
+    LOG.append('Secex trecho: ' + t[c.start() - 60:c.end() + 40])
     LOG.append(f"Secex semanal: {mes_nome}/{ano} até a {sem}ª semana, café não torrado US$ {v} mi, MD {md} ({var:+}% x ano anterior)")
 
 SOURCES = {'cpi': fetch_cpi, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
