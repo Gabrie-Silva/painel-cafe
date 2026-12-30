@@ -17,6 +17,21 @@
    "enviado": false
   },
   {
+   "id": "safra-2026-12-16-Sucafina-2027/28",
+   "regra": "safra",
+   "tipo": "evento",
+   "nivel": "atencao",
+   "titulo": "Sucafina divulgou estimativa da safra 2027/28",
+   "texto": "Sucafina: safra 2027/28 do Brasil em 67,0 milhões de sacas (39,1 mi de arábica). Primeira estimativa dessa casa para essa safra. Safra maior pesa no preço; safra menor sustenta.",
+   "link": "#casas",
+   "data": "2026-12-16",
+   "expira": "2027-01-01",
+   "enviar": false,
+   "msg": "☕ Sucafina divulgou estimativa da safra 2027/28. Sucafina: safra 2027/28 do Brasil em 67,0 milhões de sacas (39,1 mi de arábica). Primeira estimativa dessa casa para essa safra. Safra maior pesa no preço; safra menor sustenta.",
+   "inicio": "2026-12-30",
+   "enviado": false
+  },
+  {
    "id": "preco-real-alto",
    "regra": "preco_real",
    "tipo": "condicao",
@@ -167,7 +182,8 @@
   "ice-sem-2026-12-18": "2026-12-21",
   "ice-sem-2026-12-21": "2026-12-22",
   "ny-dia-2026-12-23": "2026-12-24",
-  "safra-2026-12-16-USDA-2026/27": "2026-12-30"
+  "safra-2026-12-16-USDA-2026/27": "2026-12-30",
+  "safra-2026-12-16-Sucafina-2027/28": "2026-12-30"
  },
  "mudancas": {},
  "regras": [
