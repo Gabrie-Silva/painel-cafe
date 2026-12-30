@@ -1,6 +1,21 @@
 {
- "gerado": "2026-12-29",
+ "gerado": "2026-12-30",
  "ativos": [
+  {
+   "id": "safra-2026-12-16-USDA-2026/27",
+   "regra": "relatorio",
+   "tipo": "evento",
+   "nivel": "forte",
+   "titulo": "USDA aumentou a estimativa da safra 2026/27",
+   "texto": "USDA: safra 2026/27 do Brasil em 72,5 milhões de sacas (49,2 mi de arábica), +3,6% sobre a estimativa anterior de 09/06 no arábica. Safra maior pesa no preço; safra menor sustenta.",
+   "link": "#casas",
+   "data": "2026-12-16",
+   "expira": "2027-01-01",
+   "enviar": true,
+   "msg": "☕ USDA aumentou a estimativa da safra 2026/27. USDA: safra 2026/27 do Brasil em 72,5 milhões de sacas (49,2 mi de arábica), +3,6% sobre a estimativa anterior de 09/06 no arábica. Safra maior pesa no preço; safra menor sustenta.",
+   "inicio": "2026-12-30",
+   "enviado": false
+  },
   {
    "id": "preco-real-alto",
    "regra": "preco_real",
@@ -9,7 +24,7 @@
    "titulo": "Café em reais entre os preços mais altos desde 2000",
    "texto": "Descontada a inflação, o Cepea de hoje (1.722 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
    "link": "#carobarato",
-   "data": "2026-12-29",
+   "data": "2026-12-30",
    "expira": null,
    "enviar": false,
    "msg": "☕ Café em reais entre os preços mais altos desde 2000. Descontada a inflação, o Cepea de hoje (1.722 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
@@ -24,7 +39,7 @@
    "titulo": "Adubo barato em café: troca boa",
    "texto": "1,7 sacas por tonelada de 20-00-20 (11/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
    "link": "#trava",
-   "data": "2026-12-29",
+   "data": "2026-12-30",
    "expira": null,
    "enviar": false,
    "msg": "☕ Adubo barato em café: troca boa. 1,7 sacas por tonelada de 20-00-20 (11/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
@@ -151,7 +166,8 @@
   "chuva14-seco": "2026-12-18",
   "ice-sem-2026-12-18": "2026-12-21",
   "ice-sem-2026-12-21": "2026-12-22",
-  "ny-dia-2026-12-23": "2026-12-24"
+  "ny-dia-2026-12-23": "2026-12-24",
+  "safra-2026-12-16-USDA-2026/27": "2026-12-30"
  },
  "mudancas": {},
  "regras": [
