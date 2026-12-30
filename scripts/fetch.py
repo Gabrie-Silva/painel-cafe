@@ -582,7 +582,7 @@ def p_cocapec(h):  # "Café 6 Duro"
 def p_cooxupe(h):  # Hub do Café da Cooxupé (público), "Café da tarde": café fino, "até R$"; a página traz os últimos 100 dias
     h = re.sub(r'"\]\)</script><script[^>]*>self\.__next_f\.push\(\[1,"', '', h); h = re.sub(r'\\+"', '"', h)
     return {_iso(a): _br(b) for a, b in re.findall(r'(?s)"data":"(\d\d/\d\d/\d{4})\s*"(?:(?!"data":).)*?"valorCafeFino":"[^"\d]*([\d.]+(?:,\d\d)?)', h)}
-# A Minasul (Varginha) barra leitura automática (403): o preço dela fica em data/minasul.json, lido pelo navegador do app quando o Gabriel pede
+# A Minasul (Varginha) barra leitura automática (403): o preço dela fica em data/minasul.json, lido pelo navegador do app numa tarefa diária (dias úteis, 17h23) e gravado por scripts/minasul.py
 REG_COOP = {'Guaxupé': ('https://hubdocafe.cooxupe.com.br/cafe-da-tarde', p_cooxupe),
             'Campos Gerais': ('https://coopercam.com.br/cotacoes/', p_coopercam),
             'Machado': ('https://www.coopama.com.br/', p_coopama),

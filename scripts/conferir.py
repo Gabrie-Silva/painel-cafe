@@ -141,6 +141,7 @@ diaria('Estoque certificado ICE', ultimo(J('ice_orig.json', {})), 'estoques', fo
 reg = J('regional.json', {})
 for _c, _n in (('Guaxupé', 'Cooxupé'), ('Campos Gerais', 'Coopercam'), ('Machado', 'Coopama'), ('Franca', 'Cocapec')):
     diaria(f'Preço de {_c} ({_n})', ultimo((reg.get(_c) or {}).get('Café Arábica Tipo 6 Duro Sc 60Kg') or {}), 'regiao', folga=1)
+diaria('Preço de Varginha (Minasul, lido pelo navegador)', ultimo(J('minasul.json', {}).get('preco') or {}), 'regiao', folga=2)
 ins = J('insumos.json', {})
 if ins.get('d'):
     diaria('Insumos diários (ureia, gás, petróleo)', '20' + re.sub(r'(..)(..)(..)', r'\1-\2-\3', ins['d'][-1]), 'insumos', folga=1)
