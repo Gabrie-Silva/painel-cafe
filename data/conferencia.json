@@ -1,22 +1,30 @@
 {
- "gerado": "2026-12-30T02:59:59Z",
- "checagens": 95,
- "erros": 0,
+ "gerado": "2026-12-30T04:17:48Z",
+ "checagens": 80,
+ "erros": 1,
  "avisos": 2,
  "itens": [
   {
    "nivel": "aviso",
-   "tipo": "data_fixa",
-   "fonte": "Agenda",
-   "secao": "agenda",
-   "msg": "Agenda \"O que acompanhar\": \"Vendas e colheita do Brasil (Safras & Mercado)\" marcado para 15/12, que já passou. Atualizar a data ou tirar."
+   "tipo": "velho",
+   "fonte": "Cepea arábica",
+   "secao": "precos",
+   "msg": "Cepea arábica: último dado é de 28/12 (falta 1 dia útil).",
+   "desde": "2026-12-28"
   },
   {
    "nivel": "aviso",
-   "tipo": "data_fixa",
-   "fonte": "Agenda",
-   "secao": "agenda",
-   "msg": "Agenda \"O que acompanhar\": \"USDA: Coffee, World Markets and Trade\" marcado para 18/12, que já passou. Atualizar a data ou tirar."
+   "tipo": "velho",
+   "fonte": "Cepea conilon",
+   "secao": "diferencial",
+   "msg": "Cepea conilon: último dado é de 28/12 (falta 1 dia útil).",
+   "desde": "2026-12-28"
+  },
+  {
+   "nivel": "erro",
+   "tipo": "site",
+   "fonte": "Site",
+   "msg": "O site não terminou de montar (erro no código da página): partes podem estar vazias."
   }
  ]
 }
