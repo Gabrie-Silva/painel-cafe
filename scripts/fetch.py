@@ -29,34 +29,46 @@ def tokens(p, sep=':'):
         out[t.split(sep)[0]] = t
     return out
 
-# ---------- FRED: preços FMI, câmbio, CPI ----------
-def fred_series(code):
-    txt = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd=1999-01-01', timeout=150).decode()
-    out = {}
-    for l in txt.strip().split('\n')[1:]:
-        d, v = l.split(',')
-        if v not in ('', '.'):
-            out[d[:4] + d[5:7]] = float(v)
-    return out
+# ---------- BLS (EUA): inflação (CPI) e frete marítimo (PPI) ----------
+def bls_serie(code, have):
+    """Atualiza {aaaamm: valor} direto da BLS. A API v1 só respeita os anos no POST (no GET devolve ~3 anos)
+    e aceita 10 anos por pedido, 25 pedidos por dia por IP: o histórico só é pedido quando falta."""
+    out = dict(have)
+    for y0 in (range(1999, TODAY.year + 1, 10) if len(have) < 240 else [TODAY.year - 5]):
+        body = json.dumps({'seriesid': [code], 'startyear': str(y0), 'endyear': str(min(y0 + 9, TODAY.year))}).encode()
+        js = json.loads(get('https://api.bls.gov/publicAPI/v1/timeseries/data/', data=body, headers={'Content-Type': 'application/json'}, timeout=60))
+        if js.get('status') != 'REQUEST_SUCCEEDED': raise RuntimeError(f"BLS: {js.get('message')}")
+        for r in js['Results']['series'][0]['data']:
+            if r['period'][0] == 'M' and r['period'] != 'M13' and r['value'] not in ('-', ''):
+                out[r['year'] + r['period'][1:]] = float(r['value'])
+    return {k: out[k] for k in sorted(out)}
 
-def fetch_fred():
-    oth, rob, fx = fred_series('PCOFFOTMUSDM'), fred_series('PCOFFROBUSDM'), fred_series('DEXBZUS')
-    old = tokens('imf.txt')
-    for k in sorted(set(oth) & set(rob)):
-        if k < '200001': continue
-        f = fx.get(k)
-        if f is None:
-            prev = old.get(k)
-            f = float(prev.split(':')[3]) if prev else None
-        if f is None: continue
-        old[k] = f'{k}:{oth[k]:g}:{rob[k]:g}:{round(f,4):g}'
-    wr('imf.txt', ' '.join(old[k] for k in sorted(old)))
-    cpi = fred_series('CPIAUCSL'); out = []
-    for y in range(1999, TODAY.year + 1):
+def fetch_cpi():
+    have = json.loads(rd('cpi_m.json')) if os.path.exists('data/cpi_m.json') else {}
+    try: cpi = bls_serie('CUSR0000SA0', have)
+    except Exception as ex:
+        # a cota da BLS é por IP e o IP do GitHub é compartilhado: um dia sem resposta não é problema se o dado está em dia
+        if not have or (TODAY - dt.date(int(max(have)[:4]), int(max(have)[4:]), 1)).days > 80: raise
+        LOG.append(f'CPI: mantido até {max(have)} ({ex})'); return
+    wr('cpi_m.json', json.dumps(cpi, separators=(',', ':')))
+    out = []
+    for y in range(1999, TODAY.year + 1):  # média do ano-safra, outubro a setembro
         v = [cpi.get(f'{y if m >= 10 else y+1}{m:02d}') for m in (10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 9)]
         v = [x for x in v if x]
         if v: out.append(f'{y}:{sum(v)/len(v):.2f}')
     wr('cpi.txt', ' '.join(out))
+
+# ---------- Preço mundial (OIC) e dólar médio do mês (Banco Central) -> imf.txt ----------
+def fetch_mensal():
+    """imf.txt = aaaamm:outros suaves:robusta:R$ por US$. Preços: OIC (ico.json) desde ago/2016; antes, FMI (histórico fixo).
+    Dólar: média mensal da PTAX venda (SGS 3698). Roda depois de fetch_ico."""
+    js = json.loads(get('https://api.bcb.gov.br/dados/serie/bcdata.sgs.3698/dados?formato=json&dataInicial=01/01/2000', timeout=60))
+    fx = {r['data'][6:10] + r['data'][3:5]: float(r['valor']) for r in js}
+    if len(fx) < 300: raise ValueError(f'dólar do Banco Central veio curto: {len(fx)} meses')
+    P = {k: t.split(':')[1:3] for k, t in tokens('imf.txt').items()}
+    for r in json.loads(rd('ico.json')):
+        if r[3] and r[5]: P[r[0]] = [f'{r[3]:g}', f'{r[5]:g}']
+    wr('imf.txt', ' '.join(f'{k}:{P[k][0]}:{P[k][1]}:{round(fx[k], 4):g}' for k in sorted(P) if k in fx))
 
 # ---------- Yahoo: NY contrato C (KC=F), média mensal ----------
 def fetch_kc():
@@ -605,25 +617,10 @@ def fetch_solo():
         LOG.append(f'solo {name}: {len(D)} dias, último {rec[-1]}')
     wr('solo.json', json.dumps(O, ensure_ascii=False))
 
-# ---------- Frete marítimo: PPI de frete marítimo de longo curso (FRED) e índice de contêiner da Drewry (WCI) ----------
+# ---------- Frete marítimo: PPI de frete marítimo de longo curso (BLS) e índice de contêiner da Drewry (WCI) ----------
 def fetch_frete():
     O = json.load(open('data/frete.json')) if os.path.exists('data/frete.json') else {'ppi': {}, 'wci': {}}
-    try:
-        ppi = {}
-        # direto da fonte: BLS (API pública v1, 10 anos por pedido); FRED só se a BLS falhar
-        try:
-            for y0 in range(2000, TODAY.year + 1, 10):
-                js = json.loads(get(f'https://api.bls.gov/publicAPI/v1/timeseries/data/PCU483111483111?startyear={y0}&endyear={min(y0 + 9, TODAY.year)}', timeout=60))
-                if js.get('status') != 'REQUEST_SUCCEEDED': raise RuntimeError(f"BLS: {js.get('message')}")
-                for r in js['Results']['series'][0]['data']:
-                    if r['period'].startswith('M') and r['period'] != 'M13' and r['value'] not in ('-', ''):
-                        ppi[f"{r['year']}{r['period'][1:]}"] = float(r['value'])
-        except Exception as ex:
-            LOG.append(f'frete BLS: {ex}'); ppi = {}
-            for _t in range(3):
-                try: ppi = fred_series('PCU483111483111'); break
-                except Exception as ex2: LOG.append(f'frete PPI FRED tentativa {_t+1}: {ex2}'); time.sleep(20)
-        if ppi: O['ppi'] = {k: round(v, 1) for k, v in sorted(ppi.items()) if k >= '200001'}
+    try: O['ppi'] = {k: round(v, 1) for k, v in bls_serie('PCU483111483111', O['ppi']).items() if k >= '200001'}
     except Exception as ex: LOG.append(f'frete PPI: {ex}')
     try:
         h = get('https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry', timeout=60).decode('utf-8', 'ignore')
@@ -948,11 +945,11 @@ def fetch_secex_sem():
     wr('secex_sem.json', json.dumps({k: S[k] for k in sorted(S)}, ensure_ascii=False, indent=0))
     LOG.append(f"Secex semanal: {mes_nome}/{ano} até a {sem}ª semana, café não torrado US$ {v} mi, MD {md} ({var:+}% x ano anterior)")
 
-SOURCES = {'fred': fetch_fred, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
+SOURCES = {'cpi': fetch_cpi, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
            'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
            'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca, 'cocatrel': fetch_cocatrel, 'aovivo': fetch_aovivo, 'enso': fetch_enso,
-           'conab': fetch_conab, 'secex_sem': fetch_secex_sem, 'ico': fetch_ico, 'news': fetch_news}
+           'conab': fetch_conab, 'secex_sem': fetch_secex_sem, 'ico': fetch_ico, 'mensal': fetch_mensal, 'news': fetch_news}
 EXTRA = {}  # fontes que só rodam quando pedidas pelo nome
 
 if __name__ == '__main__':

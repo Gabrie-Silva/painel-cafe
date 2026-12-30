@@ -161,7 +161,9 @@ nd = J('ndvi.json', {})
 corrida('NDVI (satélite)', nd['tp'][-1][0] if nd.get('tp') else None, 55, 'ndvi')
 txt = lambda f: open('data/' + f).read().split() if os.path.exists('data/' + f) else []
 imf = txt('imf.txt')
-corrida('Preço mundial e dólar mensal (FRED/FMI)', ym_fim(imf[-1].split(':')[0]) if imf else None, 75, 'oic')
+corrida('Preço mundial (OIC) e dólar mensal (Banco Central)', ym_fim(imf[-1].split(':')[0]) if imf else None, 60, 'oic')
+cpm = J('cpi_m.json', {})
+corrida('Inflação dos EUA (BLS)', ym_fim(max(cpm)) if cpm else None, 60, 'carobarato')
 cx = txt('comex.txt')
 corrida('Exportação (Comex Stat)', ym_fim(cx[-1].split(':')[0]) if cx else None, 50, 'export')
 fe = txt('fert.txt')
@@ -173,10 +175,10 @@ if av.get('kc') and av.get('ref') in av['kc']:
 # ---------- 5. fonte que falhou no download ----------
 st = J('status.json', {})
 # seções do site que usam cada fonte (para o selo na seção)
-SECF = {'fred': ['precos', 'oic', 'diferencial', 'troca', 'carobarato'], 'kc': ['precos', 'curva'], 'cepea': ['precos'], 'cocatrel': ['cocatrel'],
+SECF = {'mensal': ['precos', 'oic', 'diferencial', 'troca'], 'cpi': ['carobarato', 'stu'], 'kc': ['precos', 'curva'], 'cepea': ['precos'], 'cocatrel': ['cocatrel'],
         'cftc': ['fundos'], 'usda': ['stu', 'mundo'], 'comex': ['export'], 'ice': ['estoques'], 'clima': ['clima'], 'aovivo': ['hoje'], 'regional': ['regiao'],
         'solo': ['solo'], 'ndvi': ['ndvi'], 'insumos': ['insumos'], 'news': ['noticias'], 'oni': ['enso'], 'curva': ['curva'], 'conab': ['safra'], 'ico': ['oic']}
-NOME = {'fred': 'FRED (preço mundial e dólar mensal)', 'kc': 'Bolsa de NY', 'cepea': 'Cepea', 'cocatrel': 'Cocatrel', 'cftc': 'CFTC (fundos)',
+NOME = {'mensal': 'Preço mundial (OIC) e dólar mensal (Banco Central)', 'cpi': 'Inflação dos EUA (BLS)', 'kc': 'Bolsa de NY', 'cepea': 'Cepea', 'cocatrel': 'Cocatrel', 'cftc': 'CFTC (fundos)',
         'usda': 'USDA', 'comex': 'Comex Stat', 'ice': 'Estoque ICE', 'clima': 'Clima', 'aovivo': 'Bolsa ao vivo', 'regional': 'Preço regional'}
 for k, v in st.items():
     checks += 1
