@@ -130,9 +130,9 @@
   "ultimo_ok": "2026-12-29"
  },
  "secex_sem": {
-  "quando": "2026-12-29",
-  "resultado": "falhou: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>",
-  "ultimo_ok": null
+  "quando": "2026-12-30",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-30"
  },
  "cpi": {
   "quando": "2026-12-30",

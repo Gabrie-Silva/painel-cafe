@@ -1,15 +1,9 @@
 {
- "gerado": "2026-12-30T02:56:02Z",
+ "gerado": "2026-12-30T02:58:58Z",
  "checagens": 95,
  "erros": 0,
- "avisos": 3,
+ "avisos": 2,
  "itens": [
-  {
-   "nivel": "aviso",
-   "tipo": "falha",
-   "fonte": "secex_sem",
-   "msg": "Download de secex_sem falhou na última rodada."
-  },
   {
    "nivel": "aviso",
    "tipo": "data_fixa",
