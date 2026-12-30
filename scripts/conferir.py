@@ -175,10 +175,10 @@ if av.get('kc') and av.get('ref') in av['kc']:
 # ---------- 5. fonte que falhou no download ----------
 st = J('status.json', {})
 # seções do site que usam cada fonte (para o selo na seção)
-SECF = {'mensal': ['precos', 'oic', 'diferencial', 'troca'], 'cpi': ['carobarato', 'stu'], 'kc': ['precos', 'curva'], 'cepea': ['precos'], 'cocatrel': ['cocatrel'],
+SECF = {'secex_sem': ['export'], 'mensal': ['precos', 'oic', 'diferencial', 'troca'], 'cpi': ['carobarato', 'stu'], 'kc': ['precos', 'curva'], 'cepea': ['precos'], 'cocatrel': ['cocatrel'],
         'cftc': ['fundos'], 'usda': ['stu', 'mundo'], 'comex': ['export'], 'ice': ['estoques'], 'clima': ['clima'], 'aovivo': ['hoje'], 'regional': ['regiao'],
         'solo': ['solo'], 'ndvi': ['ndvi'], 'insumos': ['insumos'], 'news': ['noticias'], 'oni': ['enso'], 'curva': ['curva'], 'conab': ['safra'], 'ico': ['oic']}
-NOME = {'mensal': 'Preço mundial (OIC) e dólar mensal (Banco Central)', 'cpi': 'Inflação dos EUA (BLS)', 'kc': 'Bolsa de NY', 'cepea': 'Cepea', 'cocatrel': 'Cocatrel', 'cftc': 'CFTC (fundos)',
+NOME = {'secex_sem': 'Exportação semanal (Secex)', 'mensal': 'Preço mundial (OIC) e dólar mensal (Banco Central)', 'cpi': 'Inflação dos EUA (BLS)', 'kc': 'Bolsa de NY', 'cepea': 'Cepea', 'cocatrel': 'Cocatrel', 'cftc': 'CFTC (fundos)',
         'usda': 'USDA', 'comex': 'Comex Stat', 'ice': 'Estoque ICE', 'clima': 'Clima', 'aovivo': 'Bolsa ao vivo', 'regional': 'Preço regional'}
 for k, v in st.items():
     checks += 1
