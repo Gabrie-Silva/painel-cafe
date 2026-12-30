@@ -933,15 +933,14 @@ drawBX();group('bn',()=>drawBX());
  const valAt=(a,i)=>{for(let k=i;k>=0;k--)if(a[k]!=null)return a[k];return null};
  const brl=I['BRL=X'],cepM=Object.fromEntries(S.cep.map(r=>[r[0],r[1]]));
  const urR=D.map((_,i)=>I['UFB=F'][i]!=null?Math.round(I['UFB=F'][i]*valAt(brl,i)):null);
- const urS=D.map((d,i)=>urR[i]!=null&&cepM['20'+d.slice(0,4)]?+(urR[i]/cepM['20'+d.slice(0,4)]).toFixed(2):null);
  const dn=d=>Date.UTC(2000+ +d.slice(0,2),+d.slice(2,4)-1,+d.slice(4))/864e5;
  const chg=(a,n)=>{const j=lastI(a);if(j<0)return null;let k=j;while(k>0&&dn(D[k])>dn(D[j])-n)k--;const b=valAt(a,k);return b?(a[j]/b-1)*100:null};
  const pct=v=>v==null?'—':(v>=0?'+':'')+nf(v,1)+'%';
  const iu=lastI(I0['UFB=F']),ub=I['UFB=F'][iu],fx=valAt(brl,iu);
- $('#insk').innerHTML=[[`US$ ${nf(ub)}/t`,`ureia CFR Brasil em ${dl(D[iu])} (${pct(chg(I0['UFB=F'],30))} em 30 dias)`],[`R$ ${nf(urR[iu])}/t`,`a mesma ureia em reais, com dólar a R$ ${nf(fx,2)}`],[`${nf(urR[iu]/cepD(D[iu]),2)} sacas`,`de arábica para pagar 1 t de ureia no porto (Cepea do dia)`]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
  // troca diária: sacas de arábica (Cepea do dia) por tonelada métrica de cada insumo
  const ST=1.10231,F20=S.f20||[],kclAt=d=>{const ym='20'+d.slice(0,4);let r=null;for(const x of F20){if(x[0]<=ym)r=x[4]}return r},urMo=d=>{const ym='20'+d.slice(0,4);let r=null;for(const x of F20){if(x[0]<=ym)r=x[3]}return r};
  const CDk=Object.keys(S.cepd).sort(),CDm={},cepD=d=>CDm[d]!==undefined?CDm[d]:(CDm[d]=cepD0(d)),cepD0=d=>{const k='20'+d.slice(0,2)+'-'+d.slice(2,4)+'-'+d.slice(4);let r=null;for(let j=CDk.length-1;j>=0;j--)if(CDk[j]<=k){r=S.cepd[CDk[j]][0];break}return r};
+ $('#insk').innerHTML=[[`US$ ${nf(ub)}/t`,`ureia CFR Brasil em ${dl(D[iu])} (${pct(chg(I0['UFB=F'],30))} em 30 dias)`],[`R$ ${nf(urR[iu])}/t`,`a mesma ureia em reais, com dólar a R$ ${nf(fx,2)}`],[`${nf(urR[iu]/cepD(D[iu]),2)} sacas`,`de arábica para pagar 1 t de ureia no porto (Cepea do dia)`]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
  const TRO=[['UFB=F','ureia CFR Brasil','diária, porto brasileiro',1],['UFV=F','ureia Golfo dos EUA','diária, tonelada curta convertida',ST],['DFN=F','DAP (fosfato) NOLA','diária, tonelada curta convertida',ST],['MFC=F','MAP (fosfato) CFR Brasil','diária; sem negócio desde set/2026',1],['20','20-00-20 (estimado)','ureia diária + cloreto de potássio mensal do Banco Mundial',0],['KCL','cloreto de potássio','mensal, Banco Mundial',0]];
  let tsel=0;const tUSD=(o,i)=>{if(o[0]==='20'){const u=valAt(I['UFB=F'],i),k=kclAt(D[i]);return u!=null&&k!=null?1.70*(0.435*u+0.333*k):null}if(o[0]==='KCL')return kclAt(D[i]);const a=I[o[0]];return a&&a[i]!=null?a[i]*o[3]:null};
  const troS=o=>D.map((d,i)=>{const u=tUSD(o,i),f=valAt(brl,i),c=cepD(d);return u!=null&&f&&c?+(u*f/c).toFixed(2):null});
@@ -1576,7 +1575,7 @@ document.querySelectorAll('p.lede,p.note').forEach(p=>{const b=p.firstElementChi
     hist:(()=>{const kc=Object.fromEntries(S.kc),q=S.iceh.filter(r=>r[0]>='201601'&&r[1]&&kc[r[0]]),c=CORR(q.map(r=>r[1]),q.map(r=>kc[r[0]]));return `Mês a mês desde 2016, o nível do estoque e o da bolsa têm correlação de ${sgn2(c)}${c<-0.5?': andam em sentidos opostos':''} (−1 = sempre opostos, 0 = sem relação).`})()+' Para os 12 meses seguintes, estoque subindo não indicou queda no teste de 2001–2026.',fr:'ice'})}
   // safra (estimativas novas)
   {const HN={C:'Conab',U:'USDA',S:'StoneX'},rv=S.revs.filter(r=>r.d>t0).map(r=>{const p=S.revs.filter(x=>x.h===r.h&&x.c===r.c&&x.d<r.d).pop();return {...r,ch:p?(r.v/p.v-1)*100:null}});
-   const SF=S.casas.safra.filter(r=>r[4]),ny=SF.length?last(SF)[2]:null,nx=ny?SF.filter(r=>r[2]===ny):[],cur=ny?SF.filter(r=>r[2]<ny):[];
+   const SF=S.casas.safra.filter(r=>r[4]),ny=SF.length?SF.map(r=>r[2]).sort().pop():null,nx=ny?SF.filter(r=>r[2]===ny):[],cur=ny?SF.filter(r=>r[2]<ny):[];
    let it=rv.map(r=>`${HN[r.h]||r.h} ${br(r.d)}: safra ${r.c} em ${nf(r.v,1)} mi sc${r.ch!=null?` (${pf(r.ch)}%)`:''}`),dir=-Math.sign(rv.reduce((t,r)=>t+(r.ch||0),0)),sc=rv.length?60+Math.min(30,Math.max(...rv.map(r=>ab(r.ch||0)))*10):0,f='';
    if(nx.length&&cur.length){const a=last(nx),b=cur.filter(r=>r[1]===a[1]).pop()||last(cur),d=(a[4]/b[4]-1)*100;
     if(a[0]>t0){sc=Math.max(sc,ab(d)>=3?90:60);if(ab(d)>=3)dir=d<0?1:-1}
