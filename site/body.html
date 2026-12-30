@@ -59,7 +59,7 @@
 <div class="alvo">Avisar quando passar de <input id="alvoa" inputmode="decimal" placeholder="ex.: 1.900"> R$/saca (para cima) ou ficar abaixo de <input id="alvob" inputmode="decimal" placeholder="ex.: 1.500"> R$/saca <button class="seg" id="alvos">Guardar</button></div>
 <div id="alvor"></div>
 <details style="margin-top:16px"><summary><b>Alertas que já saíram (últimos 60 dias)</b></summary><div class="scroll"><table id="alold"></table></div></details>
-<details style="margin-top:10px"><summary><b>Como cada alerta funciona</b></summary><p class="note">Evento é um fato de um dia: fica o prazo da tabela, contado a partir do dia do fato. Condição é uma situação que dura: fica enquanto valer, e para não ficar aparecendo e sumindo, só sai quando volta bem para dentro do normal. Os alertas são recalculados todo dia útil às 7h.</p><div class="scroll"><table id="alreg"></table></div></details>
+<details style="margin-top:10px"><summary><b>Como cada alerta funciona</b></summary><p class="note">Evento é um fato de um dia: fica o prazo da tabela, contado a partir do dia do fato. Condição é uma situação que dura: fica enquanto valer, e para não ficar aparecendo e sumindo, só sai quando volta bem para dentro do normal. Os alertas são recalculados todo dia útil às 4h30.</p><div class="scroll"><table id="alreg"></table></div></details>
 </div></section>
 <section class="band" id="painel"><div class="wrap">
 <h2>Resumo</h2>
@@ -139,7 +139,7 @@
 <div class="biasrow" id="biasny"></div>
 <div class="scroll"><table id="drvny"></table></div>
 <h4 class="vh" id="casas">Consenso de mercado para a bolsa de NY</h4>
-<p class="note" style="margin-top:0"><b>Como as casas apostam:</b> quase sempre em <b>nível de preço para o fim do ano</b> (ex.: "arábica a US$ 3,00 por libra em dezembro") ou numa <b>faixa</b> para o ano. Ninguém diz quando vai virar. O <b>consenso</b> é a pesquisa da Reuters com 10 a 11 analistas, que sai duas vezes por ano (fevereiro/março e agosto). Desde 2023 o consenso acertou a direção em 5 de 7 pesquisas, mas errou o tamanho nas viradas: em choque de oferta, o consenso anda atrás do preço.</p>
+<p class="note" style="margin-top:0"><b>Como as casas apostam:</b> quase sempre em <b>nível de preço para o fim do ano</b> (ex.: "arábica a US$ 3,00 por libra em dezembro") ou numa <b>faixa</b> para o ano. Ninguém diz quando vai virar. O <b>consenso</b> é a pesquisa da Reuters com 10 a 11 analistas, que sai duas vezes por ano (fevereiro/março e agosto). <span id="csac"></span>, mas errou o tamanho nas viradas: em choque de oferta, o consenso anda atrás do preço.</p>
 <div class="legend" id="lgcs"></div><div class="fig chart" id="cs1" style="height:330px"><svg></svg></div>
 <p class="note">Quando a casa dá uma faixa de preço, a área entre o piso e o teto fica pintada na cor dela. No consenso da Reuters, a área clara é a faixa entre a menor e a maior previsão dos analistas.</p>
 <details class="wq"><summary>Histórico da visão das casas</summary>
@@ -150,7 +150,7 @@
 <h4 class="vh">2. Diferencial do café do Brasil sobre a bolsa</h4>
 <div class="biasrow" id="biasdf"></div>
 <div class="scroll"><table id="drvdf"></table></div>
-<p class="note">▲ puxa para cima · ▼ puxa para baixo · ■ neutro. Curto prazo = até março de 2027. Médio prazo = até a colheita de 2027 (junho e julho), quando o tamanho da safra brasileira fica conhecido. Em cada parte, o viés é a soma dos sinais: +2 ou mais = alta, −2 ou menos = baixa, entre os dois = lateral. No resultado final, bolsa e diferencial se somam: se um aponta alta e o outro baixa, o resultado é lateral. Leitura feita com dados públicos; a decisão é de cada produtor.</p>
+<p class="note">▲ puxa para cima · ▼ puxa para baixo · ■ neutro. Curto prazo = próximos três meses (até <span data-prazo="c"></span>). Médio prazo = até a colheita de <span data-prazo="m"></span> (junho e julho), quando o tamanho da safra brasileira fica conhecido. Em cada parte, o viés é a soma dos sinais: +2 ou mais = alta, −2 ou menos = baixa, entre os dois = lateral. No resultado final, bolsa e diferencial se somam: se um aponta alta e o outro baixa, o resultado é lateral. Leitura feita com dados públicos; a decisão é de cada produtor.</p>
 <details style="margin-top:18px"><summary><b>Em teste: conta de pesos da bolsa</b> (fora do Café hoje até ter backtest)</summary><div id="atrteste" class="lede" style="max-width:none"></div></details>
 <h3 id="trava" style="margin-top:30px">Trava com insumo: é hora?</h3>
 <div id="trv"></div>
@@ -215,7 +215,7 @@
 <div class="fm"><label>Oferta recebida, R$ por saca<input id="ofo" type="number" step="5"><small id="ofon">Usa a bolsa e o dólar preenchidos ao lado</small></label></div>
 <div class="big" id="ofr2"></div><ol class="steps" id="ofs2"></ol><div class="cmp" id="ofc"></div></div>
 </div>
-<p class="note">1 saca = 60 kg = 132,28 libras-peso. A bolsa é o 1º vencimento do contrato C de arábica na ICE (Nova York), fechamento do dia via Yahoo Finance. O dólar é o comercial usado pelo Cepea no dia (ou o do Yahoo quando o Cepea ainda não saiu). Diferencial de comparação: Cocatrel COC 01 (Três Pontas) e Cepea (São Paulo), no mesmo dia da bolsa. Café de bebida, peneira ou tipo diferentes do tipo 6 duro tem diferencial diferente. Não é recomendação de venda.</p>
+<p class="note">1 saca = 60 kg = 132,28 libras-peso. A bolsa é o contrato C de arábica na ICE (Nova York) no vencimento que a Cocatrel usa, com o último preço do Yahoo Finance; se ele não estiver disponível, entra o fechamento do 1º vencimento. O dólar é o comercial usado pelo Cepea no dia (ou o do Yahoo quando o Cepea ainda não saiu). Diferencial de comparação: Cocatrel COC 01 (Três Pontas) e Cepea (São Paulo), no mesmo dia da bolsa. Café de bebida, peneira ou tipo diferentes do tipo 6 duro tem diferencial diferente. Não é recomendação de venda.</p>
 </div></section>
 <section class="band" id="minhamg" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Minha margem: quanto sobra por saca</h2>
@@ -388,7 +388,7 @@
 <p class="lede"><b>O que é:</b> o contrato C de Nova York tem vencimentos em março, maio, julho, setembro e dezembro. A <b>curva</b> mostra o preço de cada vencimento hoje. A <b>diferença entre datas</b> é o vencimento mais próximo menos o seguinte. Diferença positiva (curva descendo, "invertida") significa que o mercado paga mais pelo café agora do que daqui a alguns meses: falta café disponível, estoque certificado baixo, ninguém quer carregar estoque. Diferença negativa (curva subindo) é o normal com oferta folgada: o vencimento longo paga o custo de armazenar e financiar o café. É o melhor termômetro do aperto de curto prazo e conversa diretamente com o estoque certificado da ICE.</p>
 <div class="two">
 <div><h3>Preço para cada data de entrega: hoje, 1 semana e 1 mês antes</h3><div class="ctl" role="group" aria-label="Unidade"><button class="seg" data-cvu="1" aria-pressed="true">R$ por saca</button><button class="seg" data-cvu="0" aria-pressed="false">US¢ por libra-peso</button></div><div class="legend" id="lgcv"></div><div class="fig chart" id="cv1"><svg></svg></div></div>
-<div><h3>Diferença entre as duas primeiras datas de entrega, US¢/lb</h3><div class="legend"><i style="background:var(--s1)"></i>1º − 2º vencimento (hoje Dez/26 − Mar/27) <i style="background:var(--s2);margin-left:10px"></i>2º − 3º vencimento (hoje Mar/27 − Mai/27)</div><div class="fig chart" id="cv2"><svg></svg></div></div>
+<div><h3>Diferença entre as duas primeiras datas de entrega, US¢/lb</h3><div class="legend"><i style="background:var(--s1)"></i>1º − 2º vencimento <i style="background:var(--s2);margin-left:10px"></i>2º − 3º vencimento</div><div class="fig chart" id="cv2"><svg></svg></div></div>
 </div>
 <h3 style="margin-top:22px">A curva está invertida ou normal? Cada vencimento comparado com o primeiro</h3>
 <div class="mom" id="cvb"></div>
@@ -513,7 +513,7 @@
 <div><h3>Estoque final ÷ consumo</h3>
 <div class="legend"><i style="background:var(--s1)"></i>Mundo (estoque ÷ consumo) <i style="background:var(--s2);margin-left:10px"></i>Brasil (estoque ÷ consumo + exportação) <i style="background:var(--cherry);margin-left:10px"></i>Mundo, consenso* para a próxima safra</div>
 <div class="fig chart" id="w2"><svg></svg></div><p class="note" id="stucasa"></p>
-<p class="note">Comparar com o preço: o estoque/consumo caiu de 29% em 2013/14 para 13% em 2024/25, e o arábica em NY saiu de cerca de 140 para mais de 400 centavos por libra-peso.</p></div>
+<p class="note">Comparar com o preço: o estoque/consumo caiu de 29% em 2013/14 para 13% em 2024/25, e o arábica em NY saiu de cerca de 140 centavos por libra-peso para o pico de 402 na média de fev/2025. O número de hoje está no gráfico acima.</p></div>
 </div>
 <h3>Crescimento do consumo de café por ano (USDA)</h3>
 <p class="note" style="margin-top:0">Quanto o consumo cresceu sobre o ano-safra anterior, em %. Mundo = consumo mundial; Brasil = consumo interno brasileiro.</p>
@@ -596,7 +596,7 @@
 <p class="note" id="cdn">Fonte: Comex Stat (MDIC), exportação de café verde (NCM 0901.11), mil sacas de 60 kg por mês, por país de destino.</p>
 <h3>No que ficar de olho</h3>
 <ul class="lede" style="margin-top:4px">
-<li><b>EUDR (lei antidesmatamento da Europa), 30/12/2026:</b> a partir daí, o café que entra na União Europeia precisa provar de qual talhão veio e que a área não foi desmatada depois de 2020. Café sem rastreio pode sobrar no Brasil e ser vendido com desconto. Para o produtor de Três Pontas: cadastro (CAR) em dia e georreferenciamento da lavoura viram condição para vender para a Europa.</li>
+<li><b>EUDR (lei antidesmatamento da Europa), em vigor desde 30/12/2026 para grandes e médias empresas (micro e pequenas: meados de 2027):</b> o café que entra na União Europeia precisa provar de qual talhão veio e que a área não foi desmatada depois de 2020. Café sem rastreio pode sobrar no Brasil e ser vendido com desconto. Para o produtor de Três Pontas: cadastro (CAR) em dia e georreferenciamento da lavoura viram condição para vender para a Europa.</li>
 <li><b>Tarifa dos EUA:</b> o café verde voltou a entrar sem a tarifa extra desde 20/11/2025, mas o solúvel ainda paga 50%. Qualquer nova rodada de tarifas contra o Brasil volta a desviar o comprador americano para Colômbia, América Central e Vietnã.</li>
 <li><b>Acordo Mercosul–União Europeia (em vigor desde 01/05/2026):</b> o café verde já entrava sem tarifa; o ganho é para o torrado e o solúvel, com tarifa caindo até zero em cerca de 4 anos.</li>
 <li><b>China:</b> comprador que mais cresce. Mais exportadores habilitados e mais demanda chinesa ajudam a firmar o diferencial do Brasil.</li>
@@ -631,11 +631,11 @@
 <div class="scroll"><table id="cvtab"></table></div>
 <p class="note"><b>Água no solo:</b> o % é quanto do volume da terra, até 1 m de fundura, é água (ex.: 50% = metade do volume). "Normal da época" é a faixa em que ficaram 8 de cada 10 anos (1991–2020) neste mesmo período do ano. Dentro da faixa: normal; abaixo: seco; acima: úmido.</p>
 <div id="cvk"></div>
-<p class="note">Regras da casa (julgamento agronômico, ainda sem teste histórico): florada (set–out) entre −15% e +40% da média é boa; abaixo de −30% falha; acima de +80% vem em várias ondas (colheita desigual, mais grão verde). Pegamento e chumbinho (nov–dez) entre −20% e +40% é bom; abaixo de −40% derruba chumbinho. Solo abaixo da faixa normal da época é estresse (pior em dez–mar). Previsões pesam contra com −50% ou menos em 14 dias, −40% ou menos nas semanas 3 a 6, ou −20% ou menos em jan–mar (meio ponto, porque a previsão de estação acertou pouco no teste de 2011–2026). El Niño forte (índice ≥ 1,5 °C) tira 1 ponto de cada região. Soma ≤ −2: safra abaixo do normal; −1: levemente abaixo; 0: normal; +1 ou mais: acima.</p>
+<p class="note">Regras da casa (julgamento agronômico, ainda sem teste histórico): florada (set–out) entre −15% e +40% da média é boa; abaixo de −30% falha; acima de +80% vem em várias ondas (colheita desigual, mais grão verde). Pegamento e chumbinho (nov–dez) entre −20% e +40% é bom; entre −20% e −40% já tira 1 ponto, porque cai mais chumbinho; abaixo de −40% a queda é forte e tira 2 pontos. Solo abaixo da faixa normal da época é estresse (pior em dez–mar). Previsões pesam contra com −50% ou menos em 14 dias, −40% ou menos nas semanas 3 a 6, ou −20% ou menos em jan–mar (meio ponto, porque a previsão de estação acertou pouco no teste de 2011–2026). El Niño forte (índice ≥ 1,5 °C) tira 1 ponto de cada região. Soma ≤ −2: safra abaixo do normal; −1: levemente abaixo; 0: normal; +1 ou mais: acima.</p>
 </div></section>
 <section class="band" id="clima" style="background:var(--panel);border-block:1px solid var(--line)"><div class="wrap">
 <h2>Clima: chuva nas regiões de arábica x média histórica e previsão</h2>
-<p class="lede"><b>O que é:</b> a chuva é o principal fator de safra no curto prazo. De setembro a novembro ela decide a florada e o pegamento; de dezembro a março, o enchimento dos grãos. Chuva abaixo da média nessas fases reduz a safra seguinte (seca de 2014 e 2020/21); chuva demais e sem sol também atrapalha a florada (como relatado em Minas em novembro e dezembro de 2026). Os gráficos comparam a chuva acumulada desde 1º de setembro com a média de 1991 a 2020 e mostram a previsão dos próximos 16 dias.</p>
+<p class="lede"><b>O que é:</b> a chuva é o principal fator de safra no curto prazo. De setembro a novembro ela decide a florada e o pegamento; de dezembro a março, o enchimento dos grãos. Chuva abaixo da média nessas fases reduz a safra seguinte (seca de 2014 e 2020/21); chuva demais e sem sol também atrapalha a florada (foi o relato de Minas em nov e dez/2026). Os gráficos comparam a chuva acumulada desde 1º de setembro com a média de 1991 a 2020 e mostram a previsão dos próximos 16 dias.</p>
 <div class="ctl" role="group" aria-label="Cidade" id="clbtn"></div>
 <div class="kpis" id="clk"></div>
 <div hidden><h3>Chuva acumulada no ano-safra (1º de setembro a 31 de agosto), mm</h3>

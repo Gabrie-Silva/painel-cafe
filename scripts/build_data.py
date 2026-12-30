@@ -130,7 +130,7 @@ def _seas():
             ch.sort();n=len(ch)
             row+= [round(sum(ch)/n,2),round(ch[n//2] if n%2 else (ch[n//2-1]+ch[n//2])/2,2),sum(c>0 for c in ch),n,round(ch[int(n*.2)],1),round(ch[int(n*.8)],1)]
         out.append(row)
-    return {'src':'Cepea desde set/1996, NY desde jan/2000; até '+cur,'rows':out}
+    return {'src':'Cepea desde set/1996, NY desde jan/2000; até '+prev(cur),'rows':out}
 D['seas']=_seas()
 if os.path.exists('data/status.json'): D['status']=json.load(open('data/status.json'))
 if os.path.exists('data/conferencia.json'): D['conf']=json.load(open('data/conferencia.json'))
