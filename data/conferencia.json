@@ -1,8 +1,8 @@
 {
- "gerado": "2026-12-30T04:33:06Z",
- "checagens": 101,
- "erros": 2,
- "avisos": 4,
+ "gerado": "2026-12-30T04:35:51Z",
+ "checagens": 98,
+ "erros": 0,
+ "avisos": 2,
  "itens": [
   {
    "nivel": "aviso",
@@ -19,35 +19,6 @@
    "secao": "diferencial",
    "msg": "Cepea conilon: último dado é de 28/12 (falta 1 dia útil).",
    "desde": "2026-12-28"
-  },
-  {
-   "nivel": "erro",
-   "tipo": "velho",
-   "fonte": "Preço de Varginha (Minasul)",
-   "secao": "regiao",
-   "msg": "Preço de Varginha (Minasul): sem dado nenhum."
-  },
-  {
-   "nivel": "erro",
-   "tipo": "velho",
-   "fonte": "Média mensal da Cooxupé",
-   "secao": "regiao",
-   "msg": "Média mensal da Cooxupé: sem dado nenhum."
-  },
-  {
-   "nivel": "aviso",
-   "tipo": "falha",
-   "fonte": "Preço das cooperativas",
-   "secao": "regiao",
-   "msg": "Download de Preço das cooperativas falhou na última rodada (último sucesso em 29/12).",
-   "desde": "2026-12-29"
-  },
-  {
-   "nivel": "aviso",
-   "tipo": "falha",
-   "fonte": "Cooxupé",
-   "secao": "regiao",
-   "msg": "Download de Cooxupé falhou na última rodada."
   }
  ]
 }
