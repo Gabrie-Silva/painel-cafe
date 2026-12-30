@@ -1,24 +1,7 @@
 {
- "gerado": "2026-12-30T04:47:17Z",
- "checagens": 114,
+ "gerado": "2026-12-30T08:08:48Z",
+ "checagens": 115,
  "erros": 0,
- "avisos": 2,
- "itens": [
-  {
-   "nivel": "aviso",
-   "tipo": "velho",
-   "fonte": "Cepea arábica",
-   "secao": "precos",
-   "msg": "Cepea arábica: último dado é de 28/12 (falta 1 dia útil).",
-   "desde": "2026-12-28"
-  },
-  {
-   "nivel": "aviso",
-   "tipo": "velho",
-   "fonte": "Cepea conilon",
-   "secao": "diferencial",
-   "msg": "Cepea conilon: último dado é de 28/12 (falta 1 dia útil).",
-   "desde": "2026-12-28"
-  }
- ]
+ "avisos": 0,
+ "itens": []
 }
