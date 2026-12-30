@@ -90,8 +90,10 @@ const watch=(sel,fn)=>{new ResizeObserver(fn).observe($(sel+' svg'))};
 const yrLab=(ym,i,arr)=>ym.slice(4)==='01'&&+ym.slice(0,4)%2===0?ym.slice(0,4):'';
 /* datas */
 const last=a=>a[a.length-1];
-/* preço regional (Agrolink) e bolsa em R$/saca no mesmo dia */
+/* preço das cooperativas por cidade e bolsa em R$/saca no mesmo dia */
 const REGP='Café Arábica Tipo 6 Duro Sc 60Kg';
+/* preço de referência das trocas: Cocatrel COC 01; antes do 1º dia dela, Cepea x fator (S.refk) */
+let REFD=null;const refOn=d=>{if(!REFD){const [d0,k]=S.refk,o={};Object.keys(S.cepd||{}).forEach(x=>{if(x<d0)o[x]=S.cepd[x][0]*k});Object.keys(S.coc||{}).forEach(x=>{const v=S.coc[x]['COC 01'];if(v&&x>=d0)o[x]=v});REFD={o,k:Object.keys(o).sort()}}const K=REFD.k;let lo=0,hi=K.length;while(lo<hi){const m=(lo+hi)>>1;if(K[m]<=d)lo=m+1;else hi=m}return lo?REFD.o[K[lo-1]]:null};
 const REFS=(S.aov&&(S.aov.refser||(S.aov.hist&&S.aov.ref&&Object.fromEntries(Object.entries(S.aov.hist[S.aov.ref]).map(([d,v])=>[d,[S.aov.ref,v]])))))||{};
 // bolsa em R$/sc no contrato que a Cocatrel usa (próximo vencimento que não vence no mês); antes de out/2026, 1º vencimento
 const nyC=d=>{const r=REFS[d],f=fxOn(d);return r&&f?r[1]*1.32276*f:nyRS(d)};
@@ -106,7 +108,7 @@ const nyRS=d=>{const f=fxOn(d);return f?nyOn(d)*1.32276*f:null};
 const ROL=S.rol||{},rolS=(a,b)=>Object.keys(ROL).reduce((t,d)=>d>a&&d<=b?t+ROL[d].salto:t,0);
 /* preço de NY corrigido pela inflação dos EUA de cada mês (mês sem inflação publicada usa a última) */
 const CPM=S.cpim||{},CPMK=Object.keys(CPM).sort(),CPML=CPMK[CPMK.length-1],kcReal=()=>S.kc.filter(r=>CPM[r[0]]||r[0]>CPML).map(r=>[r[0],r[1]*CPM[CPML]/(CPM[r[0]]||CPM[CPML])]);
-/* praça do Agrolink: desde quando o preço está parado (só dias com pregão) e se já passou de 5 dias iguais */
+/* praça: desde quando o preço está parado (só dias com pregão) e se já passou de 5 dias iguais */
 const regPar=o=>{const ds=Object.keys(o||{}).sort().filter(d=>KCD[d]!=null);if(!ds.length)return null;const v=o[ds[ds.length-1]];let i=ds.length-1;while(i>0&&o[ds[i-1]]===v)i--;return {n:ds.length-i,d:ds[i]}};
 const dLab=d=>d.slice(8)+'/'+d.slice(5,7);
 const cepL=last(S.cep),imfL=last(S.imf),cotL=last(S.cot),cxL=last(S.comex),U=S.usda,uy=i=>U.y0+i;
@@ -564,12 +566,15 @@ try{(()=>{const LB=1.32276,KD=S.kcd,CD=S.cepd,VG=(S.regp&&S.regp.Varginha&&S.reg
  $('#pdn').innerHTML=`Fontes: ICE (NY, 1º vencimento), Cepea/Esalq (indicador do arábica e dólar implícito), Comex Stat/MDIC (preço médio de exportação do café verde, NCM 0901.11), Conab (paridade semanal até ${lr[0].split('-').reverse().join('/')}). Ajuste do Comex: +${nf(adj,1)} ¢/lb, a mediana da diferença para a Conab em ${both.length} meses.`;
  watch('#pd1',draw);group('pdv',x=>{V=+x;draw()});[dI,eI].forEach(e=>e.addEventListener('input',draw));
 })()}catch(e){console.error('parid',e)}
-/* PRAÇAS AGROLINK */
-try{(()=>{const R=S.regp||{},CD=S.cepd,cd=Object.keys(CD).sort(),PR=['Café Arábica Tipo 6 Duro Sc 60Kg','Café Arábica Bebida Dura tipo 6 Safra Nova Sc 60Kg','Café Arábica Tipo 6 Sc 60Kg'];
- const REG={'Varginha':'Sul de Minas','Três Pontas':'Sul de Minas','Guaxupé':'Sul de Minas','Paraguaçu':'Sul de Minas','Patrocínio':'Cerrado Mineiro','Manhuaçu':'Matas de Minas'};
- const dm=d=>d.split('-').reverse().join('/');const rows=Object.keys(REG).map(c=>{const o=R[c];if(!o)return null;const k=PR.find(p=>o[p]&&Object.keys(o[p]).length);if(!k)return null;const ds=Object.keys(o[k]).sort(),d=ds[ds.length-1],v=o[k][d],cc=cd.filter(x=>x<=d).pop(),ce=cc?CD[cc][0]:null,kd=COCK.filter(x=>x<=d&&COC[x]['COC 01']).pop(),ck=kd?COC[kd]['COC 01']:null;
-  const w=ds.filter(x=>x<=ds[ds.length-1]).slice(-6),v0=o[k][w[0]];return {c,r:REG[c],d,v,ce,ck,kd,p:regPar(o[k]),n:ds.length,ch:w.length>1?(v/v0-1)*100:null}}).filter(Boolean);
- $('#rsp').innerHTML=rows.length?`<div class="scroll"><table class="res"><thead><tr><th>Praça</th><th>Região</th><th class="n">Preço, R$/saca</th><th class="n">Menos Cocatrel COC 01 (Três Pontas), R$/saca</th><th class="n">Menos Cepea, R$/saca</th><th class="n">Variação nos últimos 5 registros, %</th><th class="n">Data</th><th class="n">Dias guardados</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.c}${r.p&&r.p.n>=5?`<br><small>⚠ sem mudança desde ${dm(r.p.d)}: a fonte repete o valor</small>`:''}</td><td>${r.r}</td><td class="n">${nf(r.v,0)}</td><td class="n"><b>${r.ck&&!(r.p&&r.p.n>=5)?(r.v-r.ck>=0?'+':'−')+nf(Math.abs(r.v-r.ck),0):'—'}</b></td><td class="n">${r.ce&&!(r.p&&r.p.n>=5)?(r.v-r.ce>=0?'+':'')+nf(r.v-r.ce,0):'—'}</td><td class="n">${r.ch==null?'—':(r.ch>=0?'+':'')+nf(r.ch,1)+'%'}</td><td class="n">${dm(r.d)}</td><td class="n">${r.n}</td></tr>`).join('')}</tbody></table></div><p class="note">Fonte: Agrolink, cotações regionais (informadas por cooperativas e corretoras de cada cidade). "Menos Cocatrel" compara com a COC 01 do mesmo dia (ou do último dia antes); positivo = a praça pagou mais que a Cocatrel. "Menos Cepea" compara com o Cepea do mesmo dia. Preço igual por 5 pregões ou mais aparece com aviso e fica fora da comparação. Campos Altos saiu da lista: o valor publicado é igual ao de outras cidades e parece média regional.</p>`:'<p class="note">Sem dados ainda.</p>';
+/* PREÇO POR CIDADE: direto da cooperativa de referência */
+try{(()=>{const R=S.regp||{},cd=Object.keys(CEPD).sort(),dm=d=>d.split('-').reverse().join('/');
+ const L=[['Três Pontas','Sul de Minas','Cocatrel','COC 01','https://portal.cocatrel.com.br/DPmercadoCafe.aspx'],['Varginha','Sul de Minas','Minasul','bebida dura tipo 6','https://www.minasul.com.br/'],['Campos Gerais','Sul de Minas','Coopercam','duro limpo','https://coopercam.com.br/cotacoes/'],['Machado','Sul de Minas','Coopama','duro tipo 6, meio da faixa','https://www.coopama.com.br/'],['Franca','Alta Mogiana (SP)','Cocapec','6 duro','https://www.cocapec.com.br/']];
+ const sg=v=>(v>=0?'+':'−')+nf(Math.abs(v),0),coc=Object.fromEntries(COCK.filter(d=>COC[d]['COC 01']).map(d=>[d,COC[d]['COC 01']])),ck=Object.keys(coc).sort(),at=(o,K,d)=>{const k=K.filter(x=>x<=d).pop();return k?o(k):null};
+ const row=(c,g,co,q,u,v,dt,x,y,n)=>`<tr><td>${c}<br><small>${g}</small></td><td><a href="${u}" target="_blank" rel="noopener">${co}</a><br><small>${q}</small></td><td class="n">${nf(v,0)}</td><td class="n"><b>${x==null?'—':sg(x)}</b></td><td class="n">${y==null?'—':sg(y)}</td><td class="n">${dt}</td><td class="n">${n}</td></tr>`;
+ const rows=L.map(([c,g,co,q,u])=>{const o=c==='Três Pontas'?coc:(R[c]&&R[c][REGP])||{},ds=Object.keys(o).sort();if(!ds.length)return '';const d=last(ds),v=o[d],pr=regPar(o),par=c!=='Três Pontas'&&pr&&pr.n>=5,k=at(x=>coc[x],ck,d),e=at(x=>CEPD[x][0],cd,d);
+  return row(c,g,co,q+(par?` · ⚠ sem mudança desde ${dm(pr.d)}`:''),u,v,dm(d),c==='Três Pontas'||par||k==null?null:v-k,par||e==null?null:v-e,nf(ds.length,0)+' dias')});
+ const X=S.cooxm||{},xk=Object.keys(X).sort();if(xk.length){const m=last(xk),v=X[m][0],rf=S.refm[m],ce=S.cep.find(r=>r[0]===m);rows.push(row('Guaxupé','Sul de Minas','Cooxupé','média do mês, todos os cafés vendidos','https://psc.cooxupe.com.br/historical-price',v,ymLab(m),rf?v-rf[0]:null,ce?v-ce[1]:null,nf(xk.length,0)+' meses, desde '+xk[0].slice(0,4)))}
+ $('#rsp').innerHTML=`<div class="scroll"><table class="res"><thead><tr><th>Cidade</th><th>Cooperativa</th><th class="n">Preço, R$/saca</th><th class="n">Menos Cocatrel COC 01, R$/saca</th><th class="n">Menos Cepea, R$/saca</th><th class="n">Data</th><th class="n">Histórico guardado</th></tr></thead><tbody>${rows.join('')}</tbody></table></div><p class="note">Preço lido no site de cada cooperativa. A comparação usa a Cocatrel e o Cepea do mesmo dia (ou do último dia antes); na Cooxupé, a média do mesmo mês. Positivo = pagou mais. Cada cooperativa tem a sua classificação de bebida e a sua forma de descontar imposto, então diferença pequena pode ser só de regra. Preço igual por 5 pregões ou mais ganha aviso e sai da comparação. Patrocínio (Expocacer) e Manhuaçu (Coocafé) ficaram de fora: não achamos cotação aberta no site delas.</p>`;
 })()}catch(e){console.error('rsp',e)}
 /* ICE */
 (()=>{const IH=S.iceh,L=last(IH),O=S.iceo||{},od=Object.keys(O).sort(),oL=od.length?od[od.length-1]:null,dl=d=>d.split('-').reverse().join('/');
@@ -715,7 +720,10 @@ function drawI1(){const svg=$('#i1 svg');
 if(IH.length){watch('#i1',drawI1);group('ic',v=>{ic=+v;drawI1()});}
 
 /* fundos */
-let cf=0;function drawF1(){const A=S.cot,xs=A.map(r=>r[0]);let series,tf,yf=v=>nf(v);
+let cf=0;function drawF1(){let series,tf,yf=v=>nf(v);
+ if(cf===3){const W=S.cotw,X=W.map(r=>r[0]),dl=d=>d.split('-').reverse().join('/');leg('#lgf',[[C1,'Fundos: líquido em cada relatório semanal'],[C3,'Comprados'],[C2,'Vendidos']]);
+  chart($('#f1 svg'),{xs:X,series:[{v:W.map(r=>r[1]-r[2]),c:C1,w:2.6},{v:W.map(r=>r[1]),c:C3},{v:W.map(r=>r[2]),c:C2}],unit:'mil contratos',yfmt:yf,xlab:(d,i)=>i===0||d.slice(5,7)!==X[i-1].slice(5,7)?MES[+d.slice(5,7)-1]+'/'+d.slice(2,4):'',xevery:1,tipf:i=>{const r=W[i],p=W[i-1],n=r[1]-r[2],q=p?n-(p[1]-p[2]):null;return `<b>Posição de ${dl(r[0])}</b><br>Comprados: ${nf(r[1],1)} mil · vendidos: ${nf(r[2],1)} mil<br>Líquido: ${nf(n,1)} mil${q==null?'':` (${q>=0?'+':'−'}${nf(Math.abs(q),1)} mil no relatório)`}<br>Contratos em aberto: ${nf(r[3],1)} mil`}});return}
+ const A=S.cot,xs=A.map(r=>r[0]);
  if(cf===0){series=[{v:A.map(r=>r[2]-r[3]),c:C1},{v:A.map(r=>r[4]),c:CM,dash:1}];leg('#lgf',[[C1,'Fundos: líquido (comprados − vendidos)'],[CM,'Produtores e comerciantes: líquido',1]])}
  else if(cf===1){series=[{v:A.map(r=>r[2]),c:C3},{v:A.map(r=>r[3]),c:C2}];leg('#lgf',[[C3,'Fundos comprados'],[C2,'Fundos vendidos']])}
  else{series=[{v:A.map(r=>(r[2]-r[3])/r[1]*100),c:C1}];yf=v=>v+'%';leg('#lgf',[[C1,'Líquido dos fundos em % dos contratos em aberto']])}
@@ -937,10 +945,10 @@ drawBX();group('bn',()=>drawBX());
  const chg=(a,n)=>{const j=lastI(a);if(j<0)return null;let k=j;while(k>0&&dn(D[k])>dn(D[j])-n)k--;const b=valAt(a,k);return b?(a[j]/b-1)*100:null};
  const pct=v=>v==null?'—':(v>=0?'+':'')+nf(v,1)+'%';
  const iu=lastI(I0['UFB=F']),ub=I['UFB=F'][iu],fx=valAt(brl,iu);
- // troca diária: sacas de arábica (Cepea do dia) por tonelada métrica de cada insumo
+ // troca diária: sacas de arábica (preço de referência do dia) por tonelada métrica de cada insumo
  const ST=1.10231,F20=S.f20||[],kclAt=d=>{const ym='20'+d.slice(0,4);let r=null;for(const x of F20){if(x[0]<=ym)r=x[4]}return r},urMo=d=>{const ym='20'+d.slice(0,4);let r=null;for(const x of F20){if(x[0]<=ym)r=x[3]}return r};
- const CDk=Object.keys(S.cepd).sort(),CDm={},cepD=d=>CDm[d]!==undefined?CDm[d]:(CDm[d]=cepD0(d)),cepD0=d=>{const k='20'+d.slice(0,2)+'-'+d.slice(2,4)+'-'+d.slice(4);let r=null;for(let j=CDk.length-1;j>=0;j--)if(CDk[j]<=k){r=S.cepd[CDk[j]][0];break}return r};
- $('#insk').innerHTML=[[`US$ ${nf(ub)}/t`,`ureia CFR Brasil em ${dl(D[iu])} (${pct(chg(I0['UFB=F'],30))} em 30 dias)`],[`R$ ${nf(urR[iu])}/t`,`a mesma ureia em reais, com dólar a R$ ${nf(fx,2)}`],[`${nf(urR[iu]/cepD(D[iu]),2)} sacas`,`de arábica para pagar 1 t de ureia no porto (Cepea do dia)`]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ const cepD=d=>refOn('20'+d.slice(0,2)+'-'+d.slice(2,4)+'-'+d.slice(4));
+ $('#insk').innerHTML=[[`US$ ${nf(ub)}/t`,`ureia CFR Brasil em ${dl(D[iu])} (${pct(chg(I0['UFB=F'],30))} em 30 dias)`],[`R$ ${nf(urR[iu])}/t`,`a mesma ureia em reais, com dólar a R$ ${nf(fx,2)}`],[`${nf(urR[iu]/cepD(D[iu]),2)} sacas`,`de arábica para pagar 1 t de ureia no porto (Cocatrel COC 01 do dia)`]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
  const TRO=[['UFB=F','ureia CFR Brasil','diária, porto brasileiro',1],['UFV=F','ureia Golfo dos EUA','diária, tonelada curta convertida',ST],['DFN=F','DAP (fosfato) NOLA','diária, tonelada curta convertida',ST],['MFC=F','MAP (fosfato) CFR Brasil','diária; sem negócio desde set/2026',1],['20','20-00-20 (estimado)','ureia diária + cloreto de potássio mensal do Banco Mundial',0],['KCL','cloreto de potássio','mensal, Banco Mundial',0]];
  let tsel=0;const tUSD=(o,i)=>{if(o[0]==='20'){const u=valAt(I['UFB=F'],i),k=kclAt(D[i]);return u!=null&&k!=null?1.70*(0.435*u+0.333*k):null}if(o[0]==='KCL')return kclAt(D[i]);const a=I[o[0]];return a&&a[i]!=null?a[i]*o[3]:null};
  const troS=o=>D.map((d,i)=>{const u=tUSD(o,i),f=valAt(brl,i),c=cepD(d);return u!=null&&f&&c?+(u*f/c).toFixed(2):null});
@@ -959,7 +967,7 @@ drawBX();group('bn',()=>drawBX());
   {const j0=Math.max(0,urR.findIndex(v=>v!=null));// começa no 1º dia com preço (a ureia CFR Brasil só existe desde 2019)
    chart($('#in2 svg'),{xs:DX.slice(j0),series:[{v:urR.slice(j0),c:C1,w:2.6}],yfmt:v=>nf(v),xlab:(x,i)=>xl(x,i+j0),xevery:1,tipf:k=>{const i=k+j0;return `<b>${dl(D[i])}</b><br>Ureia CFR Brasil: ${urR[i]==null?'sem negócio':'R$ '+nf(urR[i])+'/t'}<br>US$ ${nf(valAt(I['UFB=F'],i))}/t × R$ ${nf(valAt(brl,i),3)}`}})}
   {const o=TRO[tsel],v0=troS(o),j0=Math.max(0,v0.findIndex(x=>x!=null)),v=v0.slice(j0),DXs=DX.slice(j0);$('#lgin3').innerHTML=`<i style="background:${C2}"></i>Sacas de arábica por tonelada de ${o[1]} (${o[2]})`;
-   chart($('#in3 svg'),{xs:DXs,series:[{v,c:C2,w:2.6}],yfmt:x=>nf(x,1),xlab:(x,k)=>xl(x,k+j0),xevery:1,tipf:k=>{const i=k+j0;return `<b>${dl(D[i])}</b><br>${v0[i]==null?'sem negócio':nf(v0[i],2)+' sacas por tonelada de '+o[1]}<br>${o[1]}: ${tUSD(o,i)==null?'—':'US$ '+nf(tUSD(o,i))+'/t métrica'} × dólar ${nf(valAt(brl,i),2)}<br>Cepea do dia: R$ ${nf(cepD(D[i])||0)}/saca`}});}}
+   chart($('#in3 svg'),{xs:DXs,series:[{v,c:C2,w:2.6}],yfmt:x=>nf(x,1),xlab:(x,k)=>xl(x,k+j0),xevery:1,tipf:k=>{const i=k+j0;return `<b>${dl(D[i])}</b><br>${v0[i]==null?'sem negócio':nf(v0[i],2)+' sacas por tonelada de '+o[1]}<br>${o[1]}: ${tUSD(o,i)==null?'—':'US$ '+nf(tUSD(o,i))+'/t métrica'} × dólar ${nf(valAt(brl,i),2)}<br>${DX[i]>=S.refk[0]?'Cocatrel COC 01':'Cocatrel estimada pelo Cepea'}: R$ ${nf(cepD(D[i])||0)}/saca`}});}}
  ['#in1','#in2','#in3'].forEach(s=>watch(s,draw));
  $('#in3btn').innerHTML=TRO.map((o,i)=>`<button class="seg" data-tro="${i}" aria-pressed="${i===0}">${esc(o[1])}</button>`).join('');
  $('#in3btn').querySelectorAll('button').forEach(b=>b.onclick=()=>{tsel=+b.dataset.tro;$('#in3btn').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
@@ -1144,7 +1152,7 @@ window.FRESH=(()=>{const T=new Date(),td=T.toISOString().slice(0,10),dd=(a,b)=>M
  const nxtFri=()=>{const d=new Date(T);d.setDate(d.getDate()+((5-d.getDay()+7)%7||7));return br(d.toISOString().slice(0,10))};
  // [rótulo da fonte, data do dado, dias normais até ficar velho, dias para muito atrasado, próxima atualização]
  const M={cepea:['Cepea',lk(S.cepd),4,10,'todo dia útil, à tarde'],ny:['ICE/Yahoo',lk(S.kcd),4,10,'todo dia útil'],
-  varginha:['Agrolink',vg,4,10,'todo dia útil'],ice:['ICE',io,4,12,'todo dia útil'],
+  varginha:['Minasul',vg,4,10,'todo dia útil'],ice:['ICE',io,4,12,'todo dia útil'],
   cot:['CFTC',cw||ymEnd(last(S.cot)[0]),10,20,'sexta '+nxtFri()+' (posição de terça)'],
   clima:['Open-Meteo',S.clima['Três Pontas'].obs[1],3,8,'todo dia'],
   comex:['Comex Stat',ymEnd(cx),40,70,'começo do mês seguinte'],usda:['USDA',S.revs.filter(r=>r.h==='U').map(r=>r.d).sort().pop(),190,260,'jun e dez'],
@@ -1251,12 +1259,12 @@ setTimeout(()=>{const FK={precos:'cepea',curva:'ny',diferencial:'conilon',stu:'u
  const F=S.f20.filter(r=>r[0]>='201101'),cepM=Object.fromEntries(C.map(r=>[r[0],r]));
  const pr=(arr,v)=>arr.filter(x=>x<v).length/arr.length*100,avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
  const f20=last(F),h20=F.map(r=>r[2]),p20=pr(h20,f20[2]),m20=avg(h20);
- /* ureia: preço de hoje e histórico da mesma série (porto do Brasil), sempre com o Cepea do dia */
- const cdk=Object.keys(CEPD).sort(),uT=(()=>{const o=[];if(!I)return o;let c=0,f=null;I.d.forEach((d,i)=>{if(I['BRL=X'][i]!=null)f=I['BRL=X'][i];const k='20'+d.slice(0,2)+'-'+d.slice(2,4)+'-'+d.slice(4);while(c<cdk.length-1&&cdk[c+1]<=k)c++;const u=I['UFB=F'][i];if(u!=null&&f&&cdk[c]<=k)o.push([k,u*f/CEPD[cdk[c]][0]])});return o})();
+ /* ureia: preço de hoje e histórico da mesma série (porto do Brasil), com a Cocatrel do dia (antes dela, a variação do Cepea) */
+ const uT=(()=>{const o=[];if(!I)return o;let f=null;I.d.forEach((d,i)=>{if(I['BRL=X'][i]!=null)f=I['BRL=X'][i];const k='20'+d.slice(0,2)+'-'+d.slice(2,4)+'-'+d.slice(4),u=I['UFB=F'][i],c=refOn(k);if(u!=null&&f&&c)o.push([k,u*f/c])});return o})();
  us=uT.length?last(uT)[1]:null;const hu=uT.map(r=>r[1]),pu=us?pr(hu,us):null,mu=avg(hu);
  const UC=COCK.length>0,VR=UC?COCK.filter(d=>COC[d]['COC 01']).map(d=>[d,COC[d]['COC 01']]):regSer('Varginha'),TPR=regSer('Três Pontas'),vL=VR.length?last(VR):null,vP=VR.length>1?VR[VR.length-2]:null,VN=UC?'Cocatrel COC 01 (Três Pontas)':'Varginha';
  const nyR=vL?nyRS(vL[0]):null,dif=vL&&nyR?vL[1]-nyR:null;
- const k=[vL?['regiao',brl(vL[1])+'/sc',`arábica ${UC?'COC 01 na Cocatrel':'tipo 6 duro em Varginha'} em ${dLab(vL[0])}${UC?'':' (Agrolink)'}${vP?`; ${vL[1]>=vP[1]?'+':'−'}${nf(Math.abs(vL[1]-vP[1]))} R$/sc sobre ${dLab(vP[0])}`:''}. Cepea (São Paulo): ${brl(cc[1])}/sc na média de ${ymLab(cc[0])}.`]:['precos',brl(cc[1])+'/sc',`arábica tipo 6 bebida dura (Cepea), média de ${ymLab(cc[0])}`],
+ const k=[vL?['regiao',brl(vL[1])+'/sc',`arábica ${UC?'COC 01 na Cocatrel':'tipo 6 duro em Varginha'} em ${dLab(vL[0])}${UC?'':' (Minasul)'}${vP?`; ${vL[1]>=vP[1]?'+':'−'}${nf(Math.abs(vL[1]-vP[1]))} R$/sc sobre ${dLab(vP[0])}`:''}. Cepea (São Paulo): ${brl(cc[1])}/sc na média de ${ymLab(cc[0])}.`]:['precos',brl(cc[1])+'/sc',`arábica tipo 6 bebida dura (Cepea), média de ${ymLab(cc[0])}`],
   ...(dif!=null?(()=>{const vp=dif/nyR*100,H=VR.map(r=>{const n=nyRS(r[0]);return n?(r[1]/n-1)*100:null}).filter(x=>x!=null),avH=H.reduce((a,b)=>a+b,0)/H.length,ini=VR[0][0];
    const vs=vp<avH-5?'O café daqui está mais barato que o normal em relação à bolsa.':vp>avH+5?'O café daqui está mais caro que o normal em relação à bolsa.':'O desconto está perto do normal.';
    return [['regiao',`${dif>=0?'+':'−'}${nf(Math.abs(dif))} R$/sc`,`diferencial da ${VN} sobre a bolsa de NY em ${dLab(vL[0])} (${vp>=0?'+':'−'}${nf(Math.abs(vp),1)}%). O normal dela desde ${MES[+ini.slice(5,7)-1]}/${ini.slice(0,4)} é ${nf(avH,1)}%. ${vs}`]]})():[]),
@@ -1777,7 +1785,7 @@ try{(()=>{const K=1.32276,$=s=>document.querySelector(s),num=id=>{const v=parseF
  const tot=(k,re)=>{const it=CI&&CI[k]&&CI[k].it.find(r=>re.test(r[0]));return it?it[2]:null},cv=k=>tot(k,/^CUSTO VARI/),ct=k=>tot(k,/^CUSTO TOTAL/);
  if($('#minhamg')){
   const tp=cv('Três Pontas-MG-2025');if(tp){$('#mgc').value=Math.round(tp);$('#mgcn').textContent=`Padrão: custo variável da Conab em Três Pontas (out/2025), ${nf(tp)} R$/sc. Troque pelo seu.`}
-  const c0=cocL(),p0=c0||vL||cL;if(p0){$('#mgp').value=Math.round(p0[1]);$('#mgpn').textContent=`Padrão: ${c0?'Cocatrel COC 01':vL?'Varginha (Agrolink)':'Cepea'} em ${dLab(p0[0])}. Troque pelo preço da sua classe.`}
+  const c0=cocL(),p0=c0||vL||cL;if(p0){$('#mgp').value=Math.round(p0[1]);$('#mgpn').textContent=`Padrão: ${c0?'Cocatrel COC 01':vL?'Minasul (Varginha)':'Cepea'} em ${dLab(p0[0])}. Troque pelo preço da sua classe.`}
   const SUL=RG.r['Sul de Minas (média das cidades)'];
   const run=()=>{const c=num('#mgc'),t=+$('#mgt').value,m=$('#mgm').value;$('#mgpl').style.display=m==='p'?'':'none';$('#mgml').style.display=m==='m'?'':'none';
    if(c==null||c<=0){$('#mgr').textContent='Preencha o seu custo';return}
@@ -1840,7 +1848,7 @@ try{(()=>{const K=1.32276,$=s=>document.querySelector(s),num=id=>{const v=parseF
 /* insumos: histórico longo mensal (Banco Mundial, desde 1960) */
 (()=>{const L=S.fertl;if(!L||!$('#il1'))return;
  const IT=[['ureia','Ureia','US$/t'],['dap','DAP (fosfato)','US$/t'],['tsp','Superfosfato triplo (TSP)','US$/t'],['kcl','Cloreto de potássio (KCl)','US$/t'],['gas_eu','Gás natural Europa','US$/MMBtu'],['brent','Petróleo Brent','US$/barril']].filter(x=>L[x[0]]);
- const cepU=Object.fromEntries(S.cep.filter(r=>r[3]).map(r=>[r[0],r[3]])),M=L.m;let k=0,u=0;
+ const cepU=Object.fromEntries(Object.keys(S.refm).map(k=>[k,S.refm[k][1]])),M=L.m;let k=0,u=0;
  $('#ilbtn').innerHTML=IT.map((x,i)=>`<button class="seg" data-v="${i}" aria-pressed="${i===0}">${x[1]}</button>`).join('');
  $('#ilv').innerHTML=['US$ da época','Sacas de café por tonelada'].map((x,i)=>`<button class="seg" data-v="${i}" aria-pressed="${i===0}">${x}</button>`).join('');
  const bind=(id,f)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));f(+b.dataset.v);draw()});
@@ -1849,6 +1857,6 @@ try{(()=>{const K=1.32276,$=s=>document.querySelector(s),num=id=>{const v=parseF
   const xs=M.slice(i0),v=L[it[0]].slice(i0).map((x,i)=>x==null?null:sac?(cepU[xs[i]]?+(x/cepU[xs[i]]).toFixed(2):null):x);
   const ok=v.filter(x=>x!=null),av=ok.reduce((a,b)=>a+b,0)/ok.length,cur=last(ok),pc=ok.filter(x=>x<cur).length/ok.length*100,mx=Math.max(...ok),im=v.indexOf(mx);
   chart($('#il1 svg'),{xs,series:[{v,c:C1,w:1.8}],unit:sac?'sacas de café por tonelada':it[2]+' (dólar da época)',yfmt:x=>nf(x,sac?1:0),xlab:ymLab,tipf:i=>`<b>${ymLab(xs[i])}</b><br>${it[1]}: ${v[i]==null?'—':nf(v[i],sac?2:1)+' '+(sac?'sc/t':it[2])}`});
-  $('#iln').innerHTML=`${it[1]}${sac?' em sacas de arábica (Cepea em dólar do mês)':''}: ${nf(cur,sac?2:0)} ${sac?'sc/t':it[2]} em ${ymLab(last(xs.filter((x,i)=>v[i]!=null)))}. Média desde ${xs[0].slice(0,4)}: ${nf(av,sac?2:0)}. Hoje está acima de ${nf(pc,0)}% dos meses. O pico foi ${nf(mx,sac?2:0)} em ${ymLab(xs[im])}.${u===1&&!sac?' (Gás e petróleo não têm conta em sacas por tonelada; mostrado em US$.)':''}`}
+  $('#iln').innerHTML=`${it[1]}${sac?' em sacas de arábica (Cocatrel em dólar do mês; antes de jun/2021, a variação do Cepea)':''}: ${nf(cur,sac?2:0)} ${sac?'sc/t':it[2]} em ${ymLab(last(xs.filter((x,i)=>v[i]!=null)))}. Média desde ${xs[0].slice(0,4)}: ${nf(av,sac?2:0)}. Hoje está acima de ${nf(pc,0)}% dos meses. O pico foi ${nf(mx,sac?2:0)} em ${ymLab(xs[im])}.${u===1&&!sac?' (Gás e petróleo não têm conta em sacas por tonelada; mostrado em US$.)':''}`}
  watch('#il1',draw)})();
 }

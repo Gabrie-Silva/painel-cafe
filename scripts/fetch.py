@@ -102,6 +102,25 @@ def fetch_kc():
     old.update(dd); old.pop(ab, None)
     wr('kc_d.json', json.dumps({k: old[k] for k in sorted(old)}, separators=(',', ':')))
 
+# ---------- relatório novo de safra: entra sozinho nas revisões (gráfico) e nas estimativas (textos e alertas) ----------
+def dia_util_ant():
+    """dia em que o relatório saiu: a rodada das 4h30 encontra o que foi publicado no dia útil anterior"""
+    a = dt.datetime.utcnow() - dt.timedelta(hours=3); d = a.date()
+    if a.hour >= 12 and d.weekday() < 5: return d
+    d -= dt.timedelta(days=1)
+    while d.weekday() > 4: d -= dt.timedelta(days=1)
+    return d
+def registra_safra(h, nome, c, dia, prod, ara, url):
+    R = json.loads(rd('revisoes.json')); K = json.loads(rd('casas.json')); sf = f'{c}/{(c + 1) % 100:02d}'
+    if not any(r['h'] == h and r['c'] == c and r['d'] == dia for r in R):
+        R.append({'h': h, 'c': c, 'd': dia, 'v': round(ara, 2)}); wr('revisoes.json', json.dumps(R, ensure_ascii=False))
+    if not any(r[0] == dia and r[1] == nome and r[2] == sf for r in K['safra']):
+        K['safra'].append([dia, nome, sf, round(prod, 1), round(ara, 1), url]); K['safra'].sort(key=lambda r: r[0])
+        wr('casas.json', json.dumps(K, ensure_ascii=False))
+    LOG.append(f'{nome}: relatório novo registrado, safra {sf}: {prod:.1f} mi sc, arábica {ara:.1f} ({dia})')
+def ultima_rev(h, c):
+    return max((r for r in json.loads(rd('revisoes.json')) if r['h'] == h and r['c'] == c), key=lambda r: r['d'], default=None)
+
 # ---------- USDA PSD café ----------
 def fetch_usda():
     z = zipfile.ZipFile(io.BytesIO(get('https://apps.fas.usda.gov/psdonline/downloads/psd_coffee_csv.zip', timeout=180)))
@@ -127,6 +146,15 @@ def fetch_usda():
     for c in ('European Union', 'United States'):
         U[c] = {'cons': arr(c, 'cons')}
     wr('usda.json', json.dumps(U))
+    # o arquivo diz o mês do relatório de cada safra: mês mais novo que o último registrado = relatório novo
+    rel = {int(r['Market_Year']): f"{r['Calendar_Year']}-{int(r['Month']):02d}" for r in rows if r['Country_Name'].strip() == 'Brazil' and r['Attribute_Description'].strip() == 'Arabica Production'}
+    for c in sorted(rel)[-3:]:
+        u = ultima_rev('U', c); p, a = by['Brazil']['prod'].get(c), by['Brazil']['ara'].get(c)
+        novo = u is None or rel[c] > u['d'][:7]
+        if p and a and novo and (c == max(rel) or u is None or abs(a - u['v']) > 0.05):
+            d = dia_util_ant()
+            if d.strftime('%Y-%m') != rel[c]: d = (dt.date(int(rel[c][:4]), int(rel[c][5:]), 28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
+            registra_safra('U', 'USDA', c, d.isoformat(), p, a, f'https://apps.fas.usda.gov/psdonline/circulars/{rel[c][:4]}/{rel[c][5:]}/coffee.pdf')
 
 # ---------- CFTC: posição dos fundos no café C ----------
 def fetch_cftc():
@@ -530,27 +558,64 @@ def fetch_analog():
     out['t'] = T; out['n'] = len(rows); out['strong'] = STRONG
     wr('analog.json', json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 
-# ---------- preço regional diário: Agrolink, praças do Sul de Minas (página pública /regional/, liberada no robots.txt) ----------
-REG_CITIES = {'Varginha': 'varginha', 'Três Pontas': 'tres-pontas', 'Guaxupé': 'guaxupe', 'Paraguaçu': 'paraguacu', 'Patrocínio': 'patrocinio', 'Campos Altos': 'campos-altos', 'Manhuaçu': 'manhuacu'}
-def parse_regional(s):
-    s = s.replace('\\"', '"')
+# ---------- preço por cidade, direto do site da cooperativa de referência (Três Pontas = Cocatrel, em fetch_cocatrel) ----------
+REGP = 'Café Arábica Tipo 6 Duro Sc 60Kg'
+def _txt(h):
+    import html as _h
+    return re.sub(r'\s+', ' ', _h.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<!--.*?-->|<(script|style).*?</\1>', ' ', h))))
+def _br(v): return float(v.replace('.', '').replace(',', '.'))
+def _iso(d): return d[6:10] + '-' + d[3:5] + '-' + d[:2]
+def p_minasul(h):  # bebida dura tipo 6
+    r = json.loads(json.loads(h)['AxAPIData']['response'].strip().strip("'"))
+    return {r['date'].replace('/', '-'): _br(re.search(r'[\d.]+,\d\d', r['beveragehard6']).group(0))}
+def p_coopercam(h):  # "Duro Limpo"; a página traz os últimos ~10 dias
     out = {}
-    for m in re.finditer(r'"cidade":"([^"]+)","uf":"MG","preco":([\d.]+),[^{}]*?"dia":(\d+),[^{}]*?"produto":"(Caf[^"]+)"', s):
-        d = (dt.date(1970, 1, 1) + dt.timedelta(days=int(m.group(3)))).isoformat()
-        out.setdefault(m.group(4).strip(), {})[d] = float(m.group(2))
+    for b in re.split(r'COTAÇÃO:\s*(?=\d\d/\d\d/\d{4})', _txt(h))[1:]:
+        m = re.search(r'Duro Limpo:\s*R\$\s*([\d.]+(?:,\d\d)?)', b)
+        if m: out[_iso(b)] = _br(m.group(1))
     return out
+def p_coopama(h):  # "Duro tipo 6" vem em faixa: fica o meio
+    t = _txt(h); i = t.index('Preço Físico Faturado')
+    d = re.findall(r'\d\d/\d\d/\d{4}', t[:i])[-1]
+    m = re.search(r'Duro tipo 6 R\$ ?([\d.]+) a R\$ ?([\d.]+)', t[i:])
+    return {_iso(d): (_br(m.group(1)) + _br(m.group(2))) / 2}
+def p_cocapec(h):  # "Café 6 Duro"
+    m = re.search(r'Café 6 Duro R\$ ?([\d.]+,\d\d).{0,60}?Atualizado em (\d\d/\d\d/\d{4})', _txt(h))
+    return {_iso(m.group(2)): _br(m.group(1))}
+REG_COOP = {'Varginha': ('https://apiportaldocooperado.minasul.com.br/utility/portal-find-physical-market/last', p_minasul),
+            'Campos Gerais': ('https://coopercam.com.br/cotacoes/', p_coopercam),
+            'Machado': ('https://www.coopama.com.br/', p_coopama),
+            'Franca': ('https://www.cocapec.com.br/', p_cocapec)}
 def fetch_regional():
     R = json.loads(rd('regional.json')) if os.path.exists('data/regional.json') else {}
-    n = 0
-    for city, slug in REG_CITIES.items():
-        try: s = get(f'https://www.agrolink.com.br/regional/mg/{slug}/cotacoes', headers={'User-Agent': 'Mozilla/5.0'}, tries=2).decode('utf-8', 'replace')
-        except Exception as ex: LOG.append(f'regional {city}: {ex}'); continue
-        for prod, ser in parse_regional(s).items():
-            for d, v in ser.items():
-                if 300 < v < 6000: R.setdefault(city, {}).setdefault(prod, {})[d] = v; n += 1
-        time.sleep(1)
-    if not n: raise RuntimeError('nenhuma cotação regional encontrada')
+    if R.get('fonte') != 'cooperativas': R = {'fonte': 'cooperativas'}  # descarta o que veio do Agrolink
+    ruim = []
+    for city, (url, f) in REG_COOP.items():
+        try:
+            ser = {d: v for d, v in f(get(url, tries=2).decode('utf-8', 'replace')).items() if 300 < v < 6000 and d <= TODAY.isoformat()}
+            if not ser: raise ValueError('página sem preço')
+            R.setdefault(city, {}).setdefault(REGP, {}).update(ser)
+            LOG.append(f'regional {city}: {max(ser)} R$ {ser[max(ser)]} ({len(ser)} dia(s) na página)')
+        except Exception as ex: ruim.append(city); LOG.append(f'regional {city}: {type(ex).__name__}: {ex}')
     wr('regional.json', json.dumps(R, ensure_ascii=False, sort_keys=True))
+    if ruim: raise RuntimeError('sem preço de ' + ', '.join(ruim))
+
+# ---------- Cooxupé (Guaxupé): preço médio mensal pago ao cooperado desde 1981, lido na página pública ----------
+def fetch_cooxupe():
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel=os.environ.get('CANAL_CHROME', 'chrome')); pg = b.new_page()
+        with pg.expect_response(lambda r: 'coffee-history' in r.url and r.status == 200, timeout=60000) as ri:
+            pg.goto('https://psc.cooxupe.com.br/historical-price', timeout=60000)
+        J = ri.value.json(); b.close()
+    M = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']; O = {}
+    for r in J['preco_historico_cafe']:
+        for i, m in enumerate(M):
+            v, u = r.get('vl_saca_' + m) or 0, r.get('vl_saca_dolar_' + m) or 0
+            if v > 0 and u > 0: O[f"{r['cd_ano']}{i + 1:02d}"] = [v, u]
+    if len(O) < 400: raise ValueError(f'histórico da Cooxupé veio curto: {len(O)} meses')
+    k = max(O); LOG.append(f'Cooxupé: {len(O)} meses, {min(O)} a {k}, último R$ {O[k][0]}')
+    wr('cooxupe.json', json.dumps({k: O[k] for k in sorted(O)}, separators=(',', ':')))
 
 # ---------- Comex Stat: café verde por destino (mil sacas por mês) ----------
 def fetch_comex_dest():
@@ -852,6 +917,9 @@ def fetch_conab():
     D['src'] = (f'Conab, séries históricas de café (CafeTotalSerieHist.xls e CafeArábicaSerieHist.xls), baixadas em {TODAY.strftime("%d/%m/%Y")}' if novo or 'src' not in O else O['src'])
     D.pop('ult')
     wr('conab.json', json.dumps({'src': D.pop('src'), **D}, ensure_ascii=False, separators=(',', ':')))
+    c = D['y0'] + len(D['tp']) - 1; tp, ap = D['tp'][-1] / 1000, D['ap'][-1] / 1000; u = ultima_rev('C', c)
+    if u is None or abs(ap - u['v']) > 0.06:
+        registra_safra('C', 'Conab', c, dia_util_ant().isoformat(), tp, ap, cb)
     LOG.append(f'Conab: safra {D["y0"] + len(D["tp"]) - 1}, total {D["tp"][-1]} mil sc, arábica {D["ap"][-1]}' + (' (NOVO levantamento)' if novo else ' (sem mudança)'))
 
 # ---------- OIC (ICO): preços indicativos por grupo, relatório mensal em PDF ----------
@@ -1013,7 +1081,7 @@ def fetch_secex_sem():
 
 SOURCES = {'cpi': fetch_cpi, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
-           'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
+           'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional, 'cooxupe': fetch_cooxupe,
            'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca, 'cocatrel': fetch_cocatrel, 'aovivo': fetch_aovivo, 'enso': fetch_enso,
            'conab': fetch_conab, 'secex_sem': fetch_secex_sem, 'ico': fetch_ico, 'mensal': fetch_mensal, 'news': fetch_news}
 EXTRA = {}  # fontes que só rodam quando pedidas pelo nome

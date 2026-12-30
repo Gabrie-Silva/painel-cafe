@@ -67,12 +67,15 @@ if os.path.exists('data/ice.txt'):
     D['iceh']=[[t.split(':')[0]]+[None if x in('','null','None') else float(x) for x in t.split(':')[1:]] for t in open('data/ice.txt').read().split()]
 _imf={t.split(':')[0]:float(t.split(':')[3]) for t in open('data/imf.txt').read().split()}
 _cep={r[0]:r[1] for r in D['cep']}
+from preco_ref import referencia
+_ref,_k0,_d0=referencia(P['23'])  # Cocatrel; antes dela, a variação do Cepea
+D['refm']={k:[round(v[0],1),round(v[1],2)] for k,v in sorted(_ref.items()) if k>='200001'};D['refk']=[_d0,_k0]
 _f=[]
 for t in open('data/fert.txt').read().split():
     k,u,p=t.split(':')
-    if k in _imf and k in _cep and _cep[k]:
+    if k in _imf and k in _ref:
         brl=1.7015*(0.435*float(u)+0.333*float(p))*_imf[k]
-        _f.append([k,round(brl),round(brl/P['23'][k][0],4),float(u),float(p)])
+        _f.append([k,round(brl),round(brl/_ref[k][0],4),float(u),float(p)])
 D['f20']=_f
 D['fertm']=[[t.split(':')[0],float(t.split(':')[1]),float(t.split(':')[2])] for t in open('data/fert.txt').read().split()][-13:]
 D['insumos']=json.load(open('data/insumos.json'))
@@ -101,7 +104,7 @@ D['clima']=json.load(open('data/clima.json'))
 D['analog']=json.load(open('data/analog.json'))
 D['news']=json.load(open('data/news.json'))
 import os as _os
-for _k,_f in (('regp','regional.json'),('kcd','kc_d.json'),('rol','rolagem.json'),('cepd','cepea_d.json'),('cepr','cepea_rd.json'),('iceo','ice_orig.json'),('fala','fala.json'),('casas','casas.json'),('cdest','comex_dest.json'),('anp','anp.json'),('revs','revisoes.json'),('evts','eventos.json'),('solo','solo.json'),('frete','frete.json'),('ensostr','ensostr.json'),('coc','cocatrel.json'),('aov','aovivo.json'),('alertas','alertas.json'),('iceg','ice_grad.json'),('secs','secex_sem.json')):
+for _k,_f in (('regp','regional.json'),('cooxm','cooxupe.json'),('kcd','kc_d.json'),('rol','rolagem.json'),('cepd','cepea_d.json'),('cepr','cepea_rd.json'),('iceo','ice_orig.json'),('fala','fala.json'),('casas','casas.json'),('cdest','comex_dest.json'),('anp','anp.json'),('revs','revisoes.json'),('evts','eventos.json'),('solo','solo.json'),('frete','frete.json'),('ensostr','ensostr.json'),('coc','cocatrel.json'),('aov','aovivo.json'),('alertas','alertas.json'),('iceg','ice_grad.json'),('secs','secex_sem.json')):
     _p='data/'+_f
     if _os.path.exists(_p):
         D[_k]=json.load(open(_p))

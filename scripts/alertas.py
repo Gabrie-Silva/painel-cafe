@@ -215,7 +215,9 @@ try:
     cepm = {}
     for l in open('data/cepea_raw.txt').read().split('#')[1:]:
         k, body = l.split('\n', 1)
-        if k.strip() == '23': cepm = {x.split(':')[0]: float(x.split(':')[1]) for x in body.split()}
+        if k.strip() == '23': cepm = {x.split(':')[0]: [float(z) for z in x.split(':')[1:3]] for x in body.split()}
+    from preco_ref import referencia
+    cepm = {k: v[0] for k, v in referencia(cepm)[0].items()}  # Cocatrel; antes dela, a variação do Cepea
     f20 = []
     for x in open('data/fert.txt').read().split():
         k, u, pp = x.split(':')
@@ -309,7 +311,7 @@ if len(cv) >= 2:
 
 # 12. fonte de dado parada (aviso da casa, não vai para o celular)
 STT = js('status.json', {})
-NOMES = {'kc': 'Bolsa de NY', 'cepea': 'Cepea', 'ice': 'Estoques da ICE', 'cftc': 'Fundos (CFTC)', 'clima': 'Clima', 'regional': 'Preços da região', 'cocatrel': 'Cocatrel', 'aovivo': 'Bolsa ao vivo'}
+NOMES = {'kc': 'Bolsa de NY', 'cepea': 'Cepea', 'ice': 'Estoques da ICE', 'cftc': 'Fundos (CFTC)', 'clima': 'Clima', 'regional': 'Preços das cooperativas', 'cooxupe': 'Cooxupé', 'cocatrel': 'Cocatrel', 'aovivo': 'Bolsa ao vivo'}
 par = []
 for k, s in STT.items():
     if k in NOMES and s.get('ultimo_ok') and bd_add(dt.date.fromisoformat(s['ultimo_ok']), R['fonte_parada']['dias_uteis']) < HOJE:

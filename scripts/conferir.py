@@ -139,8 +139,10 @@ diaria('Cepea conilon', ultimo(cepr), 'diferencial')
 diaria('Cocatrel', ultimo(coc1), 'cocatrel')
 diaria('Estoque certificado ICE', ultimo(J('ice_orig.json', {})), 'estoques', folga=1)
 reg = J('regional.json', {})
-vg = (reg.get('Varginha') or {}).get('Café Arábica Tipo 6 Duro Sc 60Kg') or {}
-diaria('Preço de Varginha (Agrolink)', ultimo(vg), 'regiao', folga=1)
+for _c, _n in (('Varginha', 'Minasul'), ('Campos Gerais', 'Coopercam'), ('Machado', 'Coopama'), ('Franca', 'Cocapec')):
+    diaria(f'Preço de {_c} ({_n})', ultimo((reg.get(_c) or {}).get('Café Arábica Tipo 6 Duro Sc 60Kg') or {}), 'regiao', folga=1)
+_cx = J('cooxupe.json', {})
+corrida('Média mensal da Cooxupé', ym_fim(max(_cx)) if _cx else None, 45, 'regiao')
 ins = J('insumos.json', {})
 if ins.get('d'):
     diaria('Insumos diários (ureia, gás, petróleo)', '20' + re.sub(r'(..)(..)(..)', r'\1-\2-\3', ins['d'][-1]), 'insumos', folga=1)
@@ -176,10 +178,10 @@ if av.get('kc') and av.get('ref') in av['kc']:
 st = J('status.json', {})
 # seções do site que usam cada fonte (para o selo na seção)
 SECF = {'secex_sem': ['export'], 'mensal': ['precos', 'oic', 'diferencial', 'troca'], 'cpi': ['carobarato', 'stu'], 'kc': ['precos', 'curva'], 'cepea': ['precos'], 'cocatrel': ['cocatrel'],
-        'cftc': ['fundos'], 'usda': ['stu', 'mundo'], 'comex': ['export'], 'ice': ['estoques'], 'clima': ['clima'], 'aovivo': ['hoje'], 'regional': ['regiao'],
+        'cftc': ['fundos'], 'usda': ['stu', 'mundo'], 'comex': ['export'], 'ice': ['estoques'], 'clima': ['clima'], 'aovivo': ['hoje'], 'regional': ['regiao'], 'cooxupe': ['regiao'],
         'solo': ['solo'], 'ndvi': ['ndvi'], 'insumos': ['insumos'], 'news': ['noticias'], 'oni': ['enso'], 'curva': ['curva'], 'conab': ['safra'], 'ico': ['oic']}
 NOME = {'secex_sem': 'Exportação semanal (Secex)', 'mensal': 'Preço mundial (OIC) e dólar mensal (Banco Central)', 'cpi': 'Inflação dos EUA (BLS)', 'kc': 'Bolsa de NY', 'cepea': 'Cepea', 'cocatrel': 'Cocatrel', 'cftc': 'CFTC (fundos)',
-        'usda': 'USDA', 'comex': 'Comex Stat', 'ice': 'Estoque ICE', 'clima': 'Clima', 'aovivo': 'Bolsa ao vivo', 'regional': 'Preço regional'}
+        'usda': 'USDA', 'comex': 'Comex Stat', 'ice': 'Estoque ICE', 'clima': 'Clima', 'aovivo': 'Bolsa ao vivo', 'regional': 'Preço das cooperativas', 'cooxupe': 'Cooxupé'}
 for k, v in st.items():
     checks += 1
     r = str(v.get('resultado', ''))
