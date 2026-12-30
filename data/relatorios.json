@@ -1,16 +1,15 @@
 [
  {
   "id": "mercado",
-  "fonte": "Mercado na semana (Portal do Agronegócio, com dados da Reuters, ICE e Safras)",
-  "data": "2026-12-28",
-  "rotulo": "semana até 24/dez/2026",
-  "url": "https://www.portaldoagronegocio.com.br/agricultura/cafe/noticias/cafe-retoma-negociacoes-em-nova-york-apos-alta-de-5-37-com-clima-seco-no-brasil-e-riscos-a-safra-2027-28-no-radar",
+  "fonte": "Mercado do dia (Safras & Mercado)",
+  "data": "2026-12-29",
+  "rotulo": "fechamento de 29/dez/2026",
+  "url": "https://safras.com.br/cafe-arabica-recua-em-ny-com-dolar-firme-e-correcao-tecnica-com-atencoes-no-clima-no-brasil/",
   "prazo": 10,
   "itens": [
-   "NY (março/27) fechou a semana do Natal em 293,15 ¢/lb, alta de 2,39%. Só no dia 23/12 subiu 5,37%, com calor e pouca chuva no Sul de Minas.",
-   "A preocupação é o enchimento do grão da safra 2027/28: a previsão era de pouca chuva até o começo de janeiro.",
-   "Estoque certificado da ICE caiu de 467,4 mil para 450,4 mil sacas entre 18 e 24/12, mas segue bem acima do fundo de 186,4 mil sacas de novembro.",
-   "Fundos com 6 mil contratos líquidos comprados no arábica e 36,2 mil vendidos no robusta (15/12), a maior venda de robusta em mais de seis anos."
+   "NY (março/27) fechou em 282,85 ¢/lb em 29/12, queda de 1,7% no dia. É a terceira baixa seguida depois do pico de 295,45 ¢ em 23/12.",
+   "Motivos da queda: dólar mais forte, acerto de posições depois da alta da semana do Natal, robusta em baixa em Londres e volta de alguma chuva às regiões de café.",
+   "O que ainda segura o preço: previsão de tempo mais seco nesta semana, medo do El Niño nas safras do Brasil e do Vietnã e a compra esperada dos fundos de índice em janeiro."
   ]
  },
  {
@@ -81,6 +80,22 @@
    "Safra 2026/27 (jul a nov): 21,1 milhões de sacas, +20,8%.",
    "Embarques aos EUA em novembro: 807 mil sacas (+142%). Os EUA voltaram a ser o maior destino.",
    "De janeiro a novembro, o arábica caiu 3,5% (28,7 milhões) e o conilon e robusta subiram 72,6% (6,5 milhões)."
+  ]
+ },
+ {
+  "id": "cna",
+  "fonte": "CNA, Perspectivas 2027",
+  "data": "2026-12-09",
+  "rotulo": "09/dez/2026",
+  "url": "https://balancoeperspectivas.cnabrasil.org.br/perspectivas-2027/producao-agricola.html",
+  "prazo": 150,
+  "safra": true,
+  "itens": [
+   "**Brasil 2027: 61 milhões de sacas**, 9,7% abaixo de 2026.",
+   "**Arábica: 40 milhões de sacas (−17%)**, por ser ano de safra baixa e pelo clima. Visitas a campo apontam perda de cerca de 10% do potencial.",
+   "Conilon e robusta: 21 milhões de sacas (+8%).",
+   "Inverno chuvoso trouxe floradas antecipadas e repetidas. O fruto deve amadurecer desigual, o que encarece a colheita.",
+   "Calor com umidade favorece broca, ferrugem e bicho-mineiro: mais gasto com defensivo."
   ]
  },
  {
