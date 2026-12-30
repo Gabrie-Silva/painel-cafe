@@ -728,7 +728,7 @@ let cf=0;function drawF1(){let series,tf,yf=v=>nf(v);
  else if(cf===1){series=[{v:A.map(r=>r[2]),c:C3},{v:A.map(r=>r[3]),c:C2}];leg('#lgf',[[C3,'Fundos comprados'],[C2,'Fundos vendidos']])}
  else{series=[{v:A.map(r=>(r[2]-r[3])/r[1]*100),c:C1}];yf=v=>v+'%';leg('#lgf',[[C1,'Líquido dos fundos em % dos contratos em aberto']])}
  chart($('#f1 svg'),{xs,series,yfmt:yf,xlab:yrLab,xevery:1,tipf:i=>{const r=A[i];return `<b>${ymLab(r[0])}</b><br>Fundos comprados: ${nf(r[2],1)} mil · vendidos: ${nf(r[3],1)} mil<br>Líquido: ${nf(r[2]-r[3],1)} mil (${nf((r[2]-r[3])/r[1]*100,0)}% do aberto)<br>Comerciais líquido: ${nf(r[4],1)} mil<br>Contratos em aberto: ${nf(r[1],1)} mil`}});}
-watch('#f1',drawF1);group('cf',v=>{cf=+v;drawF1()});
+watch('#f1',drawF1);group('cf',v=>{if((+v===3)!==(cf===3)){/* semanal e mensal têm períodos diferentes */const r=$('#f1').previousElementSibling;if(r&&r.classList.contains('rng'))r.remove();RANGE.f1=0}cf=+v;drawF1()});
 /* margem regional */
 const RG=S.reg,RN=Object.keys(RG.r),RC=[C1,C2,C3,'#8e5bd0','#c9a227','#d0508a','#6f5b4d'];let mm=0,on=new Set([0,1,2,3]);
 /* margem do produtor no mapa da cadeia: a mesma do gráfico de margem */
