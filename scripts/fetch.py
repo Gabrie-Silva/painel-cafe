@@ -71,6 +71,13 @@ def fetch_mensal():
     wr('imf.txt', ' '.join(f'{k}:{P[k][0]}:{P[k][1]}:{round(fx[k], 4):g}' for k in sorted(P) if k in fx))
 
 # ---------- Yahoo: NY contrato C (KC=F), média mensal ----------
+def em_pregao():
+    """data do pregão de NY que ainda não fechou (a bolsa do café fecha às 13h30 de NY); vazio se o de hoje já fechou.
+    A rodada das 4h30 pega o pregão no começo: esse preço não é fechamento e não pode ser gravado como tal."""
+    from zoneinfo import ZoneInfo
+    ny = dt.datetime.now(ZoneInfo('America/New_York'))
+    return ny.strftime('%Y-%m-%d') if ny.hour < 14 else ''
+
 def fetch_kc():
     ts, cl = [], []
     try: have = json.loads(rd('kc_d.json'))
@@ -80,7 +87,8 @@ def fetch_kc():
         p1 = int(dt.datetime(y, 1, 1).timestamp()); p2 = int(dt.datetime(min(y + 3, dt.date.today().year + 1), 1, 1).timestamp())
         j = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/KC=F?period1={p1}&period2={p2}&interval=1d'))
         r = j['chart']['result'][0]; ts += r.get('timestamp') or []; cl += (r['indicators']['quote'][0].get('close') or [])
-    m = {}
+    m = {}; ab = em_pregao()
+    cl = [None if dt.datetime.utcfromtimestamp(t).strftime('%Y-%m-%d') == ab else c for t, c in zip(ts, cl)]
     for t, c in zip(ts, cl):
         if c is None: continue
         m.setdefault(dt.datetime.utcfromtimestamp(t).strftime('%Y%m'), []).append(c)
@@ -91,7 +99,7 @@ def fetch_kc():
     wr('kc.txt', ' '.join(old[k] for k in sorted(old)))
     dd = {dt.datetime.utcfromtimestamp(t).strftime('%Y-%m-%d'): round(c, 2) for t, c in zip(ts, cl) if c is not None}
     old = have if y0 != 2000 else {}
-    old.update(dd)
+    old.update(dd); old.pop(ab, None)
     wr('kc_d.json', json.dumps({k: old[k] for k in sorted(old)}, separators=(',', ':')))
 
 # ---------- USDA PSD café ----------
@@ -380,7 +388,10 @@ def fetch_clima():
         mon = {}
         for t, v in daily.items():
             if v is not None: mon[t[:7]] = mon.get(t[:7], 0) + v
-        c['recent'] = [round(mon.get(f'{y}-{m:02d}', 0)) for y in range(y0, y0 + 3) for m in range(1, 13)]
+        # meses de jan do ano retrasado até o mês do último dia observado (ontem): o último item é sempre o mês corrente
+        ult = TODAY - dt.timedelta(days=1)
+        c['recent'] = [round(mon.get(f'{y}-{m:02d}', 0)) for y in range(y0, ult.year + 1) for m in range(1, 13) if (y, m) <= (ult.year, ult.month)]
+        c['recent_fim'] = f'{ult.year}-{ult.month:02d}'
         sy = TODAY.year if TODAY.month >= 9 else TODAY.year - 1
         d = dt.date(sy, 9, 1); cum = 0; ncum = 0; pts = []; i = 0
         while d < TODAY:
@@ -428,20 +439,23 @@ def fetch_curve():
         if m in MC: codes.append((MC[m], y))
         m += 1
         if m > 12: m, y = 1, y + 1
-    curve = []
+    curve = []; ab = em_pregao()
     for c, yy in codes:
         try:
             j = json.loads(get(f'https://query1.finance.yahoo.com/v8/finance/chart/KC{c}{str(yy)[2:]}.NYB?range=1mo&interval=1d'))
             r = j['chart']['result'][0]; pts = [(t, v) for t, v in zip(r['timestamp'], r['indicators']['quote'][0]['close']) if v is not None]
+            day = lambda t: dt.datetime.utcfromtimestamp(t).strftime('%Y-%m-%d')
+            pts = [x for x in pts if day(x[0]) != ab]  # só pregão fechado
             if pts:
-                day = lambda t: dt.datetime.utcfromtimestamp(t).strftime('%Y-%m-%d')
                 t0 = pts[-1][0]; ago = lambda n: next(((day(t), round(v, 2)) for t, v in reversed(pts) if t <= t0 - n * 86400), (None, None))
                 w, m1 = ago(7), ago(28)
                 curve.append([f'{c}{str(yy)[2:]}', day(t0), round(pts[-1][1], 2), w[1], m1[1], w[0], m1[0]])
         except Exception: pass
     if len(curve) < 3: raise RuntimeError('curva incompleta')
-    S = json.loads(rd('spreads.json')); S['curve'] = curve; d = TODAY.strftime('%Y%m%d')
+    S = json.loads(rd('spreads.json')); S['curve'] = curve
     for k, a, b in (('s1', 0, 1), ('s2', 1, 2)):
+        if curve[a][1] != curve[b][1]: continue  # os dois vencimentos têm de ser do mesmo pregão
+        d = curve[a][1].replace('-', '')
         S[k] = [r for r in S[k] if r[0] != d] + [[d, round(curve[a][2] - curve[b][2], 2)]]
     wr('spreads.json', json.dumps(S))
 
@@ -743,8 +757,21 @@ def fetch_aovivo():
     except Exception as ex: LOG.append(f'fx1630: {ex}')
     # série contínua do contrato de referência (o que a Cocatrel usa): cada dia guarda o contrato que era a referência naquele dia
     RS = A.get('refser', {})
+    ab = em_pregao()
     for d0, v in H[codes[0]].items():
         if d0 not in RS: RS[d0] = [codes[0], v]
+    for d0, (c, _) in list(RS.items()):  # troca o preço provisório pelo fechamento do mesmo contrato; pregão aberto não entra
+        if d0 == ab: del RS[d0]
+        elif H.get(c, {}).get(d0) is not None: RS[d0] = [c, H[c][d0]]
+    # troca de contrato na série contínua (KC=F): guarda o salto, para a variação ser medida sempre no mesmo contrato
+    try:
+        K = json.loads(rd('kc_d.json')); RL = json.loads(rd('rolagem.json')) if os.path.exists('data/rolagem.json') else {}
+        for c in codes:
+            ds = [x for x in sorted(K) if x in H[c]]
+            for a, b in zip(ds, ds[1:]):
+                if abs(K[b] - H[c][b]) < 0.05 and abs(K[a] - H[c][a]) >= 0.5: RL[b] = {'para': c, 'salto': round(H[c][a] - K[a], 2)}
+        wr('rolagem.json', json.dumps({k: RL[k] for k in sorted(RL)}))
+    except Exception as ex: LOG.append(f'rolagem: {ex}')
     A = {'ref': codes[0], 'kc': kc, 'fx': {'p': p, 't': t}, 'fx1630': fx1630, 'hist': {c: H[c] for c in codes}, 'refser': {k: RS[k] for k in sorted(RS)}}
     wr('aovivo.json', json.dumps(A, separators=(',', ':')))
 
