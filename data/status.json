@@ -61,8 +61,8 @@
  },
  "regional": {
   "quando": "2026-12-30",
-  "resultado": "falhou: RuntimeError: sem preço de Varginha",
-  "ultimo_ok": "2026-12-29"
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-30"
  },
  "comex_dest": {
   "quando": "2026-12-29",
