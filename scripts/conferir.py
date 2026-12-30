@@ -172,10 +172,30 @@ av = J('aovivo.json', {})
 if av.get('kc') and av.get('ref') in av['kc']:
     diaria('Bolsa ao vivo', dt.datetime.fromtimestamp(av['kc'][av['ref']]['t'], dt.timezone.utc).astimezone(dt.timezone(dt.timedelta(hours=-3))).date().isoformat(), 'hoje')
 
+# textos e relatórios lidos da imprensa (busca diária por relatório novo, ver ROTINA.md): prazo próprio de cada um
+cm = J('com.json', {}).get('vendas', [])
+corrida('Vendas da safra (Safras & Mercado)', max((r['data'] for r in cm), default=None), 50, 'comerc')
+for r in J('relatorios.json', []):
+    if r['id'] in ('usda', 'conab', 'stonex', 'sucafina'): continue  # esses saem poucas vezes por ano e o site troca sozinho pelo número novo
+    corrida(f"Relatório: {r['fonte']}", r['data'], r['prazo'], 'relatorios')
+for k, sec in (('politica', 'politica'), ('logistica', 'logistica'), ('safra', 'safra')):
+    t = J('textos.json', {}).get(k, {})
+    corrida(f'Texto da seção {sec}', t.get('atualizado'), t.get('prazo', 60), sec)
+mp = J('mapa.json', {})
+corrida('Mapa da cadeia', mp.get('atualizado'), mp.get('prazo', 120), 'mapa')
+xi = J('xicara.json', {})
+for k, n in (('br', 'Preço do pacote de 500 g'), ('sp', 'Preço do expresso em SP')):
+    corrida(n, ym_fim(xi[k]['mes']) if k in xi else None, xi.get(k, {}).get('prazo', 200), 'xicara')
+try:
+    from validar_textos import valida
+    for m in valida(): item('erro', 'texto', m, 'Textos do painel')
+except Exception as e:
+    item('erro', 'texto', f'Não deu para validar os textos: {e}', 'Textos do painel')
+
 # ---------- 5. fonte que falhou no download ----------
 st = J('status.json', {})
 # seções do site que usam cada fonte (para o selo na seção)
-SECF = {'secex_sem': ['export'], 'mensal': ['precos', 'oic', 'diferencial', 'troca'], 'cpi': ['carobarato', 'stu'], 'kc': ['precos', 'curva'], 'cepea': ['precos'], 'cocatrel': ['cocatrel'],
+SECF = {'xicara': ['xicara'], 'secex_sem': ['export'], 'mensal': ['precos', 'oic', 'diferencial', 'troca'], 'cpi': ['carobarato', 'stu'], 'kc': ['precos', 'curva'], 'cepea': ['precos'], 'cocatrel': ['cocatrel'],
         'cftc': ['fundos'], 'usda': ['stu', 'mundo'], 'comex': ['export'], 'ice': ['estoques'], 'clima': ['clima'], 'aovivo': ['hoje'], 'regional': ['regiao'],
         'solo': ['solo'], 'ndvi': ['ndvi'], 'insumos': ['insumos'], 'news': ['noticias'], 'oni': ['enso'], 'curva': ['curva'], 'conab': ['safra'], 'ico': ['oic']}
 NOME = {'secex_sem': 'Exportação semanal (Secex)', 'mensal': 'Preço mundial (OIC) e dólar mensal (Banco Central)', 'cpi': 'Inflação dos EUA (BLS)', 'kc': 'Bolsa de NY', 'cepea': 'Cepea', 'cocatrel': 'Cocatrel', 'cftc': 'CFTC (fundos)',

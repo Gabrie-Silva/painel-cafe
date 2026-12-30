@@ -661,6 +661,16 @@ def fetch_frete():
     if not O['ppi'] and not O['wci']: raise RuntimeError('sem dado de frete')
     wr('frete.json', json.dumps(O))
 
+# ---------- Preço do café moído no supermercado dos EUA (BLS), para "Do pé à xícara" ----------
+def fetch_xicara():
+    X = json.loads(rd('xicara.json'))
+    try: X['eua'] = {k: v for k, v in bls_serie('APU0000717311', X['eua']).items() if k >= '202001'}
+    except Exception as ex:  # cota da BLS é por IP: com o dado em dia, um dia sem resposta não é falha
+        m = max(X['eua'])
+        if (TODAY - dt.date(int(m[:4]), int(m[4:]), 1)).days > 80: raise
+        LOG.append(f'Xícara (EUA): mantido até {m} ({ex})'); return
+    wr('xicara.json', json.dumps(X, ensure_ascii=False, indent=1) + '\n')
+
 NDVI_PTS = {'tp': ['Três Pontas (Sul de Minas)', -21.367, -45.512], 'pat': ['Patrocínio (Cerrado)', -18.944, -46.993],
             'man': ['Manhuaçu (Matas)', -20.258, -42.034]}
 
@@ -1015,7 +1025,7 @@ SOURCES = {'cpi': fetch_cpi, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_c
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
            'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
            'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca, 'cocatrel': fetch_cocatrel, 'aovivo': fetch_aovivo, 'enso': fetch_enso,
-           'conab': fetch_conab, 'secex_sem': fetch_secex_sem, 'ico': fetch_ico, 'mensal': fetch_mensal, 'news': fetch_news}
+           'conab': fetch_conab, 'secex_sem': fetch_secex_sem, 'ico': fetch_ico, 'mensal': fetch_mensal, 'news': fetch_news, 'xicara': fetch_xicara}
 EXTRA = {}  # fontes que só rodam quando pedidas pelo nome
 
 if __name__ == '__main__':

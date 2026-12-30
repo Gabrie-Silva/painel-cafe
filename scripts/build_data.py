@@ -46,9 +46,23 @@ try: D['citens']=json.load(open('data/custos_itens.json'))
 except Exception: D['citens']=None
 D['typ']={'yrs':YR,'E':series(lambda r:r['t']=='E',2),'F':series(lambda r:r['t']=='F',2)}
 D['troca']=json.load(open('data/hembed.json'));D['troca'].pop('C',None)
-D['com']={'atual':'2026/27','pts':[['27/jan',8,9,17,None,None,None],['17/mar',12,13,20,None,None,None],['13/mai',16,16,25,None,None,None],['11/jun',19,22,29,21,24,31],['10/set',41,46,53,38,43,49],['09/dez',62,69,73,61,67,70]],'est':73.85,'estsrc':'Safras & Mercado, nov/2026',
- 'velha':'2025/26','vpts':[['10/dez/25',69,79,74,67,77,72],['20/jan',76,85,79],['17/mar',77,93,87],['13/mai',86,None,None],['11/jun',91,None,None]],
- 'col':[['13/mai',9,None,None,None,None,None],['29/jul',78,90,85,69,85,78],['12/ago',90,97,94,86,None,None]]}
+# vendas e colheita (Safras & Mercado): data/com.json guarda os levantamentos; a safra "atual" é a última já colhida (levantamento de julho em diante)
+def _com():
+    C=json.load(open('data/com.json'));M='jan fev mar abr mai jun jul ago set out nov dez'.split()
+    V=sorted(C['vendas'],key=lambda r:r['data']);H=sorted(C['colheita'],key=lambda r:r['data'])
+    lab=lambda d:f"{d[8:]}/{M[int(d[5:7])-1]}/{d[2:4]}"
+    row=lambda r:[lab(r['data']),r['tot'],r['tot_aa'],r['tot_5a'],r['ara'],r['ara_aa'],r['ara_5a'],r['data'],r['url']]
+    y=max(int(r['safra'][:4]) for r in V if r['data']>=r['safra'][:4]+'-07-01')
+    sf=lambda a:f"{a}/{(a+1)%100:02d}"
+    e=C['estimativa'].get(sf(y)) or {}
+    return {'atual':sf(y),'velha':sf(y-1),'prox':sf(y+1),'y':y,'est':e.get('v'),
+            'pts':[row(r) for r in V if r['safra']==sf(y)],'vpts':[row(r) for r in V if r['safra']==sf(y-1)],'ppts':[row(r) for r in V if r['safra']==sf(y+1)],
+            'col':[row(r) for r in H if r['safra']==sf(y)],'pcol':[row(r) for r in H if r['safra']==sf(y+1)]}
+D['com']=_com()
+D['rel']=json.load(open('data/relatorios.json'))
+D['txt']=json.load(open('data/textos.json'))
+D['agenda']=json.load(open('data/agenda.json'))
+D['xic']=json.load(open('data/xicara.json'))
 D['ice']=[['202411',900548,502300],['202612',335712,237996]]
 
 D['kc']=[[t.split(':')[0],float(t.split(':')[1])] for t in open('data/kc.txt').read().split()]

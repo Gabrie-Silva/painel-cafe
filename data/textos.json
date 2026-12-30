@@ -1,0 +1,129 @@
+{
+ "politica": {
+  "atualizado": "2026-12-30",
+  "prazo": 35,
+  "olho": [
+   {
+    "t": "**EUDR (lei antidesmatamento da Europa), em vigor desde 30/12/2026 para grandes e médias empresas (micro e pequenas: 30/06/2027):** o café que entra na União Europeia precisa provar de qual talhão veio e que a área não foi desmatada depois de 2020. Café sem rastreio pode sobrar no Brasil e ser vendido com desconto. Para o produtor de Três Pontas: cadastro (CAR) em dia e georreferenciamento da lavoura viram condição para vender para a Europa.",
+    "url": "https://tvsimbrasil.com.br/brasil/agro/noticia/2026/12/30/lei-antidesmatamento-ue-entra-vigor-impasse-brasil"
+   },
+   {
+    "t": "**Tarifa dos EUA:** o café verde entra sem tarifa extra desde 20/11/2025 e o solúvel também ficou isento em julho de 2026. Qualquer nova rodada de tarifas contra o Brasil volta a desviar o comprador americano para Colômbia, América Central e Vietnã.",
+    "url": "https://forbes.com.br/forbes-agro/2026/07/cafe-soluvel-do-brasil-fica-isento-de-tarifas-dos-eua/"
+   },
+   {
+    "t": "**Acordo Mercosul–União Europeia (em vigor desde 01/05/2026):** o café verde já entrava sem tarifa; o ganho é para o torrado e o solúvel, com tarifa caindo até zero em cerca de 4 anos.",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-04/acordo-mercosul-ue-entra-em-vigor-nesta-sexta-apos-26-anos/"
+   },
+   {
+    "t": "**China:** comprador que mais cresce. Mais exportadores habilitados e mais demanda chinesa ajudam a firmar o diferencial do Brasil."
+   },
+   {
+    "t": "**Política do Brasil:** crédito rural (Plano Safra, Funcafé), juros e câmbio mudam o ritmo de venda do produtor."
+   }
+  ],
+  "movimentos": [
+   {
+    "data": "2025-07-30",
+    "onde": "EUA",
+    "fato": "Tarifa extra de 40% sobre produtos do Brasil, café incluído (50% no total), valendo a partir de 06/08/2025.",
+    "efeito": "Exportação de café para os EUA despencou (−53% em setembro/2025, Cecafé). O comprador americano foi atrás de Colômbia, América Central e Vietnã; café do Brasil sobrou para outros destinos e o diferencial do Brasil ficou mais fraco. A bolsa subiu com o medo de falta de café nos EUA.",
+    "url": "https://revistacultivar.com.br/noticias/reversao-de-tarifas-dos-eua-garante-alivio-ao-cafe-brasileiro"
+   },
+   {
+    "data": "2025-11-20",
+    "onde": "EUA",
+    "fato": "Café verde do Brasil sai da tarifa extra de 40%; o solúvel continua pagando 50%.",
+    "efeito": "Negócios com os EUA voltaram em dezembro/2025. O fim da tarifa foi lido como baixista para a bolsa (mais café chegando aos EUA).",
+    "url": "https://www.noticiasagricolas.com.br/noticias/cafe/412266-cecafe-ve-retomada-dos-negocios-de-cafe-com-eua-e-melhora-nos-embarques-em-dezembro.amp.html"
+   },
+   {
+    "data": "2025-12-17",
+    "onde": "União Europeia",
+    "fato": "Segundo adiamento da EUDR: grandes empresas a partir de 30/12/2026; pequenas, meados de 2027.",
+    "efeito": "Deu mais um ano para o rastreio. Reduz o risco de café brasileiro barrado na Europa em 2026.",
+    "url": "https://news.mongabay.com/short-article/2026/01/eudr-antideforestation-law-officially-delayed-for-second-year-in-a-row/"
+   },
+   {
+    "data": "2026-02-28",
+    "onde": "Oriente Médio",
+    "fato": "Guerra fecha o Estreito de Ormuz para a maioria dos navios de contêiner.",
+    "efeito": "Frete marítimo +30% a 40%, navios atrasados e mais caros (ver Logística). Exportação do Brasil caiu mais de 21% no 1º trimestre de 2026.",
+    "url": "https://www.stonex.com/en/insights/shipping-disruptions-continue-to-reshape-coffee-logistics-in-2026/"
+   },
+   {
+    "data": "2026-05-01",
+    "onde": "Mercosul e União Europeia",
+    "fato": "Acordo comercial entra em vigor. Café verde já entrava sem tarifa; torrado e solúvel vão a tarifa zero em cerca de 4 anos.",
+    "efeito": "Pouco efeito no café verde; ajuda a indústria brasileira de torrado e solúvel a vender na Europa.",
+    "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-04/acordo-mercosul-ue-entra-em-vigor-nesta-sexta-apos-26-anos/"
+   },
+   {
+    "data": "2026-05-04",
+    "onde": "União Europeia",
+    "fato": "Revisão da EUDR mantém 30/12/2026 e propõe incluir o café solúvel na lei.",
+    "efeito": "Data confirmada: quem vende para a Europa precisa do rastreio até o fim de 2026.",
+    "url": "https://chambers.com/articles/eudr-review-lands-but-the-text-stays-here-is-what-actually-changes"
+   },
+   {
+    "data": "2026-07-16",
+    "onde": "EUA",
+    "fato": "Café solúvel do Brasil entra na lista de isenção da nova tarifa de 25%. O café verde já era isento.",
+    "efeito": "Acaba a última tarifa extra sobre o café brasileiro nos EUA. Pouco efeito no produtor de arábica; ajuda a indústria de solúvel, que usa mais conilon.",
+    "url": "https://forbes.com.br/forbes-agro/2026/07/cafe-soluvel-do-brasil-fica-isento-de-tarifas-dos-eua/"
+   },
+   {
+    "data": "2026-12-30",
+    "onde": "União Europeia",
+    "fato": "A lei antidesmatamento (EUDR) começa a valer para grandes e médias empresas; micro e pequenas têm até 30/06/2027.",
+    "efeito": "Quem compra para a Europa passa a exigir o rastreio da lavoura. O café é o setor mais adiantado do Brasil; a Europa leva cerca de metade da exportação.",
+    "url": "https://tvsimbrasil.com.br/brasil/agro/noticia/2026/12/30/lei-antidesmatamento-ue-entra-vigor-impasse-brasil"
+   }
+  ]
+ },
+ "logistica": {
+  "atualizado": "2026-12-21",
+  "prazo": 45,
+  "frete": {
+   "t": "Ormuz segue quase fechado para contêiner. Já o canal de Suez está voltando: cerca de 60% da capacidade entre Ásia e Atlântico passou por lá em dezembro, contra 75% a 85% em 2023. O índice mundial da Drewry subiu 6% na semana, para US$ 4.609 por contêiner de 40 pés (MundoMaritimo, 21/12/2026).",
+   "url": "http://www.mundomaritimo.cl/noticias/sector-portacontenedor-adelanto-de-embarques-y-tensiones-comerciales-marcan-el-cierre-de-2026"
+  },
+  "porto": {
+   "t": "Último balanço do Cecafé: em 2025, 55% dos navios atrasaram em média (65% em Santos em dez/2025), cerca de 602 mil sacas por mês deixaram de embarcar no prazo e o prejuízo dos exportadores foi de R$ 66,1 milhões. É o boletim mais recente na página do Cecafé.",
+   "url": "https://www.cecafe.com.br/assuntos/boletim-dtz/"
+  },
+  "guerra": {
+   "t": "Mar Vermelho melhorando, mas ainda com risco alto; Ormuz sem solução à vista. O seguro de guerra dessas rotas chegou a cerca de 3% do valor da carga no pico.",
+   "url": "https://focusships.com/blog-war-impact-shipping-rates.html"
+  }
+ },
+ "safra": {
+  "atualizado": "2026-12-30",
+  "prazo": 60,
+  "clima": "A StoneX (04/12/2026) cita a florada desigual, mas chama o clima de favorável. A Sucafina (16/12/2026) foi a campo e achou rendimento abaixo do esperado no Cerrado e na Zona da Mata.",
+  "lavouras": "A StoneX (04/12/2026) e a Sucafina (16/12/2026) citam muitas lavouras podadas e em renovação, o que tira café em 2027.",
+  "motivo_ny": "Ano de safra baixa (bienalidade), muita lavoura podada e florada irregular. Menos café do maior produtor de arábica do mundo puxa o preço para cima. Pesa mais a partir de março, quando as estimativas ficam firmes.",
+  "proximas": [
+   [
+    "Conab",
+    "1º levantamento da safra 2027, a primeira estimativa oficial do Brasil. A variação dela entra na média do consenso*.",
+    "começo de fev/2027 (data a confirmar)"
+   ],
+   [
+    "USDA, adido em Brasília (GAIN)",
+    "Relatório anual do café do Brasil com a primeira previsão para 2027/28",
+    "mai/2027"
+   ],
+   [
+    "USDA, Coffee: World Markets and Trade",
+    "Primeira projeção mundial para 2027/28",
+    "jun/2027"
+   ],
+   [
+    "OIC (ICO)",
+    "Balanço do ano-cafeeiro em curso, revisado no relatório mensal",
+    "mensal"
+   ]
+  ]
+ }
+}

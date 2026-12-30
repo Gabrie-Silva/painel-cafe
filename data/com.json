@@ -1,0 +1,179 @@
+{
+ "fonte": "Safras & Mercado, divulgado na imprensa",
+ "estimativa": {
+  "2026/27": {
+   "v": 73.85,
+   "data": "2026-11-01",
+   "url": "https://safras.com.br/"
+  }
+ },
+ "vendas": [
+  {
+   "safra": "2025/26",
+   "data": "2025-12-10",
+   "tot": 69,
+   "tot_aa": 79,
+   "tot_5a": 74,
+   "ara": 67,
+   "ara_aa": 77,
+   "ara_5a": 72,
+   "url": null
+  },
+  {
+   "safra": "2025/26",
+   "data": "2026-01-20",
+   "tot": 76,
+   "tot_aa": 85,
+   "tot_5a": 79,
+   "ara": null,
+   "ara_aa": null,
+   "ara_5a": null,
+   "url": null
+  },
+  {
+   "safra": "2025/26",
+   "data": "2026-03-17",
+   "tot": 77,
+   "tot_aa": 93,
+   "tot_5a": 87,
+   "ara": null,
+   "ara_aa": null,
+   "ara_5a": null,
+   "url": null
+  },
+  {
+   "safra": "2025/26",
+   "data": "2026-05-13",
+   "tot": 86,
+   "tot_aa": null,
+   "tot_5a": null,
+   "ara": null,
+   "ara_aa": null,
+   "ara_5a": null,
+   "url": null
+  },
+  {
+   "safra": "2025/26",
+   "data": "2026-06-11",
+   "tot": 91,
+   "tot_aa": null,
+   "tot_5a": null,
+   "ara": null,
+   "ara_aa": null,
+   "ara_5a": null,
+   "url": null
+  },
+  {
+   "safra": "2026/27",
+   "data": "2026-01-27",
+   "tot": 8,
+   "tot_aa": 9,
+   "tot_5a": 17,
+   "ara": null,
+   "ara_aa": null,
+   "ara_5a": null,
+   "url": "https://forbes.com.br/forbesagro/2026/01/venda-antecipada-da-safra-de-cafe-2026-27-atinge-8-e-fica-abaixo-da-media-historica/"
+  },
+  {
+   "safra": "2026/27",
+   "data": "2026-03-17",
+   "tot": 12,
+   "tot_aa": 13,
+   "tot_5a": 20,
+   "ara": null,
+   "ara_aa": null,
+   "ara_5a": null,
+   "url": "https://www.moneytimes.com.br/vendas-de-cafe-do-brasil-na-safra-2026-27-seguem-lentas-diz-safras-mercado-fets/"
+  },
+  {
+   "safra": "2026/27",
+   "data": "2026-05-13",
+   "tot": 16,
+   "tot_aa": 16,
+   "tot_5a": 25,
+   "ara": null,
+   "ara_aa": null,
+   "ara_5a": null,
+   "url": "https://forbes.com.br/forbes-agro/2026/05/venda-antecipada-de-cafe-atinge-16-e-ritmo-segue-abaixo-da-media-historica/"
+  },
+  {
+   "safra": "2026/27",
+   "data": "2026-06-11",
+   "tot": 19,
+   "tot_aa": 22,
+   "tot_5a": 29,
+   "ara": 21,
+   "ara_aa": 24,
+   "ara_5a": 31,
+   "url": "https://forbes.com.br/forbes-agro/2026/06/vendas-da-safra-nova-de-cafe-do-brasil-atingem-19-e-mantem-atraso-frente-a-media-historica/"
+  },
+  {
+   "safra": "2026/27",
+   "data": "2026-09-10",
+   "tot": 41,
+   "tot_aa": 46,
+   "tot_5a": 53,
+   "ara": 38,
+   "ara_aa": 43,
+   "ara_5a": 49,
+   "url": "https://www.canalrural.com.br/agricultura/vendas-da-safra-26-27-de-cafe-alcancam-41-mas-seguem-muito-abaixo-da-media"
+  },
+  {
+   "safra": "2026/27",
+   "data": "2026-12-09",
+   "tot": 62,
+   "tot_aa": 69,
+   "tot_5a": 73,
+   "ara": 61,
+   "ara_aa": 67,
+   "ara_5a": 70,
+   "url": "https://safras.com.br/91260-2"
+  }
+ ],
+ "colheita": [
+  {
+   "safra": "2026/27",
+   "data": "2026-05-13",
+   "tot": 9,
+   "tot_aa": null,
+   "tot_5a": null,
+   "ara": null,
+   "ara_aa": null,
+   "ara_5a": null,
+   "url": null
+  },
+  {
+   "safra": "2026/27",
+   "data": "2026-07-29",
+   "tot": 78,
+   "tot_aa": 90,
+   "tot_5a": 85,
+   "ara": 69,
+   "ara_aa": 85,
+   "ara_5a": 78,
+   "url": null
+  },
+  {
+   "safra": "2026/27",
+   "data": "2026-08-12",
+   "tot": 90,
+   "tot_aa": 97,
+   "tot_5a": 94,
+   "ara": 86,
+   "ara_aa": null,
+   "ara_5a": null,
+   "url": null
+  },
+  {
+   "safra": "2026/27",
+   "data": "2026-08-26",
+   "tot": 97,
+   "tot_aa": 100,
+   "tot_5a": 98,
+   "ara": 96,
+   "ara_aa": null,
+   "ara_5a": null,
+   "url": "https://br.investing.com/news/commodities-news/colheita-de-cafe-2627-do-brasil-alcanca-97-diz-safras-2053067"
+  }
+ ]
+}

@@ -7,4 +7,4 @@ Site estático com os dados do mercado de café arábica (preços, balanço USDA
 - `.github/workflows/atualizar.yml` roda tudo nos dias úteis às 07h (Brasília) e publica pelo GitHub Pages (pasta `docs/`).
 
 Séries atualizadas automaticamente: Cepea, NY (KC), câmbio e preços FMI, CPI, USDA PSD, CFTC, Comex Stat, ICE, ureia/KCl (Banco Mundial), chuva e previsões (Open-Meteo), probabilidades do El Niño (NOAA/CPC), preços por grupo da OIC (PDF mensal), séries históricas da Conab (planilhas oficiais) e manchetes da região (Google Notícias).
-Atualizadas à mão: custos da Conab, IBGE PAM, comercialização Safras & Mercado (só sai na imprensa), estimativas das casas, resumos de notícias, destaques de relatórios e relatos de produtores (data/fala.json).
+Vindas de relatórios e notícias (tarefa diária do Claude, ver `ROTINA.md`): vendas da safra, estimativas das casas, destaques de relatórios, política, logística, agenda, mapa da cadeia e preços da xícara. À mão: custos da Conab, IBGE PAM e relatos de produtores (data/fala.json).

@@ -1,0 +1,85 @@
+[
+ {
+  "data": "2027-01-05",
+  "quando": "1ª semana de jan/2027",
+  "o": "Exportação de dezembro (Comex Stat, sai antes do Cecafé)",
+  "link": "#export",
+  "espera": "{secex}",
+  "alta": "Exportação caindo contra o ano anterior com o certificado também caindo",
+  "baixa": "Exportação forte e certificado subindo. Se a exportação for forte e NY não cair, a oferta já está no preço"
+ },
+ {
+  "data": "2027-01-07",
+  "o": "Conab: 4º levantamento, fecha a safra 2026",
+  "id": "conab",
+  "link": "#safra",
+  "espera": "{conab_ara} mi sc de arábica (último levantamento)",
+  "alta": "2% ou mais abaixo do último levantamento",
+  "baixa": "2% ou mais acima do último levantamento"
+ },
+ {
+  "data": "2027-01-11",
+  "quando": "11 a 15/jan/2027",
+  "o": "Rebalanceamento anual dos fundos de índice de commodities",
+  "link": "#fundos",
+  "espera": "Compra de 8 a 11 mil contratos de café, pela Sucafina (Barchart, 10/12)",
+  "fonte": "https://www.nasdaq.com/articles/commodity-index-rebalancing-supportive-coffee-prices",
+  "alta": "Compra maior que o esperado, com estoque parando de subir",
+  "baixa": "Compra já feita antes da data (o mercado antecipa) ou peso do café menor no índice"
+ },
+ {
+  "data": "2027-01-12",
+  "quando": "meados de jan/2027",
+  "o": "Cecafé: exportação de dezembro por destino e tipo",
+  "link": "#politica",
+  "espera": "Confirma o Comex; mostra arábica x conilon e destinos",
+  "alta": "Queda nos EUA e na Europa",
+  "baixa": "Destinos comprando mais"
+ },
+ {
+  "data": "2027-01-15",
+  "quando": "meados de jan/2027 (sem dia fixo)",
+  "o": "Vendas da safra do Brasil (Safras & Mercado)",
+  "link": "#comerc",
+  "espera": "{vendas}",
+  "alta": "Venda bem atrasada e produtor segurando (menos café no mercado)",
+  "baixa": "Produtor acelerando as vendas para fazer caixa"
+ },
+ {
+  "data": "2027-02-05",
+  "quando": "começo de fev/2027",
+  "o": "Conab: 1ª estimativa da safra 2027",
+  "link": "#safra",
+  "espera": "As casas esperam arábica {var_casas} sobre 2026; na régua da Conab, perto de {conab_prox} mi sc",
+  "alta": "Bem abaixo desse número",
+  "baixa": "Bem acima desse número"
+ },
+ {
+  "data": "2027-02-20",
+  "quando": "fev–mar/2027",
+  "o": "Pesquisa de consenso da Reuters (safra e preço)",
+  "link": "#casas",
+  "espera": "Primeiro consenso para 2027/28. Hoje: {casas}",
+  "alta": "Consenso abaixo da média das casas",
+  "baixa": "Consenso acima da média das casas"
+ },
+ {
+  "data": "2027-03-20",
+  "quando": "mar–abr/2027",
+  "o": "StoneX: 1ª revisão da safra 2027/28",
+  "link": "#safra",
+  "espera": "{stonex} mi sc de arábica",
+  "alta": "Corte (florada desigual virando perda)",
+  "baixa": "Aumento"
+ },
+ {
+  "data": "2027-06-20",
+  "quando": "jun/2027 (dia a confirmar)",
+  "o": "USDA: Coffee, World Markets and Trade, 1ª projeção de 2027/28",
+  "id": "usda",
+  "link": "#safra",
+  "espera": "Arábica do Brasil perto de {consenso} mi sc (consenso* do painel; o USDA dá {usda_ara} na safra atual)",
+  "alta": "Arábica abaixo do consenso* ou estoque final mundial caindo",
+  "baixa": "Arábica acima do consenso* ou estoque final mundial subindo"
+ }
+]

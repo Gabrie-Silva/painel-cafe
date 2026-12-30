@@ -8,7 +8,7 @@ head=re.sub(r'<title>.*?</title>','<title>Painel do café arábica</title>',head
 tema=open('site/tema.css').read() if os.path.exists('site/tema.css') else ''
 fonts='<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">'
 head=head.replace('</head>',fonts+'<style>\n'+tema+'</style>\n</head>',1)
-js=open('site/app_map.js').read()+'\n'+open('site/app_data.js').read().replace('const S=__DATA__;','const S='+open('build/data.json').read()+';')
+js=open('site/app_map.js').read().replace('__MAPA__',open('data/mapa.json').read())+'\n'+open('site/app_data.js').read().replace('const S=__DATA__;','const S='+open('build/data.json').read()+';')
 if os.path.exists('site/app_tema.js'):  # faixa de cotações: entra antes da última chave, onde S e as funções do site existem
     k=js.rstrip().rfind('}');js=js[:k]+open('site/app_tema.js').read()+'\n'+js[k:]
 if os.path.exists('site/app_conf.js'):  # conferente (faixa verde/amarela no topo): também dentro da última chave

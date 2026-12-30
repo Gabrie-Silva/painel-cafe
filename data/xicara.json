@@ -1,0 +1,17 @@
+{
+ "br": {
+  "preco500": 22.93,
+  "mes": "202607",
+  "fonte": "VR (preço médio do pacote de 500 g)",
+  "prazo": 200
+ },
+ "sp": {
+  "xicara": 8.78,
+  "mes": "202609",
+  "fonte": "Procon-SP, pesquisa em 50 padarias da capital",
+  "prazo": 200
+ },
+ "eua": {
+  "202610": 9.25
+ }
+}
