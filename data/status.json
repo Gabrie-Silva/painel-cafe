@@ -148,5 +148,10 @@
   "quando": "2026-12-30",
   "resultado": "falhou: TimeoutError: Timeout 60000ms exceeded while waiting for event \"response\"",
   "ultimo_ok": null
+ },
+ "diag": {
+  "quando": "2026-12-30",
+  "resultado": "ok",
+  "ultimo_ok": "2026-12-30"
  }
 }
