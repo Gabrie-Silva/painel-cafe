@@ -311,7 +311,7 @@ if len(cv) >= 2:
 
 # 12. fonte de dado parada (aviso da casa, não vai para o celular)
 STT = js('status.json', {})
-NOMES = {'kc': 'Bolsa de NY', 'cepea': 'Cepea', 'ice': 'Estoques da ICE', 'cftc': 'Fundos (CFTC)', 'clima': 'Clima', 'regional': 'Preços das cooperativas', 'cooxupe': 'Cooxupé', 'cocatrel': 'Cocatrel', 'aovivo': 'Bolsa ao vivo'}
+NOMES = {'kc': 'Bolsa de NY', 'cepea': 'Cepea', 'ice': 'Estoques da ICE', 'cftc': 'Fundos (CFTC)', 'clima': 'Clima', 'regional': 'Preços das cooperativas', 'cocatrel': 'Cocatrel', 'aovivo': 'Bolsa ao vivo'}
 par = []
 for k, s in STT.items():
     if k in NOMES and s.get('ultimo_ok') and bd_add(dt.date.fromisoformat(s['ultimo_ok']), R['fonte_parada']['dias_uteis']) < HOJE:

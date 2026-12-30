@@ -565,9 +565,6 @@ def _txt(h):
     return re.sub(r'\s+', ' ', _h.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<!--.*?-->|<(script|style).*?</\1>', ' ', h))))
 def _br(v): return float(v.replace('.', '').replace(',', '.'))
 def _iso(d): return d[6:10] + '-' + d[3:5] + '-' + d[:2]
-def p_minasul(h):  # bebida dura tipo 6
-    r = json.loads(json.loads(h)['AxAPIData']['response'].strip().strip("'"))
-    return {r['date'].replace('/', '-'): _br(re.search(r'[\d.]+,\d\d', r['beveragehard6']).group(0))}
 def p_coopercam(h):  # "Duro Limpo"; a página traz os últimos ~10 dias
     out = {}
     for b in re.split(r'COTAÇÃO:\s*(?=\d\d/\d\d/\d{4})', _txt(h))[1:]:
@@ -582,8 +579,9 @@ def p_coopama(h):  # "Duro tipo 6" vem em faixa: fica o meio
 def p_cocapec(h):  # "Café 6 Duro"
     m = re.search(r'Café 6 Duro R\$ ?([\d.]+,\d\d).{0,60}?Atualizado em (\d\d/\d\d/\d{4})', _txt(h))
     return {_iso(m.group(2)): _br(m.group(1))}
-REG_COOP = {'Varginha': ('https://apiportaldocooperado.minasul.com.br/utility/portal-find-physical-market/last', p_minasul),
-            'Campos Gerais': ('https://coopercam.com.br/cotacoes/', p_coopercam),
+# Minasul (Varginha) e Cooxupé (Guaxupé) barram leitura automática: a Minasul fica fora e a média mensal da
+# Cooxupé (data/cooxupe.json) é copiada à mão da página dela; o conferente avisa quando passar do prazo
+REG_COOP = {'Campos Gerais': ('https://coopercam.com.br/cotacoes/', p_coopercam),
             'Machado': ('https://www.coopama.com.br/', p_coopama),
             'Franca': ('https://www.cocapec.com.br/', p_cocapec)}
 def fetch_regional():
@@ -599,23 +597,6 @@ def fetch_regional():
         except Exception as ex: ruim.append(city); LOG.append(f'regional {city}: {type(ex).__name__}: {ex}')
     wr('regional.json', json.dumps(R, ensure_ascii=False, sort_keys=True))
     if ruim: raise RuntimeError('sem preço de ' + ', '.join(ruim))
-
-# ---------- Cooxupé (Guaxupé): preço médio mensal pago ao cooperado desde 1981, lido na página pública ----------
-def fetch_cooxupe():
-    from playwright.sync_api import sync_playwright
-    with sync_playwright() as p:
-        b = p.chromium.launch(channel=os.environ.get('CANAL_CHROME', 'chrome')); pg = b.new_page()
-        with pg.expect_response(lambda r: 'coffee-history' in r.url and r.status == 200, timeout=60000) as ri:
-            pg.goto('https://psc.cooxupe.com.br/historical-price', timeout=60000)
-        J = ri.value.json(); b.close()
-    M = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']; O = {}
-    for r in J['preco_historico_cafe']:
-        for i, m in enumerate(M):
-            v, u = r.get('vl_saca_' + m) or 0, r.get('vl_saca_dolar_' + m) or 0
-            if v > 0 and u > 0: O[f"{r['cd_ano']}{i + 1:02d}"] = [v, u]
-    if len(O) < 400: raise ValueError(f'histórico da Cooxupé veio curto: {len(O)} meses')
-    k = max(O); LOG.append(f'Cooxupé: {len(O)} meses, {min(O)} a {k}, último R$ {O[k][0]}')
-    wr('cooxupe.json', json.dumps({k: O[k] for k in sorted(O)}, separators=(',', ':')))
 
 # ---------- Comex Stat: café verde por destino (mil sacas por mês) ----------
 def fetch_comex_dest():
@@ -1081,21 +1062,10 @@ def fetch_secex_sem():
 
 SOURCES = {'cpi': fetch_cpi, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_cftc, 'comex': fetch_comex,
            'fert': fetch_fert, 'ice': fetch_ice, 'cepea': fetch_cepea, 'clima': fetch_clima,
-           'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional, 'cooxupe': fetch_cooxupe,
+           'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional,
            'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca, 'cocatrel': fetch_cocatrel, 'aovivo': fetch_aovivo, 'enso': fetch_enso,
            'conab': fetch_conab, 'secex_sem': fetch_secex_sem, 'ico': fetch_ico, 'mensal': fetch_mensal, 'news': fetch_news}
-def diag():
-    try: get(REG_COOP['Varginha'][0], tries=1)
-    except urllib.error.HTTPError as e: LOG.append('DIAG minasul ' + str(dict(e.headers))[:500] + ' | ' + re.sub(r'\s+', ' ', e.read().decode('utf-8', 'replace'))[:500])
-    from playwright.sync_api import sync_playwright
-    with sync_playwright() as p:
-        b = p.chromium.launch(channel='chrome'); pg = b.new_page()
-        pg.on('response', lambda r: LOG.append(f'DIAG {r.status} {r.url[:110]}') if 'cooxupe' in r.url or 'execute-api' in r.url else None)
-        pg.on('requestfailed', lambda r: LOG.append(f'DIAG falhou {r.url[:110]} {r.failure}') if 'cooxupe' in r.url or 'execute-api' in r.url else None)
-        try: pg.goto('https://psc.cooxupe.com.br/historical-price', timeout=40000); pg.wait_for_timeout(8000); LOG.append('DIAG texto ' + pg.inner_text('body')[:300].replace('\n', ' '))
-        except Exception as ex: LOG.append('DIAG ' + str(ex)[:300])
-        b.close()
-EXTRA = {'diag': diag}
+EXTRA = {}  # fontes que só rodam quando pedidas pelo nome
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(SOURCES)
