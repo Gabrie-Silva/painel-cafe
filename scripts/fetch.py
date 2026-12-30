@@ -1084,7 +1084,18 @@ SOURCES = {'cpi': fetch_cpi, 'kc': fetch_kc, 'usda': fetch_usda, 'cftc': fetch_c
            'oni': fetch_oni, 'curva': fetch_curve, 'insumos': fetch_insumos, 'analogo': fetch_analog, 'regional': fetch_regional, 'cooxupe': fetch_cooxupe,
            'comex_dest': fetch_comex_dest, 'anp': fetch_anp, 'solo': fetch_solo, 'frete': fetch_frete, 'ndvi': fetch_ndvi, 'ipca': fetch_ipca, 'cocatrel': fetch_cocatrel, 'aovivo': fetch_aovivo, 'enso': fetch_enso,
            'conab': fetch_conab, 'secex_sem': fetch_secex_sem, 'ico': fetch_ico, 'mensal': fetch_mensal, 'news': fetch_news}
-EXTRA = {}  # fontes que só rodam quando pedidas pelo nome
+def diag():
+    try: get(REG_COOP['Varginha'][0], tries=1)
+    except urllib.error.HTTPError as e: LOG.append('DIAG minasul ' + str(dict(e.headers))[:500] + ' | ' + re.sub(r'\s+', ' ', e.read().decode('utf-8', 'replace'))[:500])
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch(channel='chrome'); pg = b.new_page()
+        pg.on('response', lambda r: LOG.append(f'DIAG {r.status} {r.url[:110]}') if 'cooxupe' in r.url or 'execute-api' in r.url else None)
+        pg.on('requestfailed', lambda r: LOG.append(f'DIAG falhou {r.url[:110]} {r.failure}') if 'cooxupe' in r.url or 'execute-api' in r.url else None)
+        try: pg.goto('https://psc.cooxupe.com.br/historical-price', timeout=40000); pg.wait_for_timeout(8000); LOG.append('DIAG texto ' + pg.inner_text('body')[:300].replace('\n', ' '))
+        except Exception as ex: LOG.append('DIAG ' + str(ex)[:300])
+        b.close()
+EXTRA = {'diag': diag}
 
 if __name__ == '__main__':
     pick = sys.argv[1:] or list(SOURCES)
