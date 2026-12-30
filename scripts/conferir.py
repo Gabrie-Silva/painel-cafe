@@ -323,6 +323,9 @@ def site():
     for s, t in C.get('frases', []):
         checks += 1
         item('aviso', 'conta', f'Seção #{s} escreve "{t}": parece "acima da média". Escrever como variação (ex.: +23%).', 'Site', s)
+    checks += 1
+    if C.get('origem'):
+        item('aviso', 'site', 'Etiquetas "divulgado" e "conta nossa" fora do lugar (data/origem.json): ' + '; '.join(C['origem'][:6]), 'Site')
     for e in C.get('erros', []):
         item('erro', 'site', f'Parte do site deu erro: {e}', 'Site')
     H = C.get('hoje')

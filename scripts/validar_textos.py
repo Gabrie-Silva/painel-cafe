@@ -73,6 +73,9 @@ def valida():
     if len(M['elos']) != 13: E.append('mapa.json: têm de ser 13 elos')
     X = J('xicara.json')
     if not 5 < X['br']['preco500'] < 80 or not 3 < X['sp']['xicara'] < 40: E.append('xicara.json: preço fora do razoável')
+    O = J('origem.json')  # toda seção diz o que é divulgado e o que é conta nossa
+    for s in re.findall(r'<section class="band" id="([^"]+)"', open('site/body.html').read()):
+        if s not in O['sec'] and s not in O['sem']: E.append(f'origem.json: falta a seção {s} (divulgado x conta nossa)')
     return E
 
 

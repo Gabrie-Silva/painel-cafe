@@ -73,3 +73,9 @@ svg text.lbl{font-size:12px;font-weight:600}
 .conf.ok{background:#e6f2ea;color:#1d5133}.conf.av{background:#fbf0d3;color:#5c4307}.conf.er{background:#f9e0da;color:#7a2416}
 .conf summary{cursor:pointer;font-weight:600}.conf ul{margin:6px 0 4px 18px;padding:0}.conf li{margin:3px 0}.conf a{color:inherit}.conf .note{margin:4px 0 2px}
 .confmk{display:inline-block;margin-left:10px;padding:1px 8px;border-radius:3px;background:#fbf0d3;color:#5c4307;font-size:13px;font-weight:600;vertical-align:middle;cursor:help}
+
+/* divulgado x conta nossa (site/app_origem.js) */
+.og{display:inline-block;font:600 11.5px/1.5 "IBM Plex Sans",sans-serif;padding:0 6px;border-radius:3px;border:1px solid;white-space:nowrap;text-transform:none;letter-spacing:0;vertical-align:middle;cursor:help}
+.og.d{color:#1d5133;background:#e6f2ea;border-color:#b9d8c5}.og.n{color:#6b4e08;background:#fbf0d3;border-color:#e3cd8f}
+.ogl{font-size:13.5px;line-height:1.5;color:var(--mute);margin:4px 0 14px;max-width:none}.ogl span{display:block;margin:3px 0}
+.kpi .og{display:table;margin:3px 0 5px}h3 .og{margin-left:6px}

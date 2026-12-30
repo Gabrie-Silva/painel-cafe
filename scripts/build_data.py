@@ -63,6 +63,7 @@ D['rel']=json.load(open('data/relatorios.json'))
 D['txt']=json.load(open('data/textos.json'))
 D['agenda']=json.load(open('data/agenda.json'))
 D['xic']=json.load(open('data/xicara.json'))
+D['orig']=json.load(open('data/origem.json'))  # o que é divulgado e o que é conta nossa
 D['ice']=[['202411',900548,502300],['202612',335712,237996]]
 
 D['kc']=[[t.split(':')[0],float(t.split(':')[1])] for t in open('data/kc.txt').read().split()]
