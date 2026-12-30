@@ -579,9 +579,12 @@ def p_coopama(h):  # "Duro tipo 6" vem em faixa: fica o meio
 def p_cocapec(h):  # "Café 6 Duro"
     m = re.search(r'Café 6 Duro R\$ ?([\d.]+,\d\d).{0,60}?Atualizado em (\d\d/\d\d/\d{4})', _txt(h))
     return {_iso(m.group(2)): _br(m.group(1))}
-# Minasul (Varginha) e Cooxupé (Guaxupé) barram leitura automática: a Minasul fica fora e a média mensal da
-# Cooxupé (data/cooxupe.json) é copiada à mão da página dela; o conferente avisa quando passar do prazo
-REG_COOP = {'Campos Gerais': ('https://coopercam.com.br/cotacoes/', p_coopercam),
+def p_cooxupe(h):  # Hub do Café da Cooxupé (público), "Café da tarde": café fino, "até R$"; a página traz os últimos 100 dias
+    h = re.sub(r'"\]\)</script><script[^>]*>self\.__next_f\.push\(\[1,"', '', h); h = re.sub(r'\\+"', '"', h)
+    return {_iso(a): _br(b) for a, b in re.findall(r'(?s)"data":"(\d\d/\d\d/\d{4})\s*"(?:(?!"data":).)*?"valorCafeFino":"[^"\d]*([\d.]+(?:,\d\d)?)', h)}
+# A Minasul (Varginha) barra leitura automática (403): fica fora até ela liberar
+REG_COOP = {'Guaxupé': ('https://hubdocafe.cooxupe.com.br/cafe-da-tarde', p_cooxupe),
+            'Campos Gerais': ('https://coopercam.com.br/cotacoes/', p_coopercam),
             'Machado': ('https://www.coopama.com.br/', p_coopama),
             'Franca': ('https://www.cocapec.com.br/', p_cocapec)}
 def fetch_regional():

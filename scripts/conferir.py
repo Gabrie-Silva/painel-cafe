@@ -139,10 +139,8 @@ diaria('Cepea conilon', ultimo(cepr), 'diferencial')
 diaria('Cocatrel', ultimo(coc1), 'cocatrel')
 diaria('Estoque certificado ICE', ultimo(J('ice_orig.json', {})), 'estoques', folga=1)
 reg = J('regional.json', {})
-for _c, _n in (('Campos Gerais', 'Coopercam'), ('Machado', 'Coopama'), ('Franca', 'Cocapec')):
+for _c, _n in (('Guaxupé', 'Cooxupé'), ('Campos Gerais', 'Coopercam'), ('Machado', 'Coopama'), ('Franca', 'Cocapec')):
     diaria(f'Preço de {_c} ({_n})', ultimo((reg.get(_c) or {}).get('Café Arábica Tipo 6 Duro Sc 60Kg') or {}), 'regiao', folga=1)
-_cx = J('cooxupe.json', {})
-corrida('Média mensal da Cooxupé (copiada à mão)', ym_fim(max(_cx)) if _cx else None, 45, 'regiao')
 ins = J('insumos.json', {})
 if ins.get('d'):
     diaria('Insumos diários (ureia, gás, petróleo)', '20' + re.sub(r'(..)(..)(..)', r'\1-\2-\3', ins['d'][-1]), 'insumos', folga=1)
