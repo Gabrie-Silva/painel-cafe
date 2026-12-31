@@ -1,15 +1,17 @@
 [
  {
   "id": "mercado",
-  "fonte": "Mercado do dia (Safras & Mercado)",
-  "data": "2026-12-29",
-  "rotulo": "fechamento de 29/dez/2026",
-  "url": "https://safras.com.br/cafe-arabica-recua-em-ny-com-dolar-firme-e-correcao-tecnica-com-atencoes-no-clima-no-brasil/",
+  "fonte": "Mercado do dia (Barchart e Notícias Agrícolas, via Folha Agrícola)",
+  "data": "2026-12-30",
+  "rotulo": "fechamento de 30/dez/2026",
+  "url": "https://folhaagricola.com.br/2026/12/31/precos-do-cafe-fecham-com-alta-em-ny-nesta-4a-feira-30-robusta-recua-em-londres/",
   "prazo": 10,
   "itens": [
-   "NY (março/27) fechou em 282,85 ¢/lb em 29/12, queda de 1,7% no dia. É a terceira baixa seguida depois do pico de 295,45 ¢ em 23/12.",
-   "Motivos da queda: dólar mais forte, acerto de posições depois da alta da semana do Natal, robusta em baixa em Londres e volta de alguma chuva às regiões de café.",
-   "O que ainda segura o preço: previsão de tempo mais seco nesta semana, medo do El Niño nas safras do Brasil e do Vietnã e a compra esperada dos fundos de índice em janeiro."
+   "NY (março/27) fechou em 283,75 ¢/lb em 30/12, alta de 0,3% no dia. Parou a sequência de quedas que vinha desde o pico de 295,45 ¢ em 23/12.",
+   "Motivo da alta: só 11.288 sacas de café do Brasil esperam classificação na bolsa, o menor volume em dois meses e meio. Quem apostava na queda recomprou contratos.",
+   "Clima: choveu 15,4 mm em Minas Gerais na semana anterior, 26% do normal, e a previsão é de tempo mais seco nas principais regiões.",
+   "O que segura a alta: dólar a R$ 5,73, que anima o produtor a vender, e safra recorde no Vietnã. O robusta caiu 1,05% em Londres, para US$ 2.834 por tonelada.",
+   "Em janeiro, os fundos de índice devem comprar de 8 a 11 mil contratos de café, pela conta da Sucafina."
   ]
  },
  {
