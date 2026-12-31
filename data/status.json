@@ -1,113 +1,113 @@
 {
  "kc": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "usda": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "cftc": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "comex": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "fert": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "ice": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "cepea": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "clima": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "oni": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "curva": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "insumos": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "analogo": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "regional": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "comex_dest": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "anp": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "solo": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "frete": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "ndvi": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "ipca": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "cocatrel": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "aovivo": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "enso": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "probe": {
   "quando": "2026-12-17",
@@ -115,38 +115,38 @@
   "ultimo_ok": "2026-12-17"
  },
  "conab": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "ico": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "news": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "secex_sem": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "cpi": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "mensal": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  },
  "xicara": {
-  "quando": "2026-12-30",
+  "quando": "2026-12-31",
   "resultado": "ok",
-  "ultimo_ok": "2026-12-30"
+  "ultimo_ok": "2026-12-31"
  }
 }

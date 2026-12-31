@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-30",
+ "gerado": "2026-12-31",
  "ativos": [
   {
    "id": "safra-2026-12-16-USDA-2026/27",
@@ -37,12 +37,12 @@
    "tipo": "condicao",
    "nivel": "atencao",
    "titulo": "Café em reais entre os preços mais altos desde 2000",
-   "texto": "Descontada a inflação, o Cepea de hoje (1.704 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
+   "texto": "Descontada a inflação, o Cepea de hoje (1.706 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
    "link": "#carobarato",
-   "data": "2026-12-30",
+   "data": "2026-12-31",
    "expira": null,
    "enviar": false,
-   "msg": "☕ Café em reais entre os preços mais altos desde 2000. Descontada a inflação, o Cepea de hoje (1.704 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
+   "msg": "☕ Café em reais entre os preços mais altos desde 2000. Descontada a inflação, o Cepea de hoje (1.706 R$/saca) é maior que em 93% dos dias desde 2000. Bom momento para pensar em vender ou travar uma parte.",
    "inicio": "2026-12-17",
    "enviado": false
   },
@@ -54,7 +54,7 @@
    "titulo": "Adubo barato em café: troca boa",
    "texto": "1,7 sacas por tonelada de 20-00-20 (11/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
    "link": "#trava",
-   "data": "2026-12-30",
+   "data": "2026-12-31",
    "expira": null,
    "enviar": false,
    "msg": "☕ Adubo barato em café: troca boa. 1,7 sacas por tonelada de 20-00-20 (11/2026), mais barato que em 82% dos meses desde 2011. Veja a recomendação de trava.",
