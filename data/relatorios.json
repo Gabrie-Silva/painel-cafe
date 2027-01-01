@@ -1,17 +1,47 @@
 [
  {
   "id": "mercado",
-  "fonte": "Mercado do dia (Barchart e Notícias Agrícolas, via Folha Agrícola)",
-  "data": "2026-12-30",
-  "rotulo": "fechamento de 30/dez/2026",
-  "url": "https://folhaagricola.com.br/2026/12/31/precos-do-cafe-fecham-com-alta-em-ny-nesta-4a-feira-30-robusta-recua-em-londres/",
+  "fonte": "Mercado do dia (Globo Rural e Notícias Agrícolas, via Folha Agrícola)",
+  "data": "2026-12-31",
+  "rotulo": "fechamento de 31/dez/2026, último pregão do ano",
+  "url": "https://folhaagricola.com.br/2026/12/31/cafe-arabica-cai-na-ultima-sessao-do-ano-na-bolsa-de-nova-york/",
   "prazo": 10,
   "itens": [
-   "NY (março/27) fechou em 283,75 ¢/lb em 30/12, alta de 0,3% no dia. Parou a sequência de quedas que vinha desde o pico de 295,45 ¢ em 23/12.",
-   "Motivo da alta: só 11.288 sacas de café do Brasil esperam classificação na bolsa, o menor volume em dois meses e meio. Quem apostava na queda recomprou contratos.",
-   "Clima: choveu 15,4 mm em Minas Gerais na semana anterior, 26% do normal, e a previsão é de tempo mais seco nas principais regiões.",
-   "O que segura a alta: dólar a R$ 5,73, que anima o produtor a vender, e safra recorde no Vietnã. O robusta caiu 1,05% em Londres, para US$ 2.834 por tonelada.",
+   "NY (março/27) fechou o último pregão do ano em queda, a 282,00 ¢/lb. É 19% abaixo do fim de 2025 (348,75 ¢; conta nossa).",
+   "O que pesou: colheita andando bem no Vietnã e consumo que não cresceu no ritmo da oferta. Com isso, os estoques do mundo vão se recompondo e as torrefadoras compram com menos pressa.",
+   "No radar do mercado: o efeito do El Niño nas lavouras, ainda sem conclusão.",
+   "Na véspera (30/12), só 11.288 sacas de café do Brasil esperavam classificação na bolsa, o menor volume em dois meses e meio.",
+   "Clima, no dado de 30/12: choveu 15,4 mm em Minas Gerais na semana anterior, 26% do normal, com previsão de tempo mais seco.",
    "Em janeiro, os fundos de índice devem comprar de 8 a 11 mil contratos de café, pela conta da Sucafina."
+  ]
+ },
+ {
+  "id": "cepea",
+  "fonte": "Cepea, perspectivas para 2027 (via Itatiaia)",
+  "data": "2026-12-30",
+  "rotulo": "30/dez/2026",
+  "url": "https://www.itatiaia.com.br/agro/cafe-inicia-2027-sob-alerta-climatico-e-expectativa-de-oscilacao-nas-cotacoes-diz-cepea/",
+  "prazo": 60,
+  "itens": [
+   "O preço deve continuar oscilando bastante: os estoques do mundo ainda estão se recompondo e ninguém sabe o tamanho da safra 2027/28, que é de ano baixo no arábica.",
+   "Café fino está escasso e vale bem mais que o café de bebida inferior. A chuva de junho e julho, na colheita, aumentou a oferta de café mais fraco e de peneira miúda.",
+   "Essa diferença de preço deve durar até a colheita de 2027/28, que ganha ritmo em maio e junho.",
+   "Bater recorde de exportação depende do arábica: falta café no padrão que o importador pede."
+  ]
+ },
+ {
+  "id": "safras_2027",
+  "fonte": "Safras & Mercado, perspectivas para 2027",
+  "data": "2026-12-30",
+  "rotulo": "30/dez/2026",
+  "url": "https://safras.com.br/2027-promete-cenarios-distintos-para-o-cafe-arabica-e-conilon-robusta",
+  "prazo": 60,
+  "itens": [
+   "O arábica tem algum apoio no preço, pela safra menor esperada no Brasil. O conilon sofre mais pressão, com armazéns cheios e próxima safra maior.",
+   "O tamanho da queda do arábica em 2027 ainda é dúvida. O analista fala em 10%, 20% ou até 30%, como hipótese, não como estimativa.",
+   "Se a queda for moderada, o aumento do conilon cobre boa parte dela.",
+   "Café de bebida melhor tende a se valorizar; o de qualidade inferior deve seguir pressionado no começo de 2027.",
+   "Conselho da casa: dosar as vendas conforme a qualidade e a quantidade de café que o produtor tem."
   ]
  },
  {
